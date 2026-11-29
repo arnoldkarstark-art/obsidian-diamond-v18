@@ -15,7 +15,7 @@
         "home": "Independiente Medellín",
         "away": "Once Caldas",
         "kickoff_utc": "2026-11-29T23:30:00.000Z",
-        "generated_at": "2026-11-29T07:38:49.643Z",
+        "generated_at": "2026-11-29T13:28:42.983Z",
         "xi_confirmed": false,
         "bookmaker_anchored": false,
         "vetoed": false,
@@ -23,9 +23,26 @@
           "home": 0.46399999999999997,
           "draw": 0.257,
           "away": 0.27899999999999997
+        },
+        "paper_risk": {
+          "probabilities": {
+            "home": 0.42722602739726023,
+            "draw": 0.2782534246575342,
+            "away": 0.29452054794520544
+          },
+          "xg": false,
+          "confidence": 58,
+          "fatigue": false,
+          "drift": false,
+          "balanced": false,
+          "fortress": false,
+          "injury_shock": true,
+          "blocked_yes": [
+            "home"
+          ]
         }
       },
-      "saved_at": "2026-11-29T07:38:49.644Z",
+      "saved_at": "2026-11-29T13:28:42.984Z",
       "market_ids": {
         "home": "7360198",
         "draw": "7360199",
@@ -51,17 +68,36 @@
         "home": "Arsenal",
         "away": "Manchester City",
         "kickoff_utc": "2026-11-29T16:30:00.000Z",
-        "generated_at": "2026-11-29T07:38:49.598Z",
+        "generated_at": "2026-11-29T13:28:42.691Z",
         "xi_confirmed": false,
         "bookmaker_anchored": true,
         "vetoed": false,
         "probabilities": {
-          "home": 0.414,
-          "draw": 0.28,
-          "away": 0.306
+          "home": 0.41358641358641357,
+          "draw": 0.27772227772227775,
+          "away": 0.3086913086913087
+        },
+        "paper_risk": {
+          "probabilities": {
+            "home": 0.4135407136322049,
+            "draw": 0.2808783165599268,
+            "away": 0.3055809698078682
+          },
+          "xg": true,
+          "confidence": 95,
+          "fatigue": false,
+          "drift": false,
+          "balanced": true,
+          "fortress": false,
+          "injury_shock": true,
+          "blocked_yes": [
+            "home",
+            "draw",
+            "away"
+          ]
         }
       },
-      "saved_at": "2026-11-29T07:38:49.644Z",
+      "saved_at": "2026-11-29T13:28:42.984Z",
       "market_ids": {
         "home": "7232559",
         "draw": "7232560",
@@ -70,7 +106,7 @@
       "asks": {
         "home": 0.49,
         "draw": 0.26,
-        "away": 0.26
+        "away": 0.27
       }
     },
     {
@@ -87,17 +123,32 @@
         "home": "Qatar SC",
         "away": "Al-Shahaniya",
         "kickoff_utc": "2026-11-29T15:30:00.000Z",
-        "generated_at": "2026-11-29T07:38:49.348Z",
+        "generated_at": "2026-11-29T13:28:42.692Z",
         "xi_confirmed": false,
         "bookmaker_anchored": false,
         "vetoed": false,
         "probabilities": {
-          "home": 0.478,
-          "draw": 0.221,
+          "home": 0.479,
+          "draw": 0.22,
           "away": 0.301
+        },
+        "paper_risk": {
+          "probabilities": {
+            "home": 0.4480349344978166,
+            "draw": 0.2436681222707424,
+            "away": 0.3082969432314411
+          },
+          "xg": false,
+          "confidence": 74,
+          "fatigue": false,
+          "drift": false,
+          "balanced": false,
+          "fortress": false,
+          "injury_shock": false,
+          "blocked_yes": []
         }
       },
-      "saved_at": "2026-11-29T07:38:49.644Z",
+      "saved_at": "2026-11-29T13:28:42.984Z",
       "market_ids": {
         "home": "7342181",
         "draw": "7342182",
@@ -105,7 +156,7 @@
       },
       "asks": {
         "home": 0.47,
-        "draw": 0.26,
+        "draw": 0.25,
         "away": 0.3
       }
     },
@@ -123,17 +174,36 @@
         "home": "Deportivo A Coruña",
         "away": "Barcelona",
         "kickoff_utc": "2026-11-29T15:15:00.000Z",
-        "generated_at": "2026-11-29T07:38:48.296Z",
+        "generated_at": "2026-11-29T13:28:41.222Z",
         "xi_confirmed": false,
         "bookmaker_anchored": true,
         "vetoed": false,
         "probabilities": {
-          "home": 0.233,
-          "draw": 0.235,
-          "away": 0.532
+          "home": 0.23823823823823823,
+          "draw": 0.23523523523523523,
+          "away": 0.5265265265265265
+        },
+        "paper_risk": {
+          "probabilities": {
+            "home": 0.23055809698078683,
+            "draw": 0.232387923147301,
+            "away": 0.5370539798719122
+          },
+          "xg": true,
+          "confidence": 95,
+          "fatigue": true,
+          "drift": true,
+          "balanced": false,
+          "fortress": false,
+          "injury_shock": true,
+          "blocked_yes": [
+            "home",
+            "draw",
+            "away"
+          ]
         }
       },
-      "saved_at": "2026-11-29T07:38:49.644Z",
+      "saved_at": "2026-11-29T13:28:42.984Z",
       "market_ids": {
         "home": "7231155",
         "draw": "7231157",
@@ -141,8 +211,8 @@
       },
       "asks": {
         "home": 0.08,
-        "draw": 0.12,
-        "away": 0.82
+        "draw": 0.13,
+        "away": 0.8
       }
     },
     {
@@ -159,17 +229,34 @@
         "home": "Freiburg",
         "away": "RB Leipzig",
         "kickoff_utc": "2026-11-29T14:30:00.000Z",
-        "generated_at": "2026-11-29T07:38:48.555Z",
+        "generated_at": "2026-11-29T13:28:41.801Z",
         "xi_confirmed": false,
         "bookmaker_anchored": true,
         "vetoed": false,
         "probabilities": {
-          "home": 0.5504495504495505,
-          "draw": 0.2217782217782218,
-          "away": 0.2277722277722278
+          "home": 0.55,
+          "draw": 0.222,
+          "away": 0.228
+        },
+        "paper_risk": {
+          "probabilities": {
+            "home": 0.5114364135407137,
+            "draw": 0.23513266239707228,
+            "away": 0.25343092406221407
+          },
+          "xg": true,
+          "confidence": 95,
+          "fatigue": true,
+          "drift": false,
+          "balanced": false,
+          "fortress": false,
+          "injury_shock": true,
+          "blocked_yes": [
+            "away"
+          ]
         }
       },
-      "saved_at": "2026-11-29T07:38:49.644Z",
+      "saved_at": "2026-11-29T13:28:42.984Z",
       "market_ids": {
         "home": "7228936",
         "draw": "7228937",
@@ -195,24 +282,42 @@
         "home": "Brighton & Hove Albion",
         "away": "Newcastle United",
         "kickoff_utc": "2026-11-29T14:05:00.000Z",
-        "generated_at": "2026-11-29T07:38:47.214Z",
-        "xi_confirmed": false,
+        "generated_at": "2026-11-29T13:28:40.164Z",
+        "xi_confirmed": true,
         "bookmaker_anchored": true,
         "vetoed": false,
         "probabilities": {
-          "home": 0.5670000000000001,
-          "draw": 0.248,
-          "away": 0.185
+          "home": 0.556,
+          "draw": 0.254,
+          "away": 0.19
+        },
+        "paper_risk": {
+          "probabilities": {
+            "home": 0.5475966069745524,
+            "draw": 0.2544769085768143,
+            "away": 0.19792648444863337
+          },
+          "xg": true,
+          "confidence": 95,
+          "fatigue": true,
+          "drift": false,
+          "balanced": false,
+          "fortress": true,
+          "injury_shock": true,
+          "blocked_yes": [
+            "home",
+            "away"
+          ]
         }
       },
-      "saved_at": "2026-11-29T07:38:49.644Z",
+      "saved_at": "2026-11-29T13:28:42.984Z",
       "market_ids": {
         "home": "7228831",
         "draw": "7228832",
         "away": "7228833"
       },
       "asks": {
-        "home": 0.64,
+        "home": 0.62,
         "draw": 0.22,
         "away": 0.17
       }
@@ -231,26 +336,45 @@
         "home": "Crystal Palace",
         "away": "Hull City",
         "kickoff_utc": "2026-11-29T14:05:00.000Z",
-        "generated_at": "2026-11-29T07:38:47.322Z",
-        "xi_confirmed": false,
+        "generated_at": "2026-11-29T13:28:40.203Z",
+        "xi_confirmed": true,
         "bookmaker_anchored": true,
         "vetoed": false,
         "probabilities": {
-          "home": 0.3663663663663664,
-          "draw": 0.30230230230230226,
-          "away": 0.3313313313313313
+          "home": 0.36,
+          "draw": 0.306,
+          "away": 0.33399999999999996
+        },
+        "paper_risk": {
+          "probabilities": {
+            "home": 0.3735849056603774,
+            "draw": 0.30283018867924527,
+            "away": 0.32358490566037734
+          },
+          "xg": true,
+          "confidence": 95,
+          "fatigue": true,
+          "drift": false,
+          "balanced": true,
+          "fortress": false,
+          "injury_shock": true,
+          "blocked_yes": [
+            "home",
+            "draw",
+            "away"
+          ]
         }
       },
-      "saved_at": "2026-11-29T07:38:49.644Z",
+      "saved_at": "2026-11-29T13:28:42.984Z",
       "market_ids": {
         "home": "7228834",
         "draw": "7228835",
         "away": "7228836"
       },
       "asks": {
-        "home": 0.5,
+        "home": 0.51,
         "draw": 0.27,
-        "away": 0.25
+        "away": 0.24
       }
     },
     {
@@ -267,17 +391,32 @@
         "home": "Fulham",
         "away": "AFC Bournemouth",
         "kickoff_utc": "2026-11-29T14:05:00.000Z",
-        "generated_at": "2026-11-29T07:38:48.000Z",
-        "xi_confirmed": false,
+        "generated_at": "2026-11-29T13:28:40.794Z",
+        "xi_confirmed": true,
         "bookmaker_anchored": true,
         "vetoed": false,
         "probabilities": {
-          "home": 0.285,
-          "draw": 0.295,
-          "away": 0.42
+          "home": 0.24600000000000002,
+          "draw": 0.292,
+          "away": 0.462
+        },
+        "paper_risk": {
+          "probabilities": {
+            "home": 0.26107445805843543,
+            "draw": 0.293119698397738,
+            "away": 0.4458058435438266
+          },
+          "xg": true,
+          "confidence": 95,
+          "fatigue": true,
+          "drift": false,
+          "balanced": false,
+          "fortress": false,
+          "injury_shock": false,
+          "blocked_yes": []
         }
       },
-      "saved_at": "2026-11-29T07:38:49.644Z",
+      "saved_at": "2026-11-29T13:28:42.984Z",
       "market_ids": {
         "home": "7228828",
         "draw": "7228829",
@@ -303,26 +442,45 @@
         "home": "Sunderland",
         "away": "Tottenham Hotspur",
         "kickoff_utc": "2026-11-29T14:05:00.000Z",
-        "generated_at": "2026-11-29T07:38:48.474Z",
-        "xi_confirmed": false,
+        "generated_at": "2026-11-29T13:28:41.066Z",
+        "xi_confirmed": true,
         "bookmaker_anchored": true,
         "vetoed": false,
         "probabilities": {
-          "home": 0.23,
-          "draw": 0.344,
-          "away": 0.426
+          "home": 0.233,
+          "draw": 0.349,
+          "away": 0.418
+        },
+        "paper_risk": {
+          "probabilities": {
+            "home": 0.2403393025447691,
+            "draw": 0.34024505183788883,
+            "away": 0.4194156456173421
+          },
+          "xg": true,
+          "confidence": 95,
+          "fatigue": true,
+          "drift": true,
+          "balanced": false,
+          "fortress": false,
+          "injury_shock": true,
+          "blocked_yes": [
+            "home",
+            "draw",
+            "away"
+          ]
         }
       },
-      "saved_at": "2026-11-29T07:38:49.644Z",
+      "saved_at": "2026-11-29T13:28:42.984Z",
       "market_ids": {
         "home": "7228837",
         "draw": "7228838",
         "away": "7228839"
       },
       "asks": {
-        "home": 0.23,
+        "home": 0.24,
         "draw": 0.28,
-        "away": 0.51
+        "away": 0.49
       }
     },
     {
@@ -339,7 +497,7 @@
         "home": "Felgueiras 1932",
         "away": "FC Porto B",
         "kickoff_utc": "2026-11-29T14:00:00.000Z",
-        "generated_at": "2026-11-29T07:38:47.169Z",
+        "generated_at": "2026-11-29T13:28:40.204Z",
         "xi_confirmed": false,
         "bookmaker_anchored": false,
         "vetoed": false,
@@ -347,16 +505,31 @@
           "home": 0.5830000000000001,
           "draw": 0.229,
           "away": 0.18800000000000003
+        },
+        "paper_risk": {
+          "probabilities": {
+            "home": 0.5124037639007699,
+            "draw": 0.2583404619332763,
+            "away": 0.22925577416595383
+          },
+          "xg": false,
+          "confidence": 63,
+          "fatigue": false,
+          "drift": false,
+          "balanced": false,
+          "fortress": false,
+          "injury_shock": false,
+          "blocked_yes": []
         }
       },
-      "saved_at": "2026-11-29T07:38:49.644Z",
+      "saved_at": "2026-11-29T13:28:42.984Z",
       "market_ids": {
         "home": "7267331",
         "draw": "7267332",
         "away": "7267333"
       },
       "asks": {
-        "home": 0.52,
+        "home": 0.51,
         "draw": 0.28,
         "away": 0.22
       }
@@ -375,17 +548,36 @@
         "home": "Fortuna Sittard",
         "away": "SC Heerenveen",
         "kickoff_utc": "2026-11-29T13:30:00.000Z",
-        "generated_at": "2026-11-29T12:35:37.199Z",
+        "generated_at": "2026-11-29T13:28:40.175Z",
         "xi_confirmed": true,
         "bookmaker_anchored": true,
         "vetoed": false,
         "probabilities": {
-          "home": 0.21878121878121878,
-          "draw": 0.23876123876123875,
-          "away": 0.5424575424575424
+          "home": 0.2142142142142142,
+          "draw": 0.23823823823823823,
+          "away": 0.5475475475475475
+        },
+        "paper_risk": {
+          "probabilities": {
+            "home": 0.22525918944392082,
+            "draw": 0.24410933081998115,
+            "away": 0.530631479736098
+          },
+          "xg": true,
+          "confidence": 95,
+          "fatigue": false,
+          "drift": true,
+          "balanced": false,
+          "fortress": false,
+          "injury_shock": false,
+          "blocked_yes": [
+            "home",
+            "draw",
+            "away"
+          ]
         }
       },
-      "saved_at": "2026-11-29T12:35:37.201Z",
+      "saved_at": "2026-11-29T13:28:42.983Z",
       "market_ids": {
         "home": "7346189",
         "draw": "7346190",
@@ -394,7 +586,7 @@
       "asks": {
         "home": 0.25,
         "draw": 0.25,
-        "away": 0.51
+        "away": 0.52
       }
     },
     {
@@ -647,7 +839,8 @@
         "home": 0.28,
         "draw": 0.27,
         "away": 0.47
-      }
+      },
+      "result": "home"
     },
     {
       "slug": "idn1-per-pba-2026-11-29",
