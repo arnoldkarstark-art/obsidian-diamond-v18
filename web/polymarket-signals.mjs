@@ -6,12 +6,15 @@ const NO_LABELS = { home: "X2", draw: "12", away: "1X" };
 const YES_LABELS = { home: "W1", draw: "X", away: "W2" };
 
 const validPrice = (value) => Number.isFinite(value) && value > 0 && value < 1;
+const validProbability = (value) => Number.isFinite(value) && value >= 0 && value <= 1;
+
+function midpoint(quote) {
+  const { ask, bid } = quote || {};
+  return validPrice(ask) && validPrice(bid) && bid <= ask ? (bid + ask) / 2 : null;
+}
 
 export function marketProbabilities(quotes) {
-  const mids = SOCCER_OUTCOMES.map((outcome) => {
-    const { ask, bid } = quotes?.[outcome] || {};
-    return validPrice(ask) && validPrice(bid) && bid <= ask ? (bid + ask) / 2 : null;
-  });
+  const mids = SOCCER_OUTCOMES.map((outcome) => midpoint(quotes?.[outcome]));
   if (mids.includes(null)) return null;
   const total = mids.reduce((sum, value) => sum + value, 0);
   return Object.fromEntries(SOCCER_OUTCOMES.map((outcome, index) => [outcome, mids[index] / total]));
@@ -23,6 +26,43 @@ export function estimatedFee(quote, ask) {
   if (quote.feesEnabled !== true || quote.feeSchedule?.exponent !== 1 ||
       !Number.isFinite(rate) || rate < 0 || rate > 1) return null;
   return rate * ask * (1 - ask);
+}
+
+function pricePlay(quote, inverse, probability) {
+  const ask = inverse ? validPrice(quote.bid) ? 1 - quote.bid : null : quote.ask ?? null;
+  const bid = inverse ? validPrice(quote.ask) ? 1 - quote.ask : null : quote.bid ?? null;
+  const fee = validPrice(ask) ? estimatedFee(quote, ask) : null;
+  const allIn = fee === null || ask + fee >= 1 ? null : ask + fee;
+  const probabilitiesKnown = validProbability(probability);
+  const twoSided = validPrice(ask) && validPrice(bid) && ask > bid;
+  let maker = null;
+  if (twoSided && (quote.feesEnabled === false || (quote.feesEnabled === true && quote.feeSchedule?.takerOnly === true))) {
+    const tick = validPrice(quote.tick_size) ? quote.tick_size : 0.01;
+    const target = ask - bid + 1e-10 >= 0.02 ? Math.min(ask - 0.01, bid + 0.01) : bid;
+    const rounded = Number((Math.floor((target + 1e-10) / tick) * tick).toFixed(10));
+    if (validPrice(rounded) && rounded < ask - 1e-10) maker = rounded;
+  }
+  return {
+    ask, bid,
+    market_midpoint: twoSided || validPrice(ask) && ask === bid ? (ask + bid) / 2 : null,
+    taker_all_in: allIn,
+    taker_gap_pp: allIn !== null && probabilitiesKnown ? (probability - allIn) * 100 : null,
+    maker_limit: maker,
+    maker_gap_pp: maker !== null && probabilitiesKnown ? (probability - maker) * 100 : null,
+  };
+}
+
+export function heavyFavoriteDivergence(forecast, quotes) {
+  for (const outcome of ["home", "away"]) {
+    const quote = quotes?.[outcome];
+    const market = midpoint(quote);
+    const book = forecast.bookmaker_1x2?.[outcome];
+    const model = forecast.probabilities?.[outcome];
+    if (market !== null && market >= 0.72 - 1e-10 && quote.liquidity >= 50_000 &&
+        validProbability(book) && Math.abs(book - market) <= 0.06 + 1e-10 &&
+        validProbability(model) && market - model >= 0.12 - 1e-10) return outcome;
+  }
+  return null;
 }
 
 function vetoReason(forecast, outcome, side) {
@@ -54,6 +94,7 @@ export function evaluatePolymarket(forecast, quotes) {
     !(forecast.data_confidence >= 68) && "Data confidence below 68",
   ].filter(Boolean);
   const market = marketProbabilities(quotes);
+  const divergentFavorite = heavyFavoriteDivergence(forecast, quotes);
   const plays = [];
   for (const outcome of SOCCER_OUTCOMES) {
     const quote = quotes?.[outcome] || {};
@@ -61,15 +102,20 @@ export function evaluatePolymarket(forecast, quotes) {
     const adjusted = thin ? market && model * 0.7 + market[outcome] * 0.3 : model;
     for (const side of ["YES", "NO"]) {
       const yes = side === "YES";
-      const ask = yes ? quote.ask : validPrice(quote.bid) ? 1 - quote.bid : null;
-      const fee = validPrice(ask) ? estimatedFee(quote, ask) : null;
-      const allIn = fee === null || ask + fee >= 1 ? null : ask + fee;
       const effectiveProb = adjusted === null ? null : yes ? adjusted : 1 - adjusted;
-      const edge = allIn === null || effectiveProb === null ? null : effectiveProb - allIn;
+      const modelProb = yes ? model : 1 - model;
+      const reference = forecast.bookmaker_1x2?.[outcome];
+      const bookProb = validProbability(reference) ? yes ? reference : 1 - reference : null;
+      const pricing = pricePlay(quote, !yes, effectiveProb);
+      const { taker_all_in: allIn, market_midpoint: mid } = pricing;
+      const edge = pricing.taker_gap_pp === null ? null : pricing.taker_gap_pp / 100;
+      const crossConfirmed = bookProb !== null && allIn !== null && (bookProb > allIn ||
+        (mid !== null && bookProb > mid && modelProb > mid && Math.abs(bookProb - modelProb) <= 0.03 + 1e-10));
+      const divergence = divergentFavorite !== null && (yes ? outcome !== divergentFavorite : outcome === divergentFavorite);
       const veto = vetoReason(forecast, outcome, side);
       const shortOdds = allIn !== null && allIn > 0.8;
       const tier = !veto && edge !== null && edge + 1e-10 >= MIN_EDGE
-        ? (cautions.length || shortOdds ? "B" : "A") : null;
+        ? (cautions.length || shortOdds || divergence ? "B" : "A") : null;
       const reduced = !forecast.xi_confirmed || forecast.fatigue_flagged || forecast.has_xg_data !== true;
       const units = tier ? Math.min(0.75, (edge / (1 - allIn)) * 25) * (reduced ? 0.5 : 1) : 0;
       const reasons = veto ? [veto] : allIn === null ? ["Quote or fee unavailable"] :
@@ -77,9 +123,11 @@ export function evaluatePolymarket(forecast, quotes) {
         !tier ? ["After-fee edge below 4 pp"] :
         tier === "B" ? [...cautions, ...(shortOdds ? ["All-in price above 80¢"] : [])] :
         ["Confirmed XI · verified xG · confidence ≥68 · price ≤80¢ · edge ≥4 pp"];
+      if (divergence) reasons.unshift("Model-Market Divergence Caution");
       plays.push({
-        outcome, side, label: (yes ? YES_LABELS : NO_LABELS)[outcome], ask, all_in: allIn,
-        model_prob: yes ? model : 1 - model, effective_prob: effectiveProb, gap_pp: edge === null ? null : edge * 100,
+        outcome, side, label: (yes ? YES_LABELS : NO_LABELS)[outcome], ...pricing, all_in: allIn,
+        model_prob: modelProb, effective_prob: effectiveProb, gap_pp: pricing.taker_gap_pp,
+        bookmaker_prob: bookProb, cross_market_confirmed: crossConfirmed, model_market_divergence: divergence,
         net_ev_pct: edge === null ? null : edge / allIn * 100,
         tier, units, blocked: Boolean(veto), short_odds: shortOdds, reasons,
       });
@@ -88,6 +136,30 @@ export function evaluatePolymarket(forecast, quotes) {
   const ranked = plays.filter((play) => play.tier)
     .sort((a, b) => a.tier.localeCompare(b.tier) || b.gap_pp - a.gap_pp);
   return { plays, best: ranked[0] || null, market, thin };
+}
+
+const EXTRA_LABELS = {
+  over_2_5: "Over 2.5", under_2_5: "Under 2.5", over_3_5: "Over 3.5", under_3_5: "Under 3.5",
+  btts_yes: "BTTS Yes", btts_no: "BTTS No",
+};
+
+export function evaluateExtraMarkets(forecast, markets) {
+  const plays = [];
+  const thin = forecast.has_xg_data !== true || forecast.bookmaker_anchored !== true;
+  for (const quote of Object.values(markets || {})) {
+    const mid = midpoint(quote);
+    for (const [key, inverse] of [[quote.primary_key, false], [quote.secondary_key, true]]) {
+      const model = forecast.totals?.[key];
+      if (!Object.hasOwn(EXTRA_LABELS, key) || !validProbability(model)) continue;
+      const probability = thin ? mid === null ? null : model * 0.7 + (inverse ? 1 - mid : mid) * 0.3 : model;
+      const pricing = pricePlay(quote, inverse, probability);
+      plays.push({
+        key, label: EXTRA_LABELS[key], model_prob: model, effective_prob: probability, ...pricing,
+        qualifies: !forecast.vetoed && pricing.taker_gap_pp !== null && pricing.taker_gap_pp >= MIN_EDGE * 100 - 1e-8,
+      });
+    }
+  }
+  return plays;
 }
 
 export function recordAnalytics(records) {

@@ -1,7 +1,7 @@
-import { fetchLiveQuotes, refreshPredictionResults } from "./polymarket-data.mjs";
-import { evaluatePolymarket, LOW_LIQUIDITY, recordAnalytics } from "./polymarket-signals.mjs";
+import { fetchLiveQuotes, refreshExtraQuotes, refreshPredictionResults } from "./polymarket-data.mjs";
+import { evaluateExtraMarkets, evaluatePolymarket, LOW_LIQUIDITY, recordAnalytics } from "./polymarket-signals.mjs";
 import { isFreshForecast, SOCCER_OUTCOMES } from "./soccer-forecast.mjs";
-import { loadPaperTrading } from "./polymarket-trading.mjs";
+import { loadPaperTrading, loadSavedLiveTrading } from "./polymarket-trading.mjs";
 import { matchStub, openMatchAnalysis } from "./polymarket-analysis.mjs";
 
 const MEMORY_KEY = "enginebola_polymarket_memory_v1";
@@ -84,6 +84,7 @@ function outcomeGrid(quotes, model, evaluated, result) {
       <span class="pm-model">Model ${(100 * model.probabilities[outcome]).toFixed(1)}%</span>
       ${model.raw_probabilities ? `<span>Raw ${(100 * model.raw_probabilities[outcome]).toFixed(1)}%</span>` : ""}
       ${wide || low ? `<span class="pm-caution">${[wide && "Wide spread", low && "Low liquidity"].filter(Boolean).join(" · ")}</span>` : ""}
+      ${yes.model_market_divergence || no.model_market_divergence ? `<span class="pm-caution">${yes.model_market_divergence ? "YES" : "NO"} · Divergence caution</span>` : ""}
       ${yes.short_odds || no.short_odds ? '<span class="pm-caution">Short-odds trap · ≤0.75u</span>' : ""}
       </div>`;
   }).join("")}</div>`;
@@ -100,8 +101,12 @@ function signalStrip(signal, closed = false) {
   if (!signal) return '<p class="pm-signal">PASS · No qualifying edge</p>';
   const track = signal.side === "NO" ? "Safe NO · Double Chance" : "Value YES · 1X2";
   const tier = signal.tier === "A" ? "Tier A · High Conviction" : "Tier B · Watchlist";
-  return `<p class="pm-signal"><strong>${track} ${signal.label}</strong> · ${tier} · ${signed(signal.gap_pp, "pp")} · ${signal.units.toFixed(2)}u paper
-    ${signal.short_odds ? '<span class="pm-caution">· Short-Odds Trap · ≤0.75u</span>' : ""}</p>`;
+  return `<p class="pm-signal"><strong>${track} ${signal.label}</strong> · ${tier} ·
+    Taker ${cents(signal.ask)} (${cents(signal.all_in)} all-in) · ${signed(signal.gap_pp, "pp")} · ${signal.units.toFixed(2)}u paper
+    ${signal.short_odds ? '<span class="pm-caution">· Short-Odds Trap · ≤0.75u</span>' : ""}
+    ${signal.cross_market_confirmed ? '<span class="pm-positive">· Cross-market confirmed</span>' : ""}
+    ${signal.model_market_divergence ? '<span class="pm-caution">· Model-Market Divergence Caution</span>' : ""}
+    ${Number.isFinite(signal.maker_limit) ? `<br>Maker Limit Target (0% fee) ${cents(signal.maker_limit)} · ${signed(signal.maker_gap_pp, "pp")}` : ""}</p>`;
 }
 
 function snapshotQuotes(row) {
@@ -124,13 +129,17 @@ function analysisButton(slug, viewName) {
     data-pm-analysis-slug="${esc(slug)}" aria-haspopup="dialog">Analisa</button>`;
 }
 
-function matchCard({ row, quotes, evaluated, source }) {
+function matchCard({ row, quotes, evaluated, source, extras }) {
   const { slug, kickoff, home, away } = row.polymarket;
+  const strongestExtra = evaluateExtraMarkets(row, extras)
+    .filter((play) => play.qualifies && play.taker_gap_pp >= 5 - 1e-8)
+    .sort((a, b) => b.taker_gap_pp - a.taker_gap_pp)[0];
   return `<article class="pm-card">
     ${cardHeader({ ...row, kickoff, home: home || row.home, away: away || row.away })}
     ${outcomeGrid(quotes, row, evaluated)}
     ${forecastDetails(row)}
     ${signalStrip(evaluated.best, source === "unavailable")}
+    ${strongestExtra ? `<p class="pm-card-note"><span class="pm-extra-chip">${strongestExtra.label} · ${signed(strongestExtra.taker_gap_pp, "pp")}</span></p>` : ""}
     <div class="pm-card-actions">${eventLink(slug)}${analysisButton(slug, "matches")}${auditButton(row)}</div>
     </article>`;
 }
@@ -148,7 +157,8 @@ function pricedRow(row) {
   const source = available ? "live" : checked ? "unavailable" : "snapshot";
   const quotes = available ? Object.fromEntries(SOCCER_OUTCOMES.map((outcome, i) => [outcome, liveQuotes.get(ids[i])])) :
     checked ? snapshotQuotes({}) : snapshotQuotes(row.polymarket);
-  return { row, quotes, source, evaluated: evaluatePolymarket(row, quotes) };
+  const extras = refreshExtraQuotes(row.polymarket.extra_markets, liveQuotes, checkedIds);
+  return { row, quotes, source, extras, evaluated: evaluatePolymarket(row, quotes) };
 }
 
 function renderMatches() {
@@ -168,9 +178,10 @@ function renderMatches() {
   else if (!visible.length) status.textContent = "No matches meet these filters.";
   else status.textContent = `${visible.length} of ${active.length} ${active.length === 1 ? "match" : "matches"} · ${quoteStatus}`;
   matchList.innerHTML = visible.map(matchCard).join("");
-  window.__ebPolymarketContext = active.map(pricedRow).map(({ row, evaluated, source }) => ({
+  window.__ebPolymarketContext = active.map(pricedRow).map(({ row, evaluated, source, extras }) => ({
     home: row.home, away: row.away, probabilities: row.probabilities, lineup: forecastLabel(row),
     plays: evaluated.plays, signal: evaluated.best, source,
+    extra_plays: evaluateExtraMarkets(row, extras).filter((play) => play.qualifies),
   })).sort((a, b) => (b.signal?.gap_pp || 0) - (a.signal?.gap_pp || 0));
   if (mode === "polymarket") window.__ebAiRefreshContext?.();
 }
@@ -179,7 +190,10 @@ function updateLiveQuotes() {
   const request = ++quoteRequest;
   clearTimeout(liveTimer);
   liveTimer = setTimeout(async () => {
-    const ids = requestedRows().flatMap((row) => Object.values(row.polymarket.market_ids || {}));
+    const ids = requestedRows().flatMap(({ polymarket }) => [
+      ...Object.values(polymarket.market_ids || {}),
+      ...Object.values(polymarket.extra_markets || {}).map(({ id }) => id),
+    ]);
     if (!ids.length) return;
     try {
       const results = await fetchLiveQuotes(ids);
@@ -343,6 +357,7 @@ function setView(next) {
   if (next === "matches") loadMatches();
   else if (next === "memory") loadMemory();
   else if (next === "paper") loadPaperTrading();
+  else if (next === "live") loadSavedLiveTrading();
   const url = new URL(location.href);
   if (mode === "polymarket") {
     if (next === "matches") url.searchParams.delete("pm");
@@ -405,8 +420,8 @@ byId("polymarket-workspace").addEventListener("click", (event) => {
     } else {
       const row = events.find((item) => item.polymarket.slug === slug);
       if (row) {
-        const { quotes, source } = pricedRow(row);
-        openMatchAnalysis(row, quotes, source);
+        const { quotes, source, extras } = pricedRow(row);
+        openMatchAnalysis(row, quotes, source, null, extras);
       }
     }
     return;
