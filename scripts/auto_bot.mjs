@@ -1435,9 +1435,11 @@ async function main() {
       if (Number(ts) < cutoff) delete notified[k];
     }
 
+    const VOLATILE_LEAGUE_RE = /\b(friendly|friendlies|u16|u17|u18|u19|u20|u21|u23|youth|reserves|primavera|leumit|regionalliga|paulista|carioca|paranaense|mineiro|gaucho)\b/i;
     const soonMatches = flat
       .filter((m) => {
         if (m.finished || m.is_live || String(m.match_id).startsWith("espn:")) return false;
+        if (VOLATILE_LEAGUE_RE.test(String(m.league_name || ""))) return false;
         if (notified[String(m.match_id)]) return false;
         const ko = m.kickoff_utc ? new Date(m.kickoff_utc).getTime() : NaN;
         if (Number.isNaN(ko)) return false;
@@ -1453,9 +1455,11 @@ async function main() {
       try {
         const a = await eng.analyzeMatchById(m.match_id, { forceRefresh: true });
         if (!a || !a.xi_confirmed || a.verdict.tier_code === "TIER_4") continue;
-        // Skip thin-data obscure minor leagues (e.g. non-league / Highland League) so @enginebola stays sharp
-        if (!a.is_priority && Number(a.data_confidence || 0) < 68) {
-          console.log(`[XI Sniper] Skipping thin-data non-priority match: ${a.home.name} vs ${a.away.name} (${a.league_name}, conf=${a.data_confidence})`);
+        // V18.12: Skip thin-data / no-xG obscure non-priority leagues so @enginebola stays sharp
+        const dConf = Number(a.risk_audit?.data_confidence ?? 0);
+        const hasXg = a.home?.metrics?.xg_pm !== null && a.away?.metrics?.xg_pm !== null;
+        if (!a.is_priority && (dConf < 68 || !hasXg)) {
+          console.log(`[XI Sniper] Skipping thin-data/no-xG non-priority match: ${a.home.name} vs ${a.away.name} (${a.league_name}, conf=${dConf}, xG=${hasXg})`);
           continue;
         }
         confirmedAudits.push(a);
