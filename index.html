@@ -3666,6 +3666,7 @@ select option:checked, select option:hover, select option:focus {
 }
 
 </style>
+  <link rel="stylesheet" href="./web/polymarket.css" />
 </head>
 <body>
   <!-- Persistent Dynamic Moving Fluid & Stadium Floodlight Backdrop -->
@@ -3748,7 +3749,11 @@ select option:checked, select option:hover, select option:focus {
       </div>
       <div class="brand-text">
         <span class="brand-title">ENGINE BOLA <span class="eb-live-ball" aria-hidden="true">⚽</span></span>
-        <span class="brand-sub">Quant Football · 1xBet Engine</span>
+        <span id="market-mode-subtitle" class="brand-sub">Quant Football · 1xBet Engine</span>
+      </div>
+      <div class="market-mode-switch" role="group" aria-label="Engine Bola mode">
+        <button type="button" data-market-mode="standard" aria-pressed="true">Standard</button>
+        <button type="button" data-market-mode="polymarket" aria-pressed="false">Polymarket</button>
       </div>
       <a class="channel-pill" href="https://t.me/enginebola" target="_blank" rel="noopener noreferrer" title="Buka Channel Telegram Resmi Engine Bola">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.2c.3-1.2-.8-2.1-1.9-1.6L2.9 9.5c-1.2.5-1.1 2.2.1 2.6l4.4 1.4 1.7 5.2c.3 1 1.6 1.2 2.2.4l2.5-3 4.7 3.5c.9.7 2.2.2 2.4-.9l3-14.5z"/></svg>
@@ -3757,7 +3762,7 @@ select option:checked, select option:hover, select option:focus {
       </a>
     </div>
 
-    <nav class="segmented-nav" role="tablist" aria-label="Workspace Views">
+    <nav id="standard-navigation" class="segmented-nav" role="tablist" aria-label="Workspace Views">
       <button id="nav-matches" class="seg-btn active" data-view="matches" role="tab" aria-selected="true">
         <span class="nav-ico nav-ico-ball" aria-hidden="true">⚽</span>
         <span class="nav-lbl">Matches</span>
@@ -3789,6 +3794,11 @@ select option:checked, select option:hover, select option:focus {
         <span class="nav-ico nav-ico-brain" aria-hidden="true">🧠</span>
         <span class="nav-lbl">Memory <span id="memory-badge" class="count-chip hidden">0</span></span>
       </button>
+    </nav>
+
+    <nav id="polymarket-navigation" class="segmented-nav hidden" aria-label="Polymarket views">
+      <button type="button" class="pm-tab" aria-pressed="true" aria-controls="polymarket-matches" data-pm-view="matches">Soccer Matches</button>
+      <button type="button" class="pm-tab" aria-pressed="false" aria-controls="polymarket-memory" data-pm-view="memory">Memory</button>
     </nav>
 
     <div class="topbar-right">
@@ -4172,6 +4182,34 @@ select option:checked, select option:hover, select option:focus {
         </div>
       </div>
     </section>
+    <div id="polymarket-workspace" class="hidden">
+      <section id="polymarket-matches" aria-labelledby="polymarket-title">
+        <div class="pm-heading">
+          <div>
+            <h1 id="polymarket-title">Polymarket Soccer</h1>
+            <p>Upcoming matches with open regulation-time home, draw, and away markets.</p>
+          </div>
+          <div class="pm-toolbar">
+            <input id="pm-search" type="search" placeholder="Search teams or leagues" aria-label="Search Polymarket teams or leagues" />
+            <select id="pm-date" aria-label="Filter by kickoff date"><option value="">Next 7 days</option></select>
+            <button id="pm-refresh-matches" type="button" class="btn btn-secondary">Refresh</button>
+          </div>
+        </div>
+        <p id="pm-match-status" class="pm-status" role="status"></p>
+        <div id="pm-match-list" class="pm-card-grid"></div>
+      </section>
+      <section id="polymarket-memory" class="hidden" aria-labelledby="polymarket-memory-title">
+        <div class="pm-heading">
+          <div>
+            <h1 id="polymarket-memory-title">Polymarket Memory</h1>
+            <p>Scheduled soccer forecasts and snapshots you saved in this browser.</p>
+          </div>
+          <button id="pm-refresh-memory" type="button" class="btn btn-secondary">Refresh results</button>
+        </div>
+        <p id="pm-memory-status" class="pm-status" role="status"></p>
+        <div id="pm-memory-list" class="pm-card-grid"></div>
+      </section>
+    </div>
   </main>
 
   <!-- Manual Settle Modal (with Closing Odds for CLV!) -->
@@ -5553,7 +5591,7 @@ const ObsidianEngine = (() => {
   }
 
   // ---- Main Fixture Analyzer (V18.5 Sovereign Pro — 100% Browser CORS-Resilient) ----
-  async function analyzeMatchById(matchId, { matchStub = null, customOdds = null, fallbackAf = false, forceRefresh = false, marketAnchored = true } = {}) {
+  async function analyzeMatchById(matchId, { matchStub = null, customOdds = null, fallbackAf = false, forceRefresh = false, marketAnchored = true, recordMemory = true } = {}) {
     const stub = matchStub || knownMatches.get(String(matchId)) || null;
     const isEspnId = String(matchId).startsWith("espn:");
     let raw = null;
@@ -6425,12 +6463,14 @@ const ObsidianEngine = (() => {
     };
 
     // Autonomous Memory & Pre-XI -> Post-XI Shift Detection
-    if (!resultObj.finished) {
-      const rec = autoRecordPrediction(resultObj);
-      if (rec?.xi_shift) resultObj.xi_shift = rec.xi_shift;
-    } else {
-      const existing = loadLS(STORE_PREDS, []).find(p => String(p.match_id) === String(matchId) && p.source_type === "AUTO");
-      if (existing?.xi_shift) resultObj.xi_shift = existing.xi_shift;
+    if (recordMemory) {
+      if (!resultObj.finished) {
+        const rec = autoRecordPrediction(resultObj);
+        if (rec?.xi_shift) resultObj.xi_shift = rec.xi_shift;
+      } else {
+        const existing = loadLS(STORE_PREDS, []).find(p => String(p.match_id) === String(matchId) && p.source_type === "AUTO");
+        if (existing?.xi_shift) resultObj.xi_shift = existing.xi_shift;
+      }
     }
     return resultObj;
   }
@@ -9905,7 +9945,7 @@ async function syncFromCloudMemory(silent = false) {
     if (!resp.ok) return null;
     const cloud = await resp.json();
     const res = ObsidianEngine.mergeCloudMemory(cloud);
-    if ((res.added > 0 || res.upgraded > 0) && !silent) {
+    if ((res.added > 0 || res.upgraded > 0) && !silent && document.body.dataset.marketMode !== "polymarket") {
       showToast(`Cloud Synced: +${res.added} auto-picks · ${res.upgraded} settled w/ 5W1H`);
     }
     refreshStatus();
@@ -9923,7 +9963,9 @@ async function runSilentAutoSettle() {
   try {
     const r = await ObsidianEngine.autoSettlePending();
     if (r.settled_count > 0) {
-      showToast(`Auto-settled ${r.settled_count} completed prediction${r.settled_count > 1 ? "s" : ""} · 5W1H & weights updated`);
+      if (document.body.dataset.marketMode !== "polymarket") {
+        showToast(`Auto-settled ${r.settled_count} completed prediction${r.settled_count > 1 ? "s" : ""} · 5W1H & weights updated`);
+      }
       refreshStatus();
       if (document.getElementById("view-memory")?.classList.contains("active")) loadMemoryView();
     }
@@ -11502,5 +11544,6 @@ function initAiCopilot() {
 }
 
 </script>
+  <script type="module" src="./web/polymarket-mode.mjs"></script>
 </body>
 </html>

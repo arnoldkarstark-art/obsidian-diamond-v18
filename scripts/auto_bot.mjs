@@ -11,12 +11,14 @@ import path from "node:path";
 import vm from "node:vm";
 import zlib from "node:zlib";
 import { writeDawnSoccerFeed } from "./dawn_soccer_feed.mjs";
+import { publishPolymarketMemory } from "./polymarket_memory.mjs";
 
 const ROOT = process.cwd();
 const DATA_DIR = path.join(ROOT, "data");
 const MEMORY_PATH = path.join(DATA_DIR, "memory.json");
 const PICKS_PATH = path.join(DATA_DIR, "daily_picks.json");
 const DAWN_SOCCER_PATH = path.join(DATA_DIR, "dawn_soccer.json");
+const POLYMARKET_MEMORY_PATH = path.join(DATA_DIR, "polymarket_memory.json");
 const NEWS_PATH = path.join(DATA_DIR, "news_intel.json");
 const EMOJI_CACHE_PATH = path.join(DATA_DIR, "emoji_cache.json");
 const DASHBOARD_URL = process.env.DASHBOARD_URL || "https://enginebola.web.id/";
@@ -24,12 +26,18 @@ const DASHBOARD_URL = process.env.DASHBOARD_URL || "https://enginebola.web.id/";
 const TZ_AMT = "Asia/Yerevan";
 const TZ_WIB = "Asia/Jakarta";
 
-function publishDawnSoccerFeed(analyses) {
+async function publishSoccerData(analyses) {
   try {
     const count = writeDawnSoccerFeed(DAWN_SOCCER_PATH, analyses);
     console.log(`[Dawn Soccer] Published ${count} upcoming full-time 1X2 forecasts.`);
   } catch (error) {
     console.warn(`::warning title=Dawn soccer feed not published::${error.message}`);
+  }
+  try {
+    const count = await publishPolymarketMemory(POLYMARKET_MEMORY_PATH, analyses);
+    console.log(`[Polymarket] Memory contains ${count} verified soccer forecasts.`);
+  } catch (error) {
+    console.warn(`::warning title=Polymarket memory not published::${error.message}`);
   }
 }
 
@@ -1488,7 +1496,7 @@ async function main() {
     backupObj.emoji_cache = emojiPack.cache;
     fs.writeFileSync(MEMORY_PATH, JSON.stringify(backupObj, null, 2), "utf8");
     fs.writeFileSync(XI_NOTIFIED_PATH, JSON.stringify(notified, null, 2), "utf8");
-    publishDawnSoccerFeed(dawnAnalyses);
+    await publishSoccerData(dawnAnalyses);
 
     if (!confirmedAudits.length) {
       console.log("[XI Sniper] No new Confirmed-XI qualifying matches right now — skipping Telegram send (zero spam).");
@@ -1590,7 +1598,7 @@ async function main() {
   // ---- STAGE 1: FULL BRIEFING MODE ----
   console.log(`[Daily Scanner] Scanning up to ${scanLimit} priority fixtures from ${flat.length} matches (${activeDate})...`);
   const scanRes = await eng.scanDailyTopPicks(flat, scanLimit);
-  publishDawnSoccerFeed(scanRes.analyses || []);
+  await publishSoccerData(scanRes.analyses || []);
   const analytics = eng.getAnalytics();
 
   // 3. Persist memory.json (NO secrets!) & daily_picks.json for Browser Auto-Sync
