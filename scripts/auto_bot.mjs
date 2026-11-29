@@ -8,17 +8,15 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import vm from "node:vm";
 import zlib from "node:zlib";
 import { writeDawnSoccerFeed } from "./dawn_soccer_feed.mjs";
-import { publishPolymarketMemory } from "./polymarket_memory.mjs";
+import { createFileBackedStorage, loadEngine } from "./engine_runtime.mjs";
 
 const ROOT = process.cwd();
 const DATA_DIR = path.join(ROOT, "data");
 const MEMORY_PATH = path.join(DATA_DIR, "memory.json");
 const PICKS_PATH = path.join(DATA_DIR, "daily_picks.json");
 const DAWN_SOCCER_PATH = path.join(DATA_DIR, "dawn_soccer.json");
-const POLYMARKET_MEMORY_PATH = path.join(DATA_DIR, "polymarket_memory.json");
 const NEWS_PATH = path.join(DATA_DIR, "news_intel.json");
 const EMOJI_CACHE_PATH = path.join(DATA_DIR, "emoji_cache.json");
 const DASHBOARD_URL = process.env.DASHBOARD_URL || "https://enginebola.web.id/";
@@ -26,18 +24,12 @@ const DASHBOARD_URL = process.env.DASHBOARD_URL || "https://enginebola.web.id/";
 const TZ_AMT = "Asia/Yerevan";
 const TZ_WIB = "Asia/Jakarta";
 
-async function publishSoccerData(analyses) {
+function publishDawnSoccerFeed(analyses) {
   try {
     const count = writeDawnSoccerFeed(DAWN_SOCCER_PATH, analyses);
     console.log(`[Dawn Soccer] Published ${count} upcoming full-time 1X2 forecasts.`);
   } catch (error) {
     console.warn(`::warning title=Dawn soccer feed not published::${error.message}`);
-  }
-  try {
-    const count = await publishPolymarketMemory(POLYMARKET_MEMORY_PATH, analyses);
-    console.log(`[Polymarket] Memory contains ${count} verified soccer forecasts.`);
-  } catch (error) {
-    console.warn(`::warning title=Polymarket memory not published::${error.message}`);
   }
 }
 
@@ -132,49 +124,6 @@ async function fetchNewsIntelForMatch(homeName, awayName, newsApiKey) {
   } catch {
     return null;
   }
-}
-
-function loadEngineSource() {
-  const candidates = [
-    path.join(ROOT, "docs", "engine.js"),
-    path.join(ROOT, "index.html"),
-    path.join(ROOT, "release", "index.html"),
-  ];
-  for (const file of candidates) {
-    if (!fs.existsSync(file)) continue;
-    const raw = fs.readFileSync(file, "utf8");
-    if (file.endsWith(".js")) return raw;
-    const startIdx = raw.indexOf("const ObsidianEngine = (() => {");
-    if (startIdx >= 0) {
-      const endMarker = "})();";
-      const scriptEnd = raw.indexOf("</script>", startIdx);
-      const endIdx = raw.lastIndexOf(endMarker, scriptEnd > 0 ? scriptEnd : raw.length);
-      if (endIdx > startIdx) return raw.slice(startIdx, endIdx + endMarker.length);
-    }
-  }
-  throw new Error("Could not find ObsidianEngine in index.html or docs/engine.js");
-}
-
-function createFileBackedStorage(memoryFile) {
-  const store = {};
-  if (fs.existsSync(memoryFile)) {
-    try {
-      const parsed = JSON.parse(fs.readFileSync(memoryFile, "utf8"));
-      if (Array.isArray(parsed.predictions)) store["obsidian_v18_live_predictions"] = JSON.stringify(parsed.predictions);
-      if (parsed.weights) store["obsidian_v18_live_weights"] = JSON.stringify(parsed.weights);
-      if (Array.isArray(parsed.logs)) store["obsidian_v18_live_logs"] = JSON.stringify(parsed.logs);
-      if (parsed.bankroll) store["obsidian_v18_bankroll"] = JSON.stringify(parsed.bankroll);
-      if (parsed.usage) store["obsidian_v18_usage"] = JSON.stringify(parsed.usage);
-    } catch (e) {
-      console.warn("Could not parse existing memory.json, starting fresh:", e.message);
-    }
-  }
-  return {
-    getItem: (k) => (k in store ? store[k] : null),
-    setItem: (k, v) => { store[k] = String(v); },
-    removeItem: (k) => { delete store[k]; },
-    _raw: store,
-  };
 }
 
 // ---- Telegram Premium Custom Emoji Support (Bot API 9.4+) ----
@@ -1270,16 +1219,7 @@ async function main() {
     console.log("[Obsidian V18.8 Auto-Bot] API-Football Secret active -> Auto-Fill Gaps ON");
   }
 
-  const engineCode = loadEngineSource();
-  const ctx = {
-    localStorage,
-    fetch: globalThis.fetch,
-    console, Date, Math, Set, Map, Promise, JSON, Number, String, Array, Object, Boolean, Error, TypeError,
-    Intl, parseInt, parseFloat, isNaN, encodeURIComponent, URLSearchParams,
-  };
-  vm.createContext(ctx);
-  vm.runInContext(engineCode + "\nglobalThis.ObsidianEngine = ObsidianEngine;", ctx);
-  const eng = ctx.ObsidianEngine;
+  const eng = loadEngine(ROOT, localStorage);
 
   const now = new Date();
   const todayAmt = fmtDate(now, TZ_AMT);
@@ -1496,7 +1436,7 @@ async function main() {
     backupObj.emoji_cache = emojiPack.cache;
     fs.writeFileSync(MEMORY_PATH, JSON.stringify(backupObj, null, 2), "utf8");
     fs.writeFileSync(XI_NOTIFIED_PATH, JSON.stringify(notified, null, 2), "utf8");
-    await publishSoccerData(dawnAnalyses);
+    publishDawnSoccerFeed(dawnAnalyses);
 
     if (!confirmedAudits.length) {
       console.log("[XI Sniper] No new Confirmed-XI qualifying matches right now — skipping Telegram send (zero spam).");
@@ -1598,7 +1538,7 @@ async function main() {
   // ---- STAGE 1: FULL BRIEFING MODE ----
   console.log(`[Daily Scanner] Scanning up to ${scanLimit} priority fixtures from ${flat.length} matches (${activeDate})...`);
   const scanRes = await eng.scanDailyTopPicks(flat, scanLimit);
-  await publishSoccerData(scanRes.analyses || []);
+  publishDawnSoccerFeed(scanRes.analyses || []);
   const analytics = eng.getAnalytics();
 
   // 3. Persist memory.json (NO secrets!) & daily_picks.json for Browser Auto-Sync

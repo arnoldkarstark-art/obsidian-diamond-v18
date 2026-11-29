@@ -14,12 +14,14 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 
-FEED_URL = "https://enginebola.web.id/data/dawn_soccer.json"
+FEED_URL = "https://raw.githubusercontent.com/arnoldkarstark-art/obsidian-diamond-v18/main/data/polymarket_soccer.json"
 GAMMA_MARKETS = "https://gamma-api.polymarket.com/markets"
+GAMMA_MARKETS_KEYSET = f"{GAMMA_MARKETS}/keyset"
 CLOB_BOOK = "https://clob.polymarket.com/book"
 SOCCER_TAG = 100350
 OUTCOMES = ("home", "draw", "away")
 QUOTE_SHARES = Decimal(10)
+PAPER_MIN_EDGE = Decimal("0.05")
 MAX_FORECAST_AGE = timedelta(hours=24)
 KICKOFF_TOLERANCE = timedelta(minutes=5)
 PAGE_SIZE = 100
@@ -40,12 +42,13 @@ LEAGUE_ALIASES = {
     "champions league": "uefa champions league",
     "brasileirao serie a": "brazil serie a",
     "brazilian serie a": "brazil serie a",
+    "indonesia super league": "indonesia liga 1",
 }
 
 
 def get_json(url, **query):
     if query:
-        url = f"{url}?{urlencode(query)}"
+        url = f"{url}?{urlencode(query, doseq=True)}"
     request = Request(url, headers={
         "Accept": "application/json",
         "User-Agent": "EngineBola-Dawn-Soccer-Report/1.0",
@@ -77,26 +80,30 @@ def team_key(value):
         parts.pop(0)
     while parts and parts[-1] in club_designators:
         parts.pop()
-    return " ".join(parts)
+    team = " ".join(parts)
+    return {"persita tangerang": "persita"}.get(team, team)
 
 
 def league_key(value, country_code=""):
     league = re.sub(r"(?: 20\d{2}){1,2}$", "", normalized(value))
     if league == "serie a" and country_code.upper() in {"BR", "BRA"}:
         return "brazil serie a"
+    if league == "super league" and country_code.upper() in {"ID", "IDN"}:
+        return "indonesia liga 1"
     return LEAGUE_ALIASES.get(league, league)
 
 
 def matches_fixture(event, forecast, kickoff):
     parts = re.split(r"\s+vs\.?\s+", event.get("title") or "", flags=re.IGNORECASE)
     event_start = utc_time(event.get("startTime"))
-    competition = league_key(event.get("seriesSlug"))
+    competitions = {league_key(event.get("seriesSlug"))}
+    competitions.update(league_key(series.get("title")) for series in event.get("series") or [])
+    competitions.discard("")
     return (
         len(parts) == 2
         and event_start is not None
         and abs(event_start - kickoff) <= KICKOFF_TOLERANCE
-        and bool(competition)
-        and competition == league_key(forecast["league"], forecast.get("country_code") or "")
+        and league_key(forecast["league"], forecast.get("country_code") or "") in competitions
         and team_key(parts[0]) == team_key(forecast["home"])
         and team_key(parts[1]) == team_key(forecast["away"])
     )
@@ -137,6 +144,43 @@ def open_moneylines(kickoffs):
 
 def json_array(value):
     return json.loads(value) if isinstance(value, str) else value
+
+
+def published_market_ids(row):
+    market_ids = (row.get("polymarket") or {}).get("market_ids") or {}
+    if set(market_ids) != set(OUTCOMES):
+        return {}
+    return market_ids if all(isinstance(value, str) and value.isascii() and value.isdecimal()
+                             for value in market_ids.values()) else {}
+
+
+def open_published_markets(forecasts):
+    ids = sorted({value for row, _, _ in forecasts for value in published_market_ids(row).values()})
+    markets_by_id = {}
+    for i in range(0, len(ids), 90):
+        payload = get_json(GAMMA_MARKETS_KEYSET, id=ids[i:i + 90], closed="false", limit=100)
+        if not isinstance(payload.get("markets"), list):
+            raise ValueError("Polymarket returned an unexpected market response.")
+        for market in payload["markets"]:
+            if (market.get("active") is True and market.get("closed") is False and
+                market.get("acceptingOrders") is True and market.get("sportsMarketType") == "moneyline"):
+                markets_by_id[market["id"]] = market
+    return markets_by_id
+
+
+def published_contracts(markets_by_id, row, kickoff):
+    slug = row["polymarket"].get("slug")
+    market_ids = published_market_ids(row)
+    if not slug or not market_ids:
+        return None, "incomplete published contract IDs"
+    pairs = [
+        (event, market) for market_id in market_ids.values() if (market := markets_by_id.get(market_id))
+        for event in market.get("events") or [] if event.get("slug") == slug
+    ]
+    matched_slug, result = match_contracts({slug: pairs} if pairs else {}, row, kickoff)
+    if matched_slug and any(result[outcome][1]["id"] != market_ids[outcome] for outcome in OUTCOMES):
+        return None, "current contracts differ from the published fixture"
+    return matched_slug, result
 
 
 def match_contracts(market_groups, forecast, kickoff):
@@ -250,20 +294,25 @@ def eligible_forecasts(payload, now):
     return forecasts
 
 
-def print_report(payload, now):
+def print_report(payload, now, minimum_edge=PAPER_MIN_EDGE):
     forecasts = eligible_forecasts(payload, now)
-    active_kickoffs = [kickoff for row, kickoff, _ in forecasts if not row.get("vetoed")]
+    active_kickoffs = [kickoff for row, kickoff, _ in forecasts
+                       if not row.get("vetoed") and not row.get("polymarket")]
     print(f"EngineBola soccer | {now.isoformat(timespec='seconds')} | {QUOTE_SHARES} shares per simulated quote")
     if not forecasts:
         print("No fresh upcoming forecasts available.")
         return
     markets = open_moneylines(active_kickoffs) if active_kickoffs else {}
+    published = open_published_markets(forecasts)
     for row, kickoff, probabilities in sorted(forecasts, key=lambda item: item[1]):
         fixture = f"{row['home']} vs. {row['away']} ({row['league']}, {kickoff:%Y-%m-%d %H:%M UTC})"
         if row.get("vetoed"):
             print(f"{fixture} | SKIP: EngineBola veto")
             continue
-        slug, result = match_contracts(markets, row, kickoff)
+        if row.get("polymarket"):
+            slug, result = published_contracts(published, row, kickoff)
+        else:
+            slug, result = match_contracts(markets, row, kickoff)
         if not slug:
             print(f"{fixture} | SKIP: {result}")
             continue
@@ -271,6 +320,7 @@ def print_report(payload, now):
         if row.get("bookmaker_anchored"):
             flags += ", bookmaker-anchored model"
         print(f"{fixture} | {flags} | https://polymarket.com/event/{slug}")
+        candidates = []
         for outcome, probability in probabilities.items():
             token, market = result[outcome]
             try:
@@ -284,18 +334,29 @@ def print_report(payload, now):
             else:
                 gap = (probability - all_in) * 100
                 print(f"  {outcome:<4} model {probability:.1%} | {quote} | all-in {all_in * 100:.2f}¢ | gap {gap:+.2f} pp")
+                if probability - all_in >= minimum_edge:
+                    candidates.append((probability - all_in, outcome))
+        if candidates:
+            edge, outcome = max(candidates, key=lambda candidate: candidate[0])
+            print(f"  PAPER CANDIDATE {outcome} | after-fee gap {edge * 100:+.2f} pp")
+        else:
+            print(f"  PASS | no verified quote reaches the {minimum_edge * 100:g} pp paper threshold")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--feed-file", type=Path, help="Read a local copy of the EngineBola forecast JSON.")
+    parser.add_argument("--min-edge-pp", type=Decimal, default=PAPER_MIN_EDGE * 100,
+                        help="Minimum after-fee gap for paper candidates in percentage points (default: 5).")
     args = parser.parse_args()
     try:
         if args.feed_file:
             payload = json.loads(args.feed_file.read_text(encoding="utf-8"))
         else:
             payload = get_json(FEED_URL)
-        print_report(payload, datetime.now(timezone.utc))
+        if not args.min_edge_pp.is_finite() or not 0 < args.min_edge_pp <= 100:
+            parser.error("--min-edge-pp must be greater than 0 and at most 100")
+        print_report(payload, datetime.now(timezone.utc), args.min_edge_pp / 100)
     except HTTPError as error:
         if error.url == FEED_URL and error.code == 404:
             parser.exit(1, "The feed will be available after the updated EngineBola job publishes it.\n")

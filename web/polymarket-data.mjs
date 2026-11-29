@@ -6,6 +6,7 @@ const DAY = 86_400_000;
 const KICKOFF_TOLERANCE = 5 * 60_000;
 const MAX_MEMORY = 200;
 const CLUB_DESIGNATORS = new Set(["fc", "afc", "cf", "sc", "fk", "ac", "rc", "rcd", "ssc"]);
+const TEAM_ALIASES = { "persita tangerang": "persita" };
 const LEAGUE_ALIASES = {
   "english premier league": "premier league",
   "england premier league": "premier league",
@@ -21,6 +22,7 @@ const LEAGUE_ALIASES = {
   "champions league": "uefa champions league",
   "brasileirao serie a": "brazil serie a",
   "brazilian serie a": "brazil serie a",
+  "indonesia super league": "indonesia liga 1",
 };
 
 function normalize(value) {
@@ -32,12 +34,14 @@ function teamKey(value) {
   const names = normalize(value).split(" ");
   while (CLUB_DESIGNATORS.has(names[0])) names.shift();
   while (CLUB_DESIGNATORS.has(names.at(-1))) names.pop();
-  return names.join(" ");
+  const team = names.join(" ");
+  return Object.hasOwn(TEAM_ALIASES, team) ? TEAM_ALIASES[team] : team;
 }
 
 function leagueKey(value, country = "") {
   const league = normalize(value).replace(/(?: 20\d{2}){1,2}$/, "");
   if (league === "serie a" && ["BR", "BRA"].includes(country.toUpperCase())) return "brazil serie a";
+  if (league === "super league" && ["ID", "IDN"].includes(country.toUpperCase())) return "indonesia liga 1";
   return Object.hasOwn(LEAGUE_ALIASES, league) ? LEAGUE_ALIASES[league] : league;
 }
 
@@ -126,8 +130,7 @@ async function requestMarkets(params) {
   return payload;
 }
 
-export async function fetchSoccerEvents(now = Date.now()) {
-  const end = now + 7 * DAY;
+export async function fetchSoccerEvents(now = Date.now(), end = now + 7 * DAY) {
   const params = new URLSearchParams({
     tag_id: SOCCER_TAG_ID,
     sports_market_types: "moneyline",
