@@ -1,851 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-29T15:54:34.832Z",
+  "generated_at": "2026-11-29T16:57:01.639Z",
   "forecasts": [
-    {
-      "match_id": "5904818",
-      "league": "Süper Lig",
-      "country_code": "TUR",
-      "home": "Fenerbahçe",
-      "away": "Erzurumspor FK",
-      "kickoff_utc": "2026-11-29T16:00:00.000Z",
-      "generated_at": "2026-11-29T15:54:34.501Z",
-      "xi_confirmed": true,
-      "bookmaker_anchored": false,
-      "vetoed": false,
-      "probabilities": {
-        "home": 0.5642458100558659,
-        "draw": 0.2504655493482309,
-        "away": 0.18528864059590314
-      },
-      "raw_probabilities": {
-        "home": 0.5815815815815816,
-        "draw": 0.2442442442442442,
-        "away": 0.17417417417417416
-      },
-      "totals": {
-        "over_2_5": 0.54,
-        "under_2_5": 0.45999999999999996,
-        "over_3_5": 0.317,
-        "under_3_5": 0.683,
-        "btts_yes": 0.532,
-        "btts_no": 0.46799999999999997
-      },
-      "home_team_id": "8695",
-      "away_team_id": "281467",
-      "league_id": "71",
-      "has_xg_data": true,
-      "data_confidence": 90,
-      "chaos_index": 35,
-      "home_lambda": 1.89,
-      "away_lambda": 0.95,
-      "projected_score": "1–1",
-      "tier_code": "TIER_2",
-      "primary_bet": "Handicap 1 (0) · Fenerbahçe DNB",
-      "fatigue_flagged": true,
-      "star_shock": false,
-      "home_injury_shock": false,
-      "away_injury_shock": false,
-      "drift_trap": false,
-      "balanced_1x2_veto": false,
-      "veto_1x2": false,
-      "foundation_home_fortress": false,
-      "standard_filters": [
-        {
-          "name": "1. Bookmaker Trap Veto",
-          "status": "DATA GAP"
-        },
-        {
-          "name": "2. European Hangover & Wed–Sat Fatigue",
-          "status": "WARN"
-        },
-        {
-          "name": "3. Stylistic Matchup Priority",
-          "status": "PASS"
-        },
-        {
-          "name": "4. Derby & Balanced Match Rule",
-          "status": "PASS"
-        },
-        {
-          "name": "5. Atmosphere Illusion Filter",
-          "status": "PASS"
-        },
-        {
-          "name": "6. Mirassol Rule (Defensive Walls)",
-          "status": "PASS"
-        },
-        {
-          "name": "7. France Rule (Sterile Possession)",
-          "status": "PASS"
-        },
-        {
-          "name": "8. Foundation Rule (Home Fortress)",
-          "status": "PASS"
-        },
-        {
-          "name": "9. Friendly & Volatile League Veto",
-          "status": "PASS"
-        },
-        {
-          "name": "10. Motivation & UEFA Strength Index",
-          "status": "PASS"
-        },
-        {
-          "name": "11. Star-Shock & Leaky Defense Audit",
-          "status": "PASS"
-        },
-        {
-          "name": "12. Official Starting XI Gate (T-60')",
-          "status": "PASS"
-        },
-        {
-          "name": "13. Matchday Weather & Pitch (Open-Meteo)",
-          "status": "PASS"
-        }
-      ],
-      "outcome_vetoes": {
-        "home": [
-          "Learned Fatigue Haircut (-3)"
-        ],
-        "draw": [
-          "Learned Fatigue Haircut (-3)"
-        ],
-        "away": [
-          "Learned Fatigue Haircut (-3)"
-        ]
-      },
-      "filter_warnings": [
-        "2. European Hangover & Wed–Sat Fatigue"
-      ],
-      "analysis_details": {
-        "goals": {
-          "projected_score": "1–1",
-          "home_lambda": 1.89,
-          "away_lambda": 0.95,
-          "total_lambda": 2.84,
-          "top_scores": [
-            {
-              "score": "1–1",
-              "prob": 11.7
-            },
-            {
-              "score": "2–0",
-              "prob": 10.4
-            },
-            {
-              "score": "2–1",
-              "prob": 9.9
-            },
-            {
-              "score": "1–0",
-              "prob": 9.9
-            }
-          ],
-          "over_2_5": 54,
-          "over_3_5": 31.7,
-          "btts": 53.2,
-          "corners_lambda": 9.1
-        },
-        "home": {
-          "formation": "4-2-3-1",
-          "xg": 1.85,
-          "xga": 1.37,
-          "rest_days": 3.83
-        },
-        "away": {
-          "formation": "5-4-1",
-          "xg": 0.85,
-          "xga": 1.61,
-          "rest_days": 7.23
-        },
-        "absences": [
-          {
-            "team": "Fenerbahçe",
-            "player": "Jayden Oosterwolde",
-            "tier": "Tier A",
-            "status": "OUT"
-          }
-        ],
-        "weather": {
-          "city": "Istanbul",
-          "condition": "Light Rain / Slick Surface",
-          "temp_c": 8.7,
-          "wind_kmh": 31.4,
-          "rain_prob": 68
-        },
-        "personas": {
-          "neville": "Structural spacing pits Fenerbahçe's 4-2-3-1 (xGA 1.37/90, CS 50%) against Erzurumspor FK's 5-4-1 (xGA 1.61/90).",
-          "henry": "Verticality audit (Mercurius Index 0.95): Fenerbahçe 1.85 xG & 27.8 box touches/90 vs Erzurumspor FK 0.85 xG & 17.3 box touches/90. Projects 2.84 goal λ (O3.5 32%, O4.5 16%) & 9.1 corners.",
-          "keane": "Mentality & discipline (Ref: Batuhan Kolak): Final-3rd recoveries 3.7/90 vs 3/90. Fatigue alert: Fenerbahçe (Euro hangover, 3.83d)."
-        },
-        "filters": [
-          {
-            "name": "1. Bookmaker Trap Veto",
-            "status": "DATA GAP",
-            "detail": "No live 1X2 odds to validate trap."
-          },
-          {
-            "name": "2. European Hangover & Wed–Sat Fatigue",
-            "status": "WARN",
-            "detail": "Fenerbahçe (Euro hangover, 3.83d)"
-          },
-          {
-            "name": "3. Stylistic Matchup Priority",
-            "status": "PASS",
-            "detail": "Shape clash: 4-2-3-1 (55.9% poss) vs 5-4-1 (43.8% poss) · Mercurius Attack Index 0.95."
-          },
-          {
-            "name": "4. Derby & Balanced Match Rule",
-            "status": "PASS",
-            "detail": "Clear separation (58% vs 17%)."
-          },
-          {
-            "name": "5. Atmosphere Illusion Filter",
-            "status": "PASS",
-            "detail": "Home projection supported by underlying telemetry."
-          },
-          {
-            "name": "6. Mirassol Rule (Defensive Walls)",
-            "status": "PASS",
-            "detail": "No dual elite low-xGA lock."
-          },
-          {
-            "name": "7. France Rule (Sterile Possession)",
-            "status": "PASS",
-            "detail": "No extreme sterile-possession breach."
-          },
-          {
-            "name": "8. Foundation Rule (Home Fortress)",
-            "status": "PASS",
-            "detail": "Host outside Top-3 fortress tier."
-          },
-          {
-            "name": "9. Friendly & Volatile League Veto",
-            "status": "PASS",
-            "detail": "Competitive tournament verified (Süper Lig)."
-          },
-          {
-            "name": "10. Motivation & UEFA Strength Index",
-            "status": "PASS",
-            "detail": "Dynamic League Baseline: 1.47 xG/team · 4.65 corners/team (18 clubs)."
-          },
-          {
-            "name": "11. Star-Shock & Leaky Defense Audit",
-            "status": "PASS",
-            "detail": "No acute Tier-S injury shock or leaky-defense flag."
-          },
-          {
-            "name": "12. Official Starting XI Gate (T-60')",
-            "status": "PASS",
-            "detail": "Official Starting XI confirmed; full execution authorized."
-          },
-          {
-            "name": "13. Matchday Weather & Pitch (Open-Meteo)",
-            "status": "PASS",
-            "detail": "🌦️ Istanbul: Light Rain / Slick Surface (8.7°C · Rain 0.3mm / 68% · Wind 31.4 km/h)."
-          }
-        ],
-        "failure_condition": "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
-        "live_hedge_trigger": "If backed side trails at HT with <0.45 live xG, protect bankroll."
-      },
-      "paper_risk": {
-        "probabilities": {
-          "home": 0.5642458100558659,
-          "draw": 0.2504655493482309,
-          "away": 0.18528864059590314
-        },
-        "xg": true,
-        "confidence": 90,
-        "fatigue": true,
-        "drift": false,
-        "balanced": false,
-        "fortress": false,
-        "injury_shock": false,
-        "home_injury_shock": false,
-        "away_injury_shock": false,
-        "blocked_yes": []
-      },
-      "polymarket": {
-        "slug": "tur-fen-erz-2026-11-29",
-        "kickoff": "2026-11-29T16:00:00.000Z",
-        "home": "Fenerbahçe SK",
-        "away": "Erzurumspor FK",
-        "market_ids": {
-          "home": "7349415",
-          "draw": "7349417",
-          "away": "7349418"
-        },
-        "asks": {
-          "home": 0.8,
-          "draw": 0.14,
-          "away": 0.07
-        },
-        "bids": {
-          "home": 0.79,
-          "draw": 0.13,
-          "away": 0.06
-        },
-        "quotes": {
-          "home": {
-            "id": "7349415",
-            "ask": 0.8,
-            "bid": 0.79,
-            "liquidity": 75038.971,
-            "volume": 7847.453982999999,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0xb8e27dd5b309c4dae0d2145d38114f7ab9c82d5669c55ad2641a61c48c5005a1",
-            "primary_token": "66525732048914646204075437480696291480206510417685468072821045694862766561548",
-            "secondary_token": "60908923657132060539586351495206749235354581833212103401060635780423331396142"
-          },
-          "draw": {
-            "id": "7349417",
-            "ask": 0.14,
-            "bid": 0.13,
-            "liquidity": 41424.2969,
-            "volume": 3369.387982,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x2f54141edbf16525c850f7dd99eea9094e7d011465e21ebfe45341ffdb567dc8",
-            "primary_token": "33847168072107150886703222735894512309149564457423387299246239125143058511995",
-            "secondary_token": "49763217475448031291819494794009891441291483097307862855048575900602838339131"
-          },
-          "away": {
-            "id": "7349418",
-            "ask": 0.07,
-            "bid": 0.06,
-            "liquidity": 61243.5953,
-            "volume": 1292.798592,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0xf8fb6d6cbe07a250d39bc810c033a49f5b9f946fb0eee3f43334dff47c88bf78",
-            "primary_token": "92915490529176042743374422635311009890437881257483605749891955715165755787952",
-            "secondary_token": "8407848146957880034406690199404921538139712445473739893740517663446258849370"
-          }
-        },
-        "extra_markets": {
-          "totals_2_5": {
-            "id": "7371225",
-            "ask": 0.64,
-            "bid": 0.63,
-            "liquidity": 45073.65,
-            "volume": 8962.551707,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x6206fcc2368a4c77745303cae4afdf7d3a403526124fba28218250654e6c3533",
-            "primary_token": "65358803169038247689091455040284621653164388234440659679478045108393845028482",
-            "secondary_token": "84471227427610559354676046200526050668349712125176010154541979650733357066414",
-            "key": "totals_2_5",
-            "primary_key": "over_2_5",
-            "secondary_key": "under_2_5",
-            "event_slug": "tur-fen-erz-2026-11-29-more-markets"
-          },
-          "totals_3_5": {
-            "id": "7371226",
-            "ask": 0.42,
-            "bid": 0.41,
-            "liquidity": 43720.4646,
-            "volume": 10692.610254,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x9387ae36ee544dbdb2268834113767eef434582e835e96977a16ccf178649b60",
-            "primary_token": "81366739600552137822344441893368590260053819668877574259967284255825638361423",
-            "secondary_token": "106760088184839308280496915838354882576659886528572356414711378942554495694402",
-            "key": "totals_3_5",
-            "primary_key": "over_3_5",
-            "secondary_key": "under_3_5",
-            "event_slug": "tur-fen-erz-2026-11-29-more-markets"
-          },
-          "btts": {
-            "id": "7371232",
-            "ask": 0.47,
-            "bid": 0.46,
-            "liquidity": 15015.4735,
-            "volume": 171.920831,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x6cf7f91762ea9d7c6604963a859c433c12ff48cf3be5751a08db91db7ad9aa99",
-            "primary_token": "8671145838256006980573038544399187534549110995924702602220918331284526388316",
-            "secondary_token": "103310349908990187619742179373005692266698685723240557819175045707913543076242",
-            "key": "btts",
-            "primary_key": "btts_yes",
-            "secondary_key": "btts_no",
-            "event_slug": "tur-fen-erz-2026-11-29-more-markets"
-          }
-        }
-      }
-    },
-    {
-      "match_id": "5795525",
-      "league": "Premier League",
-      "country_code": "ENG",
-      "home": "Arsenal",
-      "away": "Manchester City",
-      "kickoff_utc": "2026-11-29T16:30:00.000Z",
-      "generated_at": "2026-11-29T15:54:34.610Z",
-      "xi_confirmed": true,
-      "bookmaker_anchored": true,
-      "vetoed": false,
-      "probabilities": {
-        "home": 0.40751173708920185,
-        "draw": 0.28450704225352114,
-        "away": 0.30798122065727696
-      },
-      "raw_probabilities": {
-        "home": 0.405,
-        "draw": 0.285,
-        "away": 0.31
-      },
-      "bookmaker_1x2": {
-        "home": 0.4636078864934587,
-        "draw": 0.2568638290031325,
-        "away": 0.2795282845034089
-      },
-      "totals": {
-        "over_2_5": 0.499,
-        "under_2_5": 0.501,
-        "over_3_5": 0.27899999999999997,
-        "under_3_5": 0.7210000000000001,
-        "btts_yes": 0.5539999999999999,
-        "btts_no": 0.44600000000000006
-      },
-      "home_team_id": "9825",
-      "away_team_id": "8456",
-      "league_id": "47",
-      "has_xg_data": true,
-      "data_confidence": 95,
-      "chaos_index": 49,
-      "home_lambda": 1.44,
-      "away_lambda": 1.23,
-      "projected_score": "1–1",
-      "tier_code": "TIER_2",
-      "primary_bet": "Asian Handicap 2 (+1) · Manchester City",
-      "fatigue_flagged": false,
-      "star_shock": true,
-      "home_injury_shock": true,
-      "away_injury_shock": false,
-      "drift_trap": false,
-      "balanced_1x2_veto": true,
-      "veto_1x2": true,
-      "foundation_home_fortress": false,
-      "standard_filters": [
-        {
-          "name": "1. Bookmaker Trap Veto",
-          "status": "PASS"
-        },
-        {
-          "name": "2. European Hangover & Wed–Sat Fatigue",
-          "status": "PASS"
-        },
-        {
-          "name": "3. Stylistic Matchup Priority",
-          "status": "PASS"
-        },
-        {
-          "name": "4. Derby & Balanced Match Rule",
-          "status": "WARN"
-        },
-        {
-          "name": "5. Atmosphere Illusion Filter",
-          "status": "PASS"
-        },
-        {
-          "name": "6. Mirassol Rule (Defensive Walls)",
-          "status": "PASS"
-        },
-        {
-          "name": "7. France Rule (Sterile Possession)",
-          "status": "WARN"
-        },
-        {
-          "name": "8. Foundation Rule (Home Fortress)",
-          "status": "PASS"
-        },
-        {
-          "name": "9. Friendly & Volatile League Veto",
-          "status": "PASS"
-        },
-        {
-          "name": "10. Motivation & UEFA Strength Index",
-          "status": "PASS"
-        },
-        {
-          "name": "11. Star-Shock & Leaky Defense Audit",
-          "status": "WARN"
-        },
-        {
-          "name": "12. Official Starting XI Gate (T-60')",
-          "status": "PASS"
-        },
-        {
-          "name": "13. Matchday Weather & Pitch (Open-Meteo)",
-          "status": "PASS"
-        }
-      ],
-      "outcome_vetoes": {
-        "home": [
-          "1X2 vetoed by Trap/Balanced Filter",
-          "Home Squad Crisis / Star-Shock"
-        ],
-        "draw": [
-          "1X2 vetoed by Trap/Balanced Filter"
-        ],
-        "away": [
-          "1X2 vetoed by Trap/Balanced Filter"
-        ]
-      },
-      "filter_warnings": [
-        "4. Derby & Balanced Match Rule",
-        "7. France Rule (Sterile Possession)",
-        "11. Star-Shock & Leaky Defense Audit"
-      ],
-      "analysis_details": {
-        "goals": {
-          "projected_score": "1–1",
-          "home_lambda": 1.44,
-          "away_lambda": 1.23,
-          "total_lambda": 2.67,
-          "top_scores": [
-            {
-              "score": "1–1",
-              "prob": 13.6
-            },
-            {
-              "score": "2–1",
-              "prob": 8.8
-            },
-            {
-              "score": "1–0",
-              "prob": 8.6
-            },
-            {
-              "score": "0–0",
-              "prob": 8.3
-            }
-          ],
-          "over_2_5": 49.9,
-          "over_3_5": 27.9,
-          "btts": 55.4,
-          "corners_lambda": 10.8
-        },
-        "home": {
-          "formation": "4-2-3-1",
-          "xg": 1.47,
-          "xga": 0.78,
-          "rest_days": 4.85
-        },
-        "away": {
-          "formation": "4-2-3-1",
-          "xg": 1.82,
-          "xga": 1.13,
-          "rest_days": 4.85
-        },
-        "absences": [
-          {
-            "team": "Arsenal",
-            "player": "Martín Zubimendi",
-            "tier": "Tier S",
-            "status": "OUT"
-          },
-          {
-            "team": "Arsenal",
-            "player": "Bukayo Saka",
-            "tier": "Tier S",
-            "status": "OUT"
-          },
-          {
-            "team": "Manchester City",
-            "player": "Antoine Semenyo",
-            "tier": "Tier S",
-            "status": "OUT"
-          }
-        ],
-        "weather": {
-          "city": "London",
-          "condition": "Dry / Good Pitch",
-          "temp_c": 10.5,
-          "wind_kmh": 10.4,
-          "rain_prob": 0
-        },
-        "personas": {
-          "neville": "Structural spacing pits Arsenal's 4-2-3-1 (xGA 0.78/90, CS 58.3%) against Manchester City's 4-2-3-1 (xGA 1.13/90).",
-          "henry": "Verticality audit (Mercurius Index 1.17): Arsenal 1.47 xG & 30.1 box touches/90 vs Manchester City 1.82 xG & 35.2 box touches/90. Projects 2.67 goal λ (O3.5 28%, O4.5 13%) & 10.8 corners.",
-          "keane": "Mentality & discipline (Ref: John Brooks): Final-3rd recoveries 3.3/90 vs 3.4/90. Rest: 4.85d vs 4.85d."
-        },
-        "filters": [
-          {
-            "name": "1. Bookmaker Trap Veto",
-            "status": "PASS",
-            "detail": "Live consensus (DraftKings): H 2.05 / D 3.7 / A 3.4 (λ anchored)."
-          },
-          {
-            "name": "2. European Hangover & Wed–Sat Fatigue",
-            "status": "PASS",
-            "detail": "Normal rest: Arsenal 4.85d vs Manchester City 4.85d."
-          },
-          {
-            "name": "3. Stylistic Matchup Priority",
-            "status": "PASS",
-            "detail": "Shape clash: 4-2-3-1 (60.3% poss) vs 4-2-3-1 (64.8% poss) · Mercurius Attack Index 1.17."
-          },
-          {
-            "name": "4. Derby & Balanced Match Rule",
-            "status": "WARN",
-            "detail": "50/50 tactical balance — straight 1X2 downgraded; pivot to Quarter AH / DNB / Goals / Corners."
-          },
-          {
-            "name": "5. Atmosphere Illusion Filter",
-            "status": "PASS",
-            "detail": "Home projection supported by underlying telemetry."
-          },
-          {
-            "name": "6. Mirassol Rule (Defensive Walls)",
-            "status": "PASS",
-            "detail": "No dual elite low-xGA lock."
-          },
-          {
-            "name": "7. France Rule (Sterile Possession)",
-            "status": "WARN",
-            "detail": "Conversion volatility flagged on Manchester City — prefer Corners/AH over 1X2."
-          },
-          {
-            "name": "8. Foundation Rule (Home Fortress)",
-            "status": "PASS",
-            "detail": "Host outside Top-3 fortress tier."
-          },
-          {
-            "name": "9. Friendly & Volatile League Veto",
-            "status": "PASS",
-            "detail": "Competitive tournament verified (Premier League)."
-          },
-          {
-            "name": "10. Motivation & UEFA Strength Index",
-            "status": "PASS",
-            "detail": "Dynamic League Baseline: 1.47 xG/team · 4.7 corners/team (20 clubs)."
-          },
-          {
-            "name": "11. Star-Shock & Leaky Defense Audit",
-            "status": "WARN",
-            "detail": "Multiple Tier-S absences detected (Martín Zubimendi, Bukayo Saka, Antoine Semenyo) — attack λ reduced."
-          },
-          {
-            "name": "12. Official Starting XI Gate (T-60')",
-            "status": "PASS",
-            "detail": "Official Starting XI confirmed; full execution authorized."
-          },
-          {
-            "name": "13. Matchday Weather & Pitch (Open-Meteo)",
-            "status": "PASS",
-            "detail": "☀️ London: Dry / Good Pitch (10.5°C · Rain 0mm / 0% · Wind 10.4 km/h)."
-          }
-        ],
-        "failure_condition": "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
-        "live_hedge_trigger": "If backed side trails at HT with <0.45 live xG, protect bankroll."
-      },
-      "paper_risk": {
-        "probabilities": {
-          "home": 0.40751173708920185,
-          "draw": 0.28450704225352114,
-          "away": 0.30798122065727696
-        },
-        "xg": true,
-        "confidence": 95,
-        "fatigue": false,
-        "drift": false,
-        "balanced": true,
-        "fortress": false,
-        "injury_shock": true,
-        "home_injury_shock": true,
-        "away_injury_shock": false,
-        "blocked_yes": [
-          "home",
-          "draw",
-          "away"
-        ]
-      },
-      "polymarket": {
-        "slug": "epl-ars-mac-2026-11-29",
-        "kickoff": "2026-11-29T16:30:00.000Z",
-        "home": "Arsenal FC",
-        "away": "Manchester City FC",
-        "market_ids": {
-          "home": "7232559",
-          "draw": "7232560",
-          "away": "7232561"
-        },
-        "asks": {
-          "home": 0.47,
-          "draw": 0.26,
-          "away": 0.28
-        },
-        "bids": {
-          "home": 0.46,
-          "draw": 0.25,
-          "away": 0.27
-        },
-        "quotes": {
-          "home": {
-            "id": "7232559",
-            "ask": 0.47,
-            "bid": 0.46,
-            "liquidity": 764911.621,
-            "volume": 359722.756025,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x9e91cd2da77d8d403925fff188f0f3236d575f516d5e11994d1e09ac55e9e57d",
-            "primary_token": "57010643309237819139562208568772328250854435483918612046228972202833114937873",
-            "secondary_token": "43408928380728492549755229041027767527364607414597173092417807635241336988368"
-          },
-          "draw": {
-            "id": "7232560",
-            "ask": 0.26,
-            "bid": 0.25,
-            "liquidity": 460962.7877,
-            "volume": 7769.190828999999,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x4d742fb88da7c32c185ce263152a9a49d21011102e0b2ef9800c358c18691402",
-            "primary_token": "57660998772643538520825622522019103039801552601105338217582714751950753407648",
-            "secondary_token": "64738751449816110190179418700882452462879382378898088659331954440441328793396"
-          },
-          "away": {
-            "id": "7232561",
-            "ask": 0.28,
-            "bid": 0.27,
-            "liquidity": 395306.3784,
-            "volume": 112606.994762,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x0826040f55b00e34d9d9d2db9af4fd8e25be0a3de87653281f857516385be4c6",
-            "primary_token": "49763503056250913230160184573372353030860755803115162694851863884469839460384",
-            "secondary_token": "54661035913903176901800828826084258697557287798966871327674400216235750261114"
-          }
-        },
-        "extra_markets": {
-          "totals_2_5": {
-            "id": "7233345",
-            "ask": 0.59,
-            "bid": 0.58,
-            "liquidity": 188874.408,
-            "volume": 125997.64600299997,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x98fda9869ba3be30ed7e91be58a0bb92254337c9d8552324811086ebda8ac455",
-            "primary_token": "94597830442659868996381160984115790547481751035716482504919918832020900959831",
-            "secondary_token": "34346632039154039377049913974742406452950415202597564154587738244059838068966",
-            "key": "totals_2_5",
-            "primary_key": "over_2_5",
-            "secondary_key": "under_2_5",
-            "event_slug": "epl-ars-mac-2026-11-29-more-markets"
-          },
-          "totals_3_5": {
-            "id": "7233346",
-            "ask": 0.37,
-            "bid": 0.36,
-            "liquidity": 207153.8095,
-            "volume": 26853.287663999996,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x27fefd947e1a1cede74cb3a6de07573dc161b25318f31bd466aa0e9e63c88090",
-            "primary_token": "50554647570683172059620394624698199219537653946730298262400154922320753179674",
-            "secondary_token": "41197098868035954155319826520199864120657403515761831106329796406708980498457",
-            "key": "totals_3_5",
-            "primary_key": "over_3_5",
-            "secondary_key": "under_3_5",
-            "event_slug": "epl-ars-mac-2026-11-29-more-markets"
-          },
-          "btts": {
-            "id": "7233352",
-            "ask": 0.63,
-            "bid": 0.62,
-            "liquidity": 186670.289,
-            "volume": 44194.244805,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0xf903cb526894a7a218811d50e3ab8cabce07c3775ba973da39cd3fdba4432773",
-            "primary_token": "110642129094772433859529063475670124787139791822551557250133074690145759680945",
-            "secondary_token": "69203841618062292482580654592125820211567260028069899886461069969642669236114",
-            "key": "btts",
-            "primary_key": "btts_yes",
-            "secondary_key": "btts_no",
-            "event_slug": "epl-ars-mac-2026-11-29-more-markets"
-          }
-        }
-      }
-    },
     {
       "match_id": "5749760",
       "league": "Serie A",
@@ -853,30 +9,30 @@
       "home": "Roma",
       "away": "Monza",
       "kickoff_utc": "2026-11-29T17:00:00.000Z",
-      "generated_at": "2026-11-29T15:54:34.464Z",
-      "xi_confirmed": false,
+      "generated_at": "2026-11-29T16:57:01.209Z",
+      "xi_confirmed": true,
       "bookmaker_anchored": true,
       "vetoed": false,
       "probabilities": {
-        "home": 0.6503178928247048,
-        "draw": 0.1834695731153497,
-        "away": 0.16621253405994552
+        "home": 0.6582159624413145,
+        "draw": 0.18028169014084505,
+        "away": 0.16150234741784036
       },
       "raw_probabilities": {
-        "home": 0.672,
-        "draw": 0.172,
-        "away": 0.156
+        "home": 0.6693306693306693,
+        "draw": 0.17282717282717283,
+        "away": 0.15784215784215785
       },
       "bookmaker_1x2": {
-        "home": 0.759513911096898,
-        "draw": 0.14278861528621684,
-        "away": 0.0976974736168852
+        "home": 0.7485963817841548,
+        "draw": 0.15408608858390518,
+        "away": 0.09731752963194013
       },
       "totals": {
-        "over_2_5": 0.799,
-        "under_2_5": 0.20099999999999996,
-        "over_3_5": 0.654,
-        "under_3_5": 0.346,
+        "over_2_5": 0.7979999999999999,
+        "under_2_5": 0.20200000000000007,
+        "over_3_5": 0.653,
+        "under_3_5": 0.347,
         "btts_yes": 0.7170000000000001,
         "btts_no": 0.2829999999999999
       },
@@ -886,7 +42,7 @@
       "has_xg_data": true,
       "data_confidence": 95,
       "chaos_index": 35,
-      "home_lambda": 2.88,
+      "home_lambda": 2.86,
       "away_lambda": 1.4,
       "projected_score": "2–1",
       "tier_code": "TIER_2",
@@ -946,7 +102,7 @@
         },
         {
           "name": "12. Official Starting XI Gate (T-60')",
-          "status": "WARN"
+          "status": "PASS"
         },
         {
           "name": "13. Matchday Weather & Pitch (Open-Meteo)",
@@ -955,29 +111,25 @@
       ],
       "outcome_vetoes": {
         "home": [
-          "Learned Pre-XI Haircut (-6)",
           "Learned Fatigue Haircut (-3)"
         ],
         "draw": [
-          "Learned Pre-XI Haircut (-6)",
           "Learned Fatigue Haircut (-3)"
         ],
         "away": [
-          "Learned Pre-XI Haircut (-6)",
           "Learned Fatigue Haircut (-3)"
         ]
       },
       "filter_warnings": [
         "2. European Hangover & Wed–Sat Fatigue",
-        "7. France Rule (Sterile Possession)",
-        "12. Official Starting XI Gate (T-60')"
+        "7. France Rule (Sterile Possession)"
       ],
       "analysis_details": {
         "goals": {
           "projected_score": "2–1",
-          "home_lambda": 2.88,
+          "home_lambda": 2.86,
           "away_lambda": 1.4,
-          "total_lambda": 4.28,
+          "total_lambda": 4.27,
           "top_scores": [
             {
               "score": "2–1",
@@ -989,15 +141,15 @@
             },
             {
               "score": "1–1",
-              "prob": 6.2
+              "prob": 6.3
             },
             {
               "score": "2–0",
               "prob": 5.8
             }
           ],
-          "over_2_5": 79.9,
-          "over_3_5": 65.4,
+          "over_2_5": 79.8,
+          "over_3_5": 65.3,
           "btts": 71.7,
           "corners_lambda": 10.9
         },
@@ -1008,7 +160,7 @@
           "rest_days": 3.88
         },
         "away": {
-          "formation": "3-5-2",
+          "formation": "3-4-2-1",
           "xg": 1.58,
           "xga": 1.48,
           "rest_days": 5.89
@@ -1025,19 +177,19 @@
           "city": "Romania",
           "condition": "Freezing / Cold Pitch",
           "temp_c": -5.6,
-          "wind_kmh": 10,
+          "wind_kmh": 9.5,
           "rain_prob": 0
         },
         "personas": {
-          "neville": "Structural spacing pits Roma's 3-4-2-1 (xGA 1.38/90, CS 50%) against Monza's 3-5-2 (xGA 1.48/90).",
-          "henry": "Verticality audit (Mercurius Index 1.31): Roma 2.46 xG & 37.6 box touches/90 vs Monza 1.58 xG & 21.8 box touches/90. Projects 4.28 goal λ (O3.5 65%, O4.5 46%) & 10.9 corners.",
+          "neville": "Structural spacing pits Roma's 3-4-2-1 (xGA 1.38/90, CS 50%) against Monza's 3-4-2-1 (xGA 1.48/90).",
+          "henry": "Verticality audit (Mercurius Index 1.31): Roma 2.46 xG & 37.6 box touches/90 vs Monza 1.58 xG & 21.8 box touches/90. Projects 4.27 goal λ (O3.5 65%, O4.5 46%) & 10.9 corners.",
           "keane": "Mentality & discipline (Ref: Giuseppe Collu): Final-3rd recoveries 5.6/90 vs 2.8/90. Fatigue alert: Roma (Euro hangover, 3.88d)."
         },
         "filters": [
           {
             "name": "1. Bookmaker Trap Veto",
             "status": "PASS",
-            "detail": "Live consensus (DraftKings): H 1.222 / D 6.5 / A 9.5 (λ anchored)."
+            "detail": "Live consensus (DraftKings): H 1.235 / D 6 / A 9.5 (λ anchored)."
           },
           {
             "name": "2. European Hangover & Wed–Sat Fatigue",
@@ -1047,7 +199,7 @@
           {
             "name": "3. Stylistic Matchup Priority",
             "status": "PASS",
-            "detail": "Shape clash: 3-4-2-1 (58.1% poss) vs 3-5-2 (44% poss) · Mercurius Attack Index 1.31."
+            "detail": "Shape clash: 3-4-2-1 (58.1% poss) vs 3-4-2-1 (44% poss) · Mercurius Attack Index 1.31."
           },
           {
             "name": "4. Derby & Balanced Match Rule",
@@ -1091,13 +243,13 @@
           },
           {
             "name": "12. Official Starting XI Gate (T-60')",
-            "status": "WARN",
-            "detail": "PROJECTED XI (WAIT T-60') — BELUM termasuk susunan pemain resmi; stake dikunci 50% sampai XI rilis di T-75'/T-60' (Histori: Confirmed XI 85.7% vs Pre-XI 60.7%)."
+            "status": "PASS",
+            "detail": "Official Starting XI confirmed; full execution authorized."
           },
           {
             "name": "13. Matchday Weather & Pitch (Open-Meteo)",
             "status": "PASS",
-            "detail": "❄️ Romania: Freezing / Cold Pitch (-5.6°C · Rain 0mm / 0% · Wind 10 km/h)."
+            "detail": "❄️ Romania: Freezing / Cold Pitch (-5.6°C · Rain 0mm / 0% · Wind 9.5 km/h)."
           }
         ],
         "failure_condition": "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
@@ -1105,9 +257,9 @@
       },
       "paper_risk": {
         "probabilities": {
-          "home": 0.6503178928247048,
-          "draw": 0.1834695731153497,
-          "away": 0.16621253405994552
+          "home": 0.6582159624413145,
+          "draw": 0.18028169014084505,
+          "away": 0.16150234741784036
         },
         "xg": true,
         "confidence": 95,
@@ -1131,22 +283,22 @@
           "away": "7234295"
         },
         "asks": {
-          "home": 0.81,
-          "draw": 0.13,
+          "home": 0.8,
+          "draw": 0.14,
           "away": 0.08
         },
         "bids": {
-          "home": 0.8,
-          "draw": 0.12,
+          "home": 0.79,
+          "draw": 0.13,
           "away": 0.07
         },
         "quotes": {
           "home": {
             "id": "7234292",
-            "ask": 0.81,
-            "bid": 0.8,
-            "liquidity": 308325.1582,
-            "volume": 118388.08798099999,
+            "ask": 0.8,
+            "bid": 0.79,
+            "liquidity": 407688.9121,
+            "volume": 145963.258693,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -1161,10 +313,10 @@
           },
           "draw": {
             "id": "7234294",
-            "ask": 0.13,
-            "bid": 0.12,
-            "liquidity": 214749.793,
-            "volume": 364.69037099999997,
+            "ask": 0.14,
+            "bid": 0.13,
+            "liquidity": 187546.5146,
+            "volume": 418.89191,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -1181,8 +333,8 @@
             "id": "7234295",
             "ask": 0.08,
             "bid": 0.07,
-            "liquidity": 319129.4534,
-            "volume": 20892.756323,
+            "liquidity": 304752.8431,
+            "volume": 32123.744669000003,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -1201,8 +353,8 @@
             "id": "7234600",
             "ask": 0.74,
             "bid": 0.73,
-            "liquidity": 79804.4522,
-            "volume": 851.5309420000001,
+            "liquidity": 119811.0208,
+            "volume": 1292.828233,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -1223,8 +375,8 @@
             "id": "7234602",
             "ask": 0.53,
             "bid": 0.52,
-            "liquidity": 217764.4546,
-            "volume": 53135.695704000005,
+            "liquidity": 187864.1538,
+            "volume": 80678.53949800001,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -1243,10 +395,10 @@
           },
           "btts": {
             "id": "7234610",
-            "ask": 0.57,
-            "bid": 0.55,
-            "liquidity": 83271.4911,
-            "volume": 477.72430799999995,
+            "ask": 0.59,
+            "bid": 0.58,
+            "liquidity": 114534.4199,
+            "volume": 703.5085190000001,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -1542,22 +694,22 @@
           "away": "7354264"
         },
         "asks": {
-          "home": 0.22,
+          "home": 0.21,
           "draw": 0.28,
           "away": 0.52
         },
         "bids": {
-          "home": 0.21,
+          "home": 0.2,
           "draw": 0.27,
           "away": 0.51
         },
         "quotes": {
           "home": {
             "id": "7354262",
-            "ask": 0.22,
-            "bid": 0.21,
-            "liquidity": 29977.8287,
-            "volume": 12.5641,
+            "ask": 0.21,
+            "bid": 0.2,
+            "liquidity": 41428.1261,
+            "volume": 33.0441,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -1574,8 +726,8 @@
             "id": "7354263",
             "ask": 0.28,
             "bid": 0.27,
-            "liquidity": 27759.1332,
-            "volume": 36.308296,
+            "liquidity": 35114.8659,
+            "volume": 43.451154,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -1592,8 +744,8 @@
             "id": "7354264",
             "ask": 0.52,
             "bid": 0.51,
-            "liquidity": 39642.4231,
-            "volume": 176.045529,
+            "liquidity": 48263.198,
+            "volume": 176.04552900000002,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -1611,8 +763,8 @@
           "totals_2_5": {
             "id": "7358012",
             "ask": 0.5,
-            "bid": 0.48,
-            "liquidity": 20780.0765,
+            "bid": 0.49,
+            "liquidity": 27791.5037,
             "volume": 3.846154,
             "feesEnabled": true,
             "feeSchedule": {
@@ -1633,8 +785,8 @@
           "totals_3_5": {
             "id": "7358013",
             "ask": 0.28,
-            "bid": 0.26,
-            "liquidity": 14744.4357,
+            "bid": 0.27,
+            "liquidity": 18652.0525,
             "volume": 15.379311,
             "feesEnabled": true,
             "feeSchedule": {
@@ -1656,7 +808,7 @@
             "id": "7358019",
             "ask": 0.54,
             "bid": 0.52,
-            "liquidity": 6691.7878,
+            "liquidity": 11872.4137,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -1984,8 +1136,8 @@
             "id": "7239229",
             "ask": 0.5,
             "bid": 0.49,
-            "liquidity": 42616.8802,
-            "volume": 1720.000255,
+            "liquidity": 42340.7031,
+            "volume": 2392.554766,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -2002,8 +1154,8 @@
             "id": "7239230",
             "ask": 0.29,
             "bid": 0.28,
-            "liquidity": 33184.3823,
-            "volume": 176.75111900000002,
+            "liquidity": 39221.5447,
+            "volume": 209.578706,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -2020,8 +1172,8 @@
             "id": "7239231",
             "ask": 0.22,
             "bid": 0.21,
-            "liquidity": 46858.4832,
-            "volume": 810.7535230000001,
+            "liquidity": 45685.5609,
+            "volume": 944.5636460000001,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -2039,9 +1191,9 @@
           "totals_2_5": {
             "id": "7251890",
             "ask": 0.53,
-            "bid": 0.51,
-            "liquidity": 21218.5727,
-            "volume": 138.19927900000002,
+            "bid": 0.52,
+            "liquidity": 21931.6081,
+            "volume": 143.670976,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -2062,7 +1214,7 @@
             "id": "7251891",
             "ask": 0.3,
             "bid": 0.29,
-            "liquidity": 10881.7211,
+            "liquidity": 12750.8619,
             "volume": 117.264319,
             "feesEnabled": true,
             "feeSchedule": {
@@ -2084,8 +1236,8 @@
             "id": "7251897",
             "ask": 0.57,
             "bid": 0.56,
-            "liquidity": 4906.1133,
-            "volume": 26.256194999999998,
+            "liquidity": 5350.9308,
+            "volume": 76.36145599999999,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -2391,7 +1543,7 @@
             "id": "7357377",
             "ask": 0.66,
             "bid": 0.65,
-            "liquidity": 11871.7671,
+            "liquidity": 12102.6259,
             "volume": 70.121213,
             "feesEnabled": true,
             "feeSchedule": {
@@ -2409,7 +1561,7 @@
             "id": "7357379",
             "ask": 0.2,
             "bid": 0.19,
-            "liquidity": 8627.1105,
+            "liquidity": 9628.6941,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -2427,7 +1579,7 @@
             "id": "7357380",
             "ask": 0.15,
             "bid": 0.14,
-            "liquidity": 11555.1112,
+            "liquidity": 11516.3908,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -2447,7 +1599,7 @@
             "id": "7369394",
             "ask": 0.62,
             "bid": 0.6,
-            "liquidity": 7449.0819,
+            "liquidity": 7311.6205,
             "volume": 5.09,
             "feesEnabled": true,
             "feeSchedule": {
@@ -2469,7 +1621,7 @@
             "id": "7369395",
             "ask": 0.39,
             "bid": 0.37,
-            "liquidity": 7501.5437,
+            "liquidity": 7057.6016,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -2491,7 +1643,7 @@
             "id": "7369401",
             "ask": 0.57,
             "bid": 0.54,
-            "liquidity": 4118.3662,
+            "liquidity": 3824.371,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -2797,7 +1949,7 @@
             "id": "7360391",
             "ask": 0.59,
             "bid": 0.58,
-            "liquidity": 11366.9652,
+            "liquidity": 11995.6369,
             "volume": 5,
             "feesEnabled": true,
             "feeSchedule": {
@@ -2815,7 +1967,7 @@
             "id": "7360392",
             "ask": 0.23,
             "bid": 0.22,
-            "liquidity": 8857.9307,
+            "liquidity": 9432.7217,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -2833,8 +1985,8 @@
             "id": "7360393",
             "ask": 0.2,
             "bid": 0.19,
-            "liquidity": 9216.8639,
-            "volume": 6.219511,
+            "liquidity": 10015.5801,
+            "volume": 155.819511,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -2853,7 +2005,7 @@
             "id": "7369205",
             "ask": 0.59,
             "bid": 0.57,
-            "liquidity": 6679.4768,
+            "liquidity": 6669.6037,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -2875,7 +2027,7 @@
             "id": "7369206",
             "ask": 0.36,
             "bid": 0.35,
-            "liquidity": 6933.1034,
+            "liquidity": 6898.9634,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -2897,7 +2049,7 @@
             "id": "7369212",
             "ask": 0.58,
             "bid": 0.56,
-            "liquidity": 4056.9244,
+            "liquidity": 4155.2274,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3206,7 +2358,7 @@
             "id": "7360382",
             "ask": 0.54,
             "bid": 0.53,
-            "liquidity": 10109.6452,
+            "liquidity": 10733.052,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3224,7 +2376,7 @@
             "id": "7360383",
             "ask": 0.26,
             "bid": 0.25,
-            "liquidity": 8303.9876,
+            "liquidity": 9319.9488,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3242,7 +2394,7 @@
             "id": "7360384",
             "ask": 0.22,
             "bid": 0.21,
-            "liquidity": 10716.2055,
+            "liquidity": 9754.0455,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3262,7 +2414,7 @@
             "id": "7369320",
             "ask": 0.55,
             "bid": 0.54,
-            "liquidity": 7465.4217,
+            "liquidity": 7513.2148,
             "volume": 10.806411,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3284,7 +2436,7 @@
             "id": "7369321",
             "ask": 0.32,
             "bid": 0.3,
-            "liquidity": 7059.1816,
+            "liquidity": 6935.7058,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3306,7 +2458,7 @@
             "id": "7369327",
             "ask": 0.56,
             "bid": 0.53,
-            "liquidity": 4280.8212,
+            "liquidity": 4104.9496,
             "volume": 2.12766,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3619,7 +2771,7 @@
             "id": "7360198",
             "ask": 0.43,
             "bid": 0.42,
-            "liquidity": 10191.4668,
+            "liquidity": 12095.1306,
             "volume": 5,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3637,7 +2789,7 @@
             "id": "7360199",
             "ask": 0.31,
             "bid": 0.3,
-            "liquidity": 9787.3534,
+            "liquidity": 11110.2934,
             "volume": 87.97142600000001,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3655,7 +2807,7 @@
             "id": "7360200",
             "ask": 0.28,
             "bid": 0.27,
-            "liquidity": 8899.3177,
+            "liquidity": 10967.2882,
             "volume": 5,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3675,7 +2827,7 @@
             "id": "7369160",
             "ask": 0.44,
             "bid": 0.42,
-            "liquidity": 7278.3239,
+            "liquidity": 8449.0514,
             "volume": 15.909091,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3697,7 +2849,7 @@
             "id": "7369161",
             "ask": 0.23,
             "bid": 0.21,
-            "liquidity": 5783.3399,
+            "liquidity": 5754.5699,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3719,7 +2871,7 @@
             "id": "7369167",
             "ask": 0.52,
             "bid": 0.5,
-            "liquidity": 5267.6252,
+            "liquidity": 5364.231,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -4033,7 +3185,7 @@
         "asks": {
           "home": 0.29,
           "draw": 0.25,
-          "away": 0.5
+          "away": 0.48
         },
         "bids": {
           "home": 0.28,
@@ -4045,7 +3197,7 @@
             "id": "7372021",
             "ask": 0.29,
             "bid": 0.28,
-            "liquidity": 12228.4634,
+            "liquidity": 18453.4188,
             "volume": 21.888275999999998,
             "feesEnabled": true,
             "feeSchedule": {
@@ -4063,7 +3215,7 @@
             "id": "7372023",
             "ask": 0.25,
             "bid": 0.24,
-            "liquidity": 14765.1783,
+            "liquidity": 17260.7046,
             "volume": 6.578945,
             "feesEnabled": true,
             "feeSchedule": {
@@ -4079,9 +3231,9 @@
           },
           "away": {
             "id": "7372024",
-            "ask": 0.5,
+            "ask": 0.48,
             "bid": 0.47,
-            "liquidity": 15008.6367,
+            "liquidity": 21204.7842,
             "volume": 260.16226900000004,
             "feesEnabled": true,
             "feeSchedule": {
@@ -4101,7 +3253,7 @@
             "id": "7394499",
             "ask": 0.61,
             "bid": 0.59,
-            "liquidity": 7709.9077,
+            "liquidity": 8831.7073,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -4123,7 +3275,7 @@
             "id": "7394500",
             "ask": 0.38,
             "bid": 0.36,
-            "liquidity": 7371.1155,
+            "liquidity": 7786.1251,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -4145,7 +3297,7 @@
             "id": "7394506",
             "ask": 0.63,
             "bid": 0.6,
-            "liquidity": 4668.6541,
+            "liquidity": 5554.5742,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -4460,7 +3612,7 @@
             "id": "7267120",
             "ask": 0.13,
             "bid": 0.12,
-            "liquidity": 17591.156,
+            "liquidity": 18567.641,
             "volume": 13.372308,
             "feesEnabled": true,
             "feeSchedule": {
@@ -4478,7 +3630,7 @@
             "id": "7267121",
             "ask": 0.22,
             "bid": 0.21,
-            "liquidity": 14963.2327,
+            "liquidity": 15187.638,
             "volume": 1.25,
             "feesEnabled": true,
             "feeSchedule": {
@@ -4496,8 +3648,8 @@
             "id": "7267122",
             "ask": 0.67,
             "bid": 0.66,
-            "liquidity": 16398.3638,
-            "volume": 288.304814,
+            "liquidity": 16824.624,
+            "volume": 293.304814,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -4516,7 +3668,7 @@
             "id": "7283755",
             "ask": 0.49,
             "bid": 0.48,
-            "liquidity": 4787.8291,
+            "liquidity": 4734.5091,
             "volume": 51.020409,
             "feesEnabled": true,
             "feeSchedule": {
@@ -4538,7 +3690,7 @@
             "id": "7283756",
             "ask": 0.27,
             "bid": 0.26,
-            "liquidity": 5677.2397,
+            "liquidity": 5587.64,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -4560,7 +3712,7 @@
             "id": "7283762",
             "ask": 0.46,
             "bid": 0.44,
-            "liquidity": 3944.9373,
+            "liquidity": 3929.9873,
             "volume": 3.636364,
             "feesEnabled": true,
             "feeSchedule": {
