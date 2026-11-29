@@ -137,6 +137,20 @@ body[data-market-mode="polymarket"] .workspace {
 .pm-card-actions a:hover { text-decoration: underline; }
 .pm-card-actions .btn { min-height: 36px; }
 .pm-card-actions .btn:disabled, .pm-heading .btn:disabled { cursor: default; opacity: .6; }
+.pm-trading-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 10px; margin-bottom: 16px; }
+.pm-trading-kpi { background: var(--glass-strong); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 12px; }
+.pm-trading-kpi span { color: var(--ink-secondary); display: block; font-size: 12px; }
+.pm-trading-kpi strong { font: 650 22px var(--font-display); }
+.pm-trading-heading { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 18px 0 7px; }
+.pm-trading-heading h2 { font: 650 17px var(--font-display); }
+.pm-trading-heading select { background: var(--glass-strong); color: var(--ink-primary); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 6px; }
+.pm-trading-table { overflow-x: auto; background: var(--glass-strong); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); }
+.pm-trading-table table { width: 100%; border-collapse: collapse; }
+.pm-trading-table th, .pm-trading-table td { text-align: left; padding: 9px 12px; font-size: 12px; border-bottom: 1px solid var(--border-hairline); }
+.pm-trading-table th { color: var(--ink-secondary); white-space: nowrap; }
+.pm-trading-table td small, .pm-trading-empty { color: var(--ink-secondary); }
+.pm-trading-table a { color: var(--ice); }
+.pm-trading-empty { padding: 13px; }
 
 @media (min-width: 1381px) and (max-width: 1650px) {
   .topbar-left:has(.market-mode-switch) .channel-pill .channel-handle { display: none; }
@@ -148,6 +162,8 @@ body[data-market-mode="polymarket"] .workspace {
 }
 
 @media (max-width: 470px) {
+  #polymarket-navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #polymarket-navigation .pm-tab { padding-inline: 5px; }
   .market-mode-switch { gap: 1px; margin-left: auto; }
   .market-mode-switch button { min-height: 31px; padding-inline: 6px; }
   .topbar-left:has(.market-mode-switch) .channel-pill { display: none; }

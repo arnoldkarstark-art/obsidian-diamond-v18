@@ -29,7 +29,33 @@ function writeJson(file, payload) {
 }
 
 function isRecentEnough(age, toKickoff, forecast) {
-  return age < 6 * HOUR && (forecast.xi_confirmed || toKickoff > 75 * MINUTE || age < 25 * MINUTE);
+  return forecast.paper_risk && age < 6 * HOUR &&
+    (forecast.xi_confirmed || toKickoff > 75 * MINUTE || age < 25 * MINUTE);
+}
+
+function paperRisk(analysis) {
+  const active = (number) => analysis.filters?.some((filter) =>
+    filter.name.startsWith(number + ".") && ["WARN", "FAIL"].includes(filter.status));
+  const marketReasons = (outcome) => analysis.all_markets
+    ?.find(({ key }) => key === `1x2_${outcome}`)?.veto_reasons || [];
+  const outcomes = ["home", "draw", "away"];
+  const values = outcomes.map((outcome) => analysis.all_markets
+    ?.find(({ key }) => key === `1x2_${outcome}`)?.model_prob);
+  const total = values.reduce((sum, value) => sum + value, 0);
+  return {
+    probabilities: values.every((value) => Number.isFinite(value) && value >= 0 && value <= 100) && total > 0
+      ? Object.fromEntries(outcomes.map((outcome, index) => [outcome, values[index] / total])) : null,
+    xg: [analysis.home, analysis.away].every((team) => Number.isFinite(team?.metrics?.xg_pm)),
+    confidence: analysis.risk_audit?.data_confidence ?? null,
+    fatigue: Boolean(active(2)),
+    drift: Boolean(active(1)),
+    balanced: Boolean(active(4)),
+    fortress: Boolean(active(8)),
+    injury_shock: analysis.filters?.some((filter) => filter.name.startsWith("11.") &&
+      filter.status === "WARN" && /multiple tier-s absences/i.test(filter.detail)) ?? false,
+    blocked_yes: outcomes.filter((outcome) => marketReasons(outcome).some((reason) =>
+      /Trap\/Balanced|Foundation Rule|Star-Shock|Auto Edge-Policy/i.test(reason))),
+  };
 }
 
 async function scan() {
@@ -97,8 +123,8 @@ async function scan() {
         const forecast = soccerForecast(analysis);
         if (!forecast || !fixtureMatches(event, forecast)) return;
         const old = forecasts.get(event.slug);
-        if (old?.xi_confirmed && !forecast.xi_confirmed && !forecast.vetoed) return;
-        forecasts.set(event.slug, forecast);
+        if (old?.paper_risk && old.xi_confirmed && !forecast.xi_confirmed && !forecast.vetoed) return;
+        forecasts.set(event.slug, { ...forecast, paper_risk: paperRisk(analysis) });
       } catch (error) {
         console.warn(`[Polymarket Scan] Could not analyze ${event.slug}: ${error.message}`);
       }

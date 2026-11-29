@@ -3799,6 +3799,8 @@ select option:checked, select option:hover, select option:focus {
     <nav id="polymarket-navigation" class="segmented-nav hidden" aria-label="Polymarket views">
       <button type="button" class="pm-tab" aria-pressed="true" aria-controls="polymarket-matches" data-pm-view="matches">Soccer Matches</button>
       <button type="button" class="pm-tab" aria-pressed="false" aria-controls="polymarket-memory" data-pm-view="memory">Memory</button>
+      <button type="button" class="pm-tab" aria-pressed="false" aria-controls="polymarket-paper" data-pm-view="paper">Paper Trading</button>
+      <button type="button" class="pm-tab" aria-pressed="false" aria-controls="polymarket-live" data-pm-view="live">Live Trading</button>
     </nav>
 
     <div class="topbar-right">
@@ -4208,6 +4210,46 @@ select option:checked, select option:hover, select option:focus {
         </div>
         <p id="pm-memory-status" class="pm-status" role="status"></p>
         <div id="pm-memory-list" class="pm-card-grid"></div>
+      </section>
+      <section id="polymarket-paper" class="hidden" aria-labelledby="pm-paper-title">
+        <div class="pm-heading">
+          <div>
+            <h1 id="pm-paper-title">Paper Trading</h1>
+            <p>US$10 simulasi · Keputusan otomatis dari prediksi dan order book Polymarket.</p>
+          </div>
+          <button id="pm-paper-refresh" type="button" class="btn btn-secondary">Refresh</button>
+        </div>
+        <div id="pm-paper-kpis" class="pm-trading-kpis"></div>
+        <p id="pm-paper-status" class="pm-status" role="status"></p>
+        <div class="pm-trading-heading">
+          <h2>Riwayat posisi simulasi</h2>
+          <select id="pm-paper-filter" aria-label="Filter posisi simulasi">
+            <option value="all">Semua</option>
+            <option value="open">Terbuka</option>
+            <option value="settled">Selesai</option>
+          </select>
+        </div>
+        <div id="pm-paper-history" class="pm-trading-table"></div>
+        <div class="pm-trading-heading"><h2>Log scan</h2></div>
+        <div id="pm-paper-scans" class="pm-trading-table"></div>
+      </section>
+      <section id="polymarket-live" class="hidden" aria-labelledby="pm-live-title">
+        <div class="pm-heading">
+          <div>
+            <h1 id="pm-live-title">Live Trading</h1>
+            <p>Pantau posisi dan transaksi sepak bola dari profil publik Polymarket.</p>
+          </div>
+          <form id="pm-live-form" class="pm-toolbar">
+            <input id="pm-live-address" type="text" placeholder="Alamat profil publik 0x…" aria-label="Alamat profil publik Polymarket"
+              spellcheck="false" autocomplete="off" pattern="0x[a-fA-F0-9]{40}" maxlength="42" required />
+            <button type="submit" class="btn btn-secondary">Lihat akun</button>
+          </form>
+        </div>
+        <p id="pm-live-status" class="pm-status" role="status">Mode pemantauan · Masukkan alamat profil publik Polymarket.</p>
+        <div class="pm-trading-heading"><h2>Posisi sepak bola</h2></div>
+        <div id="pm-live-positions" class="pm-trading-table"></div>
+        <div class="pm-trading-heading"><h2>Transaksi sepak bola terbaru</h2></div>
+        <div id="pm-live-trades" class="pm-trading-table"></div>
       </section>
     </div>
   </main>
