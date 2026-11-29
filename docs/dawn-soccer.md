@@ -19,14 +19,18 @@ Use a distinct run name if you want to keep multiple reports. You can also print
 python3 scripts/dawn_soccer_report.py
 ~~~
 
-The one-pass report checks current order books and fees for 10 simulated shares per outcome. It prints the single strongest paper candidate per fixture when the model probability exceeds the all-in quoted cost by at least 5 percentage points. Otherwise it passes. The threshold is configurable for direct runs with `--min-edge-pp`. The report uses read-only market requests.
+The one-pass report checks current YES and NO token order books and fees for 10 simulated shares per outcome. It selects one paper candidate per fixture, preferring Tier A and then the largest after-fee edge. The default edge threshold is 4 percentage points. Older forecast files can still be read. The report uses read-only market requests.
 
 The report revalidates the published contract IDs, league, ordered teams, and kickoff. It skips stale forecasts, closed markets, and engine vetoes. Missing quotes or fees cannot qualify as paper candidates.
 
 ## Polymarket mode on Engine Bola
 
-Select **Polymarket** next to the Engine Bola title. **Soccer Matches** opens with the automatically generated forecasts, plus the indicative YES asks from the last scan. The scan covers the next 24 hours.
+Select **Polymarket** next to the Engine Bola title. **Soccer Matches** shows verified forecasts up to 48 hours ahead. Cards compare the calibrated Standard probabilities with live or cached quotes. NO on the away, home, or draw contract represents 1X, X2, or 12 for a normal 1X2 settlement. Browser NO prices are indicative complements of the YES bid. Dawn reads the actual NO order book.
 
-**Polymarket Memory** automatically records these forecasts and tracks contract settlements in a separate shared ledger. Legacy snapshots from the current browser are still visible. The website reads the published JSON from the repository so it receives scheduled data updates independently of GitHub Pages builds.
+The thin-data adjustment blends 30% of the normalized Polymarket midpoint probabilities into the signal forecast. A missing or crossed midpoint blocks that adjustment and its paper signal. Standard's balanced-match, drift, and home-fortress vetoes block the affected sides. Confirmed lineups, xG coverage, confidence, and the 80¢ all-in ceiling determine Tier A eligibility. Displayed sizes use quarter Kelly with 1u equal to 1% of a hypothetical bankroll, capped at 0.75u and halved for pre-lineup, fatigue, or missing xG.
+
+**Polymarket Memory** scores model and market Brier on the same resolved fixtures with complete midpoint data. It evaluates recorded paper signals at their saved after-fee prices. Closing line value is the last observed pre-kickoff ask minus the entry ask for the same side. The scanner saves the latest valid quote observed between 45 and 2 minutes before kickoff and retains the pre-lineup forecast when a record upgrades to confirmed XI. Missing closing quotes are excluded from CLV.
+
+For baseline evaluation, [Penaltyblog](https://github.com/martineastwood/penaltyblog) provides a reproducible Dixon–Coles implementation. [The Open Model](https://theopenmodel.com/record/) publishes dated forecasts and a comparison with bookmaker closing prices. Its reported closing-price benchmark outscored the model on the same 249 matches. [The odds-fetcher repository](https://github.com/kevbowl/odds-fetcher) illustrates timestamped snapshots that join bookmaker and Polymarket data. Use prices from the same decision time to benchmark forecasts prospectively and reserve closing prices for CLV and retrospective evaluation.
 
 Market discovery follows the soccer tag and the [Gamma keyset documentation](https://docs.polymarket.com/api-reference/markets/list-markets-keyset-pagination). The [Polymarket Agents repository](https://github.com/Polymarket/agents/blob/main/agents/polymarket/gamma.py) provides reference examples for nested event and market payloads.

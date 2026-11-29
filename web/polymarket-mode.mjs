@@ -1,4 +1,5 @@
-import { refreshPredictionResults } from "./polymarket-data.mjs";
+import { fetchLiveQuotes, refreshPredictionResults } from "./polymarket-data.mjs";
+import { evaluatePolymarket, LOW_LIQUIDITY, recordAnalytics } from "./polymarket-signals.mjs";
 import { isFreshForecast, SOCCER_OUTCOMES } from "./soccer-forecast.mjs";
 
 const MEMORY_KEY = "enginebola_polymarket_memory_v1";
@@ -18,6 +19,7 @@ const matchList = byId("pm-match-list");
 const memoryList = byId("pm-memory-list");
 const search = byId("pm-search");
 const date = byId("pm-date");
+const sort = byId("pm-sort");
 let mode = "standard";
 let view = "matches";
 let events = [];
@@ -27,6 +29,12 @@ let marketsFetchedAt = 0;
 let marketError = "";
 let memoryNotice = "";
 let privateRecords = readSavedRecords();
+let liveQuotes = new Map();
+let checkedIds = new Set();
+let liveTimer;
+let quoteRequest = 0;
+let matchFilter = "all";
+let historyFilter = "all";
 
 function readSavedRecords() {
   try {
@@ -47,65 +55,190 @@ function eventLink(slug) {
 }
 
 function cardHeader(event) {
+  const model = event.forecast || event;
+  const club = (team, id) => `<span class="pm-fixture-title">${teamCrestHtml(id, team, event.league,
+    model.country_code, "", "", "pm-crest")}${esc(team)}</span>`;
   return `<div><div class="pm-card-meta">
-    <span>${esc(event.league)}</span>
+    <span class="pm-league">${lgEmojiOf(event.league, model.country_code, "", model.league_id)} ${esc(event.league)}</span>
     <time datetime="${esc(event.kickoff)}">${dateLabel.format(new Date(event.kickoff))} · ${fmtKickoff(event.kickoff)}</time>
-    </div><h2>${esc(event.home)} vs. ${esc(event.away)}</h2></div>`;
+    </div><h2 class="pm-fixture-title">${club(event.home, model.home_team_id)} vs. ${club(event.away, model.away_team_id)}</h2></div>`;
 }
 
-function outcomeGrid(asks, model, result) {
+const cents = (value) => Number.isFinite(value) ? `${(value * 100).toFixed(1)}¢` : "—";
+const signed = (value, unit = "") => Number.isFinite(value) ? `${value >= 0 ? "+" : ""}${value.toFixed(1)}${unit}` : "—";
+
+function outcomeGrid(quotes, model, evaluated, result) {
   return `<div class="pm-outcomes">${SOCCER_OUTCOMES.map((outcome) => {
-    const ask = asks[outcome];
-    const probability = model?.probabilities?.[outcome];
+    const [yes, no] = evaluated.plays.filter((play) => play.outcome === outcome);
+    const quote = quotes[outcome];
+    const wide = Number.isFinite(quote.ask) && Number.isFinite(quote.bid) && quote.ask - quote.bid >= 0.06 - 1e-8;
+    const low = Number.isFinite(quote.liquidity) && quote.liquidity < LOW_LIQUIDITY;
+    const edge = (play) => play.blocked ? "Veto" : signed(play.gap_pp, "pp");
     return `<div class="pm-outcome" data-winner="${result === outcome}">
       <strong>${labels[outcome]}</strong>
-      <span class="pm-price">${Number.isFinite(ask) ? `YES ${(100 * ask).toFixed(1)}¢` : "YES —"}</span>
-      <span class="pm-model">${Number.isFinite(probability) ? `Model ${(100 * probability).toFixed(1)}%` : "Model —"}</span>
+      <span class="pm-price">YES ${cents(yes.ask)} · <span class="${yes.gap_pp > 0 && !yes.blocked ? "pm-positive" : ""}">${edge(yes)}</span></span>
+      <span class="pm-price">NO ${no.label} ${cents(no.ask)} · <span class="${no.gap_pp > 0 && !no.blocked ? "pm-positive" : ""}">${edge(no)}</span></span>
+      <span class="pm-model">Model ${(100 * model.probabilities[outcome]).toFixed(1)}%</span>
+      ${model.raw_probabilities ? `<span>Raw ${(100 * model.raw_probabilities[outcome]).toFixed(1)}%</span>` : ""}
+      ${wide || low ? `<span class="pm-caution">${[wide && "Wide spread", low && "Low liquidity"].filter(Boolean).join(" · ")}</span>` : ""}
+      ${yes.short_odds || no.short_odds ? '<span class="pm-caution">Short-odds trap · ≤0.75u</span>' : ""}
       </div>`;
   }).join("")}</div>`;
 }
 
 function forecastLabel(model) {
-  return `${model.xi_confirmed ? "Confirmed XI" : "Pre-lineup forecast"}${model.bookmaker_anchored ? " · Bookmaker-anchored" : ""}`;
+  const xi = model.xi_confirmed ? "XI✓" : "Pre-XI";
+  const xg = model.has_xg_data === true ? "xG✓" : "No-xG Caution";
+  return `${xi} · ${xg}${model.bookmaker_anchored ? " · Bookmaker-anchored" : " · Unanchored"}${model.fatigue_flagged ? " · Fatigue" : ""}`;
 }
 
-function matchCard(row) {
-  const { slug, kickoff, asks, home, away } = row.polymarket;
+function signalStrip(signal, closed = false) {
+  if (closed) return '<p class="pm-signal">PASS · Market unavailable</p>';
+  if (!signal) return '<p class="pm-signal">PASS · No qualifying edge</p>';
+  const track = signal.side === "NO" ? "Safe NO · Double Chance" : "Value YES · 1X2";
+  const tier = signal.tier === "A" ? "Tier A · High Conviction" : "Tier B · Watchlist";
+  return `<p class="pm-signal"><strong>${track} ${signal.label}</strong> · ${tier} · ${signed(signal.gap_pp, "pp")} · ${signal.units.toFixed(2)}u paper
+    ${signal.short_odds ? '<span class="pm-caution">· Short-Odds Trap · ≤0.75u</span>' : ""}</p>`;
+}
+
+function snapshotQuotes(row) {
+  return Object.fromEntries(SOCCER_OUTCOMES.map((outcome) =>
+    [outcome, row.quotes?.[outcome] || { ask: row.asks?.[outcome], bid: row.bids?.[outcome] }]));
+}
+
+function forecastDetails(row) {
+  const projection = row.projected_score ? `Proj ${esc(row.projected_score)} · λ ${esc(row.home_lambda)}–${esc(row.away_lambda)}` : "";
+  const warnings = row.filter_warnings?.length ? `<p class="pm-card-note pm-caution">${esc(row.filter_warnings.join(" · "))}</p>` : "";
+  return `<p class="pm-card-note">${forecastLabel(row)}${projection ? ` · ${projection}` : ""}</p>${warnings}`;
+}
+
+function auditButton(row) {
+  return row.match_id ? `<button type="button" class="btn btn-secondary" data-pm-audit="${esc(row.match_id)}">Deep Audit</button>` : "";
+}
+
+function matchCard({ row, quotes, evaluated, source }) {
+  const { slug, kickoff, home, away } = row.polymarket;
   return `<article class="pm-card">
     ${cardHeader({ ...row, kickoff, home: home || row.home, away: away || row.away })}
-    ${outcomeGrid(asks, row)}
-    <p class="pm-card-note">${forecastLabel(row)} · ${fmtKickoff(row.generated_at)}</p>
-    <div class="pm-card-actions">${eventLink(slug)}</div>
+    ${outcomeGrid(quotes, row, evaluated)}
+    ${forecastDetails(row)}
+    ${signalStrip(evaluated.best, source === "unavailable")}
+    <div class="pm-card-actions">${eventLink(slug)}${auditButton(row)}</div>
     </article>`;
 }
 
-function renderMatches() {
-  const active = events.filter((event) => Date.parse(event.polymarket.kickoff) > Date.now());
+function requestedRows(active = events.filter((event) => isFreshForecast(event) && Date.parse(event.polymarket.kickoff) > Date.now())) {
   const query = search.value.trim().toLowerCase();
-  const visible = active.filter((event) => (!date.value || date.value === day.format(new Date(event.polymarket.kickoff))) &&
+  return active.filter((event) => (!date.value || date.value === day.format(new Date(event.polymarket.kickoff))) &&
     `${event.home} ${event.away} ${event.league} ${event.polymarket.home || ""} ${event.polymarket.away || ""}`.toLowerCase().includes(query));
+}
+
+function pricedRow(row) {
+  const ids = SOCCER_OUTCOMES.map((outcome) => row.polymarket.market_ids?.[outcome]);
+  const available = ids.every((id) => liveQuotes.has(id));
+  const checked = ids.every((id) => checkedIds.has(id));
+  const source = available ? "live" : checked ? "unavailable" : "snapshot";
+  const quotes = available ? Object.fromEntries(SOCCER_OUTCOMES.map((outcome, i) => [outcome, liveQuotes.get(ids[i])])) :
+    checked ? snapshotQuotes({}) : snapshotQuotes(row.polymarket);
+  return { row, quotes, source, evaluated: evaluatePolymarket(row, quotes) };
+}
+
+function renderMatches() {
+  const active = events.filter((event) => isFreshForecast(event) && Date.parse(event.polymarket.kickoff) > Date.now());
+  const visible = requestedRows(active).map(pricedRow).filter(({ row, evaluated }) => (
+    matchFilter === "all" || (matchFilter === "xi" && row.xi_confirmed) ||
+    (matchFilter === "edge" && evaluated.best) || (matchFilter === "tier-a" && evaluated.best?.tier === "A")));
+  if (sort.value === "edge") visible.sort((a, b) => (b.evaluated.best?.gap_pp ?? -Infinity) - (a.evaluated.best?.gap_pp ?? -Infinity));
+  if (sort.value === "xi") visible.sort((a, b) => Number(b.row.xi_confirmed) - Number(a.row.xi_confirmed));
+  const liveCount = visible.filter(({ source }) => source === "live").length;
+  const quoteStatus = liveCount ? (liveCount === visible.length ? "Live quotes" : "Live + snapshot quotes") :
+    `Snapshot quotes · ${fmtKickoff(feedGeneratedAt)}`;
   const status = byId("pm-match-status");
   if (marketError) status.textContent = marketError;
   else if (byId("pm-refresh-matches").disabled) status.textContent = "Loading automatic forecasts…";
   else if (!active.length) status.textContent = "No verified upcoming forecasts. The automatic scan refreshes twice an hour.";
   else if (!visible.length) status.textContent = "No matches meet these filters.";
-  else status.textContent = `${visible.length} of ${active.length} ${active.length === 1 ? "match" : "matches"} · YES asks at the last scan • ${fmtKickoff(feedGeneratedAt)}`;
+  else status.textContent = `${visible.length} of ${active.length} ${active.length === 1 ? "match" : "matches"} · ${quoteStatus}`;
   matchList.innerHTML = visible.map(matchCard).join("");
+  window.__ebPolymarketContext = active.map(pricedRow).map(({ row, evaluated, source }) => ({
+    home: row.home, away: row.away, probabilities: row.probabilities, lineup: forecastLabel(row),
+    plays: evaluated.plays, signal: evaluated.best, source,
+  })).sort((a, b) => (b.signal?.gap_pp || 0) - (a.signal?.gap_pp || 0));
+  if (mode === "polymarket") window.__ebAiRefreshContext?.();
+}
+
+function updateLiveQuotes() {
+  const request = ++quoteRequest;
+  clearTimeout(liveTimer);
+  liveTimer = setTimeout(async () => {
+    const ids = requestedRows().flatMap((row) => Object.values(row.polymarket.market_ids || {}));
+    if (!ids.length) return;
+    try {
+      const results = await fetchLiveQuotes(ids);
+      if (request !== quoteRequest) return;
+      liveQuotes = results;
+      checkedIds = new Set(ids);
+    } catch {
+      if (request !== quoteRequest) return;
+      liveQuotes = new Map();
+      checkedIds = new Set();
+    }
+    renderMatches();
+  }, 250);
 }
 
 function renderMemory() {
-  const records = [...privateRecords, ...scheduled].sort((a, b) => b.kickoff.localeCompare(a.kickoff));
+  const bySlug = new Map();
+  for (const row of [...privateRecords, ...scheduled]) {
+    const old = bySlug.get(row.slug);
+    if (!old || Boolean(row.result) > Boolean(old.result) ||
+        (Boolean(row.result) === Boolean(old.result) && row.saved_at >= old.saved_at)) bySlug.set(row.slug, row);
+  }
+  const records = [...bySlug.values()].sort((a, b) => b.kickoff.localeCompare(a.kickoff));
+  const stats = recordAnalytics(records);
+  const ratio = (value, count) => count ? `${(100 * value / count).toFixed(1)}%` : "—";
+  const brier = (value) => stats.brierCount ? (value / stats.brierCount).toFixed(3) : "—";
+  const pairs = [
+    ["Confirmed XI", (row) => row.forecast.xi_confirmed],
+    ["Pre-XI", (row) => !row.forecast.xi_confirmed],
+    ["Has xG", (row) => row.forecast.has_xg_data === true],
+    ["No xG", (row) => row.forecast.has_xg_data === false],
+    ["Safe NO", (row) => row.signal?.side === "NO"],
+    ["Value YES", (row) => row.signal?.side === "YES"],
+  ];
+  const split = pairs.map(([name, predicate]) => {
+    const group = recordAnalytics(records.filter(predicate));
+    return `${name} ${group.signals} signals · ${ratio(group.signalWins, group.signals)} won · ${ratio(group.pnl, group.stake)} ROI`;
+  });
+  const kpis = [
+    ["Tracked / Resolved", `${stats.tracked} / ${stats.resolved}`],
+    ["Top-Pick Hit Rate", ratio(stats.hits, stats.scored), `${stats.hits} / ${stats.scored} outcomes`],
+    ["Paper +EV P&L / ROI", `${signed(stats.pnl, "u")} / ${ratio(stats.pnl, stats.stake)}`, `${stats.signals} settled signals`],
+    ["Average Polymarket CLV", stats.clvCount ? signed(stats.clvTotal / stats.clvCount, "¢") : "—", `${stats.clvCount} with closing quotes`],
+    ["Model / Market Brier", `${brier(stats.modelBrier)} / ${brier(stats.marketBrier)}`, `${stats.brierCount} paired fixtures`],
+  ];
+  byId("pm-memory-kpis").innerHTML = kpis.map(([name, value, note]) =>
+    `<div class="pm-kpi"><span>${name}</span><strong>${value}</strong>${note ? `<small>${note}</small>` : ""}</div>`).join("") +
+    `<p class="pm-breakdown">${split.join(" | ")}</p>`;
+  const displayed = records.filter((row) => historyFilter === "all" ||
+    (historyFilter === "pending" && !row.result) || (historyFilter === "resolved" && row.result) ||
+    (historyFilter === "edge" && row.signal));
   byId("pm-memory-status").textContent = memoryNotice ||
-    (records.length ? `${records.length} ${records.length === 1 ? "forecast" : "forecasts"} · YES asks at time of recording` : "No Polymarket forecasts recorded yet.");
-  memoryList.innerHTML = records.map((record) => {
+    (!records.length ? "No Polymarket forecasts recorded yet." : !displayed.length ?
+      "No records meet this filter." : `${displayed.length} of ${records.length} · Quotes at time of recording`);
+  memoryList.innerHTML = displayed.map((record) => {
     const result = record.result === "other" ? "Other settlement" :
       record.result ? `Resolved · ${labels[record.result]}` : "Pending";
     const origin = record.source === "scheduled" ? "Scheduled" : "Saved here";
+    const quotes = snapshotQuotes(record);
+    const evaluated = evaluatePolymarket(record.forecast, quotes);
     return `<article class="pm-card">${cardHeader(record)}
       <div class="pm-card-meta"><span>${origin} · ${dateLabel.format(new Date(record.saved_at))}</span><strong>${esc(result)}</strong></div>
-      ${outcomeGrid(record.asks, record.forecast, record.result)}
-      <p class="pm-card-note">${forecastLabel(record.forecast)}</p>
-      <div class="pm-card-actions">${eventLink(record.slug)}</div>
+      ${outcomeGrid(quotes, record.forecast, evaluated, record.result)}
+      ${forecastDetails(record.forecast)}
+      ${record.pre_xi_snapshot ? `<p class="pm-card-note">Pre-XI H/D/A ${SOCCER_OUTCOMES.map((key) => (record.pre_xi_snapshot.probabilities[key] * 100).toFixed(1) + "%").join(" · ")}</p>` : ""}
+      ${record.signal ? signalStrip(record.signal) : ""}
+      <div class="pm-card-actions">${eventLink(record.slug)}${auditButton(record.forecast)}</div>
       </article>`;
   }).join("");
 }
@@ -114,6 +247,7 @@ async function loadMatches(force = false) {
   const refresh = byId("pm-refresh-matches");
   if (refresh.disabled || (!force && Date.now() - marketsFetchedAt < MARKET_CACHE_MS)) {
     renderMatches();
+    if (!refresh.disabled) updateLiveQuotes();
     return;
   }
   refresh.disabled = true;
@@ -140,6 +274,7 @@ async function loadMatches(force = false) {
   }
   refresh.disabled = false;
   renderMatches();
+  updateLiveQuotes();
 }
 
 async function loadData(file, field) {
@@ -214,12 +349,44 @@ function setMode(next, updateUrl = false) {
     window.scrollTo(0, 0);
   }
   if (isPolymarket) setView(view);
+  window.__ebAiRefreshContext?.();
 }
 
 for (const button of modeButtons) button.addEventListener("click", () => setMode(button.dataset.marketMode, true));
 for (const button of viewButtons) button.addEventListener("click", () => setView(button.dataset.pmView));
 search.addEventListener("input", renderMatches);
 date.addEventListener("change", renderMatches);
+search.addEventListener("input", updateLiveQuotes);
+date.addEventListener("change", updateLiveQuotes);
+sort.addEventListener("change", renderMatches);
+for (const button of document.querySelectorAll("[data-pm-filter], [data-pm-history]")) {
+  button.addEventListener("click", () => {
+    for (const sibling of button.parentElement.querySelectorAll("button")) {
+      sibling.setAttribute("aria-pressed", String(sibling === button));
+    }
+    if (button.dataset.pmFilter) {
+      matchFilter = button.dataset.pmFilter;
+      renderMatches();
+    } else {
+      historyFilter = button.dataset.pmHistory;
+      renderMemory();
+    }
+  });
+}
+byId("polymarket-workspace").addEventListener("click", (event) => {
+  const target = event.target.closest("[data-pm-audit]");
+  if (!target) return;
+  const id = target.dataset.pmAudit;
+  const row = events.find((item) => item.match_id === id) ||
+    [...scheduled, ...privateRecords].find((item) => item.forecast.match_id === id)?.forecast;
+  if (!row) return;
+  setMode("standard", true);
+  switchView("matches");
+  selectMatch(id, { recordMemory: false, matchStub: {
+    match_id: id, home_id: row.home_team_id, away_id: row.away_team_id, home_name: row.home, away_name: row.away,
+    league_name: row.league, league_id: row.league_id, country_code: row.country_code, kickoff_utc: row.kickoff_utc,
+  } });
+});
 byId("pm-refresh-matches").addEventListener("click", () => loadMatches(true));
 byId("pm-refresh-memory").addEventListener("click", () => loadMemory(true));
 window.addEventListener("storage", (event) => {

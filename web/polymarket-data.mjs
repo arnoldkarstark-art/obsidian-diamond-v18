@@ -5,8 +5,12 @@ const SOCCER_TAG_ID = "100350";
 const DAY = 86_400_000;
 const KICKOFF_TOLERANCE = 5 * 60_000;
 const MAX_MEMORY = 200;
-const CLUB_DESIGNATORS = new Set(["fc", "afc", "cf", "sc", "fk", "ac", "rc", "rcd", "ssc"]);
-const TEAM_ALIASES = { "persita tangerang": "persita" };
+const CLUB_DESIGNATORS = new Set("sv vfb vfl tsg rb fsv ud cd sd ca as ss sk bk if nk sl gd fk ac fc afc cf sc rc rcd ssc".split(" "));
+const TEAM_ALIASES = {
+  "persita tangerang": "persita", "man utd": "manchester united", "man city": "manchester city",
+  spurs: "tottenham hotspur", wolves: "wolverhampton wanderers", psg: "paris saint germain",
+  inter: "inter milan", "athletic club": "athletic bilbao", "real betis": "betis",
+};
 const LEAGUE_ALIASES = {
   "english premier league": "premier league",
   "england premier league": "premier league",
@@ -23,6 +27,16 @@ const LEAGUE_ALIASES = {
   "brasileirao serie a": "brazil serie a",
   "brazilian serie a": "brazil serie a",
   "indonesia super league": "indonesia liga 1",
+  "europa league": "uefa europa league",
+  "conference league": "uefa conference league",
+  "uefa europa conference league": "uefa conference league",
+  "dutch eredivisie": "eredivisie",
+  "primeira liga": "liga portugal", "liga portugal betclic": "liga portugal",
+  "turkish super lig": "super lig", "turkey super lig": "super lig",
+  "belgian first division a": "belgian pro league", "jupiler pro league": "belgian pro league",
+  mls: "major league soccer", "saudi professional league": "saudi pro league",
+  "roshn saudi league": "saudi pro league", "mexican liga mx": "liga mx",
+  "scottish premier league": "scottish premiership",
 };
 
 function normalize(value) {
@@ -65,6 +79,29 @@ function jsonArray(value) {
 function yesIndex(market) {
   const outcomes = jsonArray(market.outcomes);
   return outcomes.length === 2 && outcomes.includes("No") ? outcomes.indexOf("Yes") : -1;
+}
+
+function price(value) {
+  return typeof value === "number" && Number.isFinite(value) && value > 0 && value <= 1 ? value : null;
+}
+
+function positiveNumber(value) {
+  if (value == null || value === "") return null;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : null;
+}
+
+function quote(market) {
+  const yesFirst = yesIndex(market) === 0;
+  return {
+    id: String(market.id),
+    ask: yesFirst ? price(market.bestAsk) : null,
+    bid: yesFirst && market.bestBid < 1 ? price(market.bestBid) : null,
+    liquidity: positiveNumber(market.liquidityNum ?? market.liquidity),
+    volume: positiveNumber(market.volumeNum ?? market.volume),
+    feesEnabled: market.feesEnabled ?? null,
+    feeSchedule: market.feeSchedule ?? null,
+  };
 }
 
 function regulationContract(market, home, away) {
@@ -110,11 +147,7 @@ export function parseOpenSoccerEvents(markets, start, end) {
       const listing = events.get(event.slug);
       const previous = listing.contracts[outcome];
       if (previous && previous.id !== market.id) listing.ambiguous = true;
-      const ask = market.bestAsk;
-      listing.contracts[outcome] = {
-        id: market.id,
-        ask: yesIndex(market) === 0 && Number.isFinite(ask) && ask > 0 && ask <= 1 ? ask : null,
-      };
+      listing.contracts[outcome] = quote(market);
     }
   }
   return [...events.values()]
@@ -128,6 +161,20 @@ async function requestMarkets(params) {
   const payload = await response.json();
   if (!Array.isArray(payload.markets)) throw new Error("Polymarket returned an invalid market list.");
   return payload;
+}
+
+export async function fetchLiveQuotes(marketIds) {
+  const ids = [...new Set(marketIds.filter((id) => typeof id === "string" && /^\d+$/.test(id)))];
+  const batches = [];
+  for (let index = 0; index < ids.length; index += 90) {
+    const params = new URLSearchParams({ closed: "false", limit: "100" });
+    for (const id of ids.slice(index, index + 90)) params.append("id", id);
+    batches.push(requestMarkets(params));
+  }
+  const pages = await Promise.all(batches);
+  return new Map(pages.flatMap(({ markets }) => markets)
+    .filter((market) => market.closed === false && market.active === true && market.acceptingOrders === true)
+    .map((market) => [String(market.id), quote(market)]));
 }
 
 export async function fetchSoccerEvents(now = Date.now(), end = now + 7 * DAY) {
@@ -162,6 +209,8 @@ export function predictionRecord(event, forecast, source, now = Date.now()) {
     saved_at: new Date(now).toISOString(),
     market_ids: Object.fromEntries(SOCCER_OUTCOMES.map((outcome) => [outcome, event.contracts[outcome].id])),
     asks: Object.fromEntries(SOCCER_OUTCOMES.map((outcome) => [outcome, event.contracts[outcome].ask])),
+    bids: Object.fromEntries(SOCCER_OUTCOMES.map((outcome) => [outcome, event.contracts[outcome].bid])),
+    quotes: event.contracts,
   };
 }
 
@@ -173,7 +222,19 @@ export function mergePredictionRecords(records, additions) {
     if (previous?.kickoff === row.kickoff &&
         (previous.forecast.generated_at > row.forecast.generated_at ||
          (previous.forecast.xi_confirmed && !row.forecast.xi_confirmed))) continue;
-    bySlug.set(row.slug, row);
+    const sameFixture = previous?.kickoff === row.kickoff ? previous : null;
+    const preXi = sameFixture?.pre_xi_snapshot ||
+      (row.forecast.xi_confirmed && sameFixture && !sameFixture.forecast.xi_confirmed ? {
+        saved_at: sameFixture.saved_at, probabilities: sameFixture.forecast.probabilities,
+        asks: sameFixture.asks, bids: sameFixture.bids, signal: sameFixture.signal,
+      } : null);
+    bySlug.set(row.slug, {
+      ...row,
+      ...(preXi ? { pre_xi_snapshot: preXi } : {}),
+      ...(sameFixture?.closing_at ? {
+        closing_at: sameFixture.closing_at, closing_asks: sameFixture.closing_asks, closing_bids: sameFixture.closing_bids,
+      } : {}),
+    });
   }
   return [...bySlug.values()].sort((a, b) => b.kickoff.localeCompare(a.kickoff)).slice(0, MAX_MEMORY);
 }

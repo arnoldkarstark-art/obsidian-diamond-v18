@@ -34,9 +34,7 @@
 
 body[data-market-mode="polymarket"] .workspace > .view,
 body[data-market-mode="polymarket"] #btn-sources,
-body[data-market-mode="polymarket"] #sources-popover,
-body[data-market-mode="polymarket"] #eb-ai-fab,
-body[data-market-mode="polymarket"] #eb-ai-drawer {
+body[data-market-mode="polymarket"] #sources-popover {
   display: none;
 }
 
@@ -85,7 +83,7 @@ body[data-market-mode="polymarket"] .workspace {
 
 .pm-toolbar input::placeholder { color: var(--ink-secondary); }
 .pm-status { margin: 0 0 14px; color: var(--ink-secondary); font-size: 12px; }
-.pm-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px; }
+.pm-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 370px), 1fr)); gap: 12px; }
 
 .pm-card {
   display: grid;
@@ -133,6 +131,23 @@ body[data-market-mode="polymarket"] .workspace {
 .pm-price, .pm-model { font-family: var(--font-mono); }
 .pm-price { color: var(--ice); }
 .pm-model { color: var(--ink-primary); }
+.pm-positive { color: var(--turf); }
+.pm-caution { color: var(--amber); }
+.pm-fixture-title, .pm-league, .pm-filter { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pm-crest { width: 20px; height: 20px; object-fit: contain; }
+.pm-league .league-logo-img { width: 16px; height: 16px; object-fit: contain; }
+.pm-filter { margin-bottom: 12px; }
+.pm-filter button {
+  background: var(--glass-strong); border: 1px solid var(--border-subtle); border-radius: var(--radius-pill);
+  color: var(--ink-secondary); font: inherit; font-size: 12px; padding: 5px 10px; cursor: pointer;
+}
+.pm-filter button[aria-pressed="true"] { color: var(--ice); background: var(--ice-bg); }
+.pm-signal { border-top: 1px solid var(--border-subtle); padding-top: 9px; font-size: 12px; }
+.pm-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 158px), 1fr)); gap: 8px; margin-bottom: 14px; }
+.pm-kpi { border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 8px; background: var(--glass-strong); }
+.pm-kpi span, .pm-kpi small { display: block; color: var(--ink-secondary); font-size: 11px; }
+.pm-kpi strong { display: block; font-family: var(--font-mono); margin-block: 2px; }
+.pm-breakdown { grid-column: 1 / -1; color: var(--ink-secondary); font-size: 11px; }
 .pm-card-actions a { color: var(--ice); font-size: 12px; text-decoration: none; }
 .pm-card-actions a:hover { text-decoration: underline; }
 .pm-card-actions .btn { min-height: 36px; }
