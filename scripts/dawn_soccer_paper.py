@@ -11,7 +11,7 @@ from pathlib import Path
 from urllib.error import URLError
 
 from dawn_soccer_report import (
-    CLOB_BOOK, GAMMA_MARKETS_KEYSET, OUTCOMES, eligible_forecasts, fee_rate, get_json,
+    CLOB_BOOK, GAMMA_MARKETS_KEYSET, OUTCOMES, backs_injured_team, eligible_forecasts, fee_rate, get_json,
     json_array, open_published_markets, published_contracts, utc_time,
 )
 
@@ -87,7 +87,7 @@ def qualified(row):
     risk = row.get("paper_risk") or {}
     return (row.get("xi_confirmed") is True and row.get("bookmaker_anchored") is True and
             not row.get("vetoed") and risk.get("xg") is True and (risk.get("confidence") or 0) >= 68 and
-            not any(risk.get(flag) for flag in ("fatigue", "drift", "injury_shock")))
+            risk.get("drift") is False)
 
 
 def opportunities(row, contracts, probabilities):
@@ -98,6 +98,8 @@ def opportunities(row, contracts, probabilities):
         tokens = json_array(market.get("clobTokenIds"))
         for side in ("YES", "NO"):
             yes = side == "YES"
+            if backs_injured_team(risk, outcome, side):
+                continue
             if yes and (risk["balanced"] or outcome in risk.get("blocked_yes", []) or
                         (outcome == "away" and risk["fortress"])):
                 continue
@@ -131,6 +133,10 @@ def levels(book, side):
 
 def price_candidate(candidate, available, equity):
     row, outcome, side, token, market, probability = candidate
+    fatigue = row["paper_risk"].get("fatigue") is True
+    full_budget = available
+    if fatigue:
+        available = min(available, equity * limits(equity)[1] / 2)
     try:
         book = get_json(CLOB_BOOK, token_id=token)
         rate = fee_rate(market)
@@ -150,6 +156,8 @@ def price_candidate(candidate, available, equity):
         if quote is None:
             return None, "Insufficient depth"
         if quote[1] > available:
+            if fatigue and quote[1] <= full_budget:
+                return None, "Minimum order exceeds fatigue-adjusted cap"
             return None, "Minimum order exceeds risk limit"
         unit_price = quote[1] / minimum
         edge = probability - unit_price
@@ -173,6 +181,7 @@ def price_candidate(candidate, available, equity):
             "side": side, "outcome": outcome, "status": "open",
             "label": outcome.title() if side == "YES" else NO_LABELS[outcome],
             "shares": size, "minimum_shares": minimum, "cost": str(quote[1]),
+            "fatigue_haircut": fatigue,
             "fill_price": str(quote[0] / size), "probability": str(probability),
             "edge_pp": str((probability - quote[1] / size) * 100),
         }, None
@@ -222,7 +231,10 @@ def run(payload, account, now):
         for row, kickoff, probabilities in candidates:
             slug, contracts = published_contracts(market_index, row, kickoff)
             if slug:
-                plays.extend(opportunities(row, contracts, probabilities))
+                eligible = list(opportunities(row, contracts, probabilities))
+                if not eligible:
+                    reasons["No side passes the probability and direction filters"] += 1
+                plays.extend(eligible)
             else:
                 reasons["Contract unavailable"] += 1
         plays.sort(key=lambda item: item[-1], reverse=True)
