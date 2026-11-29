@@ -10,17 +10,28 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import zlib from "node:zlib";
+import { writeDawnSoccerFeed } from "./dawn_soccer_feed.mjs";
 
 const ROOT = process.cwd();
 const DATA_DIR = path.join(ROOT, "data");
 const MEMORY_PATH = path.join(DATA_DIR, "memory.json");
 const PICKS_PATH = path.join(DATA_DIR, "daily_picks.json");
+const DAWN_SOCCER_PATH = path.join(DATA_DIR, "dawn_soccer.json");
 const NEWS_PATH = path.join(DATA_DIR, "news_intel.json");
 const EMOJI_CACHE_PATH = path.join(DATA_DIR, "emoji_cache.json");
 const DASHBOARD_URL = process.env.DASHBOARD_URL || "https://enginebola.web.id/";
 
 const TZ_AMT = "Asia/Yerevan";
 const TZ_WIB = "Asia/Jakarta";
+
+function publishDawnSoccerFeed(analyses) {
+  try {
+    const count = writeDawnSoccerFeed(DAWN_SOCCER_PATH, analyses);
+    console.log(`[Dawn Soccer] Published ${count} upcoming full-time 1X2 forecasts.`);
+  } catch (error) {
+    console.warn(`::warning title=Dawn soccer feed not published::${error.message}`);
+  }
+}
 
 function fmtTime(d, tz) {
   return new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", hour12: false }).format(d);
@@ -1451,10 +1462,13 @@ async function main() {
 
     console.log(`[XI Sniper] Checking ${soonMatches.length} fixture(s) kicking off in 8–88 mins for Official Starting XI...`);
     const confirmedAudits = [];
+    const dawnAnalyses = [];
     for (const m of soonMatches) {
       try {
         const a = await eng.analyzeMatchById(m.match_id, { forceRefresh: true });
-        if (!a || !a.xi_confirmed || a.verdict.tier_code === "TIER_4") continue;
+        if (!a || !a.xi_confirmed) continue;
+        dawnAnalyses.push(a);
+        if (a.verdict.tier_code === "TIER_4") continue;
         // V18.12: Skip thin-data / no-xG obscure non-priority leagues so @enginebola stays sharp
         const dConf = Number(a.risk_audit?.data_confidence ?? 0);
         const hasXg = a.home?.metrics?.xg_pm !== null && a.away?.metrics?.xg_pm !== null;
@@ -1474,6 +1488,7 @@ async function main() {
     backupObj.emoji_cache = emojiPack.cache;
     fs.writeFileSync(MEMORY_PATH, JSON.stringify(backupObj, null, 2), "utf8");
     fs.writeFileSync(XI_NOTIFIED_PATH, JSON.stringify(notified, null, 2), "utf8");
+    publishDawnSoccerFeed(dawnAnalyses);
 
     if (!confirmedAudits.length) {
       console.log("[XI Sniper] No new Confirmed-XI qualifying matches right now — skipping Telegram send (zero spam).");
@@ -1575,6 +1590,7 @@ async function main() {
   // ---- STAGE 1: FULL BRIEFING MODE ----
   console.log(`[Daily Scanner] Scanning up to ${scanLimit} priority fixtures from ${flat.length} matches (${activeDate})...`);
   const scanRes = await eng.scanDailyTopPicks(flat, scanLimit);
+  publishDawnSoccerFeed(scanRes.analyses || []);
   const analytics = eng.getAnalytics();
 
   // 3. Persist memory.json (NO secrets!) & daily_picks.json for Browser Auto-Sync
