@@ -2,6 +2,220 @@
   "schema_version": 1,
   "predictions": [
     {
+      "slug": "el1-ley-pet-2026-12-01",
+      "home": "Leyton Orient FC",
+      "away": "Peterborough United FC",
+      "league": "League One",
+      "kickoff": "2026-12-01T19:00:00.000Z",
+      "source": "scheduled",
+      "forecast": {
+        "match_id": "5837297",
+        "league": "League One",
+        "country_code": "ENG",
+        "home": "Leyton Orient",
+        "away": "Peterborough United",
+        "kickoff_utc": "2026-12-01T19:00:00.000Z",
+        "generated_at": "2026-11-29T19:01:07.405Z",
+        "xi_confirmed": false,
+        "bookmaker_anchored": true,
+        "vetoed": false,
+        "probabilities": {
+          "home": 0.4950584007187781,
+          "draw": 0.25067385444743934,
+          "away": 0.25426774483378256
+        },
+        "raw_probabilities": {
+          "home": 0.5214785214785215,
+          "draw": 0.24075924075924074,
+          "away": 0.23776223776223776
+        },
+        "bookmaker_1x2": {
+          "home": 0.4543876567020251,
+          "draw": 0.24513018322082927,
+          "away": 0.30048216007714557
+        },
+        "totals": {
+          "over_2_5": 0.629,
+          "under_2_5": 0.371,
+          "over_3_5": 0.40700000000000003,
+          "under_3_5": 0.593,
+          "btts_yes": 0.632,
+          "btts_no": 0.368
+        },
+        "home_team_id": "8351",
+        "away_team_id": "8677",
+        "league_id": "108",
+        "has_xg_data": true,
+        "data_confidence": 95,
+        "chaos_index": 35,
+        "home_lambda": 1.96,
+        "away_lambda": 1.28,
+        "projected_score": "1–1",
+        "tier_code": "TIER_2",
+        "primary_bet": "Handicap 1 (0) · Leyton Orient DNB",
+        "fatigue_flagged": true,
+        "star_shock": false,
+        "home_injury_shock": false,
+        "away_injury_shock": false,
+        "drift_trap": false,
+        "balanced_1x2_veto": false,
+        "veto_1x2": false,
+        "foundation_home_fortress": false,
+        "outcome_vetoes": {
+          "home": [
+            "Learned Pre-XI Haircut (-5)",
+            "Learned Fatigue Haircut (-3)"
+          ],
+          "draw": [
+            "Learned Pre-XI Haircut (-5)",
+            "Learned Fatigue Haircut (-3)"
+          ],
+          "away": [
+            "Learned Pre-XI Haircut (-5)",
+            "Learned Fatigue Haircut (-3)"
+          ]
+        },
+        "filter_warnings": [
+          "2. European Hangover & Wed–Sat Fatigue",
+          "12. Official Starting XI Gate (T-60')"
+        ],
+        "paper_risk": {
+          "probabilities": {
+            "home": 0.4950584007187781,
+            "draw": 0.25067385444743934,
+            "away": 0.25426774483378256
+          },
+          "xg": true,
+          "confidence": 95,
+          "fatigue": true,
+          "drift": false,
+          "balanced": false,
+          "fortress": false,
+          "injury_shock": false,
+          "home_injury_shock": false,
+          "away_injury_shock": false,
+          "blocked_yes": []
+        }
+      },
+      "saved_at": "2026-11-29T19:01:07.405Z",
+      "market_ids": {
+        "home": "7323685",
+        "draw": "7323686",
+        "away": "7323688"
+      },
+      "asks": {
+        "home": 0.47,
+        "draw": 0.26,
+        "away": 0.32
+      },
+      "bids": {
+        "home": 0.46,
+        "draw": 0.24,
+        "away": 0.3
+      },
+      "quotes": {
+        "home": {
+          "id": "7323685",
+          "ask": 0.47,
+          "bid": 0.46,
+          "liquidity": 4428.3815,
+          "volume": 9.997273,
+          "feesEnabled": true,
+          "feeSchedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "tick_size": 0.01,
+          "condition_id": "0x7c00a215fecf6ad6ef49162db7178339cdca582c4dc8037d6e357bf709083511",
+          "primary_token": "100190376767927229111085639007330963472360958356692096993355687833220478228095",
+          "secondary_token": "6017889812831874675070796892947958492352585091587491511381752148138764249958"
+        },
+        "draw": {
+          "id": "7323686",
+          "ask": 0.26,
+          "bid": 0.24,
+          "liquidity": 4598.2556,
+          "volume": null,
+          "feesEnabled": true,
+          "feeSchedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "tick_size": 0.01,
+          "condition_id": "0xe6c311a4260acc0b9db920d717046b3862f66f49e4e8cd12a37add098b474663",
+          "primary_token": "34147485112480935504761259184063906929444989688253161587077208808418291370403",
+          "secondary_token": "432714561657100626413408511898205280870693714245101142766296272101066831100"
+        },
+        "away": {
+          "id": "7323688",
+          "ask": 0.32,
+          "bid": 0.3,
+          "liquidity": 4678.6335,
+          "volume": null,
+          "feesEnabled": true,
+          "feeSchedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "tick_size": 0.01,
+          "condition_id": "0x89ddbbb4296dec1ba240075c4eed11efc3c1d6f7dcfb255e7748de5cd313a107",
+          "primary_token": "109573428968445183592604341895835811595204316702657974457155655358388257175529",
+          "secondary_token": "112172371594735207963352885872125141208308621914357793649416080372638861676773"
+        }
+      },
+      "extra_markets": {
+        "totals_2_5": {
+          "primary_key": "over_2_5",
+          "secondary_key": "under_2_5",
+          "ask": 0.63,
+          "bid": 0.6,
+          "feesEnabled": true,
+          "feeSchedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "tick_size": 0.01
+        },
+        "totals_3_5": {
+          "primary_key": "over_3_5",
+          "secondary_key": "under_3_5",
+          "ask": 0.41,
+          "bid": 0.38,
+          "feesEnabled": true,
+          "feeSchedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "tick_size": 0.01
+        },
+        "btts": {
+          "primary_key": "btts_yes",
+          "secondary_key": "btts_no",
+          "ask": 0.65,
+          "bid": 0.63,
+          "feesEnabled": true,
+          "feeSchedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "tick_size": 0.01
+        }
+      },
+      "signal": null
+    },
+    {
       "slug": "dfb-ksv-koe-2026-12-01",
       "home": "Holstein Kiel",
       "away": "1. FC Köln",
@@ -2642,7 +2856,8 @@
         "home": 0.46,
         "draw": 0.25,
         "away": 0.27
-      }
+      },
+      "result": "draw"
     },
     {
       "slug": "tur-fen-erz-2026-11-29",
@@ -3733,7 +3948,8 @@
         "home": 0.51,
         "draw": 0.28,
         "away": 0.22
-      }
+      },
+      "result": "draw"
     },
     {
       "slug": "ere-sit-her1-2026-11-29",
