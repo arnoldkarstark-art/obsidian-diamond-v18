@@ -6832,112 +6832,113 @@
         "home": "Universidad Católica",
         "away": "Huachipato",
         "kickoff_utc": "2026-11-29T21:00:00.000Z",
-        "generated_at": "2026-11-29T20:01:37.937Z",
-        "xi_confirmed": false,
+        "generated_at": "2026-11-29T20:57:28.518Z",
+        "xi_confirmed": true,
         "bookmaker_anchored": false,
         "vetoed": false,
         "probabilities": {
-          "home": 0.40494458653026427,
-          "draw": 0.309462915601023,
-          "away": 0.2855924978687127
+          "home": 0.37256637168141593,
+          "draw": 0.3185840707964602,
+          "away": 0.3088495575221239
         },
         "raw_probabilities": {
-          "home": 0.4264264264264264,
-          "draw": 0.30230230230230226,
-          "away": 0.27127127127127126
+          "home": 0.382,
+          "draw": 0.315,
+          "away": 0.303
         },
         "totals": {
-          "over_2_5": 0.424,
-          "under_2_5": 0.5760000000000001,
-          "over_3_5": 0.21600000000000003,
-          "under_3_5": 0.784,
-          "btts_yes": 0.489,
-          "btts_no": 0.511
+          "over_2_5": 0.39299999999999996,
+          "under_2_5": 0.607,
+          "over_3_5": 0.193,
+          "under_3_5": 0.8069999999999999,
+          "btts_yes": 0.47100000000000003,
+          "btts_no": 0.5289999999999999
         },
         "home_team_id": "6458",
         "away_team_id": "4056",
         "league_id": "273",
         "has_xg_data": false,
         "data_confidence": 74,
-        "chaos_index": 37,
-        "home_lambda": 1.35,
-        "away_lambda": 1.03,
+        "chaos_index": 49,
+        "home_lambda": 1.21,
+        "away_lambda": 1.05,
         "projected_score": "1–1",
         "tier_code": "TIER_2",
-        "primary_bet": "Asian Handicap 2 (+1) · Huachipato",
+        "primary_bet": "Individual Total 1 Over (0.5) · Universidad Católica",
         "fatigue_flagged": false,
         "star_shock": true,
         "home_injury_shock": true,
         "away_injury_shock": false,
         "drift_trap": false,
-        "balanced_1x2_veto": false,
-        "veto_1x2": false,
+        "balanced_1x2_veto": true,
+        "veto_1x2": true,
         "foundation_home_fortress": true,
         "outcome_vetoes": {
           "home": [
+            "1X2 vetoed by Trap/Balanced Filter",
             "Home Squad Crisis / Star-Shock",
-            "Learned Pre-XI Haircut (-3)",
             "xG-Gap Haircut (-5)"
           ],
           "draw": [
-            "Learned Pre-XI Haircut (-3)",
+            "1X2 vetoed by Trap/Balanced Filter",
             "xG-Gap Haircut (-5)"
           ],
           "away": [
+            "1X2 vetoed by Trap/Balanced Filter",
             "Foundation Rule: Top-3 Home Fortress",
-            "Learned Pre-XI Haircut (-3)",
             "xG-Gap Haircut (-5)"
           ]
         },
         "filter_warnings": [
+          "4. Derby & Balanced Match Rule",
           "8. Foundation Rule (Home Fortress)",
-          "11. Star-Shock & Leaky Defense Audit",
-          "12. Official Starting XI Gate (T-60')"
+          "11. Star-Shock & Leaky Defense Audit"
         ],
         "paper_risk": {
           "probabilities": {
-            "home": 0.40494458653026427,
-            "draw": 0.309462915601023,
-            "away": 0.2855924978687127
+            "home": 0.37256637168141593,
+            "draw": 0.3185840707964602,
+            "away": 0.3088495575221239
           },
           "xg": false,
           "confidence": 74,
           "fatigue": false,
           "drift": false,
-          "balanced": false,
+          "balanced": true,
           "fortress": true,
           "injury_shock": true,
           "home_injury_shock": true,
           "away_injury_shock": false,
           "blocked_yes": [
             "home",
+            "draw",
             "away"
           ]
         }
       },
-      "saved_at": "2026-11-29T20:01:47.316Z",
+      "saved_at": "2026-11-29T20:57:28.519Z",
       "market_ids": {
         "home": "7357377",
         "draw": "7357379",
         "away": "7357380"
       },
       "asks": {
-        "home": 0.67,
-        "draw": 0.2,
-        "away": 0.14
-      },
-      "bids": {
         "home": 0.66,
         "draw": 0.19,
-        "away": 0.13
+        "away": 0.16
+      },
+      "bids": {
+        "home": 0.65,
+        "draw": 0.18,
+        "away": 0.15
       },
       "quotes": {
         "home": {
           "id": "7357377",
-          "ask": 0.67,
-          "bid": 0.66,
-          "liquidity": 20143.1582,
-          "volume": 70.121213,
+          "ask": 0.66,
+          "bid": 0.65,
+          "liquidity": 13092.1381,
+          "volume": 566.090912,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -6952,9 +6953,9 @@
         },
         "draw": {
           "id": "7357379",
-          "ask": 0.2,
-          "bid": 0.19,
-          "liquidity": 17097.7895,
+          "ask": 0.19,
+          "bid": 0.18,
+          "liquidity": 8106.4996,
           "volume": null,
           "feesEnabled": true,
           "feeSchedule": {
@@ -6970,9 +6971,9 @@
         },
         "away": {
           "id": "7357380",
-          "ask": 0.14,
-          "bid": 0.13,
-          "liquidity": 37317.9625,
+          "ask": 0.16,
+          "bid": 0.15,
+          "liquidity": 21264.1914,
           "volume": 16.614592,
           "feesEnabled": true,
           "feeSchedule": {
@@ -6991,7 +6992,7 @@
         "totals_2_5": {
           "primary_key": "over_2_5",
           "secondary_key": "under_2_5",
-          "ask": 0.62,
+          "ask": 0.63,
           "bid": 0.61,
           "feesEnabled": true,
           "feeSchedule": {
@@ -7006,7 +7007,7 @@
           "primary_key": "over_3_5",
           "secondary_key": "under_3_5",
           "ask": 0.4,
-          "bid": 0.38,
+          "bid": 0.39,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -7019,8 +7020,8 @@
         "btts": {
           "primary_key": "btts_yes",
           "secondary_key": "btts_no",
-          "ask": 0.56,
-          "bid": 0.54,
+          "ask": 0.57,
+          "bid": 0.55,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -7035,29 +7036,85 @@
         "outcome": "home",
         "side": "NO",
         "label": "X2",
-        "ask": 0.33999999999999997,
-        "bid": 0.32999999999999996,
-        "market_midpoint": 0.33499999999999996,
-        "taker_all_in": 0.35122,
-        "taker_gap_pp": 16.4816276866001,
-        "maker_limit": 0.33,
-        "maker_gap_pp": 18.603627686600095,
-        "all_in": 0.35122,
-        "model_prob": 0.5950554134697357,
-        "effective_prob": 0.516036276866001,
-        "gap_pp": 16.4816276866001,
+        "ask": 0.35,
+        "bid": 0.33999999999999997,
+        "market_midpoint": 0.345,
+        "taker_all_in": 0.361375,
+        "taker_gap_pp": 18.034110263707927,
+        "maker_limit": 0.34,
+        "maker_gap_pp": 20.171610263707922,
+        "all_in": 0.361375,
+        "model_prob": 0.6274336283185841,
+        "effective_prob": 0.5417161026370793,
+        "gap_pp": 18.034110263707927,
         "bookmaker_prob": null,
         "cross_market_confirmed": false,
         "model_market_divergence": false,
-        "net_ev_pct": 46.92679143158163,
+        "net_ev_pct": 49.90414462458091,
         "tier": "B",
         "units": 0.375,
         "blocked": false,
         "short_odds": false,
         "reasons": [
-          "Missing xG or bookmaker anchor",
-          "Starting XI unconfirmed"
+          "Missing xG or bookmaker anchor"
         ]
+      },
+      "pre_xi_snapshot": {
+        "saved_at": "2026-11-29T20:01:47.316Z",
+        "probabilities": {
+          "home": 0.40494458653026427,
+          "draw": 0.309462915601023,
+          "away": 0.2855924978687127
+        },
+        "asks": {
+          "home": 0.67,
+          "draw": 0.2,
+          "away": 0.14
+        },
+        "bids": {
+          "home": 0.66,
+          "draw": 0.19,
+          "away": 0.13
+        },
+        "signal": {
+          "outcome": "home",
+          "side": "NO",
+          "label": "X2",
+          "ask": 0.33999999999999997,
+          "bid": 0.32999999999999996,
+          "market_midpoint": 0.33499999999999996,
+          "taker_all_in": 0.35122,
+          "taker_gap_pp": 16.4816276866001,
+          "maker_limit": 0.33,
+          "maker_gap_pp": 18.603627686600095,
+          "all_in": 0.35122,
+          "model_prob": 0.5950554134697357,
+          "effective_prob": 0.516036276866001,
+          "gap_pp": 16.4816276866001,
+          "bookmaker_prob": null,
+          "cross_market_confirmed": false,
+          "model_market_divergence": false,
+          "net_ev_pct": 46.92679143158163,
+          "tier": "B",
+          "units": 0.375,
+          "blocked": false,
+          "short_odds": false,
+          "reasons": [
+            "Missing xG or bookmaker anchor",
+            "Starting XI unconfirmed"
+          ]
+        }
+      },
+      "closing_at": "2026-11-29T20:57:28.823Z",
+      "closing_asks": {
+        "home": 0.66,
+        "draw": 0.19,
+        "away": 0.16
+      },
+      "closing_bids": {
+        "home": 0.65,
+        "draw": 0.18,
+        "away": 0.15
       }
     },
     {
