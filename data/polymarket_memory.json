@@ -5514,14 +5514,14 @@
         "home": "Holstein Kiel",
         "away": "1. FC Köln",
         "kickoff_utc": "2026-12-01T17:00:00.000Z",
-        "generated_at": "2026-11-29T17:54:36.984Z",
+        "generated_at": "2026-11-29T23:55:23.612Z",
         "xi_confirmed": false,
         "bookmaker_anchored": false,
         "vetoed": false,
         "probabilities": {
-          "home": 0.44198405668733387,
-          "draw": 0.26926483613817537,
-          "away": 0.2887511071744907
+          "home": 0.44102112676056343,
+          "draw": 0.2693661971830986,
+          "away": 0.289612676056338
         },
         "raw_probabilities": {
           "home": 0.456,
@@ -5529,12 +5529,12 @@
           "away": 0.28300000000000003
         },
         "totals": {
-          "over_2_5": 0.583,
-          "under_2_5": 0.41700000000000004,
-          "over_3_5": 0.359,
-          "under_3_5": 0.641,
-          "btts_yes": 0.612,
-          "btts_no": 0.388
+          "over_2_5": 0.5820000000000001,
+          "under_2_5": 0.4179999999999999,
+          "over_3_5": 0.358,
+          "under_3_5": 0.642,
+          "btts_yes": 0.611,
+          "btts_no": 0.389
         },
         "home_team_id": "8150",
         "away_team_id": "8722",
@@ -5543,7 +5543,7 @@
         "data_confidence": 90,
         "chaos_index": 47,
         "home_lambda": 1.71,
-        "away_lambda": 1.32,
+        "away_lambda": 1.31,
         "projected_score": "1–1",
         "tier_code": "TIER_2",
         "primary_bet": "Asian Handicap 2 (+1) · 1. FC Köln",
@@ -5558,17 +5558,14 @@
         "outcome_vetoes": {
           "home": [
             "Leaky Home Defense (xGA ≥ 1.65)",
-            "Learned Pre-XI Haircut (-5)",
-            "Learned Fatigue Haircut (-3)"
+            "Learned Pre-XI Haircut (-3)"
           ],
           "draw": [
-            "Learned Pre-XI Haircut (-5)",
-            "Learned Fatigue Haircut (-3)"
+            "Learned Pre-XI Haircut (-3)"
           ],
           "away": [
             "Away Squad Crisis / Star-Shock",
-            "Learned Pre-XI Haircut (-5)",
-            "Learned Fatigue Haircut (-3)"
+            "Learned Pre-XI Haircut (-3)"
           ]
         },
         "filter_warnings": [
@@ -5578,9 +5575,9 @@
         ],
         "paper_risk": {
           "probabilities": {
-            "home": 0.44198405668733387,
-            "draw": 0.26926483613817537,
-            "away": 0.2887511071744907
+            "home": 0.44102112676056343,
+            "draw": 0.2693661971830986,
+            "away": 0.289612676056338
           },
           "xg": true,
           "confidence": 90,
@@ -5596,7 +5593,7 @@
           ]
         }
       },
-      "saved_at": "2026-11-29T17:54:36.986Z",
+      "saved_at": "2026-11-29T23:55:23.614Z",
       "market_ids": {
         "home": "7397947",
         "draw": "7397948",
@@ -5617,7 +5614,7 @@
           "id": "7397947",
           "ask": 0.25,
           "bid": 0.22,
-          "liquidity": 6910.1496,
+          "liquidity": 6872.9676,
           "volume": null,
           "feesEnabled": true,
           "feeSchedule": {
@@ -5635,7 +5632,7 @@
           "id": "7397948",
           "ask": 0.24,
           "bid": 0.22,
-          "liquidity": 4769.6095,
+          "liquidity": 4775.7397,
           "volume": null,
           "feesEnabled": true,
           "feeSchedule": {
@@ -5653,8 +5650,8 @@
           "id": "7397949",
           "ask": 0.54,
           "bid": 0.52,
-          "liquidity": 8117.3725,
-          "volume": null,
+          "liquidity": 9003.1789,
+          "volume": 5.555556,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -5676,17 +5673,17 @@
         "bid": 0.45999999999999996,
         "market_midpoint": 0.47,
         "taker_all_in": 0.49248,
-        "taker_gap_pp": 14.559523000298219,
+        "taker_gap_pp": 14.49921317856891,
         "maker_limit": 0.47,
-        "maker_gap_pp": 16.807523000298218,
+        "maker_gap_pp": 16.74721317856891,
         "all_in": 0.49248,
-        "model_prob": 0.7112488928255093,
-        "effective_prob": 0.6380752300029822,
-        "gap_pp": 14.559523000298219,
+        "model_prob": 0.710387323943662,
+        "effective_prob": 0.6374721317856891,
+        "gap_pp": 14.49921317856891,
         "bookmaker_prob": null,
         "cross_market_confirmed": false,
         "model_market_divergence": false,
-        "net_ev_pct": 29.563683805024,
+        "net_ev_pct": 29.4412223411487,
         "tier": "B",
         "units": 0.375,
         "blocked": false,
