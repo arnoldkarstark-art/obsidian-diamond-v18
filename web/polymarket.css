@@ -1,0 +1,156 @@
+.market-mode-switch,
+#polymarket-navigation {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: rgba(6, 12, 24, 0.75);
+  flex-shrink: 0;
+}
+
+.market-mode-switch button,
+.pm-tab {
+  min-height: 30px;
+  padding: 4px 9px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  font: 650 11px var(--font-sans);
+  cursor: pointer;
+}
+
+.pm-tab { padding-inline: 15px; font-size: 12px; }
+.market-mode-switch button:hover, .pm-tab:hover { color: var(--ink-primary); }
+.market-mode-switch button[aria-pressed="true"],
+.pm-tab[aria-pressed="true"] {
+  color: var(--ice);
+  border-color: var(--border-subtle);
+  background: var(--ice-bg);
+}
+
+body[data-market-mode="polymarket"] .workspace > .view,
+body[data-market-mode="polymarket"] #btn-sources,
+body[data-market-mode="polymarket"] #sources-popover,
+body[data-market-mode="polymarket"] #eb-ai-fab,
+body[data-market-mode="polymarket"] #eb-ai-drawer {
+  display: none;
+}
+
+body[data-market-mode="polymarket"] .workspace {
+  height: auto;
+  min-height: calc(100vh - 105px);
+  overflow: visible;
+}
+
+#polymarket-workspace {
+  max-width: 1392px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 48px) clamp(14px, 3vw, 36px) 52px;
+}
+
+.pm-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin-bottom: 18px;
+}
+
+.pm-heading h1 {
+  color: var(--ink-primary);
+  font: 700 clamp(25px, 4vw, 40px)/1.14 var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.pm-heading p { margin-top: 6px; color: var(--ink-secondary); }
+.pm-toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pm-toolbar input,
+.pm-toolbar select {
+  min-height: 36px;
+  min-width: 0;
+  padding: 7px 9px;
+  background: var(--glass-strong);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 12px;
+  color-scheme: dark;
+}
+
+.pm-toolbar input::placeholder { color: var(--ink-secondary); }
+.pm-status { margin: 0 0 14px; color: var(--ink-secondary); font-size: 12px; }
+.pm-card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 12px; }
+
+.pm-card {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--glass-strong);
+  box-shadow: var(--highlight-top);
+}
+
+.pm-card-meta, .pm-card-actions, .pm-card-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 10px;
+  color: var(--ink-secondary);
+  font-size: 11px;
+}
+
+.pm-card h2 {
+  color: var(--ink-primary);
+  font: 650 17px/1.25 var(--font-display);
+  overflow-wrap: anywhere;
+  margin-top: 4px;
+}
+
+.pm-outcomes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.pm-outcome {
+  display: grid;
+  gap: 3px;
+  padding: 7px;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-sm);
+  background: rgba(7, 13, 23, 0.62);
+  color: var(--ink-secondary);
+  font-size: 11px;
+}
+
+.pm-outcome strong { color: var(--ink-primary); }
+.pm-outcome[data-winner="true"] { border-color: var(--turf); }
+.pm-price, .pm-model { font-family: var(--font-mono); }
+.pm-price { color: var(--ice); }
+.pm-model { color: var(--ink-primary); }
+.pm-card-actions a { color: var(--ice); font-size: 12px; text-decoration: none; }
+.pm-card-actions a:hover { text-decoration: underline; }
+.pm-card-actions .btn { min-height: 36px; }
+.pm-card-actions .btn:disabled, .pm-heading .btn:disabled { cursor: default; opacity: .6; }
+
+@media (min-width: 1381px) and (max-width: 1650px) {
+  .topbar-left:has(.market-mode-switch) .channel-pill .channel-handle { display: none; }
+}
+
+@media (max-width: 1380px) {
+  #polymarket-navigation { width: 100%; }
+  .pm-tab { flex: 1; }
+}
+
+@media (max-width: 470px) {
+  .market-mode-switch { gap: 1px; margin-left: auto; }
+  .market-mode-switch button { min-height: 31px; padding-inline: 6px; }
+  .topbar-left:has(.market-mode-switch) .channel-pill { display: none; }
+  .pm-toolbar { width: 100%; }
+  .pm-toolbar input { flex: 1 1 100%; }
+}

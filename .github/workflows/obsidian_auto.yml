@@ -74,6 +74,7 @@ jobs:
             if [ -f data/dawn_soccer.json ]; then
               git add -- data/dawn_soccer.json
             fi
+            git add -- data/polymarket_memory.json
             if ! git diff --cached --quiet; then
               git commit -m "chore(auto): update memory.json (5W1H), emoji cache, news intel & daily picks [skip ci]"
               git push
