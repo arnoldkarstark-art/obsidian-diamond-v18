@@ -3128,6 +3128,22 @@ select option:checked, select option:hover, select option:focus {
   vertical-align: -2.5px;
   flex-shrink: 0;
 }
+.mem-crest {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: inline-block;
+  vertical-align: -3.5px;
+  margin-right: 5px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
+}
+.mem-crest-sm {
+  width: 15px;
+  height: 15px;
+  vertical-align: -2.5px;
+  margin-right: 4px;
+}
 .flag-chip, .league-emoji {
   display: inline-flex;
   align-items: center;
@@ -3514,11 +3530,19 @@ select option:checked, select option:hover, select option:focus {
   background: rgba(56, 217, 255, 0.12);
   color: #8ee8ff;
 }
-.ai-msg.assistant ul {
-  margin: 5px 0 4px 16px;
+.ai-msg.assistant ul, .ai-msg.assistant ol {
+  margin: 5px 0 6px 17px;
   padding: 0;
 }
-.ai-msg.assistant li { margin-bottom: 3px; }
+.ai-msg.assistant li { margin-bottom: 4px; }
+.ai-msg.assistant h4 {
+  margin: 8px 0 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ice);
+}
+.ai-msg.assistant p { margin: 0 0 6px; }
+.ai-msg.assistant p:last-child { margin-bottom: 0; }
 .ai-msg-meta {
   margin-top: 5px;
   font-family: var(--font-mono);
@@ -3577,12 +3601,14 @@ select option:checked, select option:hover, select option:focus {
 }
 .ai-input-bar {
   display: flex;
+  align-items: flex-end;
   gap: 7px;
   padding: 9px 11px 11px;
   border-top: 1px solid var(--border-hairline);
   background: rgba(7, 14, 24, 0.85);
 }
-.ai-input-bar input {
+.ai-input-bar input,
+.ai-input-bar textarea {
   flex: 1;
   min-width: 0;
   background: rgba(14, 26, 44, 0.78);
@@ -3592,17 +3618,24 @@ select option:checked, select option:hover, select option:focus {
   color: var(--ink-primary);
   font-family: inherit;
   font-size: 12.5px;
+  line-height: 1.4;
   outline: none;
+  resize: none;
+  max-height: 110px;
+  overflow-y: auto;
 }
-.ai-input-bar input:focus {
+.ai-input-bar input:focus,
+.ai-input-bar textarea:focus {
   border-color: rgba(56, 217, 255, 0.62);
   box-shadow: 0 0 0 3px rgba(56, 217, 255, 0.12);
 }
-.ai-input-bar input::placeholder { color: var(--ink-tertiary); }
+.ai-input-bar input::placeholder,
+.ai-input-bar textarea::placeholder { color: var(--ink-tertiary); }
 .ai-send-btn {
   padding: 8px 13px !important;
   font-size: 12px !important;
   flex-shrink: 0;
+  align-self: flex-end;
 }
 
 @media (max-width: 640px) {
@@ -4212,7 +4245,7 @@ select option:checked, select option:hover, select option:focus {
     <div id="ai-quick-chips" class="ai-quick-chips"></div>
 
     <form id="ai-chat-form" class="ai-input-bar">
-      <input id="ai-chat-input" type="text" maxlength="600" autocomplete="off" placeholder="Tanya soal laga ini, Safe vs Booster, AH, Kelly, atau apa saja..." />
+      <textarea id="ai-chat-input" rows="1" maxlength="900" autocomplete="off" placeholder="Ngobrol atau tanya apa saja soal laga, parlay, value, strategi..."></textarea>
       <button id="btn-ai-send" class="btn btn-primary btn-xs ai-send-btn" type="submit" aria-label="Kirim pesan">Kirim</button>
     </form>
   </aside>
@@ -4220,10 +4253,10 @@ select option:checked, select option:hover, select option:focus {
   <div id="toast" class="toast hidden" role="status"></div>
 
   <script>
-/* OBSIDIAN DIAMOND V18.5 SOVEREIGN PRO — Browser-Native Quantitative & Self-Learning Engine
+/* OBSIDIAN DIAMOND V18.12 SOVEREIGN PRO — Browser-Native Quantitative & Self-Learning Engine
  * Upgrades: Dynamic League Baselines, Bayesian Market Anchoring (70/30), Quarter Asian Lines,
- * 1H Goals, Confirmed XI Gate, CLV Tracking, Bankroll/Drawdown Guardrails, Daily Auto-Scanner,
- * and JSON Export/Import Backup.
+ * 1H Goals, Confirmed XI Gate, CLV Tracking, Dual-Track Value Booster (+EV), 5-Source Data Fusion,
+ * and V18.12 Profit-Protection Guardrails (Anti-Short-Odds >=1.25x, Youth/Data-Gap & Fatigue Caps).
  */
 
 const ObsidianEngine = (() => {
@@ -4234,7 +4267,16 @@ const ObsidianEngine = (() => {
 
   const PRIORITY_LEAGUES = new Set([42, 73, 10216, 47, 87, 55, 54, 53, 57, 61, 48, 268, 130, 71, 40]);
   const EURO_KW = ["champions league", "europa league", "conference league", "libertadores", "sudamericana", "afc champions"];
-  const VOLATILE_KW = ["friendly", "friendlies", "club friendl", "paulista", "carioca", "paranaense", "mineiro", "gaucho", "u19", "u20", "u21", "u23", "reserves"];
+  const VOLATILE_KW = [
+    "friendly", "friendlies", "club friendl",
+    "paulista", "carioca", "paranaense", "mineiro", "gaucho",
+    "u16", "u17", "u18", "u19", "u20", "u21", "u23", "youth", "reserves", "women u", "primavera",
+    "leumit", "regionalliga"
+  ];
+  const isVolatileLeague = (name) => {
+    const low = String(name || "").toLowerCase();
+    return VOLATILE_KW.some(k => low.includes(k));
+  };
 
   const STORE_PREDS = "obsidian_v18_live_predictions";
   const STORE_WEIGHTS = "obsidian_v18_live_weights";
@@ -4263,7 +4305,7 @@ const ObsidianEngine = (() => {
       "Team Totals": { prob_shift: 0, confidence_mult: 1, blocked: false, samples: 0, brier: null, roi: null },
       "Result & AH": { prob_shift: 0, confidence_mult: 1, blocked: false, samples: 0, brier: null, roi: null }
     },
-    factor_penalties: { pre_xi: 8, data_gap: 0, fatigue: 5 },
+    factor_penalties: { pre_xi: 8, data_gap: 6, fatigue: 7 },
     total_settled: 0,
     last_trained_at: null
   };
@@ -4451,7 +4493,7 @@ const ObsidianEngine = (() => {
     [/bayern|dortmund|leverkusen|rb leipzig|leipzig|stuttgart|frankfurt|freiburg|hoffenheim|wolfsburg|werder bremen|gladbach|mainz|augsburg|union berlin|heidenheim|bochum|st\.?\s*pauli|kiel|hamburg|schalke|köln|koln|hertha|nürnberg/, "🇩🇪"],
     [/paris saint|psg|marseille|monaco|lille|lyon|rennes|nice|lens|brest|strasbourg|toulouse|reims|nantes|montpellier|auxerre|angers|le havre|saint-etienne/, "🇫🇷"],
     [/ajax|psv|feyenoord|az alkmaar|twente|utrecht|heerenveen|groningen|nec nijmegen|sparta rotterdam|go ahead/, "🇳🇱"],
-    [/benfica|porto|sporting cp|sporting lisbon|braga|vitoria guimaraes|famalicao|boavista|estoril|rio ave|gil vicente/, "🇵🇹"],
+    [/benfica|porto|sporting cp|sporting lisbon|braga|vit[oó]ria(\s+de)?\s+guimar[aã]es|famalicao|boavista|estoril|rio ave|gil vicente/, "🇵🇹"],
     [/club brugge|anderlecht|union st|st\.?\s*gilloise|genk|gent|antwerp|standard liege|mechelen|charleroi|westerlo/, "🇧🇪"],
     [/galatasaray|fenerbahçe|fenerbahce|beşiktaş|besiktas|trabzonspor|başakşehir|basaksehir|samsunspor|kasımpaşa|göztepe|antalyaspor|konyaspor|sivasspor/, "🇹🇷"],
     [/celtic|rangers|aberdeen|hearts|hibernian|dundee|kilmarnock|motherwell|st mirren|inverurie|buckie/, "\u{1F3F4}\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F}"],
@@ -6028,7 +6070,7 @@ const ObsidianEngine = (() => {
       { key: "away_ah_p1", label: `Asian Handicap 2 (+1) · ${aName}`, family: "Result & AH", line: 1, raw: pAAHp1, push: pAAHp1Push, v: 0.12 }
     ];
 
-    // V18.8 Thin-Data Shrinkage + XI-Aware Calibration + Bookmaker Steam Alignment + Away Underdog Corners Guard
+    // V18.12 Thin-Data Shrinkage + Anti-Short-Odds Floor (>=1.25x) + Goals/Corners Under Guard + XI-Aware Calibration
     const hasXgData = hm.xg_pm !== null && am.xg_pm !== null;
     const isThinData = !hasXgData && !hasCData;
     const anchorW = marketAnchored ? (lambdaMarketAnchored ? 0.12 : (weights.market_anchor_weight ?? 0.30)) : 0.0;
@@ -6036,11 +6078,13 @@ const ObsidianEngine = (() => {
     const scored = cands.map(c => {
       const cal = weights.market_calibration?.[c.family] || { prob_shift: 0, confidence_mult: 1, blocked: false };
       // V18.8 XI-Aware Calibration: Confirmed XI bets bypass Pre-XI-induced Goals block
-      const effBlocked = Boolean(cal.blocked) && !(xiConfirmed && c.family === "Goals" && (lamH + lamA) >= 3.10);
+      const effBlocked = Boolean(cal.blocked) && !(xiConfirmed && hasXgData && c.family === "Goals" && (lamH + lamA) >= 3.10);
       let pPure = clamp(c.raw + (cal.prob_shift || 0) * (xiConfirmed ? 0.65 : 1.0), 0.03, 0.96);
-      // Thin-data Bayesian shrinkage prevents overconfident 95% ratings on non-xG/non-corner minor leagues
+      // V18.12 Data-Gap Bayesian shrinkage prevents overconfident ratings on minor leagues without full xG telemetry
       if (isThinData) {
         pPure = clamp(0.5 + (pPure - 0.5) * 0.84, 0.05, 0.88);
+      } else if (!hasXgData) {
+        pPure = clamp(0.5 + (pPure - 0.5) * 0.90, 0.05, 0.91);
       }
       const [bk, mktImp] = oddsMap[c.key] || [null, null];
       const isLiveMkt = bk && mktImp && (!customOdds || !customOdds[c.key]);
@@ -6062,17 +6106,32 @@ const ObsidianEngine = (() => {
       if ((c.key === "1x2_away" || c.key === "away_dnb" || c.key === "away_ah_p025" || c.key === "away_ah_m1" || c.key === "away_ah_m15" || c.key === "away_over_1_5" || c.key === "away_over_2_5") && (aLeaky || aStarShock)) { pen += 16; vr.push(aStarShock ? "Away Squad Crisis / Star-Shock" : "Leaky Away Defense (xGA ≥ 1.65)"); }
       if (c.family === "Corners" && !hasCData) { pen += 16; vr.push("Season corner table DATA GAP"); }
       if (c.key.startsWith("away_corners_over_") && (pHW >= 0.56 || !hasCData)) { pen += 15; vr.push("Heavy Away Underdog Team-Corners Risk"); }
+      // V18.12 Goals & Corners Under Guards (177-match audit: Goals -21.9% ROI on Pre-XI/No-xG; Corners Under -26.2% ROI)
+      if (c.family === "Goals" && !hasXgData) { pen += 11; vr.push("Goals requires Season xG Telemetry"); }
+      if (c.key.startsWith("corners_under_") && (!hasCData || cTot > 8.2 || !xiConfirmed)) {
+        pen += 14; vr.push("Corners Under Guard (requires λ ≤ 8.2 + XI + Corner Data)");
+      }
       if (isThinData) { pen += 10; vr.push("Thin League Data (No xG/Corners Table)"); }
       if (effBlocked) { pen += 18; vr.push("Auto Edge-Policy Haircut"); }
       const fp = weights.factor_penalties || {};
       if (!xiConfirmed && fp.pre_xi > 0) { pen += fp.pre_xi; vr.push(`Learned Pre-XI Haircut (-${fp.pre_xi})`); }
-      if (!hasXgData && fp.data_gap > 0) { pen += fp.data_gap; vr.push(`Learned xG-Gap Haircut (-${fp.data_gap})`); }
+      if (!hasXgData) {
+        const dgPen = Math.max(5, fp.data_gap || 0);
+        pen += dgPen; vr.push(`xG-Gap Haircut (-${dgPen})`);
+      }
       if (fatigue.length > 0 && fp.fatigue > 0) { pen += fp.fatigue; vr.push(`Learned Fatigue Haircut (-${fp.fatigue})`); }
+      // V18.12 Anti-Short-Odds Floor (<1.25x lost -15.24u / -20.8% ROI across 177 matches!)
+      // Applied to Primary ranking score (not vr) so Sniper Safe Anchor (78–90%) still works in its dedicated slot
+      const effOdds = bk || fair;
+      const shortOddsPen = effOdds < 1.18 ? 22 : effOdds < 1.25 ? 14 : 0;
+      const valueSweetSpot = (effOdds >= 1.32 && effOdds <= 1.95 && p >= 0.54) ? 5 : 0;
+      const preXiGoalsPen = (c.family === "Goals" && !xiConfirmed) ? 10 : 0;
+      const cornersUnderVarPen = c.key.startsWith("corners_under_") ? 6 : 0;
       const usab = (p >= 0.56 && p <= 0.78) ? 14 : (p >= 0.50 && p < 0.56) ? 8 : (p > 0.78 && p <= 0.85) ? 6 : (p > 0.85 ? -6 : -18);
       const eb = edge === null ? 0 : edge >= 5 ? 14 : edge >= 2.5 ? 9 : edge >= 1 ? 4 : edge <= -3 ? -16 : edge <= -1 ? -9 : 0;
       const pb = Math.min(6, c.push * 22);
-      const conf = Math.round(clamp((p * 58 + dataConf * 0.3 + lineupConf * 0.1 + pb - c.v * 28 - pen * 0.6) * (cal.confidence_mult || 1) + (edge && edge > 2 ? Math.min(6, edge * 0.7) : 0), 25, 95));
-      let qs = p * 52 + usab + eb + pb + conf * 0.35 - pen;
+      const conf = Math.round(clamp((p * 58 + dataConf * 0.3 + lineupConf * 0.1 + pb - c.v * 28 - (pen + preXiGoalsPen * 0.5) * 0.6) * (cal.confidence_mult || 1) + (edge && edge > 2 ? Math.min(6, edge * 0.7) : 0), 25, 95));
+      let qs = p * 52 + usab + eb + pb + conf * 0.35 - pen - shortOddsPen - preXiGoalsPen - cornersUnderVarPen + valueSweetSpot;
       if (liveCornerPressure && c.key.startsWith("corners_over_")) qs += 8;
       return {
         key: c.key, label: c.label, family: c.family, line: c.line,
@@ -6105,7 +6164,7 @@ const ObsidianEngine = (() => {
     let tier = "TIER 2: VALUE HUNTER", tierCode = "TIER_2", stake = 2.5, cmd = "EXECUTE";
     if (volatileComp || primary.confidence < 50 || (primary.edge_pct !== null && primary.edge_pct <= -3)) {
       tier = "TIER 4: STRICT VETO"; tierCode = "TIER_4"; stake = 0; cmd = "VETO";
-    } else if (primary.confidence >= 82 && !driftTrap && !doubtS && !starShockAny && xiConfirmed && !isThinData) {
+    } else if (primary.confidence >= 82 && !driftTrap && !doubtS && !starShockAny && xiConfirmed && hasXgData && fatigue.length === 0) {
       tier = "TIER 1: TITANIUM ANCHOR"; tierCode = "TIER_1"; stake = primary.confidence >= 87 ? 4.5 : 4.0; cmd = "EXECUTE";
     } else if (primary.confidence < 68 || isThinData) {
       tier = "TIER 3: HIGH-VARIANCE PIVOT"; tierCode = "TIER_3"; stake = 1.0; cmd = "PIVOT";
@@ -6118,11 +6177,31 @@ const ObsidianEngine = (() => {
         stake = Math.min(stake, Math.max(0.5, primary.kelly_units));
       }
     }
-    // V18.8 Lineup & Fatigue Stake Protection (90-match audit: Confirmed XI +7.7% ROI vs Pre-XI -22.8% ROI!)
-    if (stake > 0 && (doubtS || starShockAny)) stake = Math.max(0.25, +(stake * 0.45).toFixed(2));
-    else if (stake > 0 && !xiConfirmed) stake = Math.max(0.25, +(stake * 0.50).toFixed(2));
-    else if (stake > 0 && fatigue.length > 0) stake = Math.max(0.5, +(stake * 0.75).toFixed(2));
-    else if (stake > 0) stake = +stake.toFixed(2);
+    // V18.12 Sequential Profit-Protection Stake Guardrails (177-match audit: plugs Data-Gap, Fatigue & Short-Odds <1.25x leaks!)
+    const stakeCapReasons = [];
+    if (stake > 0 && !hasXgData) {
+      const cap = isThinData ? 0.75 : 1.25;
+      if (stake > cap) { stake = cap; stakeCapReasons.push(isThinData ? "Thin-Data ≤0.75u" : "No-xG Cap ≤1.25u"); }
+    }
+    if (stake > 0 && (doubtS || starShockAny)) {
+      stake = Math.max(0.25, +(stake * 0.45).toFixed(2));
+      stakeCapReasons.push("Star-Shock ×0.45");
+    }
+    if (stake > 0 && !xiConfirmed) {
+      stake = Math.max(0.25, +(stake * 0.50).toFixed(2));
+      stakeCapReasons.push("Pre-XI ×0.50");
+    }
+    if (stake > 0 && fatigue.length > 0) {
+      stake = Math.min(1.0, Math.max(0.25, +(stake * 0.65).toFixed(2)));
+      stakeCapReasons.push("Fatigue ≤1.0u");
+    }
+    const priEffOdds = primary.bookmaker_odds || primary.fair_odds;
+    if (stake > 0 && priEffOdds < 1.25 && stake > 0.75) {
+      stake = 0.75;
+      stakeCapReasons.push("Short-Odds <1.25x ≤0.75u");
+    }
+    if (stake > 0) stake = +stake.toFixed(2);
+    const stakeCapNote = stake === 0 ? "VETO (0u)" : (stakeCapReasons.length ? stakeCapReasons.join(" · ") : "Full Stake (XI✓)");
 
     const chaos = Math.round(clamp(25 + (volatileComp ? 18 : 0) + (driftTrap ? 14 : 0) + (balanced ? 12 : 0) + (fatigue.length ? 10 : 0) + (doubtS ? 10 : 0) + (starShockAny ? 12 : 0) + (dataConf < 65 ? 15 : 0), 12, 94));
     const sw = [
@@ -6130,7 +6209,7 @@ const ObsidianEngine = (() => {
       ...aUnav.filter(p => p.tier === "Tier S" || p.tier === "Tier A").map(p => ({ team: aName, player: p.name, tier: p.tier, status: p.status }))
     ];
 
-    // V18.7 SNIPER 85-90% HIGH-WINRATE CANDIDATE (strictly playable sportsbook lines: 78–90% / Fair 1.11–1.28 + requires real xG data)
+    // V18.12 SNIPER 85-90% HIGH-WINRATE CANDIDATE (strictly playable sportsbook lines: 78–90% / Fair 1.11–1.28 + requires real Season xG data)
     const SNIPER_KEYS = new Set(["over_1_5", "under_3_5", "dc_1x", "dc_x2", "home_ah_p1", "away_ah_p1", "home_over_0_5", "away_over_0_5", "over_2_0_asian", "under_3_0_asian", "1h_over_0_5"]);
     const isPlayableSniper = (m) => {
       if (!SNIPER_KEYS.has(m.key) || m.veto_reasons.length > 0) return false;
@@ -6139,15 +6218,15 @@ const ObsidianEngine = (() => {
       if (m.key === "away_ah_p1" && pAW > 0.50) return false;
       return true;
     };
-    const sniperPick = (!volatileComp && !driftTrap && !starShockAny && !isThinData && chaos <= 46 && dataConf >= 70)
+    const sniperPick = (!volatileComp && !driftTrap && !starShockAny && hasXgData && chaos <= 46 && dataConf >= 70)
       ? (scored.filter(isPlayableSniper)
           .sort((a, b) => (b.model_prob + b.push_prob * 0.35 + b.confidence * 0.15) - (a.model_prob + a.push_prob * 0.35 + a.confidence * 0.15))[0] || null)
       : null;
 
     // =========================================================================
-    // V18.8 DUAL-TRACK VALUE BOOSTER ENGINE (Mercurius × WinnerOdds × Oddschecker +EV × Predictology)
-    // Surfaces proven high-odds / high-probability upside plays (Over 3.5, Over 4.5, AH -1.5, Team IT O1.5/O2.5, 1H Strike)
-    // alongside the Safe Anchor so massive blowouts & 4-5 goal games aren't wasted on 1.15 DNB/AH(+1)!
+    // V18.12 DUAL-TRACK VALUE BOOSTER ENGINE (Confirmed-XI + xG-Verified + Fair >= 1.60x + Stake <= 0.75u)
+    // Surfaces proven high-odds / high-probability upside plays (Over 3.5, Over 4.5, AH -1.5, Team IT O1.5/O2.5, 1H O1.5)
+    // alongside the Safe Anchor, while strictly blocking Pre-XI, Data-Gap, Fatigued-Fav & Contradictory boosters!
     // =========================================================================
     const totLam = lamH + lamA;
     const lamDiff = Math.abs(lamH - lamA);
@@ -6155,27 +6234,36 @@ const ObsidianEngine = (() => {
     const favName = homeFav ? hName : aName;
     const favLam = homeFav ? lamH : lamA;
     const favShock = homeFav ? hStarShock : aStarShock;
+    const favFatigued = homeFav ? !!(hm.european_hangover || hm.wed_sat_fatigue) : !!(am.european_hangover || am.wed_sat_fatigue);
     const byKey = Object.fromEntries(scored.map(m => [m.key, m]));
     const boosterPool = [];
+    const primaryIsUnder = primary.key.includes("under");
+    const primaryBacksHome = primary.key.startsWith("home_") || primary.key === "1x2_home" || primary.key === "dc_1x";
+    const primaryBacksAway = primary.key.startsWith("away_") || primary.key === "1x2_away" || primary.key === "dc_x2";
 
     const pushBooster = (key, stratId, stratLabel, priorityBoost, rationale, histBench) => {
       const m = byKey[key];
       if (!m || m.key === primary.key) return;
-      if (m.fair_odds < 1.38 || m.fair_odds > 3.85) return;
+      // V18.12: Strict >= 1.60x true upside floor (stops weak 1.38x–1.58x pseudo-boosters!)
+      if (m.fair_odds < 1.60 || m.fair_odds > 4.00) return;
       if (m.model_prob < 31) return;
-      // Compute WinnerOdds/Oddschecker +EV target odds & Quarter-Kelly sizing
+      // Anti-Contradiction Guard (e.g. never pair Under primary with Over 3.5 booster, or Home primary with Away booster)
+      if (primaryIsUnder && (key.startsWith("over_") || key.startsWith("1h_over_") || key === "btts_over_2_5")) return;
+      if (primaryBacksHome && (key.startsWith("away_") || key === "1x2_away")) return;
+      if (primaryBacksAway && (key.startsWith("home_") || key === "1x2_home")) return;
+      // Compute WinnerOdds/Oddschecker +EV target odds & V18.12 disciplined Quarter-Kelly cap (0.35u–0.75u)
       const targetMinOdds = +(1 / Math.max(0.05, (m.model_prob / 100) - 0.035)).toFixed(2);
       const refOdds = m.bookmaker_odds || +(m.fair_odds * 1.07).toFixed(2);
       const estEvPct = m.edge_pct !== null ? m.edge_pct : +(((m.model_prob / 100) * refOdds - 1) * (1 - (m.push_prob || 0) / 100) * 100).toFixed(1);
-      const kellyStake = clamp(+(qKelly(m.model_prob / 100, refOdds) * (xiConfirmed ? 1.0 : 0.5)).toFixed(2), 0.25, 1.75);
+      const kellyStake = clamp(+(qKelly(m.model_prob / 100, refOdds) * 0.65).toFixed(2), 0.35, 0.75);
       // Composite score balances true probability, upside odds multiplier, Mercurius box threat & XI certainty
       const upsideScore = +(
         m.model_prob * 0.72 +
-        Math.min(24, (m.fair_odds - 1.35) * 14) +
+        Math.min(24, (m.fair_odds - 1.55) * 14) +
         priorityBoost +
         (xiConfirmed ? 8 : 0) +
         (mercuriusAttackIdx >= 1.12 ? 4 : 0) -
-        (fatigue.length ? 4 : 0)
+        (fatigue.length ? 6 : 0)
       ).toFixed(1);
       boosterPool.push({
         ...m,
@@ -6190,81 +6278,79 @@ const ObsidianEngine = (() => {
       });
     };
 
-    if (!volatileComp && !driftTrap) {
-      // 1) BLOWOUT HANDICAP (-1.5 / -1.0): 90-match backtest = 100% (7/7) Confirmed XI when |Δλ| >= 1.25 & Conf >= 65
-      if (lamDiff >= 1.20 && dataConf >= 65 && !favShock && !(homeFav === false && foundation)) {
+    if (!volatileComp && !driftTrap && hasXgData && dataConf >= 65) {
+      // 1) BLOWOUT HANDICAP (-1.5 / -1.0): Tightened to Δλ >= 1.35 & Rested favorite only!
+      if (lamDiff >= 1.35 && !favShock && !favFatigued && !(homeFav === false && foundation)) {
         const k15 = homeFav ? "home_ah_m15" : "away_ah_m15";
         const k10 = homeFav ? "home_ah_m1" : "away_ah_m1";
-        if (byKey[k15]?.model_prob >= 42) {
-          pushBooster(k15, "BLOWOUT_HANDICAP_M15", "Blowout AH -1.5", 16,
-            `Dominasi ${favName} lebar (Δλ ${lamDiff.toFixed(2)}, ${lamH.toFixed(2)} vs ${lamA.toFixed(2)}) — pola histori menang ≥2 gol sangat kuat saat dominasi ≥1.25 λ.`,
-            "Histori XI Resmi: 100% (7/7) · +115% ROI");
+        if (byKey[k15]?.model_prob >= 44) {
+          pushBooster(k15, "BLOWOUT_HANDICAP_M15", "Blowout AH -1.5", 12,
+            `Dominasi ekstrem ${favName} (Δλ ${lamDiff.toFixed(2)}, ${lamH.toFixed(2)} vs ${lamA.toFixed(2)}, bugar) — peluang menang ≥2 gol terbuka di odds ~${byKey[k15].fair_odds}x.`,
+            "Blowout Mismatch (Δλ ≥ 1.35 · Rested)");
         } else if (byKey[k10]?.model_prob >= 54) {
-          pushBooster(k10, "DOMINANT_AH_M1", "Dominant AH -1.0", 12,
+          pushBooster(k10, "DOMINANT_AH_M1", "Dominant AH -1.0", 11,
             `Keunggulan ${favName} (Δλ ${lamDiff.toFixed(2)}) cukup untuk AH -1.0 — menang 1 gol modal kembali (PUSH), menang ≥2 gol profit penuh.`,
             "Proteksi Push 1-0 + Upside Blowout");
         }
       }
-      // 2) TEAM FIREPOWER (Fav IT Over 1.5): 90-match backtest = 93.3% (14/15) Confirmed XI when maxλ >= 2.0
-      if (favLam >= 1.95 && dataConf >= 65 && !favShock) {
+      // 2) TEAM FIREPOWER (Fav IT Over 1.5): Requires fair >= 1.60x & healthy non-fatigued favorite
+      if (favLam >= 1.95 && !favShock && !favFatigued) {
         const kIt15 = homeFav ? "home_over_1_5" : "away_over_1_5";
-        if (byKey[kIt15]?.model_prob >= 56) {
-          pushBooster(kIt15, "TEAM_FIREPOWER_IT15", "Team Firepower (IT O1.5)", 15,
+        if (byKey[kIt15]?.model_prob >= 54) {
+          pushBooster(kIt15, "TEAM_FIREPOWER_IT15", "Team Firepower (IT O1.5)", 14,
             `${favName} proyeksi ${favLam.toFixed(2)} gol (Attack Index ${mercuriusAttackIdx}) — cukup cetak 2 gol untuk profit tanpa peduli skor lawan.`,
-            "Histori XI Resmi: 93.3% (14/15) · +54% ROI");
+            "Audit 177-Laga (XI+xG): 66.7% · +10% ROI");
         }
       }
-      // 3) MEGA GOAL-FEST (Over 4.5): 90-match backtest = 50% (4/8) @ ~3.85 (+92.5% ROI) when totλ >= 3.80
-      if (totLam >= 3.75 && !mirassol && !starShockAny && byKey.over_4_5?.model_prob >= 31) {
-        pushBooster("over_4_5", "MEGA_GOALFEST_OVER_45", "Mega Goal-Fest (O4.5)", 13,
+      // 3) MEGA GOAL-FEST (Over 4.5): High-odds 5+ goal payoff when totλ >= 3.80
+      if (totLam >= 3.80 && !mirassol && !starShockAny && byKey.over_4_5?.model_prob >= 32) {
+        pushBooster("over_4_5", "MEGA_GOALFEST_OVER_45", "Mega Goal-Fest (O4.5)", 12,
           `Total tempo ekstrem ${totLam.toFixed(2)} λ (Mercurius Index ${mercuriusAttackIdx}) — laga masuk zona 5+ gol dengan payoff odds tinggi (~${byKey.over_4_5.fair_odds}x).`,
-          "Histori XI Resmi: 50% @ ~3.85x (+92% ROI)");
+          "High-Odds Payoff (~3.85x)");
       }
-      // 4) GOAL-FEST (Over 3.5): 90-match backtest = 61.5% (8/13) @ ~2.30 (+41.5% ROI) when totλ >= 3.35
-      if (totLam >= 3.30 && !mirassol && !starShockAny && byKey.over_3_5?.model_prob >= 44) {
-        pushBooster("over_3_5", "GOALFEST_OVER_35", "Goal-Fest Value (O3.5)", 14,
+      // 4) GOAL-FEST (Over 3.5): Top-performing V18.12 booster (+38.0% ROI on Clean XI+xG!)
+      if (totLam >= 3.35 && !mirassol && !starShockAny && byKey.over_3_5?.model_prob >= 44) {
+        pushBooster("over_3_5", "GOALFEST_OVER_35", "Goal-Fest Value (O3.5)", 16,
           `Tempo ofensif tinggi (${totLam.toFixed(2)} λ, Attack Index ${mercuriusAttackIdx}) — upgrade value dari Over 2.5 ke Over 3.5 untuk odds ~${byKey.over_3_5.fair_odds}x.`,
-          "Histori XI Resmi: 61.5% @ ~2.30x (+41% ROI)");
+          "Audit 177-Laga (XI+xG): 60.0% @ ~2.30x (+38% ROI)");
       }
-      // 5) TEAM BLITZ (Fav IT Over 2.5): 90-match backtest = 45.5% @ ~2.65 (+20.5% ROI) when maxλ >= 2.20 & |Δλ| >= 1.15
-      if (favLam >= 2.20 && lamDiff >= 1.15 && dataConf >= 65 && !favShock) {
+      // 5) TEAM BLITZ (Fav IT Over 2.5): Blocked if backed favorite is fatigued!
+      if (favLam >= 2.20 && lamDiff >= 1.15 && !favShock && !favFatigued) {
         const kIt25 = homeFav ? "home_over_2_5" : "away_over_2_5";
         if (byKey[kIt25]?.model_prob >= 38) {
-          pushBooster(kIt25, "TEAM_BLITZ_IT25", "Team Blitz (IT O2.5)", 11,
+          pushBooster(kIt25, "TEAM_BLITZ_IT25", "Team Blitz (IT O2.5)", 15,
             `${favName} berpotensi pesta gol (${favLam.toFixed(2)} λ vs lawan ${Math.min(lamH, lamA).toFixed(2)} λ) — target ≥3 gol sendiri di odds ~${byKey[kIt25].fair_odds}x.`,
-            "Histori XI Resmi: +20.5% ROI");
+            "Audit 177-Laga (XI+xG): 66.7% @ ~2.65x (+76% ROI)");
         }
       }
-      // 6) GOAL-FEST (Over 2.5): 90-match backtest = 74.1%–84.6% Confirmed XI when totλ >= 3.05
-      if (totLam >= 3.00 && !mirassol && !starShockAny && byKey.over_2_5?.model_prob >= 60) {
-        pushBooster("over_2_5", "GOALFEST_OVER_25", "High-Prob Over 2.5", 11,
+      // 6) GOAL-FEST (Over 2.5): Only when Over 2.5 carries >= 1.60x fair value
+      if (totLam >= 3.05 && !mirassol && !starShockAny && byKey.over_2_5?.model_prob >= 56) {
+        pushBooster("over_2_5", "GOALFEST_OVER_25", "High-Prob Over 2.5", 13,
           `Proyeksi ${totLam.toFixed(2)} gol tanpa hambatan Mirassol — Over 2.5 memberi odds lebih tebal daripada DNB/AH(+1) dengan probabilitas ${byKey.over_2_5.model_prob}%.`,
-          "Histori XI Resmi: 74–85% (+27–40% ROI)");
+          "Audit 177-Laga (XI+xG): 66.7% @ ~1.72x (+15% ROI)");
       }
-      // 7) DOMINANT WIN (1X2): 90-match backtest = 81.3% (+23.5% ROI) when |Δλ| >= 1.10 & !veto1x2
-      if (lamDiff >= 1.05 && dataConf >= 65 && !veto1x2 && !favShock && !(homeFav === false && foundation)) {
+      // 7) DOMINANT WIN (1X2): Only when >= 1.60x & non-fatigued favorite
+      if (lamDiff >= 1.05 && !veto1x2 && !favShock && !favFatigued && !(homeFav === false && foundation)) {
         const k1x2 = homeFav ? "1x2_home" : "1x2_away";
-        if (byKey[k1x2]?.model_prob >= 60 && byKey[k1x2]?.fair_odds >= 1.38) {
+        if (byKey[k1x2]?.model_prob >= 56 && byKey[k1x2]?.fair_odds >= 1.60) {
           pushBooster(k1x2, "DOMINANT_WIN_1X2", "Dominant Win (1X2)", 10,
             `${favName} unggul kelas signifikan (Δλ ${lamDiff.toFixed(2)}) — upgrade dari DNB ke Straight Win (1X2) di odds ~${byKey[k1x2].fair_odds}x.`,
             "Histori: 81.3% · +23.5% ROI");
         }
       }
-      // 8) MERCURIUS 1ST-HALF STRIKE (1H Over 1.5 / 1H Over 0.5): 92.3% (12/13) on Confirmed XI when totλ >= 3.40
+      // 8) MERCURIUS 1ST-HALF FIRESTORM (1H Over 1.5, >= 1.60x; 1H O0.5 lives in Safe Sniper)
       if (totLam >= 3.60 && lamDiff >= 1.15 && !starShockAny && byKey["1h_over_1_5"]?.model_prob >= 42) {
         pushBooster("1h_over_1_5", "MERCURIUS_1H_FIRESTORM", "Mercurius 1H Over 1.5", 9,
           `Fast-start tempo (${lam1H.toFixed(2)} λ babak pertama) — potensi ≥2 gol sebelum turun minum di odds ~${byKey["1h_over_1_5"].fair_odds}x.`,
           "Mercurius 1H Tempo Engine (+8.5% ROI)");
-      } else if (totLam >= 3.35 && xiConfirmed && !starShockAny && byKey["1h_over_0_5"]?.model_prob >= 76) {
-        pushBooster("1h_over_0_5", "MERCURIUS_1H_STRIKE", "Mercurius 1H Over 0.5", 8,
-          `Sinyal gol babak pertama kuat (${lam1H.toFixed(2)} λ 1H, XI Resmi) — historis 92.3% (12/13) pada tempo ≥3.40 λ.`,
-          "Histori XI Resmi: 92.3% (12/13) · +20% ROI");
       }
     }
 
     boosterPool.sort((a, b) => b.upside_score - a.upside_score);
-    const valueBooster = boosterPool[0] || null;
-    const valueBoosters = boosterPool.slice(0, 3);
+    // V18.12 Confirmed-XI Gate for Live Boosters: active only when Starting XI is official; Pre-XI goes to read-only watchlist
+    const valueBooster = xiConfirmed ? (boosterPool[0] || null) : null;
+    const valueBoosters = xiConfirmed ? boosterPool.slice(0, 3) : [];
+    const boosterWatchlist = !xiConfirmed ? boosterPool.slice(0, 2) : [];
 
     const infoBox = content.matchFacts?.infoBox || {};
     const venueRaw = typeof infoBox.Stadium === "object" ? infoBox.Stadium?.name : infoBox.Stadium;
@@ -6291,11 +6377,12 @@ const ObsidianEngine = (() => {
         line_value: primary.line, model_prob: primary.model_prob, pure_prob: primary.pure_prob, raw_prob: primary.raw_prob,
         fair_odds: primary.fair_odds, min_acceptable_odds: primary.min_acceptable_odds,
         bookmaker_odds: primary.bookmaker_odds, edge_pct: primary.edge_pct, value_status: primary.value_status,
-        confidence: primary.confidence, stake_units: stake, kelly_units: primary.kelly_units, command: cmd,
+        confidence: primary.confidence, stake_units: stake, stake_cap_note: stakeCapNote, kelly_units: primary.kelly_units, command: cmd,
         sniper_pick: sniperPick,
         value_booster: valueBooster,
         value_boosters: valueBoosters,
-        executive_reason: `Dixon-Coles (${lamH.toFixed(2)} vs ${lamA.toFixed(2)} λ${lambdaMarketAnchored ? ", Market-Anchored" : ""}${isContinental ? ", UEFA-Normalized" : ""}) + Mercurius Index ${mercuriusAttackIdx} + NegBin Corners (${(lamCH + lamCA).toFixed(1)} λ) rank ${primary.label} #1 at ${primary.model_prob}% (Fair ${primary.fair_odds})${valueBooster ? ` · High-Value Upside: ${valueBooster.label} (${valueBooster.model_prob}% · Fair ${valueBooster.fair_odds}).` : "."}`,
+        booster_watchlist: boosterWatchlist,
+        executive_reason: `Dixon-Coles (${lamH.toFixed(2)} vs ${lamA.toFixed(2)} λ${lambdaMarketAnchored ? ", Market-Anchored" : ""}${isContinental ? ", UEFA-Normalized" : ""}) + Mercurius Index ${mercuriusAttackIdx} + NegBin Corners (${(lamCH + lamCA).toFixed(1)} λ) rank ${primary.label} #1 at ${primary.model_prob}% (Fair ${primary.fair_odds})${valueBooster ? ` · High-Value Upside: ${valueBooster.label} (${valueBooster.model_prob}% · Fair ${valueBooster.fair_odds}x).` : boosterWatchlist.length ? ` · Watchlist T-60' XI: ${boosterWatchlist[0].label} (Fair ${boosterWatchlist[0].fair_odds}x).` : "."}`,
         backup: radar[1] || null, safer_alternative: sniperPick || radar.slice(1).find(r => r.model_prob >= 65) || radar[2] || null, avoid: radar[radar.length - 1] || null
       },
       radar, markets_by_family: marketsByFam, all_markets: scored,
@@ -6330,7 +6417,7 @@ const ObsidianEngine = (() => {
       filters, star_watchlist: sw, live_stats: liveStats, odds,
       risk_audit: {
         chaos_index: chaos, data_confidence: dataConf, lineup_confidence: lineupConf,
-        self_critique: !xiConfirmed ? `Prediksi ini BELUM termasuk susunan pemain (Starting XI) resmi (${xiStatus}) — stake dikunci 50% sampai XI rilis T-75'/T-60' (Histori: Confirmed XI 85.7% vs Pre-XI 60.7%).` : isThinData ? "Liga ini memiliki data xG/Corners terbatas — probabilitas otomatis diredam (Bayesian shrinkage)." : "Official XI confirmed; residual risk is early red card or penalty shock (0.76 xG).",
+        self_critique: volatileComp ? `Kompetisi ini (${lgName}) ditandai Volatile/Youth/Friendly — STRICT VETO (0u) demi proteksi bankroll.` : !xiConfirmed ? `Prediksi ini BELUM termasuk susunan pemain (Starting XI) resmi (${xiStatus}) — stake dikunci (${stakeCapNote}) & Value Booster menunggu XI rilis di T-60'.` : !hasXgData ? `Liga ini memiliki DATA GAP pada tabel xG musim — probabilitas diredam & stake dibatasi maksimal ${isThinData ? "0.75u" : "1.25u"}.` : fatigue.length > 0 ? `Terdeteksi risiko kelelahan jadwal (${fatigue.join("; ")}) — stake otomatis dikunci ≤1.0u & blowout handicap diblokir.` : priEffOdds < 1.25 ? `Odds efektif (${priEffOdds.toFixed(2)}x) di bawah batas profit 1.25x — stake otomatis dikunci ≤0.75u untuk mencegah risiko upset asimetris.` : "Official XI confirmed + xG telemetry lengkap; residual risk adalah kartu merah dini atau penalti acak (0.76 xG).",
         failure_condition: primary.family === "Corners" ? "Early 2-0 lead slows tempo and suppresses late corners." : primary.key.includes("under") ? "Early opening goal (<15') or red card breaks compact block." : "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
         live_hedge_trigger: primary.family === "Corners" ? "If <3 corners by 35' in slow tempo, skip adding live corners." : primary.key.includes("over") ? "If 0-0 at 55' with live xG < 0.75, hedge partially into Under 1.5." : "If backed side trails at HT with <0.45 live xG, protect bankroll."
       },
@@ -6350,7 +6437,9 @@ const ObsidianEngine = (() => {
 
   // ---- Daily Top Picks Auto-Scanner ----
   async function scanDailyTopPicks(matchesList, limit = 14, onProgress = null) {
-    const valid = matchesList.filter(m => !String(m.match_id).startsWith("espn:") && m.state !== "CANC");
+    const baseValid = matchesList.filter(m => !String(m.match_id).startsWith("espn:") && m.state !== "CANC");
+    const nonVolatile = baseValid.filter(m => !isVolatileLeague(m.league_name));
+    const valid = nonVolatile.length >= 3 ? nonVolatile : baseValid;
     const open = valid.filter(m => !m.finished);
     const queue = (open.length >= 3 ? open : valid).slice(0, limit);
     const results = [];
@@ -6364,8 +6453,17 @@ const ObsidianEngine = (() => {
       if (onProgress) onProgress(Math.min(queue.length, i + batchSize), queue.length);
     }
 
+    const anchorRank = (a) => {
+      const hasXg = a.home?.metrics?.xg_pm !== null && a.away?.metrics?.xg_pm !== null;
+      const effOdds = a.verdict.bookmaker_odds || a.verdict.fair_odds || 1;
+      return (a.verdict.confidence || 0)
+        + (a.verdict.edge_pct || 0) * 1.2
+        + (a.xi_confirmed ? 8 : 0)
+        + (hasXg ? 6 : -8)
+        + (effOdds >= 1.25 ? 5 : -10);
+    };
     const anchors = [...results].filter(a => a.verdict.tier_code === "TIER_1" || a.verdict.tier_code === "TIER_2")
-      .sort((a, b) => (b.verdict.confidence + (b.verdict.edge_pct || 0) * 1.2) - (a.verdict.confidence + (a.verdict.edge_pct || 0) * 1.2));
+      .sort((a, b) => anchorRank(b) - anchorRank(a));
     const sniperAnchors = [...results]
       .filter(a => a.verdict.sniper_pick)
       .map(a => ({ analysis: a, market: a.verdict.sniper_pick }))
@@ -6425,7 +6523,9 @@ const ObsidianEngine = (() => {
 
   // ---- Auto-Parlay Engine (2 to 10 Legs · Most Probable 1xBet Lineups) ----
   async function scanParlayPool(matches, limit = 24, onProgress = null) {
-    const valid = (matches || []).filter(m => !String(m.match_id).startsWith("espn:"));
+    const baseValid = (matches || []).filter(m => !String(m.match_id).startsWith("espn:") && m.state !== "CANC");
+    const nonVolatile = baseValid.filter(m => !isVolatileLeague(m.league_name));
+    const valid = nonVolatile.length >= 2 ? nonVolatile : baseValid;
     const open = valid.filter(m => !m.finished);
     // Prioritize flagship leagues first, then fill with remaining open FotMob fixtures so 10-leg parlays always have depth
     const pri = open.filter(m => m.is_priority);
@@ -6779,6 +6879,7 @@ const ObsidianEngine = (() => {
     try {
       const all = loadLS(STORE_PREDS, []);
       const v = a.verdict;
+      const isVetoed = v.tier_code === "TIER_4" || v.command === "VETO" || !(v.stake_units > 0);
       const factors = buildFactorSnapshot(a);
       const makePreSnap = () => ({
         market_key: v.market_key,
@@ -6838,11 +6939,11 @@ const ObsidianEngine = (() => {
             bookmaker_odds: curOdd,
             steam_pct: steamPct,
             confidence: v.confidence, tier: v.tier,
-            stake_units: Math.max(0.5, v.stake_units || 1.0),
+            stake_units: isVetoed ? 0 : Math.max(0.25, v.stake_units),
             home_lambda: a.goal_model.home_lambda, away_lambda: a.goal_model.away_lambda,
             home_corners_lambda: a.corners_model.home_corners_lambda, away_corners_lambda: a.corners_model.away_corners_lambda,
             projected_score: a.goal_model.projected_score,
-            value_booster: v.value_booster ? {
+            value_booster: (!isVetoed && v.value_booster) ? {
               strategy_id: v.value_booster.strategy_id,
               strategy_label: v.value_booster.strategy_label,
               market_key: v.value_booster.key,
@@ -6850,7 +6951,7 @@ const ObsidianEngine = (() => {
               model_prob: v.value_booster.model_prob,
               fair_odds: v.value_booster.fair_odds,
               bookmaker_odds: v.value_booster.bookmaker_odds || null,
-              booster_stake: v.value_booster.booster_stake || 0.75,
+              booster_stake: v.value_booster.booster_stake || 0.5,
               status: "PENDING",
               pnl_units: null
             } : null,
@@ -6863,17 +6964,20 @@ const ObsidianEngine = (() => {
         }
         return { id: prev.id, xi_shift: prev.xi_shift || null };
       }
+      // V18.12: Never log TIER_4 / STRICT VETO (0u) matches (e.g. U17/U18/Friendlies/Traps) as auto bets!
+      if (isVetoed) return null;
       const item = {
         id: Date.now() + Math.floor(Math.random() * 999),
         source_type: "AUTO",
         match_id: String(a.match_id), match_date: a.match_date, kickoff_utc: a.kickoff_utc,
+        league_id: a.league_id ? String(a.league_id) : "", country_code: a.country_code || "",
         league_name: a.league_name, home_team: a.home.name, away_team: a.away.name,
         home_team_id: a.home.id, away_team_id: a.away.id,
         market_family: v.market_family, market_key: v.market_key, market_label: v.primary_bet,
         model_prob: v.model_prob, raw_prob: v.raw_prob, fair_odds: v.fair_odds,
         opening_odds: v.bookmaker_odds || null,
         bookmaker_odds: v.bookmaker_odds || null, steam_pct: null, confidence: v.confidence, tier: v.tier,
-        stake_units: Math.max(0.5, v.stake_units || 1.0),
+        stake_units: Math.max(0.25, v.stake_units),
         home_lambda: a.goal_model.home_lambda, away_lambda: a.goal_model.away_lambda,
         home_corners_lambda: a.corners_model.home_corners_lambda, away_corners_lambda: a.corners_model.away_corners_lambda,
         projected_score: a.goal_model.projected_score,
@@ -6885,7 +6989,7 @@ const ObsidianEngine = (() => {
           model_prob: v.value_booster.model_prob,
           fair_odds: v.value_booster.fair_odds,
           bookmaker_odds: v.value_booster.bookmaker_odds || null,
-          booster_stake: v.value_booster.booster_stake || 0.75,
+          booster_stake: v.value_booster.booster_stake || 0.5,
           status: "PENDING",
           pnl_units: null
         } : null,
@@ -7519,6 +7623,7 @@ const ObsidianEngine = (() => {
         return {
           match_date: p.match_date, league: p.league_name,
           home: p.home_team, away: p.away_team,
+          home_team_id: p.home_team_id || "", away_team_id: p.away_team_id || "",
           score: `${p.actual_home_goals}–${p.actual_away_goals}`,
           tot_lambda: +(Number(p.home_lambda) + Number(p.away_lambda)).toFixed(2),
           delta_lambda: +Math.abs(Number(p.home_lambda) - Number(p.away_lambda)).toFixed(2),
@@ -8181,6 +8286,19 @@ function teamFlagOf(teamName, lgName, cc, pre) {
   const raw = rawTeamFlagOf(teamName, lgName, cc, pre);
   return renderFlagImgOrEmoji(raw, "⚽");
 }
+function teamCrestHtml(teamId, teamName, lgName, cc, preFlag = "", explicitLogo = "", cls = "mem-crest") {
+  const idStr = String(teamId || "").trim();
+  const logoUrl = explicitLogo || (/^\d+$/.test(idStr) ? `https://images.fotmob.com/image_resources/logo/teamlogo/${idStr}_small.png` : "");
+  if (logoUrl) {
+    const rawFlag = rawTeamFlagOf(teamName, lgName, cc, preFlag);
+    const iso2 = emojiFlagToIso2(rawFlag);
+    const onErr = iso2
+      ? `this.onerror=null;this.className='flag-img';this.src='https://flagcdn.com/w40/${iso2}.png'`
+      : `this.onerror=null;this.replaceWith(document.createTextNode('⚽'))`;
+    return `<img class="${cls}" src="${esc(logoUrl)}" alt="" loading="lazy" decoding="async" onerror="${onErr}" />`;
+  }
+  return `<span class="flag-chip">${teamFlagOf(teamName, lgName, cc, preFlag)}</span>`;
+}
 function getSavedShiftForMatch(matchId) {
   try {
     const all = ObsidianEngine.listPredictions("ALL", "ALL");
@@ -8482,7 +8600,7 @@ function renderAnalysis(a) {
           <div class="vm-cell"><span class="vm-label">Market Price</span><span class="vm-val">${v.bookmaker_odds ? v.bookmaker_odds.toFixed(2) : "—"}</span><span class="vm-sub">${esc(v.value_status)}</span></div>
           <div class="vm-cell"><span class="vm-label">Edge (+EV)</span><span class="vm-val ${v.edge_pct > 0 ? "text-emerald" : v.edge_pct < 0 ? "text-coral" : ""}">${v.edge_pct !== null ? `${v.edge_pct > 0 ? "+" : ""}${v.edge_pct}%` : "N/A"}</span><span class="vm-sub">¼-Kelly ${v.kelly_units}u</span></div>
           <div class="vm-cell"><span class="vm-label">Confidence</span><span class="vm-val">${v.confidence}<span style="font-size:13px;color:var(--ink-tertiary)">/100</span></span><span class="vm-sub">Chaos ${a.risk_audit.chaos_index}/100</span></div>
-          <div class="vm-cell"><span class="vm-label">Stake Sizing</span><span class="vm-val ${cmdCls(v.command)}">${v.stake_units.toFixed(2)}u</span><span class="vm-sub">${a.xi_confirmed ? "Full Stake" : "50% Pre-XI Cap"}</span></div>
+          <div class="vm-cell"><span class="vm-label">Stake Sizing</span><span class="vm-val ${cmdCls(v.command)}">${v.stake_units.toFixed(2)}u</span><span class="vm-sub">${esc(v.stake_cap_note || (a.xi_confirmed ? "Full Stake" : "50% Pre-XI Cap"))}</span></div>
         </div>
 
         ${v.sniper_pick ? `
@@ -8503,7 +8621,7 @@ function renderAnalysis(a) {
             <div class="booster-main">
               <div>
                 <div class="booster-eyebrow">
-                  <span class="booster-label">🚀 VALUE BOOSTER (+EV UPSIDE)</span>
+                  <span class="booster-label">🚀 VALUE BOOSTER (+EV UPSIDE · XI✓)</span>
                   <span class="tag tag-ice" style="font-size:10px;padding:1px 7px">${esc(v.value_booster.strategy_label)}</span>
                   <span class="mono" style="font-size:10.5px;color:var(--emerald)">${esc(v.value_booster.hist_benchmark || "")}</span>
                 </div>
@@ -8523,6 +8641,25 @@ function renderAnalysis(a) {
                 </div>
                 <div style="display:flex;gap:6px;justify-content:flex-end;margin-top:6px;">
                   <button id="btn-save-booster" class="btn btn-secondary btn-xs">Save Booster</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        ` : (v.booster_watchlist || []).length ? `
+          <div class="booster-strip" style="opacity:0.86;border-style:dashed;">
+            <div class="booster-main">
+              <div>
+                <div class="booster-eyebrow">
+                  <span class="booster-label" style="color:var(--gold)">⏳ VALUE BOOSTER WATCHLIST (TUNGGU XI RESMI T-60')</span>
+                  <span class="tag tag-amber" style="font-size:10px;padding:1px 7px">${esc(v.booster_watchlist[0].strategy_label)}</span>
+                </div>
+                <div class="booster-pick-name">${esc(v.booster_watchlist[0].label)}</div>
+                <div class="booster-why">Terkunci otomatis sebelum susunan pemain resmi rilis (V18.12 Profit Guard). Aktif otomatis saat Confirmed XI jika metrik tetap valid.</div>
+              </div>
+              <div class="booster-right">
+                <div class="mono" style="text-align:right">
+                  <div style="font-size:15px;font-weight:700;color:var(--gold)">${v.booster_watchlist[0].model_prob}% <span style="font-size:12px;color:var(--ink-secondary)">(Fair ${v.booster_watchlist[0].fair_odds}x)</span></div>
+                  <div style="font-size:11px;color:var(--ink-tertiary)">Target Cap ≤ ${v.booster_watchlist[0].booster_stake}u · Wait XI</div>
                 </div>
               </div>
             </div>
@@ -8759,7 +8896,7 @@ function saveMarketToMemory(a, market, isPrimary) {
     market_family: market.family, market_key: market.key, market_label: market.label,
     model_prob: market.model_prob, raw_prob: market.raw_prob, fair_odds: market.fair_odds,
     bookmaker_odds: bk, confidence: market.confidence,
-    stake_units: isPrimary ? Math.max(0.5, a.verdict.stake_units || 1.0) : (market.confidence >= 75 ? 2.0 : 1.0),
+    stake_units: isPrimary ? Math.max(0.25, a.verdict.stake_units || 0.5) : (market.booster_stake || (market.confidence >= 75 ? 1.5 : 0.75)),
     home_lambda: a.goal_model.home_lambda, away_lambda: a.goal_model.away_lambda,
     home_corners_lambda: a.corners_model.home_corners_lambda, away_corners_lambda: a.corners_model.away_corners_lambda,
     projected_score: a.goal_model.projected_score,
@@ -8809,8 +8946,8 @@ async function runDailyScanner() {
         <div class="card-head"><h2>${title}</h2><span class="tag ${badgeCls}">${items.length} plays</span></div>
         ${items.length ? `<div class="radar-cards-grid">${items.map(({ analysis: a, market: m }) => {
           const lgEm = lgEmojiOf(a.league_name, a.country_code, a.league_emoji, a.league_id);
-          const hFlag = teamFlagOf(a.home.name, a.league_name, a.country_code, a.home.flag);
-          const aFlag = teamFlagOf(a.away.name, a.league_name, a.country_code, a.away.flag);
+          const hLogo = teamCrestHtml(a.home.id, a.home.name, a.league_name, a.country_code, a.home.flag, a.home.logo);
+          const aLogo = teamCrestHtml(a.away.id, a.away.name, a.league_name, a.country_code, a.away.flag, a.away.logo);
           const shiftPill = renderShiftPill(a.xi_shift || getSavedShiftForMatch(a.match_id));
           return `
           <div class="pick-card" data-jump-match="${esc(a.match_id)}">
@@ -8819,7 +8956,7 @@ async function runDailyScanner() {
               <span style="display:inline-flex;align-items:center;gap:4px">${shiftPill}<span class="tag ${a.xi_confirmed ? "tag-emerald" : "tag-amber"}" style="font-size:10px;padding:1px 6px">${a.xi_confirmed ? "XI✓ RESMI" : "⏳ BELUM XI"}</span></span>
             </div>
             <div style="font-size:11px;color:var(--ink-tertiary)" class="mono">${fmtKickoff(a.kickoff_utc)}</div>
-            <div style="font-size:13.5px;font-weight:600"><span class="flag-chip">${hFlag}</span>${esc(a.home.name)} <span style="opacity:.45;font-weight:400">vs</span> <span class="flag-chip">${aFlag}</span>${esc(a.away.name)}</div>
+            <div style="font-size:13.5px;font-weight:600">${hLogo}${esc(a.home.name)} <span style="opacity:.45;font-weight:400">vs</span> ${aLogo}${esc(a.away.name)}</div>
             <div style="font-size:15px;font-weight:700;color:var(--ink-primary)">${esc(m.label)}</div>
             <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;" class="mono">
               <span class="text-emerald">${m.model_prob}% (Fair ${m.fair_odds})</span>
@@ -8838,15 +8975,15 @@ async function runDailyScanner() {
         ${highCorners.length ? `<div class="radar-cards-grid">${highCorners.map(c => {
           const a = c.analysis;
           const lgEm = lgEmojiOf(a.league_name, a.country_code, a.league_emoji, a.league_id);
-          const hFlag = teamFlagOf(a.home.name, a.league_name, a.country_code, a.home.flag);
-          const aFlag = teamFlagOf(a.away.name, a.league_name, a.country_code, a.away.flag);
+          const hLogo = teamCrestHtml(a.home.id, a.home.name, a.league_name, a.country_code, a.home.flag, a.home.logo);
+          const aLogo = teamCrestHtml(a.away.id, a.away.name, a.league_name, a.country_code, a.away.flag, a.away.logo);
           return `
             <div class="pick-card" data-jump-match="${esc(a.match_id)}">
               <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--ink-tertiary)">
                 <span><span class="league-emoji" aria-hidden="true">${lgEm}</span>${esc(a.league_name)}</span>
                 <span class="tag tag-gold mono" style="font-size:10.5px;padding:1px 7px">Proj ${c.total_corners_lambda} Corners</span>
               </div>
-              <div style="font-size:13.5px;font-weight:600"><span class="flag-chip">${hFlag}</span>${esc(a.home.name)} <span style="opacity:.45;font-weight:400">vs</span> <span class="flag-chip">${aFlag}</span>${esc(a.away.name)}</div>
+              <div style="font-size:13.5px;font-weight:600">${hLogo}${esc(a.home.name)} <span style="opacity:.45;font-weight:400">vs</span> ${aLogo}${esc(a.away.name)}</div>
               <div style="font-size:12px;color:var(--ink-secondary)">Recommended: <strong style="color:var(--ink-primary)">${esc(c.market?.label || "Corners · Total Over (10.5)")}</strong> (${c.market?.model_prob ?? c.p_over_10_5}%)</div>
               <div class="corner-surge-chips">
                 <div class="corner-chip ${c.p_over_10_5 >= 60 ? "hot" : ""}"><div class="ck">O10.5</div><div class="cv">${c.p_over_10_5}%</div></div>
@@ -8870,15 +9007,15 @@ async function runDailyScanner() {
         </div>
         ${boosters.length ? `<div class="radar-cards-grid">${boosters.map(({ analysis: a, market: m }) => {
           const lgEm = lgEmojiOf(a.league_name, a.country_code, a.league_emoji, a.league_id);
-          const hFlag = teamFlagOf(a.home.name, a.league_name, a.country_code, a.home.flag);
-          const aFlag = teamFlagOf(a.away.name, a.league_name, a.country_code, a.away.flag);
+          const hLogo = teamCrestHtml(a.home.id, a.home.name, a.league_name, a.country_code, a.home.flag, a.home.logo);
+          const aLogo = teamCrestHtml(a.away.id, a.away.name, a.league_name, a.country_code, a.away.flag, a.away.logo);
           return `
             <div class="pick-card booster-radar-card" data-jump-match="${esc(a.match_id)}">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11px;color:var(--ink-tertiary)">
                 <span><span class="league-emoji" aria-hidden="true">${lgEm}</span>${esc(a.league_name)}</span>
                 <span class="tag tag-ice" style="font-size:10px;padding:1px 7px">${esc(m.strategy_label || "Value Booster")}</span>
               </div>
-              <div style="font-size:13.5px;font-weight:600"><span class="flag-chip">${hFlag}</span>${esc(a.home.name)} <span style="opacity:.45;font-weight:400">vs</span> <span class="flag-chip">${aFlag}</span>${esc(a.away.name)}</div>
+              <div style="font-size:13.5px;font-weight:600">${hLogo}${esc(a.home.name)} <span style="opacity:.45;font-weight:400">vs</span> ${aLogo}${esc(a.away.name)}</div>
               <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
                 <strong style="color:var(--ice);font-size:13px">${esc(m.label)}</strong>
                 <span class="mono" style="font-size:12px;color:var(--emerald);font-weight:700">${m.model_prob}% · ${m.fair_odds}x</span>
@@ -8916,12 +9053,12 @@ async function runDailyScanner() {
           <div class="radar-cards-grid">
             ${res.traps.map(a => {
               const lgEm = lgEmojiOf(a.league_name, a.country_code, a.league_emoji, a.league_id);
-              const hFlag = teamFlagOf(a.home.name, a.league_name, a.country_code, a.home.flag);
-              const aFlag = teamFlagOf(a.away.name, a.league_name, a.country_code, a.away.flag);
+              const hLogo = teamCrestHtml(a.home.id, a.home.name, a.league_name, a.country_code, a.home.flag, a.home.logo);
+              const aLogo = teamCrestHtml(a.away.id, a.away.name, a.league_name, a.country_code, a.away.flag, a.away.logo);
               return `
               <div class="pick-card" data-jump-match="${esc(a.match_id)}">
                 <div style="font-size:11px;color:var(--coral)" class="mono">VETO / TRAP WARNING · <span class="league-emoji">${lgEm}</span>${esc(a.league_name)}</div>
-                <div style="font-size:14px;font-weight:600"><span class="flag-chip">${hFlag}</span>${esc(a.home.name)} <span style="opacity:.45;font-weight:400">vs</span> <span class="flag-chip">${aFlag}</span>${esc(a.away.name)}</div>
+                <div style="font-size:14px;font-weight:600">${hLogo}${esc(a.home.name)} <span style="opacity:.45;font-weight:400">vs</span> ${aLogo}${esc(a.away.name)}</div>
                 <div style="font-size:12px;color:var(--ink-secondary)">${esc(a.filters.find(f => f.status === "FAIL")?.detail || a.verdict.tier)}</div>
               </div>
             `;
@@ -9300,12 +9437,12 @@ function renderSlipBuilder() {
     return;
   }
   panel.innerHTML = state.slipLegs.map((leg, i) => {
-    const lgEm = lgEmojiOf(leg.league_name, "");
-    const hFlag = teamFlagOf(leg.home_name, leg.league_name, "");
-    const aFlag = teamFlagOf(leg.away_name, leg.league_name, "");
+    const lgEm = lgEmojiOf(leg.league_name, leg.country_code || "", leg.league_emoji, leg.league_id);
+    const hLogo = teamCrestHtml(leg.home_id, leg.home_name, leg.league_name, leg.country_code || "", leg.home_flag, leg.home_logo);
+    const aLogo = teamCrestHtml(leg.away_id, leg.away_name, leg.league_name, leg.country_code || "", leg.away_flag, leg.away_logo);
     return `
     <div class="slip-leg-row">
-      <div><strong><span class="flag-chip">${hFlag}</span>${esc(leg.home_name)} vs <span class="flag-chip">${aFlag}</span>${esc(leg.away_name)}</strong><div class="text-muted" style="font-size:12px"><span class="league-emoji">${lgEm}</span>${esc(leg.league_name)}</div></div>
+      <div><strong>${hLogo}${esc(leg.home_name)} vs ${aLogo}${esc(leg.away_name)}</strong><div class="text-muted" style="font-size:12px"><span class="league-emoji">${lgEm}</span>${esc(leg.league_name)}</div></div>
       <select class="slip-select" data-slip-pick="${i}">${SLIP_PICK_OPTIONS.map(o => `<option value="${esc(o.key)}" ${leg.user_pick_key === o.key ? "selected" : ""}>${esc(o.label)}</option>`).join("")}</select>
       <button class="btn btn-ghost btn-xs" data-remove-leg="${i}">Remove</button>
     </div>
@@ -9397,15 +9534,15 @@ function renderPostMortemFeed(postMortems) {
     const isPush = p.status === "PUSH";
     const stCls = isWin ? "tag-emerald" : isPush ? "tag-ice" : "tag-coral";
     const srcCls = (p.source_type === "AUTO") ? "auto" : "manual";
-    const lgEm = lgEmojiOf(p.league_name, p.country_code, p.league_emoji);
-    const hFlag = teamFlagOf(p.home_team, p.league_name, p.country_code, p.home_flag);
-    const aFlag = teamFlagOf(p.away_team, p.league_name, p.country_code, p.away_flag);
+    const lgEm = lgEmojiOf(p.league_name, p.country_code, p.league_emoji, p.league_id);
+    const hLogo = teamCrestHtml(p.home_team_id, p.home_team, p.league_name, p.country_code, p.home_flag);
+    const aLogo = teamCrestHtml(p.away_team_id, p.away_team, p.league_name, p.country_code, p.away_flag);
     const shiftPill = renderShiftPill(p.xi_shift);
     return `
       <div class="pm-card">
         <div class="pm-head">
           <div>
-            <div class="pm-title"><span class="flag-chip">${hFlag}</span>${esc(p.home_team)} vs <span class="flag-chip">${aFlag}</span>${esc(p.away_team)} <span class="src-badge ${srcCls}">${p.source_type === "AUTO" ? "AUTO" : "MANUAL"}</span> ${shiftPill}</div>
+            <div class="pm-title">${hLogo}${esc(p.home_team)} <span style="opacity:.45;font-weight:400">vs</span> ${aLogo}${esc(p.away_team)} <span class="src-badge ${srcCls}">${p.source_type === "AUTO" ? "AUTO" : "MANUAL"}</span> ${shiftPill}</div>
             <div class="pm-meta mono">${esc(p.match_date)} · <span class="league-emoji">${lgEm}</span>${esc(p.league_name)} · Actual ${p.actual_home_goals ?? "?"}–${p.actual_away_goals ?? "?"}</div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
@@ -9588,15 +9725,19 @@ function loadMemoryView() {
         <div class="lambda-tile"><div class="k">5+ Goals (O4.5)</div><div class="v text-gold">${mv.five_plus_pct}%</div><div class="mono text-muted" style="font-size:10px">${mv.five_plus_count}/${mv.total_scored} laga</div></div>
         <div class="lambda-tile"><div class="k">Blowout ≥2 Gol</div><div class="v text-emerald">${mv.blowout_2plus_pct}%</div><div class="mono text-muted" style="font-size:10px">${mv.blowout_2plus_count}/${mv.total_scored} laga</div></div>
       </div>
-      ${mv.examples.length ? `<div class="mv-list">${mv.examples.slice(0, 5).map(ex => `
+      ${mv.examples.length ? `<div class="mv-list">${mv.examples.slice(0, 5).map(ex => {
+        const hLogo = teamCrestHtml(ex.home_team_id, ex.home, ex.league, "", "", "", "mem-crest mem-crest-sm");
+        const aLogo = teamCrestHtml(ex.away_team_id, ex.away, ex.league, "", "", "", "mem-crest mem-crest-sm");
+        return `
         <div class="mv-item">
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;font-size:12px;">
-            <strong>${esc(ex.home)} <span class="mono text-emerald">${esc(ex.score)}</span> ${esc(ex.away)}</strong>
+            <strong>${hLogo}${esc(ex.home)} <span class="mono text-emerald">${esc(ex.score)}</span> ${aLogo}${esc(ex.away)}</strong>
             <span class="mono text-muted" style="font-size:10.5px">λ ${ex.tot_lambda} · Δ ${ex.delta_lambda}</span>
           </div>
           <div style="font-size:11px;color:var(--ink-secondary);margin-top:2px;line-height:1.4;">Safe Pick: ${esc(ex.picked)} (${ex.picked_fair}x · ${ex.status}) → <span style="color:var(--ice)">Tembus: <strong>${esc(ex.upside_hit.join(", "))}</strong></span></div>
         </div>
-      `).join("")}</div>` : `<div class="empty-inline" style="padding:10px">Belum ada data missed-value terekam.</div>`}
+      `;
+      }).join("")}</div>` : `<div class="empty-inline" style="padding:10px">Belum ada data missed-value terekam.</div>`}
     `;
   }
 
@@ -9640,9 +9781,9 @@ function renderPredictionsLedger() {
       <tbody>${preds.map(p => {
         const srcCls = (p.source_type === "AUTO") ? "auto" : "manual";
         const rcTag = p.post_mortem?.root_cause ? `<div style="margin-top:4px"><span class="muted-tag">${esc(rcLabel(p.post_mortem.root_cause))}</span></div>` : "";
-        const lgEm = lgEmojiOf(p.league_name, p.country_code, p.league_emoji);
-        const hFlag = teamFlagOf(p.home_team, p.league_name, p.country_code, p.home_flag);
-        const aFlag = teamFlagOf(p.away_team, p.league_name, p.country_code, p.away_flag);
+        const lgEm = lgEmojiOf(p.league_name, p.country_code, p.league_emoji, p.league_id);
+        const hLogo = teamCrestHtml(p.home_team_id, p.home_team, p.league_name, p.country_code, p.home_flag);
+        const aLogo = teamCrestHtml(p.away_team_id, p.away_team, p.league_name, p.country_code, p.away_flag);
         const shiftPill = renderShiftPill(p.xi_shift);
         const beforeNote = p.xi_shift?.changed ? `<div class="text-muted" style="font-size:10.5px;margin-top:2px">Pre-XI: ${esc(p.xi_shift.before?.market_label)} (${p.xi_shift.before?.model_prob}%)</div>` : "";
         const steamBadge = (p.clv_pct !== null && p.clv_pct !== undefined)
@@ -9654,7 +9795,7 @@ function renderPredictionsLedger() {
         <tr>
           <td class="mono text-muted">${esc(p.match_date)}</td>
           <td>
-            <strong><span class="flag-chip">${hFlag}</span>${esc(p.home_team)} vs <span class="flag-chip">${aFlag}</span>${esc(p.away_team)}</strong><span class="src-badge ${srcCls}">${p.source_type === "AUTO" ? "AUTO" : "MAN"}</span> ${shiftPill}
+            <strong>${hLogo}${esc(p.home_team)} <span style="opacity:.45;font-weight:400">vs</span> ${aLogo}${esc(p.away_team)}</strong><span class="src-badge ${srcCls}">${p.source_type === "AUTO" ? "AUTO" : "MAN"}</span> ${shiftPill}
             <div class="text-muted" style="font-size:11px;margin-top:2px"><span class="league-emoji">${lgEm}</span>${esc(p.league_name || "")}</div>
           </td>
           <td><strong>${esc(p.market_label)}</strong>${beforeNote}</td>
@@ -10628,6 +10769,7 @@ function initAiCopilot() {
   const statusDot = document.getElementById("ai-status-dot");
   if (!fab || !drawer || !msgList || !form || !input) return;
 
+  const AI_CONV_KEY = "eb_ai_conv_v1";
   const aiState = {
     open: false,
     busy: false,
@@ -10638,8 +10780,34 @@ function initAiCopilot() {
     limit: 25,
     remaining: 25,
     isOwner: false,
-    history: []
+    history: [],
+    messages: []
   };
+
+  function saveConversation() {
+    try {
+      sessionStorage.setItem(AI_CONV_KEY, JSON.stringify({
+        history: aiState.history.slice(-12),
+        messages: aiState.messages.slice(-24)
+      }));
+    } catch {}
+  }
+
+  function restoreConversation() {
+    try {
+      const raw = sessionStorage.getItem(AI_CONV_KEY);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed.messages) || !parsed.messages.length) return false;
+      aiState.history = Array.isArray(parsed.history) ? parsed.history.slice(-12) : [];
+      aiState.messages = parsed.messages.slice(-24);
+      msgList.innerHTML = "";
+      for (const m of aiState.messages) {
+        appendMessage(m.role, m.content, m.meta || "", false);
+      }
+      return true;
+    } catch { return false; }
+  }
 
   function shortModelLabel(provider, model) {
     if (!provider) return "Local Quant";
@@ -10653,34 +10821,102 @@ function initAiCopilot() {
     const safe = esc(String(rawText || ""));
     const lines = safe.split(/\r?\n/);
     let html = "";
-    let inList = false;
+    let listTag = null;
     const inlineFmt = (s) => s
       .replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>")
       .replace(/`([^`\n]+)`/g, "<code>$1</code>")
-      .replace(/(^|\s)_([^_\n]+)_(?=\s|$|[.,!])/g, "$1<em>$2</em>");
+      .replace(/(^|\s)[*_]([^*_\n]+)[*_](?=\s|$|[.,!?;:])/g, "$1<em>$2</em>");
+    const closeList = () => { if (listTag) { html += `</${listTag}>`; listTag = null; } };
     for (const line of lines) {
-      const m = line.match(/^\s*(?:[-*•]|\d+\.)\s+(.*)$/);
-      if (m) {
-        if (!inList) { html += "<ul>"; inList = true; }
-        html += `<li>${inlineFmt(m[1])}</li>`;
+      const h = line.match(/^\s*#{1,4}\s+(.*)$/);
+      const ul = line.match(/^\s*[-*•]\s+(.*)$/);
+      const ol = line.match(/^\s*\d+\.\s+(.*)$/);
+      if (h) {
+        closeList();
+        html += `<h4>${inlineFmt(h[1])}</h4>`;
+      } else if (ul) {
+        if (listTag !== "ul") { closeList(); html += "<ul>"; listTag = "ul"; }
+        html += `<li>${inlineFmt(ul[1])}</li>`;
+      } else if (ol) {
+        if (listTag !== "ol") { closeList(); html += "<ol>"; listTag = "ol"; }
+        html += `<li>${inlineFmt(ol[1])}</li>`;
       } else {
-        if (inList) { html += "</ul>"; inList = false; }
-        if (line.trim()) html += `<div>${inlineFmt(line)}</div>`;
-        else html += `<div style="height:5px"></div>`;
+        closeList();
+        if (line.trim()) html += `<p>${inlineFmt(line)}</p>`;
       }
     }
-    if (inList) html += "</ul>";
+    closeList();
     return html || safe;
   }
 
-  function appendMessage(role, content, meta = "") {
+  function appendMessage(role, content, meta = "", persist = true) {
     const el = document.createElement("div");
     el.className = `ai-msg ${role}`;
-    el.innerHTML = (role === "assistant" ? renderAiMarkdown(content) : esc(content)) +
+    const bodyHtml = role === "assistant"
+      ? renderAiMarkdown(content)
+      : esc(content).replace(/\n/g, "<br/>");
+    el.innerHTML = `<div class="ai-msg-body">${bodyHtml}</div>` +
       (meta ? `<div class="ai-msg-meta">${esc(meta)}</div>` : "");
     msgList.appendChild(el);
     msgList.scrollTop = msgList.scrollHeight;
+    if (persist) {
+      aiState.messages.push({ role, content, meta });
+      if (aiState.messages.length > 24) aiState.messages = aiState.messages.slice(-24);
+      saveConversation();
+    }
     return el;
+  }
+
+  function streamAssistantMessage(content, meta = "") {
+    const full = String(content || "");
+    const el = document.createElement("div");
+    el.className = "ai-msg assistant";
+    const bodyEl = document.createElement("div");
+    bodyEl.className = "ai-msg-body";
+    el.appendChild(bodyEl);
+    msgList.appendChild(el);
+
+    aiState.messages.push({ role: "assistant", content: full, meta });
+    if (aiState.messages.length > 24) aiState.messages = aiState.messages.slice(-24);
+    saveConversation();
+
+    // Respect reduced motion or very short text
+    const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || full.length < 40) {
+      bodyEl.innerHTML = renderAiMarkdown(full);
+      if (meta) {
+        const metaEl = document.createElement("div");
+        metaEl.className = "ai-msg-meta";
+        metaEl.textContent = meta;
+        el.appendChild(metaEl);
+      }
+      msgList.scrollTop = msgList.scrollHeight;
+      return Promise.resolve(el);
+    }
+
+    // Smooth progressive reveal so replies feel conversational & responsive
+    return new Promise((resolve) => {
+      const step = Math.max(14, Math.ceil(full.length / 26));
+      let idx = 0;
+      const tick = () => {
+        idx = Math.min(full.length, idx + step);
+        bodyEl.innerHTML = renderAiMarkdown(full.slice(0, idx));
+        msgList.scrollTop = msgList.scrollHeight;
+        if (idx < full.length) {
+          setTimeout(tick, 18);
+        } else {
+          if (meta) {
+            const metaEl = document.createElement("div");
+            metaEl.className = "ai-msg-meta";
+            metaEl.textContent = meta;
+            el.appendChild(metaEl);
+          }
+          msgList.scrollTop = msgList.scrollHeight;
+          resolve(el);
+        }
+      };
+      tick();
+    });
   }
 
   function appendTyping(statusText = "") {
@@ -10881,13 +11117,15 @@ function initAiCopilot() {
     ].filter(Boolean).join("\n");
   }
 
-  async function gatherSiteWideContext(userPrompt, onStatus) {
+  async function gatherSiteWideContext(userPrompt, onStatus, isFollowUp = false) {
     if (ctxToggle && !ctxToggle.checked) return { text: "", scannedCount: 0, pool: [] };
     const allMatches = getAllSlateMatchesFlat();
     const low = String(userPrompt || "").toLowerCase();
 
-    // 1) Detect if user asks for multi-match recommendations / value / corners / over / parlay / site-wide search
-    const wantsDiscovery = /cari(kan)?|rekomendasi|terbaik|top\s*\d|\d+\s*(partai|laga|match|tim|pilihan|pick)|value|\+ev|probabilitas|booster|sniper|over\s*[234]|corner|btts|parlay|hari ini|malam ini|besok|seluruh|semua laga|jadwal|bandingkan/i.test(low);
+    // 1) Distinguish explicit multi-match discovery vs natural conversational follow-up
+    const explicitScanIntent = /cari(kan)?|rekomendasi|terbaik|top\s*\d|\d+\s*(partai|laga|match|tim|pilihan|pick)|seluruh|semua laga|jadwal hari ini|scan|pindai/i.test(low);
+    const broadMarketIntent = /value|\+ev|booster|sniper|over\s*[234]|corner|btts|parlay|hari ini|malam ini|besok/i.test(low);
+    const wantsDiscovery = explicitScanIntent || (!isFollowUp && broadMarketIntent);
     const { teamHits, leagueHits } = findMentionedMatchesInSlate(userPrompt, allMatches);
     const newlyAnalyzed = [];
 
@@ -10907,16 +11145,16 @@ function initAiCopilot() {
       }
     }
 
-    // 3) If user asks for multi-match discovery (e.g. "Carikan 5 partai value bagus") and pool < 8 -> AUTO-SCAN Daily Radar right inside chat!
+    // 3) Auto-scan Daily Radar only when user asks for multi-match discovery and pool < 8
     let pool = collectSiteWidePool(state.currentDate);
     if (wantsDiscovery && pool.length < 8 && allMatches.length > 0) {
       const upcomingCount = allMatches.filter((m) => !m.finished && m.state !== "CANC").length;
       if (upcomingCount > 0) {
         const scanTarget = Math.min(14, upcomingCount);
-        if (onStatus) onStatus(`🔍 AI memindai ${scanTarget} laga prioritas ENGINE BOLA (${state.currentDate})...`);
+        if (onStatus) onStatus(`🔍 Memindai ${scanTarget} laga prioritas ENGINE BOLA (${state.currentDate})...`);
         try {
           const scanRes = await ObsidianEngine.scanDailyTopPicks(allMatches, scanTarget, (done, tot) => {
-            if (onStatus) onStatus(`🔍 Memindai seluruh jadwal hari ini (${done}/${tot} laga)...`);
+            if (onStatus) onStatus(`🔍 Memindai jadwal hari ini (${done}/${tot} laga)...`);
           });
           state.radarResults = scanRes;
           state.radarDate = state.currentDate;
@@ -10929,9 +11167,9 @@ function initAiCopilot() {
       }
     }
 
-    if (onStatus) onStatus("🧠 Menyusun analisis kuantitatif...");
+    if (onStatus) onStatus(isFollowUp && !newlyAnalyzed.length ? "💭 Sedang mengetik..." : "🧠 Menyusun jawaban...");
 
-    // 4) Build compact, information-dense site-wide context digest (~4,500–5,800 chars)
+    // 4) Build compact, information-dense site-wide context digest
     const blocks = [];
 
     // Active Match Detail (if open)
@@ -10945,7 +11183,7 @@ function initAiCopilot() {
       blocks.push(formatMatchFullDigest(a, "MATCH DITEMUKAN DI JADWAL"));
     }
 
-    // Site-Wide Ranked Radar & Analyzed Pool (up to 14 matches across entire dashboard!)
+    // Site-Wide Ranked Radar & Analyzed Pool (up to 14 matches across entire dashboard)
     if (pool.length) {
       const poolLines = pool.slice(0, 14).map((p, i) => {
         const xiTag = p.xi_confirmed ? "XI✓" : "Pre-XI";
@@ -10965,7 +11203,7 @@ function initAiCopilot() {
       blocks.push(`[HIGH-VOLUME CORNERS 10-15+]\n` + highC.map((c) => `• ${c.analysis.home.name} vs ${c.analysis.away.name}: Cλ ${c.corners_lambda} (O10.5 ${c.p_over_10_5}%, O11.5 ${c.p_over_11_5}%)`).join("\n"));
     }
 
-    // Slate Overview (shows all top leagues playing today)
+    // Slate Overview
     if (allMatches.length) {
       const upcoming = allMatches.filter((m) => !m.finished && m.state !== "CANC");
       const byLg = new Map();
@@ -10982,13 +11220,13 @@ function initAiCopilot() {
       blocks.push(`[SLIP AKTIF (${state.slipLegs.length} leg)] ` + state.slipLegs.map((l) => `${l.home_name} vs ${l.away_name} (${l.user_pick_key || "Auto"})`).join(" ; "));
     }
 
-    // Breaking Squad News Intel matching active/pool matches
+    // Breaking Squad News Intel
     const newsEntries = Object.values(state.newsIntelByMatch || {}).filter((n) => n?.headlines?.length).slice(0, 4);
     if (newsEntries.length) {
       blocks.push(`[BREAKING SQUAD NEWS]\n` + newsEntries.map((n) => `• ${n.match_label || ""}: ${n.headlines[0]?.title || ""}`).join("\n"));
     }
 
-    // Memory Track Record & Predictology Strategy Leaderboard
+    // Memory Track Record & Strategy Leaderboard
     try {
       const an = ObsidianEngine.getAnalytics();
       const s = an.summary || {};
@@ -11001,6 +11239,19 @@ function initAiCopilot() {
       scannedCount: pool.length,
       pool
     };
+  }
+
+  function renderChips(chips) {
+    if (!chipsWrap) return;
+    chipsWrap.innerHTML = chips
+      .map((c, idx) => `<button type="button" class="ai-chip" data-chip-idx="${idx}">${esc(c.label)}</button>`)
+      .join("");
+    chipsWrap.querySelectorAll(".ai-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.chipIdx);
+        if (chips[idx]) sendPrompt(chips[idx].prompt, { quickChip: !!chips[idx].cacheable });
+      });
+    });
   }
 
   function refreshContextUi() {
@@ -11016,30 +11267,31 @@ function initAiCopilot() {
       }
     }
 
-    if (chipsWrap) {
-      const chips = a
-        ? [
-            { label: "🏆 Top 5 Value Hari Ini", prompt: "Carikan 5 partai dengan value paling bagus (+EV) dan probabilitas tinggi dari seluruh jadwal hari ini." },
-            { label: "🔍 Bedah Laga Ini", prompt: "Bedah singkat pertandingan aktif ini: kekuatan utama, ancaman terbesar, dan kesimpulan akhirnya." },
-            { label: "🛡️ Safe vs 🚀 Booster", prompt: "Bandingkan Safe Pick vs Value Booster (+EV) di laga ini — kapan pilih yang aman dan kapan ambil booster?" },
-            { label: "🚩 Top Corners & Over 3.5", prompt: "Carikan partai terbaik hari ini untuk High Corners (10-15+) dan Over 3.5 / 4.5." }
-          ]
-        : [
-            { label: "🏆 Top 5 Value Hari Ini", prompt: "Carikan 5 partai dengan value paling bagus (+EV) dan probabilitas tinggi dari seluruh jadwal hari ini." },
-            { label: "🚀 Top Value Boosters", prompt: "Cari partai terbaik hari ini untuk Value Booster (+EV) seperti Over 3.5, Over 4.5, AH -1.5, atau Team Over 1.5." },
-            { label: "🧠 Audit Rekor Kita", prompt: "Ringkas performa historis Memory Engine Bola kita: kenapa menang, kenapa kalah, dan strategi mana yang paling profit?" },
-            { label: "💰 Atur Modal Kelly", prompt: "Bagaimana cara membagi stake modal dengan aman antara Safe Pick dan ¼-Kelly Value Booster?" }
-          ];
-      chipsWrap.innerHTML = chips
-        .map((c, idx) => `<button type="button" class="ai-chip" data-chip-idx="${idx}">${esc(c.label)}</button>`)
-        .join("");
-      chipsWrap.querySelectorAll(".ai-chip").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const idx = Number(btn.dataset.chipIdx);
-          if (chips[idx]) sendPrompt(chips[idx].prompt);
-        });
-      });
+    // Dynamic conversational follow-up chips once chat is underway!
+    if (aiState.history.length >= 2) {
+      renderChips([
+        { label: "🛡️ Pilih yang paling aman", prompt: "Dari obrolan barusan, mana 1–2 pilihan yang paling aman menurut kamu dan kenapa?" },
+        { label: "🚀 Cari odds lebih tebal", prompt: "Kalau aku mau odds yang lebih tinggi (≥1.65x), opsi mana yang paling masuk akal?" },
+        { label: "🎟️ Rakit Parlay 3 Leg", prompt: "Bisa tolong rakitkan ide parlay 3 leg yang realistis dari jadwal hari ini?" },
+        { label: "⚠️ Apa jebakannya?", prompt: "Jujur, apa risiko atau jebakan terbesar yang bisa bikin analisa barusan meleset?" }
+      ]);
+      return;
     }
+
+    const chips = a
+      ? [
+          { label: "🏆 Top 5 Value Hari Ini", prompt: "Carikan 5 partai dengan value paling bagus (+EV) dan probabilitas tinggi dari seluruh jadwal hari ini.", cacheable: true },
+          { label: "🔍 Bedah Laga Ini", prompt: "Bedah pertandingan aktif ini secara santai: kekuatan utama, ancaman terbesar, dan menurut kamu paling enak masuk market apa?", cacheable: true },
+          { label: "🛡️ Safe vs 🚀 Booster", prompt: "Bandingkan Safe Pick vs Value Booster (+EV) di laga ini — kapan pilih yang aman dan kapan ambil booster?" },
+          { label: "🚩 Top Corners & Over 3.5", prompt: "Carikan partai terbaik hari ini untuk High Corners (10-15+) dan Over 3.5 / 4.5.", cacheable: true }
+        ]
+      : [
+          { label: "🏆 Top 5 Value Hari Ini", prompt: "Carikan 5 partai dengan value paling bagus (+EV) dan probabilitas tinggi dari seluruh jadwal hari ini.", cacheable: true },
+          { label: "🚀 Top Value Boosters", prompt: "Cari partai terbaik hari ini untuk Value Booster (+EV) seperti Over 3.5, Over 4.5, AH -1.5, atau Team Over 1.5.", cacheable: true },
+          { label: "🧠 Audit Rekor Kita", prompt: "Ringkas performa historis Memory Engine Bola kita: kenapa menang, kenapa kalah, dan strategi mana yang paling profit?", cacheable: true },
+          { label: "💰 Atur Modal Kelly", prompt: "Bagaimana cara membagi stake modal dengan aman antara Safe Pick dan ¼-Kelly Value Booster?" }
+        ];
+    renderChips(chips);
   }
 
   function buildLocalQuantReply(prompt, pool = []) {
@@ -11081,7 +11333,7 @@ function initAiCopilot() {
         "- **DNB (0):** Menang = profit penuh · Seri = modal kembali (PUSH).",
         "- **Asian Handicap (-1):** Wajib menang selisih ≥2 gol (menang tepat 1 gol = refund).",
         "- **Asian Handicap (-1.5):** Wajib menang selisih minimal 2 gol (`2-0`, `3-1`, dll).",
-        "- **Dual-Track Modal:** Alokasikan 70–80% porsi ke **🛡️ Safe Pick** (akurasi tinggi) dan 20–30% porsi kecil (**¼-Kelly `0.5u–0.85u`**) ke **🚀 Value Booster (+EV)** khusus saat **Confirmed XI**!"
+        "- **Dual-Track Modal:** Alokasikan 70–80% porsi ke **🛡️ Safe Pick** (akurasi tinggi) dan 20–30% porsi kecil (**¼-Kelly `0.35u–0.75u`**) ke **🚀 Value Booster (+EV)** khusus saat **Confirmed XI**!"
       ].join("\n") + ownerHint;
     }
 
@@ -11112,27 +11364,35 @@ function initAiCopilot() {
     updateStatusUi();
   }
 
-  async function sendPrompt(text) {
+  function resizeInput() {
+    if (!input) return;
+    input.style.height = "auto";
+    input.style.height = `${Math.min(110, Math.max(36, input.scrollHeight))}px`;
+  }
+
+  async function sendPrompt(text, opts = {}) {
     const clean = String(text || "").trim();
     if (!clean || aiState.busy) return;
     aiState.busy = true;
     input.value = "";
+    resizeInput();
     sendBtn.disabled = true;
     appendMessage("user", clean);
-    const typing = appendTyping("🔍 Mencari data di seluruh ENGINE BOLA...");
+
+    const isFollowUp = aiState.history.length >= 2 && !opts.quickChip;
+    const typing = appendTyping(isFollowUp ? "💭 Sedang berpikir..." : "🔍 Mengecek data live ENGINE BOLA...");
 
     const gateUrl = String(OBSIDIAN_AUTH_GATE_URL || "").trim().replace(/\/$/, "");
     const tok = localStorage.getItem(AUTH_SESSION_KEY) || "";
     let gathered = { text: "", scannedCount: 0, pool: [] };
     try {
-      gathered = await gatherSiteWideContext(clean, (st) => typing.setStatus(st));
-      refreshContextUi();
+      gathered = await gatherSiteWideContext(clean, (st) => typing.setStatus(st), isFollowUp);
     } catch {}
 
     try {
       if (!gateUrl || !tok) {
         typing.remove();
-        appendMessage("assistant", buildLocalQuantReply(clean, gathered.pool), "Local Quant · 0 kuota");
+        await streamAssistantMessage(buildLocalQuantReply(clean, gathered.pool), "Local Quant · 0 kuota");
         return;
       }
       const resp = await fetch(`${gateUrl}/api/ai/chat`, {
@@ -11141,7 +11401,8 @@ function initAiCopilot() {
         body: JSON.stringify({
           message: clean,
           context: gathered.text,
-          history: aiState.history.slice(-6)
+          history: aiState.history.slice(-12),
+          quick_chip: !!opts.quickChip
         })
       });
       const data = await resp.json().catch(() => ({}));
@@ -11158,23 +11419,25 @@ function initAiCopilot() {
 
         aiState.history.push({ role: "user", content: clean });
         aiState.history.push({ role: "assistant", content: data.reply });
-        if (aiState.history.length > 8) aiState.history = aiState.history.slice(-8);
+        if (aiState.history.length > 12) aiState.history = aiState.history.slice(-12);
+        saveConversation();
 
         const scopeNote = gathered.scannedCount ? ` · 🌐 ${gathered.scannedCount} laga` : "";
         const meta = data.cached
           ? `${shortModelLabel(data.provider, data.model)}${scopeNote} · ⚡ cache (0 kuota)`
           : `${shortModelLabel(data.provider, data.model)}${scopeNote} · sisa ${aiState.remaining}/${aiState.limit}`;
-        appendMessage("assistant", data.reply, meta);
+        await streamAssistantMessage(data.reply, meta);
+        refreshContextUi();
       } else if (data.code === "AI_NOT_CONFIGURED") {
         aiState.enabled = false;
         updateStatusUi();
-        appendMessage("assistant", buildLocalQuantReply(clean, gathered.pool), "Local Quant Fallback · 0 kuota");
+        await streamAssistantMessage(buildLocalQuantReply(clean, gathered.pool), "Local Quant Fallback · 0 kuota");
       } else {
         appendMessage("assistant", `⚠️ ${data.error || "Gagal menghubungi ENGINE BOLA AI. Coba lagi sebentar."}`, "Status");
       }
     } catch {
       typing.remove();
-      appendMessage("assistant", buildLocalQuantReply(clean, gathered.pool), "Offline Local Fallback · 0 kuota");
+      await streamAssistantMessage(buildLocalQuantReply(clean, gathered.pool), "Offline Local Fallback · 0 kuota");
     } finally {
       aiState.busy = false;
       sendBtn.disabled = false;
@@ -11184,10 +11447,12 @@ function initAiCopilot() {
 
   function showWelcome() {
     msgList.innerHTML = "";
+    aiState.messages = [];
     appendMessage(
       "assistant",
-      "Halo! Saya **ENGINE BOLA AI** (mode hemat kuota + **Site-Wide Search**). Saya bisa otomatis memindai seluruh jadwal, Daily Radar, Value Boosters (+EV), Corners 10–15+, dan Memory — coba klik **🏆 Top 5 Value Hari Ini** atau sebutkan nama tim/liga apa saja!",
-      "Site-Wide AI Ready"
+      "Halo! Aku **ENGINE BOLA AI** — partner diskusi & analis quant kamu. Mau ngobrol santai soal laga malam ini, debat pick yang ragu, rakit parlay, atau cari top value dari seluruh jadwal? Langsung ketik aja atau tap chip di bawah!",
+      "Conversational AI Ready",
+      false
     );
   }
 
@@ -11196,10 +11461,12 @@ function initAiCopilot() {
     drawer.classList.toggle("hidden", !aiState.open);
     fab.classList.toggle("hidden", aiState.open);
     if (aiState.open) {
+      if (!msgList.children.length) {
+        if (!restoreConversation()) showWelcome();
+      }
       refreshContextUi();
       syncStatus();
-      if (!msgList.children.length) showWelcome();
-      setTimeout(() => input.focus(), 80);
+      setTimeout(() => { resizeInput(); input.focus(); }, 80);
     }
   }
 
@@ -11207,12 +11474,22 @@ function initAiCopilot() {
   closeBtn?.addEventListener("click", () => toggleDrawer(false));
   clearBtn?.addEventListener("click", () => {
     aiState.history = [];
+    aiState.messages = [];
+    try { sessionStorage.removeItem(AI_CONV_KEY); } catch {}
     showWelcome();
+    refreshContextUi();
     showToast("Percakapan AI dibersihkan");
   });
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     sendPrompt(input.value);
+  });
+  input.addEventListener("input", resizeInput);
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      sendPrompt(input.value);
+    }
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && aiState.open) toggleDrawer(false);
