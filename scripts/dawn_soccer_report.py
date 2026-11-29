@@ -6,6 +6,7 @@ import json
 import re
 import unicodedata
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -21,7 +22,7 @@ CLOB_BOOK = "https://clob.polymarket.com/book"
 SOCCER_TAG = 100350
 OUTCOMES = ("home", "draw", "away")
 QUOTE_SHARES = Decimal(10)
-PAPER_MIN_EDGE = Decimal("0.05")
+PAPER_MIN_EDGE = Decimal("0.04")
 MAX_FORECAST_AGE = timedelta(hours=24)
 KICKOFF_TOLERANCE = timedelta(minutes=5)
 PAGE_SIZE = 100
@@ -43,7 +44,22 @@ LEAGUE_ALIASES = {
     "brasileirao serie a": "brazil serie a",
     "brazilian serie a": "brazil serie a",
     "indonesia super league": "indonesia liga 1",
+    "europa league": "uefa europa league", "conference league": "uefa conference league",
+    "uefa europa conference league": "uefa conference league", "dutch eredivisie": "eredivisie",
+    "primeira liga": "liga portugal", "liga portugal betclic": "liga portugal",
+    "turkish super lig": "super lig", "turkey super lig": "super lig",
+    "belgian first division a": "belgian pro league", "jupiler pro league": "belgian pro league",
+    "mls": "major league soccer", "saudi professional league": "saudi pro league",
+    "roshn saudi league": "saudi pro league", "mexican liga mx": "liga mx",
+    "scottish premier league": "scottish premiership",
 }
+TEAM_ALIASES = {
+    "persita tangerang": "persita", "man utd": "manchester united", "man city": "manchester city",
+    "spurs": "tottenham hotspur", "wolves": "wolverhampton wanderers", "psg": "paris saint germain",
+    "inter": "inter milan", "athletic club": "athletic bilbao", "real betis": "betis",
+}
+CLUB_DESIGNATORS = set("sv vfb vfl tsg rb fsv ud cd sd ca as ss sk bk if nk sl gd fk ac fc afc cf sc rc rcd ssc".split())
+NO_LABELS = {"home": "X2", "draw": "12", "away": "1X"}
 
 
 def get_json(url, **query):
@@ -75,13 +91,12 @@ def normalized(value):
 
 def team_key(value):
     parts = normalized(value).split()
-    club_designators = {"fc", "afc", "cf", "sc", "fk", "ac", "rc", "rcd", "ssc"}
-    while parts and parts[0] in club_designators:
+    while parts and parts[0] in CLUB_DESIGNATORS:
         parts.pop(0)
-    while parts and parts[-1] in club_designators:
+    while parts and parts[-1] in CLUB_DESIGNATORS:
         parts.pop()
     team = " ".join(parts)
-    return {"persita tangerang": "persita"}.get(team, team)
+    return TEAM_ALIASES.get(team, team)
 
 
 def league_key(value, country_code=""):
@@ -294,6 +309,48 @@ def eligible_forecasts(payload, now):
     return forecasts
 
 
+def market_probabilities(contracts):
+    midpoints = {}
+    for outcome, (_, market) in contracts.items():
+        try:
+            if json_array(market.get("outcomes"))[0] != "Yes":
+                return None
+            ask, bid = (Decimal(str(market.get(key))) for key in ("bestAsk", "bestBid"))
+            if not ask.is_finite() or not bid.is_finite() or not 0 < bid <= ask < 1:
+                return None
+        except (InvalidOperation, IndexError, TypeError, ValueError):
+            return None
+        midpoints[outcome] = (ask + bid) / 2
+    total = sum(midpoints.values())
+    return {outcome: midpoint / total for outcome, midpoint in midpoints.items()}
+
+
+def polled_quotes(contracts, sides):
+    def one(outcome, side):
+        token, market = contracts[outcome]
+        try:
+            if side == "NO":
+                tokens = json_array(market["clobTokenIds"])
+                token = tokens[json_array(market["outcomes"]).index("No")]
+                if not isinstance(token, str) or not token.isascii() or not token.isdecimal():
+                    raise ValueError("invalid NO token")
+            return simulated_quote(token, market)
+        except (URLError, ValueError, TypeError, InvalidOperation, KeyError, IndexError) as error:
+            return str(error)
+
+    jobs = [(outcome, side) for outcome in OUTCOMES for side in sides]
+    with ThreadPoolExecutor(max_workers=len(jobs)) as pool:
+        work = {job: pool.submit(one, *job) for job in jobs}
+        return {job: task.result() for job, task in work.items()}
+
+
+def blocked_side(row, outcome, side):
+    if side == "NO":
+        return outcome == "away" and row.get("drift_trap")
+    return (row.get("balanced_1x2_veto") or row.get("drift_trap") or
+            (outcome == "away" and row.get("foundation_home_fortress")))
+
+
 def print_report(payload, now, minimum_edge=PAPER_MIN_EDGE):
     forecasts = eligible_forecasts(payload, now)
     active_kickoffs = [kickoff for row, kickoff, _ in forecasts
@@ -320,25 +377,41 @@ def print_report(payload, now, minimum_edge=PAPER_MIN_EDGE):
         if row.get("bookmaker_anchored"):
             flags += ", bookmaker-anchored model"
         print(f"{fixture} | {flags} | https://polymarket.com/event/{slug}")
+        modern = isinstance(row.get("raw_probabilities"), dict)
+        thin = modern and (row.get("has_xg_data") is not True or row.get("bookmaker_anchored") is not True)
+        market = market_probabilities(result) if thin else None
+        quotes = polled_quotes(result, ("YES", "NO") if modern else ("YES",))
         candidates = []
-        for outcome, probability in probabilities.items():
-            token, market = result[outcome]
-            try:
-                price, all_in = simulated_quote(token, market)
-            except (URLError, ValueError, TypeError, InvalidOperation, KeyError) as error:
-                print(f"  {outcome:<4} model {probability:.1%} | SKIP quote: {error}")
+        for (outcome, side), quote_result in quotes.items():
+            label = f"{side} {outcome}" if side == "YES" else f"NO {outcome} (DC {NO_LABELS[outcome]})"
+            if isinstance(quote_result, str):
+                print(f"  {label} | SKIP quote: {quote_result}")
                 continue
+            price, all_in = quote_result
             quote = f"estimated fill {price * 100:.2f}¢"
-            if all_in is None:
-                print(f"  {outcome:<4} model {probability:.1%} | {quote} | fee estimate unavailable")
-            else:
-                gap = (probability - all_in) * 100
-                print(f"  {outcome:<4} model {probability:.1%} | {quote} | all-in {all_in * 100:.2f}¢ | gap {gap:+.2f} pp")
-                if probability - all_in >= minimum_edge:
-                    candidates.append((probability - all_in, outcome))
+            if all_in is None or not 0 < all_in < 1:
+                print(f"  {label} | {quote} | fee or all-in price unavailable")
+                continue
+            if thin and market is None:
+                print(f"  {label} | {quote} | PASS: no valid midpoint benchmark for thin-data adjustment")
+                continue
+            effective = probabilities[outcome]
+            if thin:
+                effective = effective * Decimal("0.7") + market[outcome] * Decimal("0.3")
+            probability = effective if side == "YES" else 1 - effective
+            gap = probability - all_in
+            blocked = blocked_side(row, outcome, side)
+            suffix = " | Standard veto" if blocked else ""
+            print(f"  {label} | model {probability:.1%} | {quote} | all-in {all_in * 100:.2f}¢ | gap {gap * 100:+.2f} pp{suffix}")
+            if not blocked and gap >= minimum_edge:
+                high = (modern and row.get("xi_confirmed") and not thin and not row.get("drift_trap")
+                        and not row.get("fatigue_flagged") and not row.get("star_shock")
+                        and (row.get("data_confidence") or 0) >= 68 and all_in <= Decimal("0.80"))
+                candidates.append((bool(high), gap, label))
         if candidates:
-            edge, outcome = max(candidates, key=lambda candidate: candidate[0])
-            print(f"  PAPER CANDIDATE {outcome} | after-fee gap {edge * 100:+.2f} pp")
+            high, edge, label = max(candidates, key=lambda candidate: candidate[:2])
+            tier = f" | Tier {'A' if high else 'B'}" if modern else ""
+            print(f"  PAPER CANDIDATE {label} | after-fee gap {edge * 100:+.2f} pp{tier}")
         else:
             print(f"  PASS | no verified quote reaches the {minimum_edge * 100:g} pp paper threshold")
 
@@ -347,7 +420,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--feed-file", type=Path, help="Read a local copy of the EngineBola forecast JSON.")
     parser.add_argument("--min-edge-pp", type=Decimal, default=PAPER_MIN_EDGE * 100,
-                        help="Minimum after-fee gap for paper candidates in percentage points (default: 5).")
+                        help="Minimum after-fee gap for paper candidates in percentage points (default: 4).")
     args = parser.parse_args()
     try:
         if args.feed_file:

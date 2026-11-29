@@ -1,9 +1,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { createFileBackedStorage, loadEngine } from "./engine_runtime.mjs";
-import { isFreshForecast, soccerForecast } from "../web/soccer-forecast.mjs";
+import { isFreshForecast, soccerForecast, SOCCER_OUTCOMES } from "../web/soccer-forecast.mjs";
+import { evaluatePolymarket } from "../web/polymarket-signals.mjs";
 import {
-  fetchSoccerEvents, fixtureMatches, mergePredictionRecords, predictionRecord, refreshPredictionResults,
+  fetchLiveQuotes, fetchSoccerEvents, fixtureMatches, mergePredictionRecords, predictionRecord, refreshPredictionResults,
 } from "../web/polymarket-data.mjs";
 
 const MINUTE = 60_000;
@@ -29,12 +30,35 @@ function writeJson(file, payload) {
 }
 
 function isRecentEnough(age, toKickoff, forecast) {
-  return age < 6 * HOUR && (forecast.xi_confirmed || toKickoff > 75 * MINUTE || age < 25 * MINUTE);
+  return forecast.raw_probabilities && age < 6 * HOUR &&
+    (forecast.xi_confirmed || toKickoff > 75 * MINUTE || age < 25 * MINUTE);
+}
+
+async function captureClosingQuotes(records) {
+  const now = Date.now();
+  const withinWindow = (row, time) => {
+    const remaining = Date.parse(row.kickoff) - time;
+    return !row.result && remaining <= 45 * MINUTE && remaining >= 2 * MINUTE;
+  };
+  const pending = records.filter((row) => withinWindow(row, now));
+  if (!pending.length) return records;
+  const current = await fetchLiveQuotes(pending.flatMap((row) => Object.values(row.market_ids)));
+  const captured = Date.now();
+  return records.map((row) => {
+    if (!withinWindow(row, captured) || captured < Date.parse(row.saved_at)) return row;
+    const quotes = SOCCER_OUTCOMES.map((outcome) => current.get(row.market_ids[outcome]));
+    if (!quotes.every((quote) => quote && quote.bid > 0 && quote.ask >= quote.bid)) return row;
+    return {
+      ...row, closing_at: new Date(captured).toISOString(),
+      closing_asks: Object.fromEntries(SOCCER_OUTCOMES.map((outcome, index) => [outcome, quotes[index].ask])),
+      closing_bids: Object.fromEntries(SOCCER_OUTCOMES.map((outcome, index) => [outcome, quotes[index].bid])),
+    };
+  });
 }
 
 async function scan() {
   const now = Date.now();
-  const cutoff = now + 24 * HOUR;
+  const cutoff = now + 48 * HOUR;
   const feedFile = path.join(output, "polymarket_soccer.json");
   const memoryFile = path.join(output, "polymarket_memory.json");
   const previous = new Map(readRows(feedFile, "forecasts").map((row) => [row.polymarket.slug, row]));
@@ -78,6 +102,11 @@ async function scan() {
     fixtureUse.set(match.match_id, (fixtureUse.get(match.match_id) || 0) + 1);
   }
   const verified = candidates.filter(({ match }) => fixtureUse.get(match.match_id) === 1);
+  const verifiedSlugs = new Set(verified.map(({ event }) => event.slug));
+  const unmatched = events.filter((event) => !verifiedSlugs.has(event.slug)).map((event) => event.slug);
+  for (let index = 0; index < unmatched.length; index += 25) {
+    console.log(`[Polymarket Scan] Unmatched: ${unmatched.slice(index, index + 25).join(", ")}`);
+  }
   const forecasts = new Map();
   const analyses = [];
   for (const item of verified) {
@@ -97,7 +126,7 @@ async function scan() {
         const forecast = soccerForecast(analysis);
         if (!forecast || !fixtureMatches(event, forecast)) return;
         const old = forecasts.get(event.slug);
-        if (old?.xi_confirmed && !forecast.xi_confirmed && !forecast.vetoed) return;
+        if (old?.raw_probabilities && old.xi_confirmed && !forecast.xi_confirmed && !forecast.vetoed) return;
         forecasts.set(event.slug, forecast);
       } catch (error) {
         console.warn(`[Polymarket Scan] Could not analyze ${event.slug}: ${error.message}`);
@@ -114,9 +143,13 @@ async function scan() {
     const record = predictionRecord(event, forecast, "scheduled", checkedAt);
     if (!record) continue;
     const earlier = previous.get(event.slug);
-    if (earlier?.generated_at !== forecast.generated_at) additions.push(record);
-    const { slug, kickoff, home, away, market_ids, asks } = record;
-    rows.push({ ...forecast, polymarket: { slug, kickoff, home, away, market_ids, asks } });
+    if (earlier?.generated_at !== forecast.generated_at) {
+      additions.push({ ...record, signal: evaluatePolymarket(forecast, record.quotes).best });
+    }
+    const { slug, kickoff, home, away, market_ids, asks, bids, quotes } = record;
+    const model = { ...forecast };
+    delete model.polymarket;
+    rows.push({ ...model, polymarket: { slug, kickoff, home, away, market_ids, asks, bids, quotes } });
   }
   let settled = history;
   try {
@@ -124,9 +157,15 @@ async function scan() {
   } catch (error) {
     console.warn(`[Polymarket Scan] Could not refresh settlements: ${error.message}`);
   }
+  let records = mergePredictionRecords(settled, additions);
+  try {
+    records = await captureClosingQuotes(records);
+  } catch (error) {
+    console.warn(`[Polymarket Scan] Could not refresh closing quotes: ${error.message}`);
+  }
   fs.mkdirSync(output, { recursive: true });
   writeJson(feedFile, { schema_version: 1, generated_at: new Date().toISOString(), forecasts: rows });
-  writeJson(memoryFile, { schema_version: 1, predictions: mergePredictionRecords(settled, additions) });
+  writeJson(memoryFile, { schema_version: 1, predictions: records });
   console.log(`[Polymarket Scan] Open: ${events.length}; verified: ${verified.length}; published: ${rows.length}; newly recorded: ${additions.length}.`);
 }
 
