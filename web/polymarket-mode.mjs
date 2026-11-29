@@ -1,5 +1,6 @@
 import { refreshPredictionResults } from "./polymarket-data.mjs";
 import { isFreshForecast, SOCCER_OUTCOMES } from "./soccer-forecast.mjs";
+import { loadPaperTrading } from "./polymarket-trading.mjs";
 
 const MEMORY_KEY = "enginebola_polymarket_memory_v1";
 const MARKET_CACHE_MS = 5 * 60_000;
@@ -19,7 +20,8 @@ const memoryList = byId("pm-memory-list");
 const search = byId("pm-search");
 const date = byId("pm-date");
 let mode = "standard";
-let view = "matches";
+const initialTab = new URLSearchParams(location.search).get("pm");
+let view = [...viewButtons].some((button) => button.dataset.pmView === initialTab) ? initialTab : "matches";
 let events = [];
 let feedGeneratedAt = "";
 let scheduled = [];
@@ -194,7 +196,14 @@ function setView(next) {
     byId(button.getAttribute("aria-controls")).classList.toggle("hidden", button.dataset.pmView !== next);
   }
   if (next === "matches") loadMatches();
-  else loadMemory();
+  else if (next === "memory") loadMemory();
+  else if (next === "paper") loadPaperTrading();
+  const url = new URL(location.href);
+  if (mode === "polymarket") {
+    if (next === "matches") url.searchParams.delete("pm");
+    else url.searchParams.set("pm", next);
+    history.replaceState(history.state, "", url);
+  }
 }
 
 function setMode(next, updateUrl = false) {
@@ -209,7 +218,10 @@ function setMode(next, updateUrl = false) {
   if (updateUrl) {
     const url = new URL(location.href);
     if (isPolymarket) url.searchParams.set("mode", "polymarket");
-    else url.searchParams.delete("mode");
+    else {
+      url.searchParams.delete("mode");
+      url.searchParams.delete("pm");
+    }
     history.replaceState(history.state, "", url);
     window.scrollTo(0, 0);
   }
@@ -227,9 +239,10 @@ window.addEventListener("storage", (event) => {
   privateRecords = readSavedRecords();
   if (mode !== "polymarket") return;
   if (view === "matches") renderMatches();
-  else renderMemory();
+  else if (view === "memory") renderMemory();
 });
 setInterval(() => {
   if (mode === "polymarket" && view === "matches" && !document.hidden) loadMatches();
+  if (mode === "polymarket" && view === "paper" && !document.hidden) loadPaperTrading();
 }, MARKET_CACHE_MS);
 setMode(new URLSearchParams(location.search).get("mode") === "polymarket" ? "polymarket" : "standard");
