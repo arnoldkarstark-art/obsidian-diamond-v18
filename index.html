@@ -4194,8 +4194,19 @@ select option:checked, select option:hover, select option:focus {
           <div class="pm-toolbar">
             <input id="pm-search" type="search" placeholder="Search teams or leagues" aria-label="Search Polymarket teams or leagues" />
             <select id="pm-date" aria-label="Filter by kickoff date"><option value="">All upcoming</option></select>
+            <select id="pm-sort" aria-label="Sort Polymarket fixtures">
+              <option value="kickoff">Kickoff Time</option>
+              <option value="edge">Best +EV Edge</option>
+              <option value="xi">Confirmed XI First</option>
+            </select>
             <button id="pm-refresh-matches" type="button" class="btn btn-secondary">Refresh</button>
           </div>
+        </div>
+        <div class="pm-filter" role="group" aria-label="Filter Polymarket forecasts">
+          <button type="button" data-pm-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-pm-filter="edge" aria-pressed="false">+EV Signals</button>
+          <button type="button" data-pm-filter="xi" aria-pressed="false">Confirmed XI Only</button>
+          <button type="button" data-pm-filter="tier-a" aria-pressed="false">Tier A Only</button>
         </div>
         <p id="pm-match-status" class="pm-status" role="status"></p>
         <div id="pm-match-list" class="pm-card-grid"></div>
@@ -4207,6 +4218,13 @@ select option:checked, select option:hover, select option:focus {
             <p>Automatically recorded forecasts and their Polymarket results.</p>
           </div>
           <button id="pm-refresh-memory" type="button" class="btn btn-secondary">Refresh results</button>
+        </div>
+        <div id="pm-memory-kpis" class="pm-kpis" aria-label="Polymarket memory statistics"></div>
+        <div class="pm-filter" role="group" aria-label="Filter Polymarket memory">
+          <button type="button" data-pm-history="all" aria-pressed="true">All</button>
+          <button type="button" data-pm-history="pending" aria-pressed="false">Pending</button>
+          <button type="button" data-pm-history="resolved" aria-pressed="false">Resolved</button>
+          <button type="button" data-pm-history="edge" aria-pressed="false">+EV Signals</button>
         </div>
         <p id="pm-memory-status" class="pm-status" role="status"></p>
         <div id="pm-memory-list" class="pm-card-grid"></div>
@@ -4253,6 +4271,18 @@ select option:checked, select option:hover, select option:focus {
       </section>
     </div>
   </main>
+
+  <dialog id="pm-analysis-dialog" class="pm-analysis" aria-labelledby="pm-analysis-title">
+    <header class="pm-analysis-header">
+      <div>
+        <h2 id="pm-analysis-title">Analisa Lengkap</h2>
+        <p id="pm-analysis-fixture"></p>
+      </div>
+      <form method="dialog"><button type="submit" class="icon-btn" aria-label="Close match analysis" autofocus>×</button></form>
+    </header>
+    <p id="pm-analysis-status" class="pm-status" role="status"></p>
+    <div id="pm-analysis-body" class="pm-analysis-body"></div>
+  </dialog>
 
   <!-- Manual Settle Modal (with Closing Odds for CLV!) -->
   <div id="settle-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settle-modal-title">
@@ -6497,6 +6527,9 @@ const ObsidianEngine = (() => {
       filters, star_watchlist: sw, live_stats: liveStats, odds,
       risk_audit: {
         chaos_index: chaos, data_confidence: dataConf, lineup_confidence: lineupConf,
+        drift_trap: driftTrap, balanced_1x2_veto: balanced, foundation_home_fortress: foundation,
+        fatigue_flagged: fatigue.length > 0, star_shock: starShockAny, has_xg_data: hasXgData,
+        home_injury_shock: hStarShock, away_injury_shock: aStarShock,
         self_critique: volatileComp ? `Kompetisi ini (${lgName}) ditandai Volatile/Youth/Friendly — STRICT VETO (0u) demi proteksi bankroll.` : !xiConfirmed ? `Prediksi ini BELUM termasuk susunan pemain (Starting XI) resmi (${xiStatus}) — stake dikunci (${stakeCapNote}) & Value Booster menunggu XI rilis di T-60'.` : !hasXgData ? `Liga ini memiliki DATA GAP pada tabel xG musim — probabilitas diredam & stake dibatasi maksimal ${isThinData ? "0.75u" : "1.25u"}.` : fatigue.length > 0 ? `Terdeteksi risiko kelelahan jadwal (${fatigue.join("; ")}) — stake otomatis dikunci ≤1.0u & blowout handicap diblokir.` : priEffOdds < 1.25 ? `Odds efektif (${priEffOdds.toFixed(2)}x) di bawah batas profit 1.25x — stake otomatis dikunci ≤0.75u untuk mencegah risiko upset asimetris.` : "Official XI confirmed + xG telemetry lengkap; residual risk adalah kartu merah dini atau penalti acak (0.76 xG).",
         failure_condition: primary.family === "Corners" ? "Early 2-0 lead slows tempo and suppresses late corners." : primary.key.includes("under") ? "Early opening goal (<15') or red card breaks compact block." : "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
         live_hedge_trigger: primary.family === "Corners" ? "If <3 corners by 35' in slow tempo, skip adding live corners." : primary.key.includes("over") ? "If 0-0 at 55' with live xG < 0.75, hedge partially into Under 1.5." : "If backed side trails at HT with <0.45 live xG, protect bankroll."
@@ -8545,7 +8578,7 @@ async function selectMatch(matchId, opts = {}) {
     const savedCustom = state.customOddsByMatch[matchId] || null;
     const data = await ObsidianEngine.analyzeMatchById(matchId, {
       ...opts,
-      matchStub: findMatchInSlate(matchId),
+      matchStub: findMatchInSlate(matchId) || opts.matchStub,
       customOdds: opts.customOdds || savedCustom,
       marketAnchored: state.marketAnchored
     });
@@ -11203,6 +11236,15 @@ function initAiCopilot() {
 
   async function gatherSiteWideContext(userPrompt, onStatus, isFollowUp = false) {
     if (ctxToggle && !ctxToggle.checked) return { text: "", scannedCount: 0, pool: [] };
+    if (document.body.dataset.marketMode === "polymarket") {
+      const entries = window.__ebPolymarketContext || [];
+      const low = String(userPrompt || "").toLowerCase();
+      const mentioned = entries.filter(({ home, away }) => low.includes(home.toLowerCase()) || low.includes(away.toLowerCase()));
+      const picks = [...new Set([...mentioned, ...entries])].slice(0, 7);
+      const lines = picks.map(({ home, away, lineup, source, probabilities, signal }) =>
+        `${home} vs ${away} · ${lineup} · ${source} · Model H/D/A ${Object.values(probabilities).map((p) => (p * 100).toFixed(1)).join("/")} · ${signal ? `${signal.side} ${signal.label} Tier ${signal.tier}, ${signal.gap_pp.toFixed(1)}pp, ${signal.units.toFixed(2)}u simulated` : "PASS"}`);
+      return { text: `[POLYMARKET SOCCER EDGES · PAPER ESTIMATES]\n${lines.join("\n") || "Belum ada forecast Polymarket yang tersedia."}`, scannedCount: 0, pool: [] };
+    }
     const allMatches = getAllSlateMatchesFlat();
     const low = String(userPrompt || "").toLowerCase();
 
@@ -11339,6 +11381,16 @@ function initAiCopilot() {
   }
 
   function refreshContextUi() {
+    if (document.body.dataset.marketMode === "polymarket") {
+      const list = window.__ebPolymarketContext || [];
+      if (ctxPill) ctxPill.textContent = `Polymarket Soccer · ${list.length} prakiraan · ${list.filter((row) => row.signal).length} sinyal paper`;
+      renderChips([
+        { label: "Sinyal Tier A", prompt: "Jelaskan sinyal paper Tier A terkuat di Polymarket sekarang." },
+        { label: "Safe NO vs Value YES", prompt: "Bandingkan sinyal Safe NO dan Value YES dari probabilitas dan risiko di Polymarket." },
+        { label: "Kenapa PASS?", prompt: "Jelaskan contoh laga Polymarket yang PASS dan aturan yang memblokir sinyal." },
+      ]);
+      return;
+    }
     const a = state.currentAnalysis;
     const poolCount = collectSiteWidePool(state.currentDate).length;
     const totalSlate = getAllSlateMatchesFlat().length;
@@ -11472,11 +11524,15 @@ function initAiCopilot() {
     try {
       gathered = await gatherSiteWideContext(clean, (st) => typing.setStatus(st), isFollowUp);
     } catch {}
+    const localReply = () => document.body.dataset.marketMode === "polymarket"
+      ? (gathered.text ? gathered.text.split("\n").slice(1, 6).map((line) => `- ${line}`).join("\n") :
+        "Aktifkan konteks Polymarket untuk melihat probabilitas dan sinyal paper.")
+      : buildLocalQuantReply(clean, gathered.pool);
 
     try {
       if (!gateUrl || !tok) {
         typing.remove();
-        await streamAssistantMessage(buildLocalQuantReply(clean, gathered.pool), "Local Quant · 0 kuota");
+        await streamAssistantMessage(localReply(), "Local Quant · 0 kuota");
         return;
       }
       const resp = await fetch(`${gateUrl}/api/ai/chat`, {
@@ -11515,13 +11571,13 @@ function initAiCopilot() {
       } else if (data.code === "AI_NOT_CONFIGURED") {
         aiState.enabled = false;
         updateStatusUi();
-        await streamAssistantMessage(buildLocalQuantReply(clean, gathered.pool), "Local Quant Fallback · 0 kuota");
+        await streamAssistantMessage(localReply(), "Local Quant Fallback · 0 kuota");
       } else {
         appendMessage("assistant", `⚠️ ${data.error || "Gagal menghubungi ENGINE BOLA AI. Coba lagi sebentar."}`, "Status");
       }
     } catch {
       typing.remove();
-      await streamAssistantMessage(buildLocalQuantReply(clean, gathered.pool), "Offline Local Fallback · 0 kuota");
+      await streamAssistantMessage(localReply(), "Offline Local Fallback · 0 kuota");
     } finally {
       aiState.busy = false;
       sendBtn.disabled = false;

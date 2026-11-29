@@ -43,6 +43,8 @@ const reasonNames = {
   "Market data unavailable": "Data pasar belum tersedia",
   "Contract unavailable": "Kontrak tidak tersedia",
   "Minimum order exceeds risk limit": "Minimum order melebihi batas risiko",
+  "Minimum order exceeds fatigue-adjusted cap": "Minimum order melebihi batas setelah potongan fatigue 50%",
+  "No side passes the probability and direction filters": "Tidak ada sisi yang lolos filter probabilitas dan arah",
   "After-fee edge too small": "Edge setelah biaya terlalu kecil",
   "Spread or liquidity": "Spread atau likuiditas",
   "Order book unavailable": "Order book tidak tersedia",
@@ -72,7 +74,8 @@ function renderPaperTrading() {
   const positionsShown = positions.filter((row) => filter === "all" || row.status === filter).reverse();
   const rows = positionsShown.map((row) => [
     `${fixtureLink(`${row.home} vs ${row.away}`, row.slug)}<br><small>${esc(row.league)}</small>`,
-    esc(`${row.side} ${row.label}`), esc(shares(row.shares)), esc(money(row.cost)),
+    `${esc(`${row.side} ${row.label}`)}${row.fatigue_haircut ? "<br><small>Fatigue · ½ batas posisi</small>" : ""}`,
+    esc(shares(row.shares)), esc(money(row.cost)),
     esc(`${(100 * Number(row.probability)).toFixed(1)}%`),
     esc(`+${Number(row.edge_pp).toFixed(1)} pp`),
     esc(stamp(row.opened_at)), row.status === "open" ? "Terbuka" : `Selesai · ${esc(stamp(row.settled_at))}`,
