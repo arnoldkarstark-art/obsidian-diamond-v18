@@ -1,5 +1,5 @@
-import { fetchLiveQuotes } from "./polymarket-data.mjs";
-import { evaluatePolymarket } from "./polymarket-signals.mjs";
+import { fetchLiveQuotes, refreshExtraQuotes } from "./polymarket-data.mjs";
+import { evaluateExtraMarkets, evaluatePolymarket } from "./polymarket-signals.mjs";
 import { matchAnalysisDetails, soccerForecast, SOCCER_OUTCOMES } from "./soccer-forecast.mjs";
 
 const dialog = document.getElementById("pm-analysis-dialog");
@@ -52,10 +52,13 @@ function liveAnalysis(row) {
 async function liveQuotesFor(row) {
   const ids = SOCCER_OUTCOMES.map((outcome) => row.polymarket?.market_ids?.[outcome]);
   if (!ids.every(Boolean)) throw new Error("Market identifiers unavailable");
-  const quotes = await fetchLiveQuotes(ids);
+  const extras = row.polymarket.extra_markets;
+  const allIds = [...ids, ...Object.values(extras || {}).map(({ id }) => id)];
+  const quotes = await fetchLiveQuotes(allIds);
   return {
     source: ids.every((id) => quotes.has(id)) ? "live" : "unavailable",
     quotes: Object.fromEntries(SOCCER_OUTCOMES.map((outcome, index) => [outcome, quotes.get(ids[index])])),
+    extras: refreshExtraQuotes(extras, quotes, new Set(allIds)),
   };
 }
 
@@ -76,6 +79,12 @@ function trackSummary(side, plays) {
   return best ? `${label(best)} · Tier ${best.tier} · ${gap(best.gap_pp)}` : `${side} · no qualifying play`;
 }
 
+const priceHeaders = ["Taker Ask / All-in", "Taker Edge", "Maker Limit Target (0% fee) / Edge"];
+const pricingCells = (play) => [
+  `${cents(play.ask)} / ${cents(play.taker_all_in)}`, gap(play.taker_gap_pp),
+  play.maker_limit === null ? "—" : `${cents(play.maker_limit)} / ${gap(play.maker_gap_pp)}`,
+];
+
 function renderThesis(row, quotes, source, record) {
   const evaluation = evaluatePolymarket(row, quotes);
   const frozen = record && Object.hasOwn(record, "signal");
@@ -87,13 +96,27 @@ function renderThesis(row, quotes, source, record) {
     [...new Set(evaluation.plays.flatMap((play) => play.reasons))].slice(0, 4).join(" · ");
   const headline = best ? `Tier ${best.tier} · ${label(best)} · ${gap(best.gap_pp)} · ${number(best.units, 2, "u")} ¼-Kelly (paper)` : "PASS";
   const rows = evaluation.plays.map((play) => [
-    label(play), percent(play.model_prob), percent(play.effective_prob), cents(play.ask), cents(play.all_in),
-    gap(play.gap_pp), play.tier ? `Tier ${play.tier}` : play.reasons[0],
+    label(play), percent(play.model_prob), percent(play.effective_prob), percent(play.market_midpoint), percent(play.bookmaker_prob),
+    ...pricingCells(play),
+    [play.tier ? `Tier ${play.tier}` : play.reasons[0],
+      play.model_market_divergence && play.tier && "Model-Market Divergence Caution",
+      play.cross_market_confirmed && "Cross-market confirmed"].filter(Boolean).join(" · "),
   ]);
   return section("Polymarket Quant Thesis", `<p><strong>${esc(headline)}</strong></p>
-    <p>${display(explanation)}</p>
+    <p>${display(explanation)}${best?.cross_market_confirmed ? ' · <strong class="pm-positive">Cross-market confirmed</strong>' : ""}</p>
     <p>${esc(trackSummary("YES", evaluation.plays))} · ${esc(trackSummary("NO", evaluation.plays))}</p>
-    ${dataTable(["Play", "Model", "Adjusted", "Ask", "All-in", "Edge", "Decision"], rows)}`);
+    ${dataTable(["Play", "Model", "Adjusted", "Market midpoint", "Sportsbook devig", ...priceHeaders, "Decision"], rows)}
+    <p>Maker targets require a resting order and a fill at the displayed price.</p>`);
+}
+
+function renderExtras(row, extras) {
+  const plays = evaluateExtraMarkets(row, extras);
+  const qualified = plays.filter((play) => play.qualifies).sort((a, b) => b.taker_gap_pp - a.taker_gap_pp);
+  return section("Totals & BTTS", qualified.length
+    ? dataTable(["Play", "Model", "Adjusted", "Market midpoint", ...priceHeaders], qualified.map((play) => [
+      play.label, percent(play.model_prob), percent(play.effective_prob), percent(play.market_midpoint), ...pricingCells(play),
+    ]))
+    : `<p>${plays.length ? "No Totals or BTTS play meets the 4 pp after-fee threshold." : "No verified Totals or BTTS prices and forecast available."}</p>`);
 }
 
 function renderGoals(row, details) {
@@ -105,7 +128,10 @@ function renderGoals(row, details) {
   return section("Dixon–Coles Score & Goal Model", `
     <p>Projected score <strong>${display(data.projected_score || row.projected_score)}</strong> · Home λ ${number(home, 2)} · Away λ ${number(away, 2)} · Total λ ${number(total, 2)}</p>
     <p>Top scores ${scores.join(" | ") || "—"}</p>
-    <p>Over 2.5 ${number(data.over_2_5, 1, "%")} · Over 3.5 ${number(data.over_3_5, 1, "%")} · BTTS ${number(data.btts, 1, "%")} · Corners λ ${number(data.corners_lambda, 2)}</p>`);
+    <p>Over 2.5 ${Number.isFinite(data.over_2_5) ? number(data.over_2_5, 1, "%") : percent(row.totals?.over_2_5)}
+    · Over 3.5 ${Number.isFinite(data.over_3_5) ? number(data.over_3_5, 1, "%") : percent(row.totals?.over_3_5)}
+    · BTTS ${Number.isFinite(data.btts) ? number(data.btts, 1, "%") : percent(row.totals?.btts_yes)}
+    · Corners λ ${number(data.corners_lambda, 2)}</p>`);
 }
 
 function renderTelemetry(row, details) {
@@ -135,9 +161,10 @@ function renderAudit(row, details) {
     <p><strong>Live Hedge Trigger</strong> · ${display(details.live_hedge_trigger)}</p>`);
 }
 
-function render(row, quotes, source, details, record) {
+function render(row, quotes, source, details, record, extras) {
   body.innerHTML = [
     renderThesis(row, quotes, source, record),
+    renderExtras(row, extras),
     renderGoals(row, details),
     renderTelemetry(row, details),
     renderAudit(row, details),
@@ -157,7 +184,7 @@ function latestDetails(stored, live) {
   };
 }
 
-export async function openMatchAnalysis(row, quotes, source, record = null) {
+export async function openMatchAnalysis(row, quotes, source, record = null, extras = record?.extra_markets ?? row.polymarket?.extra_markets) {
   const active = ++requestNumber;
   const fixture = document.getElementById("pm-analysis-fixture");
   fixture.textContent = `${row.home} vs ${row.away} · ${row.league} · ${format.format(new Date(row.kickoff_utc))} · ${fmtKickoff(row.kickoff_utc)}`;
@@ -165,7 +192,7 @@ export async function openMatchAnalysis(row, quotes, source, record = null) {
   let model = row;
   if (!dialog.open) dialog.showModal();
   dialog.scrollTop = 0;
-  render(model, quotes, source, details, record);
+  render(model, quotes, source, details, record, extras);
   const quoteLabel = () => record ? "Recorded forecast and quotes" :
     source === "live" ? "Live Polymarket quotes" : source === "unavailable" ? "Market unavailable" : "Snapshot quotes";
   if (!navigator.onLine) {
@@ -177,7 +204,7 @@ export async function openMatchAnalysis(row, quotes, source, record = null) {
   const update = () => {
     if (requestNumber !== active || !dialog.open) return;
     status.textContent = `${telemetry} · ${quoteLabel()}`;
-    render(model, quotes, source, details, record);
+    render(model, quotes, source, details, record, extras);
   };
   const work = [liveAnalysis(row).then((analysis) => {
     details = latestDetails(details, matchAnalysisDetails(analysis));
@@ -189,6 +216,7 @@ export async function openMatchAnalysis(row, quotes, source, record = null) {
     work.push(liveQuotesFor(row).then((live) => {
       quotes = live.quotes;
       source = live.source;
+      extras = live.extras;
     }).catch(() => {}).then(update));
   }
   await Promise.all(work);

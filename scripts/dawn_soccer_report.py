@@ -309,20 +309,64 @@ def eligible_forecasts(payload, now):
     return forecasts
 
 
-def market_probabilities(contracts):
-    midpoints = {}
-    for outcome, (_, market) in contracts.items():
-        try:
-            if json_array(market.get("outcomes"))[0] != "Yes":
-                return None
-            ask, bid = (Decimal(str(market.get(key))) for key in ("bestAsk", "bestBid"))
-            if not ask.is_finite() or not bid.is_finite() or not 0 < bid <= ask < 1:
-                return None
-        except (InvalidOperation, IndexError, TypeError, ValueError):
+def quote_midpoint(market, side="YES"):
+    try:
+        first = json_array(market.get("outcomes"))[0]
+        ask, bid = (Decimal(str(market.get(key))) for key in ("bestAsk", "bestBid"))
+        if first not in ("Yes", "No") or not ask.is_finite() or not bid.is_finite() or not 0 < bid <= ask < 1:
             return None
-        midpoints[outcome] = (ask + bid) / 2
+    except (InvalidOperation, IndexError, TypeError, ValueError):
+        return None
+    midpoint = (ask + bid) / 2
+    return midpoint if first.upper() == side else 1 - midpoint
+
+
+def market_probabilities(contracts):
+    midpoints = {outcome: quote_midpoint(market) for outcome, (_, market) in contracts.items()}
+    if any(value is None for value in midpoints.values()):
+        return None
     total = sum(midpoints.values())
     return {outcome: midpoint / total for outcome, midpoint in midpoints.items()}
+
+
+def bookmaker_side(row, outcome, side="YES"):
+    book = row.get("bookmaker_1x2")
+    if not isinstance(book, dict):
+        return None
+    try:
+        fair = Decimal(str(book.get(outcome)))
+        if not fair.is_finite() or not 0 <= fair <= 1:
+            return None
+    except InvalidOperation:
+        return None
+    return fair if side == "YES" else 1 - fair
+
+
+def heavy_favorite_divergence(row, contracts, probabilities):
+    for outcome in ("home", "away"):
+        _, market = contracts[outcome]
+        mid = quote_midpoint(market)
+        book = bookmaker_side(row, outcome)
+        if mid is None or book is None or mid < Decimal("0.72"):
+            continue
+        try:
+            liquidity = Decimal(str(market.get("liquidityNum") or market.get("liquidity")))
+            if not liquidity.is_finite() or liquidity < 50000:
+                continue
+        except InvalidOperation:
+            continue
+        if abs(book - mid) <= Decimal("0.06") and mid - probabilities[outcome] >= Decimal("0.12"):
+            return outcome
+    return None
+
+
+def opposes_favorite(favorite, outcome, side):
+    return favorite is not None and (outcome != favorite if side == "YES" else outcome == favorite)
+
+
+def sportsbook_confirms(book, model, midpoint, all_in):
+    return book is not None and (book > all_in or midpoint is not None and
+                                  book > midpoint and model > midpoint and abs(book - model) <= Decimal("0.03"))
 
 
 def polled_quotes(contracts, sides):
@@ -391,6 +435,7 @@ def print_report(payload, now, minimum_edge=PAPER_MIN_EDGE):
         modern = isinstance(row.get("raw_probabilities"), dict)
         thin = modern and (row.get("has_xg_data") is not True or row.get("bookmaker_anchored") is not True)
         market = market_probabilities(result) if thin else None
+        favorite = heavy_favorite_divergence(row, result, probabilities)
         quotes = polled_quotes(result, ("YES", "NO") if modern else ("YES",))
         candidates = []
         for (outcome, side), quote_result in quotes.items():
@@ -412,9 +457,22 @@ def print_report(payload, now, minimum_edge=PAPER_MIN_EDGE):
             probability = effective if side == "YES" else 1 - effective
             gap = probability - all_in
             blocked = blocked_side(row, outcome, side)
-            suffix = " | Standard veto" if blocked else ""
+            divergence = opposes_favorite(favorite, outcome, side)
+            _, contract = result[outcome]
+            sportsbook = bookmaker_side(row, outcome, side)
+            mid = quote_midpoint(contract, side)
+            raw_model = probabilities[outcome] if side == "YES" else 1 - probabilities[outcome]
+            confirmed = sportsbook_confirms(sportsbook, raw_model, mid, all_in)
+            notes = []
+            if blocked:
+                notes.append("Standard veto")
+            if divergence:
+                notes.append("Model-Market Divergence Caution")
+            if confirmed:
+                notes.append("Cross-market confirmed")
+            suffix = "".join(f" | {note}" for note in notes)
             print(f"  {label} | model {probability:.1%} | {quote} | all-in {all_in * 100:.2f}¢ | gap {gap * 100:+.2f} pp{suffix}")
-            if not blocked and gap >= minimum_edge:
+            if not blocked and not divergence and gap >= minimum_edge:
                 high = (modern and row.get("xi_confirmed") and not thin and not row.get("drift_trap")
                         and not row.get("fatigue_flagged")
                         and (row.get("data_confidence") or 0) >= 68 and all_in <= Decimal("0.80"))

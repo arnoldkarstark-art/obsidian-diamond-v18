@@ -4,7 +4,7 @@ import { createFileBackedStorage, loadEngine } from "./engine_runtime.mjs";
 import { isFreshForecast, soccerForecast, SOCCER_OUTCOMES } from "../web/soccer-forecast.mjs";
 import { evaluatePolymarket } from "../web/polymarket-signals.mjs";
 import {
-  fetchLiveQuotes, fetchSoccerEvents, fixtureMatches, mergePredictionRecords, predictionRecord, refreshPredictionResults,
+  fetchLiveQuotes, fetchSoccerEvents, fetchSoccerExtraMarkets, fixtureMatches, mergePredictionRecords, predictionRecord, refreshPredictionResults,
 } from "../web/polymarket-data.mjs";
 
 const MINUTE = 60_000;
@@ -30,7 +30,7 @@ function writeJson(file, payload) {
 }
 
 function isRecentEnough(age, toKickoff, forecast) {
-  return forecast.raw_probabilities && forecast.analysis_details && hasSideRisk(forecast) && age < 6 * HOUR &&
+  return forecast.raw_probabilities && forecast.totals && forecast.analysis_details && hasSideRisk(forecast) && age < 6 * HOUR &&
     (forecast.xi_confirmed || toKickoff > 75 * MINUTE || age < 25 * MINUTE);
 }
 
@@ -124,6 +124,9 @@ async function scan() {
     fixtureUse.set(match.match_id, (fixtureUse.get(match.match_id) || 0) + 1);
   }
   const verified = candidates.filter(({ match }) => fixtureUse.get(match.match_id) === 1);
+  const extrasReady = fetchSoccerExtraMarkets(verified.map(({ event }) => event)).catch((error) => {
+    console.warn(`[Polymarket Scan] Additional markets unavailable: ${error.message}`);
+  });
   const verifiedSlugs = new Set(verified.map(({ event }) => event.slug));
   const unmatched = events.filter((event) => !verifiedSlugs.has(event.slug)).map((event) => event.slug);
   for (let index = 0; index < unmatched.length; index += 25) {
@@ -156,6 +159,7 @@ async function scan() {
     }));
   }
 
+  await extrasReady;
   const rows = [];
   const additions = [];
   for (const { event } of verified) {
@@ -171,7 +175,10 @@ async function scan() {
     const { slug, kickoff, home, away, market_ids, asks, bids, quotes } = record;
     const model = { ...forecast };
     delete model.polymarket;
-    rows.push({ ...model, polymarket: { slug, kickoff, home, away, market_ids, asks, bids, quotes } });
+    rows.push({ ...model, polymarket: {
+      slug, kickoff, home, away, market_ids, asks, bids, quotes,
+      ...(event.extra_markets ? { extra_markets: event.extra_markets } : {}),
+    } });
   }
   let settled = history;
   try {

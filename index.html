@@ -4261,10 +4261,12 @@ select option:checked, select option:hover, select option:focus {
             <input id="pm-live-address" type="text" placeholder="Alamat profil publik 0x…" aria-label="Alamat profil publik Polymarket"
               spellcheck="false" autocomplete="off" pattern="0x[a-fA-F0-9]{40}" maxlength="42" required />
             <button type="submit" class="btn btn-secondary">Lihat akun</button>
+            <button type="button" id="pm-live-clear" class="btn btn-secondary">Clear</button>
           </form>
         </div>
         <p id="pm-live-status" class="pm-status" role="status">Mode pemantauan · Masukkan alamat profil publik Polymarket.</p>
         <div class="pm-trading-heading"><h2>Posisi sepak bola</h2></div>
+        <p class="pm-status">Sinyal membandingkan harga pasar dengan probabilitas model. P&amp;L aktual ditampilkan terpisah.</p>
         <div id="pm-live-positions" class="pm-trading-table"></div>
         <div class="pm-trading-heading"><h2>Transaksi sepak bola terbaru</h2></div>
         <div id="pm-live-trades" class="pm-trading-table"></div>

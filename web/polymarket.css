@@ -143,6 +143,14 @@ body[data-market-mode="polymarket"] .workspace {
 }
 .pm-filter button[aria-pressed="true"] { color: var(--ice); background: var(--ice-bg); }
 .pm-signal { border-top: 1px solid var(--border-subtle); padding-top: 9px; font-size: 12px; }
+.pm-extra-chip, .pm-position-signal {
+  display: inline-block;
+  padding: 2px 7px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+}
+.pm-extra-chip { color: var(--turf); }
 .pm-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 158px), 1fr)); gap: 8px; margin-bottom: 14px; }
 .pm-kpi { border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 8px; background: var(--glass-strong); }
 .pm-kpi span, .pm-kpi small { display: block; color: var(--ink-secondary); font-size: 11px; }

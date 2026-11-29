@@ -1,5 +1,28 @@
 export const SOCCER_OUTCOMES = ["home", "draw", "away"];
 
+function bookmakerProbabilities(odds) {
+  if (!["espn", "api_football"].includes(odds?.source)) return null;
+  const prices = [odds.home_win, odds.draw, odds.away_win];
+  if (!prices.every((value) => Number.isFinite(value) && value > 1)) return null;
+  const weights = prices.map((value) => 1 / value);
+  const total = weights.reduce((sum, value) => sum + value, 0);
+  return Object.fromEntries(SOCCER_OUTCOMES.map((outcome, index) => [outcome, weights[index] / total]));
+}
+
+function goalProbabilities(goal) {
+  const totals = {};
+  for (const [first, second, value] of [
+    ["over_2_5", "under_2_5", goal?.p_over_2_5],
+    ["over_3_5", "under_3_5", goal?.p_over_3_5],
+    ["btts_yes", "btts_no", goal?.p_btts_yes],
+  ]) {
+    if (!Number.isFinite(value) || value < 0 || value > 100) continue;
+    totals[first] = value / 100;
+    totals[second] = 1 - totals[first];
+  }
+  return totals;
+}
+
 export function matchAnalysisDetails(analysis) {
   const team = (value) => ({
     formation: value?.formation, xg: value?.metrics?.xg_pm, xga: value?.metrics?.xga_pm,
@@ -52,6 +75,7 @@ export function soccerForecast(analysis, now = new Date()) {
   const filters = (analysis.filters || []).map(({ name, status }) => ({ name, status }));
   const hasVeto = (outcome, reason) => markets[outcome]?.veto_reasons?.some((entry) => entry.includes(reason));
   const balanced = risk.balanced_1x2_veto ?? Boolean(hasVeto("home", "Trap/Balanced") || hasVeto("away", "Trap/Balanced"));
+  const bookmaker = bookmakerProbabilities(analysis.odds);
 
   return {
     match_id: String(analysis.match_id),
@@ -66,6 +90,8 @@ export function soccerForecast(analysis, now = new Date()) {
     vetoed: analysis.verdict?.tier_code === "TIER_4",
     probabilities,
     raw_probabilities: rawProbabilities,
+    ...(bookmaker ? { bookmaker_1x2: bookmaker } : {}),
+    totals: goalProbabilities(analysis.goal_model),
     home_team_id: analysis.home.id || "",
     away_team_id: analysis.away.id || "",
     league_id: analysis.league_id || "",

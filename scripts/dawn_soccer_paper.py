@@ -11,8 +11,9 @@ from pathlib import Path
 from urllib.error import URLError
 
 from dawn_soccer_report import (
-    CLOB_BOOK, GAMMA_MARKETS_KEYSET, OUTCOMES, backs_injured_team, eligible_forecasts, fee_rate, get_json,
-    json_array, open_published_markets, published_contracts, utc_time,
+    CLOB_BOOK, GAMMA_MARKETS_KEYSET, OUTCOMES, backs_injured_team, bookmaker_side, eligible_forecasts, fee_rate, get_json,
+    heavy_favorite_divergence, json_array, open_published_markets, opposes_favorite, published_contracts,
+    quote_midpoint, sportsbook_confirms, utc_time,
 )
 
 
@@ -90,8 +91,9 @@ def qualified(row):
             risk.get("drift") is False)
 
 
-def opportunities(row, contracts, probabilities):
+def opportunities(row, contracts, probabilities, reasons=None):
     risk = row["paper_risk"]
+    favorite = heavy_favorite_divergence(row, contracts, probabilities)
     for outcome in OUTCOMES:
         _, market = contracts[outcome]
         sides = json_array(market.get("outcomes"))
@@ -102,6 +104,10 @@ def opportunities(row, contracts, probabilities):
                 continue
             if yes and (risk["balanced"] or outcome in risk.get("blocked_yes", []) or
                         (outcome == "away" and risk["fortress"])):
+                continue
+            if opposes_favorite(favorite, outcome, side):
+                if reasons is not None:
+                    reasons["Model-Market Divergence Caution"] += 1
                 continue
             probability = probabilities[outcome] if yes else 1 - probabilities[outcome]
             if probability < MIN_PROBABILITY:
@@ -173,6 +179,8 @@ def price_candidate(candidate, available, equity):
                 size, quote, lo = mid, larger, mid + 1
             else:
                 hi = mid - 1
+        bookmaker = bookmaker_side(row, outcome, side)
+        midpoint = quote_midpoint(market, side)
         return {
             "market_id": str(market["id"]), "condition_id": market["conditionId"], "token_id": token,
             "match_id": row["match_id"], "slug": row["polymarket"]["slug"],
@@ -184,6 +192,9 @@ def price_candidate(candidate, available, equity):
             "fatigue_haircut": fatigue,
             "fill_price": str(quote[0] / size), "probability": str(probability),
             "edge_pp": str((probability - quote[1] / size) * 100),
+            "bookmaker_prob": str(bookmaker) if bookmaker is not None else None,
+            "market_midpoint": str(midpoint) if midpoint is not None else None,
+            "cross_market_confirmed": sportsbook_confirms(bookmaker, probability, midpoint, quote[1] / size),
         }, None
     except (URLError, ValueError, TypeError, InvalidOperation, OverflowError, KeyError, IndexError):
         return None, "Order book unavailable"
@@ -231,7 +242,7 @@ def run(payload, account, now):
         for row, kickoff, probabilities in candidates:
             slug, contracts = published_contracts(market_index, row, kickoff)
             if slug:
-                eligible = list(opportunities(row, contracts, probabilities))
+                eligible = list(opportunities(row, contracts, probabilities, reasons))
                 if not eligible:
                     reasons["No side passes the probability and direction filters"] += 1
                 plays.extend(eligible)

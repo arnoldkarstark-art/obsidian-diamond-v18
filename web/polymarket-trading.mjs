@@ -1,8 +1,13 @@
+import { fetchLiveQuotes } from "./polymarket-data.mjs";
+import { isFreshForecast, SOCCER_OUTCOMES } from "./soccer-forecast.mjs";
+
 const DATA_ROOT = location.hostname === "enginebola.web.id"
   ? "https://raw.githubusercontent.com/arnoldkarstark-art/obsidian-diamond-v18/main/data/" : "./data/";
 const PROFILE_API = "https://data-api.polymarket.com/v2/";
 const SPORTS_EVENTS = "https://gamma-api.polymarket.com/events/keyset";
 const SOCCER_TAG = "100350";
+const WALLET_KEY = "enginebola_pm_wallet_v1";
+const validAddress = (value) => /^0x[0-9a-f]{40}$/i.test(value);
 const byId = (id) => document.getElementById(id);
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Asia/Yerevan", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit",
@@ -13,6 +18,7 @@ const money = (value) => Number.isFinite(parsed(value)) ? dollars.format(parsed(
 const shares = (value) => Number.isFinite(parsed(value)) ? parsed(value).toFixed(2).replace(/\.00$/, "") : "—";
 const price = (value) => Number.isFinite(parsed(value)) ? `${(100 * parsed(value)).toFixed(2)}¢` : "—";
 let paperLedger;
+let liveRequest = 0;
 
 async function requestJson(url) {
   const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(12_000) });
@@ -46,6 +52,7 @@ const reasonNames = {
   "Minimum order exceeds fatigue-adjusted cap": "Minimum order melebihi batas setelah potongan fatigue 50%",
   "No side passes the probability and direction filters": "Tidak ada sisi yang lolos filter probabilitas dan arah",
   "After-fee edge too small": "Edge setelah biaya terlalu kecil",
+  "Model-Market Divergence Caution": "Pasar dan sportsbook sepakat soal favorit",
   "Spread or liquidity": "Spread atau likuiditas",
   "Order book unavailable": "Order book tidak tersedia",
   "Insufficient depth": "Kedalaman order book kurang",
@@ -74,7 +81,8 @@ function renderPaperTrading() {
   const positionsShown = positions.filter((row) => filter === "all" || row.status === filter).reverse();
   const rows = positionsShown.map((row) => [
     `${fixtureLink(`${row.home} vs ${row.away}`, row.slug)}<br><small>${esc(row.league)}</small>`,
-    `${esc(`${row.side} ${row.label}`)}${row.fatigue_haircut ? "<br><small>Fatigue · ½ batas posisi</small>" : ""}`,
+    `${esc(`${row.side} ${row.label}`)}${row.fatigue_haircut ? "<br><small>Fatigue · ½ batas posisi</small>" : ""}
+    ${row.cross_market_confirmed ? '<br><small class="pm-positive">Cross-market confirmed</small>' : ""}`,
     esc(shares(row.shares)), esc(money(row.cost)),
     esc(`${(100 * Number(row.probability)).toFixed(1)}%`),
     esc(`+${Number(row.edge_pp).toFixed(1)} pp`),
@@ -126,31 +134,104 @@ async function soccerSlugs(rows) {
   return new Set(events.map((event) => event.slug));
 }
 
-async function loadLiveTrading(event) {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const button = form.querySelector("button");
+async function positionForecasts(payload, positions) {
+  if (payload?.schema_version !== 1 || !Array.isArray(payload.forecasts)) return new Map();
+  const slugs = new Set(positions.map((row) => row.event_slug));
+  const contracts = [];
+  for (const row of payload.forecasts) {
+    if (!isFreshForecast(row) || row.vetoed || !row.polymarket) continue;
+    const { slug, quotes, market_ids: ids, extra_markets: extras } = row.polymarket;
+    if (slugs.has(slug)) {
+      for (const outcome of SOCCER_OUTCOMES) {
+        const fair = row.probabilities[outcome];
+        contracts.push({ market: { id: ids?.[outcome], ...quotes?.[outcome] }, slugs: [slug],
+          xi: row.xi_confirmed, sides: [["yes", fair], ["no", 1 - fair]] });
+      }
+    }
+    for (const market of Object.values(extras || {})) {
+      if (!slugs.has(slug) && !slugs.has(market.event_slug)) continue;
+      const names = market.primary_key?.startsWith("over_") ? ["over", "under"] : ["yes", "no"];
+      contracts.push({ market, slugs: [slug, market.event_slug], xi: row.xi_confirmed,
+        sides: names.map((name, index) => [name, row.totals?.[index ? market.secondary_key : market.primary_key]]) });
+    }
+  }
+  const needIds = contracts.filter(({ market }) => !market.condition_id || !market.primary_token).map(({ market }) => market.id);
+  const refreshed = needIds.length ? await fetchLiveQuotes(needIds).catch(() => new Map()) : new Map();
+  const matches = new Map();
+  for (const position of positions) {
+    const condition = String(position.condition_id || "").toLowerCase();
+    const token = String(position.token_id || "");
+    const outcome = String(position.outcome || "").trim().toLowerCase();
+    const candidates = [];
+    for (const contract of contracts) {
+      if (!contract.slugs.includes(position.event_slug)) continue;
+      const market = refreshed.get(contract.market.id) ?? contract.market;
+      const marketCondition = String(market.condition_id || "").toLowerCase();
+      if (condition && marketCondition && condition !== marketCondition) continue;
+      const side = contract.sides.findIndex(([name]) => name === outcome);
+      if (side < 0) continue;
+      const marketToken = String((side === 0 ? market.primary_token : market.secondary_token) || "");
+      const verified = token && marketToken ? token === marketToken : condition && condition === marketCondition;
+      if (!verified) continue;
+      const fair = contract.sides[side][1];
+      if (Number.isFinite(fair) && fair >= 0 && fair <= 1) candidates.push({ fair, xi: contract.xi });
+    }
+    if (candidates.length === 1) matches.set(position, candidates[0]);
+  }
+  return matches;
+}
+
+function positionSignal(row, forecast) {
+  const market = parsed(row.current_price);
+  if (!forecast) return ["—", "REVIEW · Forecast unavailable"];
+  const fair = `${(forecast.fair * 100).toFixed(1)}%`;
+  if (!forecast.xi) return [fair, "REVIEW · Pre-XI"];
+  if (!(market > 0 && market < 1)) return [fair, "REVIEW · Price unavailable"];
+  if (market > forecast.fair + 1e-8) return [fair, "TAKE PROFIT · Market > Model"];
+  if (market < forecast.fair - 1e-8) return [fair, "HOLD · +EV"];
+  return [fair, "REVIEW · Market ≈ Model"];
+}
+
+const liveButton = () => byId("pm-live-form").querySelector('[type="submit"]');
+
+async function loadLiveTrading() {
+  const button = liveButton();
   const address = byId("pm-live-address").value.trim();
   const status = byId("pm-live-status");
-  if (button.disabled || !/^0x[0-9a-f]{40}$/i.test(address)) return;
+  if (button.disabled || !validAddress(address)) return;
+  const request = ++liveRequest;
   button.disabled = true;
   status.textContent = "Memuat profil dan mencocokkan kontrak sepak bola…";
   for (const id of ["pm-live-positions", "pm-live-trades"]) byId(id).replaceChildren();
   try {
-    const [positions, trades] = await Promise.all(["positions", "trades"].map(async (endpoint) => {
+    const profile = ["positions", "trades"].map(async (endpoint) => {
       const query = new URLSearchParams({ user: address, limit: "50" });
       if (endpoint === "trades") query.set("taker_only", "false");
       const response = await requestJson(`${PROFILE_API}${endpoint}?${query}`);
       if (!Array.isArray(response.data)) throw new Error("Unexpected profile response");
       return response.data;
-    }));
-    const soccer = await soccerSlugs([...positions, ...trades]);
+    });
+    const [positions, trades, forecasts] = await Promise.all([
+      ...profile, requestJson(DATA_ROOT + "polymarket_soccer.json").catch(() => null),
+    ]);
+    if (request !== liveRequest) return;
+    try { localStorage.setItem(WALLET_KEY, address); } catch { /* Storage can be disabled. */ }
+    const [soccer, fairPrices] = await Promise.all([
+      soccerSlugs([...positions, ...trades]), positionForecasts(forecasts, positions),
+    ]);
+    if (request !== liveRequest) return;
     const current = positions.filter((row) => soccer.has(row.event_slug));
     const history = trades.filter((row) => soccer.has(row.event_slug));
     byId("pm-live-positions").innerHTML = table(
-      ["Market", "Sisi", "Share", "Harga rata-rata", "Nilai kini", "P&L"],
-      current.map((row) => [fixtureLink(row.title || row.event_title, row.event_slug), esc(row.outcome),
-        esc(shares(row.current_size)), esc(price(row.avg_price)), esc(money(row.current_value)), esc(money(row.total_pnl))]),
+      ["Market", "Sisi", "Share", "Harga rata-rata", "Harga pasar", "Fair Engine Bola", "Sinyal model", "Nilai kini", "P&L"],
+      current.map((row) => {
+        const [fair, signal] = positionSignal(row, fairPrices.get(row));
+        const tone = signal.startsWith("HOLD") ? "pm-positive" : "pm-caution";
+        return [fixtureLink(row.title || row.event_title, row.event_slug), esc(row.outcome),
+          esc(shares(row.current_size)), esc(price(row.avg_price)), esc(price(row.current_price)), esc(fair),
+          `<span class="pm-position-signal ${tone}">${esc(signal)}</span>`,
+          esc(money(row.current_value)), esc(money(row.total_pnl))];
+      }),
       "Belum ada posisi sepak bola yang terverifikasi dalam hasil ini.");
     byId("pm-live-trades").innerHTML = table(
       ["Market", "Transaksi", "Share", "Harga", "Waktu AMT"],
@@ -159,12 +240,35 @@ async function loadLiveTrading(event) {
       "Belum ada transaksi sepak bola yang terverifikasi dalam hasil ini.");
     status.textContent = `Mode pemantauan · ${current.length} posisi · ${history.length} transaksi sepak bola dari 50 entri terbaru.`;
   } catch {
-    status.textContent = "Data profil belum bisa dimuat. Periksa alamat profil dan coba lagi.";
+    if (request === liveRequest) status.textContent = "Data profil belum bisa dimuat. Periksa alamat profil dan coba lagi.";
   } finally {
-    button.disabled = false;
+    if (request === liveRequest) button.disabled = false;
   }
+}
+
+export function loadSavedLiveTrading() {
+  let saved;
+  try { saved = localStorage.getItem(WALLET_KEY); } catch { return; }
+  if (!saved || !validAddress(saved)) return;
+  const input = byId("pm-live-address");
+  if (!input.value.trim()) input.value = saved;
+  if (input.value.trim().toLowerCase() === saved.toLowerCase()) return loadLiveTrading();
+}
+
+function clearLiveTrading() {
+  liveRequest++;
+  try { localStorage.removeItem(WALLET_KEY); } catch { /* Storage can be disabled. */ }
+  byId("pm-live-address").value = "";
+  byId("pm-live-status").textContent = "Mode pemantauan · Masukkan alamat profil publik Polymarket.";
+  for (const id of ["pm-live-positions", "pm-live-trades"]) byId(id).replaceChildren();
+  liveButton().disabled = false;
+  byId("pm-live-address").focus();
 }
 
 byId("pm-paper-refresh").addEventListener("click", loadPaperTrading);
 byId("pm-paper-filter").addEventListener("change", renderPaperTrading);
-byId("pm-live-form").addEventListener("submit", loadLiveTrading);
+byId("pm-live-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  loadLiveTrading();
+});
+byId("pm-live-clear").addEventListener("click", clearLiveTrading);
