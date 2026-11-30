@@ -19,6 +19,7 @@ const shares = (value) => Number.isFinite(parsed(value)) ? parsed(value).toFixed
 const price = (value) => Number.isFinite(parsed(value)) ? `${(100 * parsed(value)).toFixed(2)}¢` : "—";
 let paperLedger;
 let rn1Ledger;
+let rn1Trial;
 let liveRequest = 0;
 
 async function requestJson(url) {
@@ -120,6 +121,44 @@ export async function loadPaperTrading() {
   }
 }
 
+const percent = (value) => Number.isFinite(parsed(value)) ? `${Number(value).toFixed(1)}%` : "—";
+
+function renderRn1Trial() {
+  const { report, recent, first_timestamp: first, through, initial_sample_truncated: limited } = rn1Trial;
+  const summary = report?.summary;
+  const kpis = [
+    ["Fill / laga", `${summary?.fills ?? 0} / ${summary?.matches ?? 0}`],
+    ["Fill selesai", String(summary?.settled ?? 0)],
+    ["P&L replay harga RN1", money(summary?.source_pnl ?? 0)],
+    ["Copy tereksekusi / teramati", `${summary?.copied ?? 0} / ${summary?.live ?? 0}`],
+    ["P&L copy setelah fee", money(summary?.copy_pnl ?? 0)],
+  ];
+  byId("pm-rn1-trial-kpis").innerHTML = kpis.map(([name, value]) =>
+    `<div class="pm-trading-kpi"><span>${esc(name)}</span><strong>${esc(value)}</strong></div>`).join("");
+  byId("pm-rn1-trial-status").textContent = report
+    ? `Cakupan ${stamp(first)} – ${stamp(through)} AMT · US$10 uji per fill · ${summary.settled_matches} laga dengan hasil
+      ${limited ? " · Sampel awal dibatasi oleh jumlah halaman API" : ""}`
+    : "Menunggu sampel awal.";
+  const dimension = byId("pm-rn1-trial-dimension").value;
+  byId("pm-rn1-trial-groups").innerHTML = table(
+    ["Kelompok", "Laga selesai", "Fill selesai", "Replay P&L / ROI", "Copy selesai", "ROI RN1 pada sampel copy", "ROI copy", "Selisih harga rata-rata"],
+    (report?.breakdown?.[dimension] || []).map((row) => [
+      esc(row.name), esc(String(row.settled_matches)), esc(String(row.settled)), esc(`${money(row.source_pnl)} / ${percent(row.source_roi)}`),
+      esc(String(row.copied_settled)), esc(percent(row.matched_source_roi)), esc(percent(row.copy_roi)),
+      esc(Number.isFinite(row.slippage) ? `${row.slippage >= 0 ? "+" : ""}${row.slippage.toFixed(2)}¢` : "—"),
+    ]), "Belum ada data untuk kelompok ini.");
+  byId("pm-rn1-trial-fills").innerHTML = table(
+    ["Kontrak", "Waktu AMT", "Sisi", "Harga RN1", "Harga copy", "Keputusan copy", "P&L replay", "P&L copy"],
+    recent.slice(-100).reverse().map((row) => {
+      const payout = parsed(row.payout);
+      const known = Number.isFinite(payout);
+      return [fixtureLink(row.title, row.slug), esc(stamp(row.time)), esc(row.outcome), esc(price(row.source)), esc(price(row.copy?.price)),
+        row.copy ? '<span class="pm-positive">Paper fill</span>' : esc(row.reason),
+        esc(known ? money((10 / Number(row.source)) * payout - 10) : "—"),
+        esc(known && row.copy ? money(Number(row.copy.shares) * payout - Number(row.copy.cost)) : "—")];
+    }), "Belum ada fill beli sepak bola RN1 dalam periode ini.");
+}
+
 function renderRn1Paper() {
   const { starting_cash: starting, latest, observations, patterns, skips } = rn1Ledger;
   const paper = observations.filter((row) => row.paper);
@@ -136,12 +175,11 @@ function renderRn1Paper() {
   byId("pm-rn1-status").textContent = latest
     ? `Scan ${stamp(latest.at)} AMT · ${latest.source_fills} fill RN1 terbaru · ${latest.eligible_fixtures} laga baru diperiksa${notes.length ? " · " + notes.join(" · ") : ""}`
     : "Menunggu scan pertama.";
-  const pct = (value) => value != null && Number.isFinite(Number(value)) ? `${Number(value).toFixed(1)}%` : "—";
   byId("pm-rn1-patterns").innerHTML = table(
     ["Jenis pasar · Harga RN1", "Laga latihan", "Laga uji", "Menang di uji", "ROI uji", "Batas bawah win rate", "Status"],
     patterns.map((row) => [esc(row.pattern), esc(String(row.train.count)), esc(String(row.test.count)),
-      esc(row.test.count ? pct(100 * row.test.wins / row.test.count) : "—"), esc(pct(row.test.roi_pct)),
-      esc(row.train.count && row.test.count ? pct(100 * Math.min(row.train.win_lower, row.test.win_lower)) : "—"),
+      esc(row.test.count ? percent(100 * row.test.wins / row.test.count) : "—"), esc(percent(row.test.roi_pct)),
+      esc(row.train.count && row.test.count ? percent(100 * Math.min(row.train.win_lower, row.test.win_lower)) : "—"),
       row.qualified ? '<span class="pm-positive">Lolos</span>' : "Belajar / evaluasi"]),
     "Pola muncul setelah hasil laga yang diamati resmi selesai.");
   const filter = byId("pm-rn1-filter").value;
@@ -165,15 +203,27 @@ export async function loadRn1Paper() {
   if (button.disabled) return;
   button.disabled = true;
   try {
-    const payload = await requestJson(DATA_ROOT + "polymarket_rn1_paper.json");
-    if (payload.schema_version !== 1 ||
-        ![payload.observations, payload.patterns, payload.skips].every(Array.isArray)) throw new Error("Unexpected RN1 ledger");
-    rn1Ledger = payload;
-    renderRn1Paper();
-  } catch {
-    byId("pm-rn1-status").textContent = rn1Ledger
-      ? "Update belum tersedia. Riwayat terakhir masih ditampilkan."
-      : "Riwayat Copy RN1 belum tersedia. Coba Refresh.";
+    await Promise.all([
+      requestJson(DATA_ROOT + "polymarket_rn1_paper.json").then((payload) => {
+        if (payload.schema_version !== 1 ||
+            ![payload.observations, payload.patterns, payload.skips].every(Array.isArray)) throw new Error("Unexpected RN1 ledger");
+        rn1Ledger = payload;
+        renderRn1Paper();
+      }).catch(() => {
+        byId("pm-rn1-status").textContent = rn1Ledger
+          ? "Update belum tersedia. Riwayat terakhir masih ditampilkan."
+          : "Riwayat Copy RN1 belum tersedia. Coba Refresh.";
+      }),
+      requestJson(DATA_ROOT + "polymarket_rn1_trial.json").then((payload) => {
+        if (payload.schema_version !== 1 || !Array.isArray(payload.recent)) throw new Error("Unexpected RN1 trial ledger");
+        rn1Trial = payload;
+        renderRn1Trial();
+      }).catch(() => {
+        byId("pm-rn1-trial-status").textContent = rn1Trial
+          ? "Update belum tersedia. Hasil uji terakhir masih ditampilkan."
+          : "Hasil uji RN1 belum tersedia. Coba Refresh.";
+      }),
+    ]);
   } finally {
     button.disabled = false;
   }
@@ -329,6 +379,7 @@ byId("pm-paper-refresh").addEventListener("click", loadPaperTrading);
 byId("pm-paper-filter").addEventListener("change", renderPaperTrading);
 byId("pm-rn1-refresh").addEventListener("click", loadRn1Paper);
 byId("pm-rn1-filter").addEventListener("change", () => { if (rn1Ledger) renderRn1Paper(); });
+byId("pm-rn1-trial-dimension").addEventListener("change", () => { if (rn1Trial) renderRn1Trial(); });
 byId("pm-live-form").addEventListener("submit", (event) => {
   event.preventDefault();
   loadLiveTrading();

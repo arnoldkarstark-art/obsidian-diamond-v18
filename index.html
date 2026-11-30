@@ -4256,10 +4256,26 @@ select option:checked, select option:hover, select option:focus {
         <div class="pm-heading">
           <div>
             <h1 id="pm-rn1-title">Paper Copy RN1</h1>
-            <p>Simulasi US$10 untuk fill sepak bola <a href="https://polymarket.com/@rn1" target="_blank" rel="noopener noreferrer">RN1 ↗</a> sebelum kickoff.</p>
+            <p>Uji US$10 per fill beli sepak bola <a href="https://polymarket.com/@rn1" target="_blank" rel="noopener noreferrer">RN1 ↗</a>.</p>
           </div>
           <button id="pm-rn1-refresh" type="button" class="btn btn-secondary">Refresh</button>
         </div>
+        <div id="pm-rn1-trial-kpis" class="pm-trading-kpis"></div>
+        <p id="pm-rn1-trial-status" class="pm-status" role="status"></p>
+        <div class="pm-trading-heading">
+          <h2>Hasil uji per kelompok</h2>
+          <select id="pm-rn1-trial-dimension" aria-label="Kelompok hasil uji RN1">
+            <option value="family">Jenis pasar</option>
+            <option value="phase">Waktu entry</option>
+            <option value="band">Harga RN1</option>
+            <option value="league">Liga</option>
+          </select>
+        </div>
+        <p class="pm-status">Replay memakai harga RN1 sebelum fee. Copy memakai order book yang tercatat dan estimasi fee, lalu keduanya dihitung sampai settlement pasar.</p>
+        <div id="pm-rn1-trial-groups" class="pm-trading-table"></div>
+        <div class="pm-trading-heading"><h2>Fill terbaru dalam eksperimen</h2></div>
+        <div id="pm-rn1-trial-fills" class="pm-trading-table"></div>
+        <div class="pm-trading-heading"><h2>Akun simulasi dengan filter pola</h2></div>
         <div id="pm-rn1-kpis" class="pm-trading-kpis"></div>
         <p id="pm-rn1-status" class="pm-status" role="status"></p>
         <div class="pm-trading-heading"><h2>Validasi pola</h2></div>

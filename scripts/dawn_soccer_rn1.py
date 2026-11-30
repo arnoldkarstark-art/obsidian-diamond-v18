@@ -65,9 +65,9 @@ def latest_buys(now):
     raise ValueError("RN1 feed window exceeded pagination budget")
 
 
-def markets_by_condition(conditions, *, open_only):
+def markets_by_condition(conditions, *, open_only, soccer_only=False):
     params = {"closed": "false" if open_only else "any", "limit": 75}
-    if open_only:
+    if open_only or soccer_only:
         params["tag_id"] = SOCCER_TAG
     ids = sorted(set(conditions))
     batches = [ids[i:i + 50] for i in range(0, len(ids), 50)]
