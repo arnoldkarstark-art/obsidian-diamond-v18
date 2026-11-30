@@ -18,6 +18,7 @@ const money = (value) => Number.isFinite(parsed(value)) ? dollars.format(parsed(
 const shares = (value) => Number.isFinite(parsed(value)) ? parsed(value).toFixed(2).replace(/\.00$/, "") : "—";
 const price = (value) => Number.isFinite(parsed(value)) ? `${(100 * parsed(value)).toFixed(2)}¢` : "—";
 let paperLedger;
+let rn1Ledger;
 let liveRequest = 0;
 
 async function requestJson(url) {
@@ -114,6 +115,65 @@ export async function loadPaperTrading() {
     byId("pm-paper-status").textContent = paperLedger
       ? "Update belum tersedia. Menampilkan riwayat terakhir yang berhasil dimuat."
       : "Riwayat simulasi belum tersedia. Coba Refresh.";
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function renderRn1Paper() {
+  const { starting_cash: starting, latest, observations, patterns, skips } = rn1Ledger;
+  const paper = observations.filter((row) => row.paper);
+  const pnl = paper.reduce((sum, row) => sum + (row.status === "settled" ? Number(row.pnl) : 0), 0);
+  const kpis = [
+    ["Saldo tersedia", money(latest?.cash ?? starting)],
+    ["P&L paper", money(pnl)],
+    ["Posisi aktif", `${latest?.open ?? 0} / 1`],
+    ["Pola lolos", `${patterns.filter((row) => row.qualified).length} / ${patterns.length}`],
+  ];
+  byId("pm-rn1-kpis").innerHTML = kpis.map(([name, value]) =>
+    `<div class="pm-trading-kpi"><span>${esc(name)}</span><strong>${esc(value)}</strong></div>`).join("");
+  const notes = Object.entries(latest?.reasons || {}).map(([reason, count]) => `${reason} ×${count}`);
+  byId("pm-rn1-status").textContent = latest
+    ? `Scan ${stamp(latest.at)} AMT · ${latest.source_fills} fill RN1 terbaru · ${latest.eligible_fixtures} laga baru diperiksa${notes.length ? " · " + notes.join(" · ") : ""}`
+    : "Menunggu scan pertama.";
+  const pct = (value) => value != null && Number.isFinite(Number(value)) ? `${Number(value).toFixed(1)}%` : "—";
+  byId("pm-rn1-patterns").innerHTML = table(
+    ["Jenis pasar · Harga RN1", "Laga latihan", "Laga uji", "Menang di uji", "ROI uji", "Batas bawah win rate", "Status"],
+    patterns.map((row) => [esc(row.pattern), esc(String(row.train.count)), esc(String(row.test.count)),
+      esc(row.test.count ? pct(100 * row.test.wins / row.test.count) : "—"), esc(pct(row.test.roi_pct)),
+      esc(row.train.count && row.test.count ? pct(100 * Math.min(row.train.win_lower, row.test.win_lower)) : "—"),
+      row.qualified ? '<span class="pm-positive">Lolos</span>' : "Belajar / evaluasi"]),
+    "Pola muncul setelah hasil laga yang diamati resmi selesai.");
+  const filter = byId("pm-rn1-filter").value;
+  const history = [...observations, ...skips].filter((row) =>
+    filter === "all" || (filter === "paper" ? row.paper : !row.paper))
+    .sort((a, b) => b.observed_at.localeCompare(a.observed_at)).slice(0, 100);
+  byId("pm-rn1-history").innerHTML = table(
+    ["Kontrak", "Sisi", "RN1", "Harga simulasi", "Selisih", "Biaya min.", "Waktu AMT", "Keputusan", "P&L paper"],
+    history.map((row) => [fixtureLink(row.title, row.slug), esc(row.outcome), esc(price(row.source_price)),
+      esc(price(row.fill_price)), esc(Number.isFinite(row.slippage_pp) ?
+        `${row.slippage_pp > 0 ? "+" : ""}${row.slippage_pp.toFixed(2)}¢` : "—"),
+      esc(money(row.cost)), esc(stamp(row.observed_at)),
+      row.paper ? `<span class="pm-positive">PAPER FILL · ${row.status === "settled" ? "Selesai" : "Terbuka"}</span>` :
+        `<span class="pm-caution">SKIP · ${esc(row.decision)}</span>`,
+      esc(row.paper ? money(row.pnl) : "—")]),
+    filter === "all" ? "Belum ada fill sepak bola yang cocok dengan jendela pre-match." : "Belum ada riwayat untuk filter ini.");
+}
+
+export async function loadRn1Paper() {
+  const button = byId("pm-rn1-refresh");
+  if (button.disabled) return;
+  button.disabled = true;
+  try {
+    const payload = await requestJson(DATA_ROOT + "polymarket_rn1_paper.json");
+    if (payload.schema_version !== 1 ||
+        ![payload.observations, payload.patterns, payload.skips].every(Array.isArray)) throw new Error("Unexpected RN1 ledger");
+    rn1Ledger = payload;
+    renderRn1Paper();
+  } catch {
+    byId("pm-rn1-status").textContent = rn1Ledger
+      ? "Update belum tersedia. Riwayat terakhir masih ditampilkan."
+      : "Riwayat Copy RN1 belum tersedia. Coba Refresh.";
   } finally {
     button.disabled = false;
   }
@@ -267,6 +327,8 @@ function clearLiveTrading() {
 
 byId("pm-paper-refresh").addEventListener("click", loadPaperTrading);
 byId("pm-paper-filter").addEventListener("change", renderPaperTrading);
+byId("pm-rn1-refresh").addEventListener("click", loadRn1Paper);
+byId("pm-rn1-filter").addEventListener("change", () => { if (rn1Ledger) renderRn1Paper(); });
 byId("pm-live-form").addEventListener("submit", (event) => {
   event.preventDefault();
   loadLiveTrading();
