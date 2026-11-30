@@ -2,6 +2,236 @@
   "schema_version": 1,
   "predictions": [
     {
+      "slug": "col1-onc-inm-2026-12-02",
+      "home": "Once Caldas",
+      "away": "Independiente Medellín",
+      "league": "Primera A",
+      "kickoff": "2026-12-02T23:20:00.000Z",
+      "source": "scheduled",
+      "forecast": {
+        "match_id": "1000024576",
+        "league": "Primera A",
+        "country_code": "COL",
+        "home": "Once Caldas",
+        "away": "Independiente Medellín",
+        "kickoff_utc": "2026-12-02T23:20:00.000Z",
+        "generated_at": "2026-11-30T23:21:19.115Z",
+        "xi_confirmed": false,
+        "bookmaker_anchored": true,
+        "vetoed": false,
+        "probabilities": {
+          "home": 0.3379549393414211,
+          "draw": 0.31455805892547656,
+          "away": 0.34748700173310226
+        },
+        "raw_probabilities": {
+          "home": 0.321,
+          "draw": 0.311,
+          "away": 0.368
+        },
+        "bookmaker_1x2": {
+          "home": 0.45489677616190377,
+          "draw": 0.2888233499440659,
+          "away": 0.2562798738940303
+        },
+        "totals": {
+          "over_2_5": 0.408,
+          "under_2_5": 0.5920000000000001,
+          "over_3_5": 0.203,
+          "under_3_5": 0.7969999999999999,
+          "btts_yes": 0.484,
+          "btts_no": 0.516
+        },
+        "home_team_id": "6024",
+        "away_team_id": "2528",
+        "league_id": "274",
+        "has_xg_data": false,
+        "data_confidence": 63,
+        "chaos_index": 74,
+        "home_lambda": 1.11,
+        "away_lambda": 1.21,
+        "projected_score": "1–1",
+        "tier_code": "TIER_3",
+        "primary_bet": "Asian Handicap 1 (+1) · Once Caldas",
+        "fatigue_flagged": true,
+        "star_shock": true,
+        "home_injury_shock": false,
+        "away_injury_shock": true,
+        "drift_trap": false,
+        "balanced_1x2_veto": true,
+        "veto_1x2": true,
+        "foundation_home_fortress": false,
+        "outcome_vetoes": {
+          "home": [
+            "1X2 vetoed by Trap/Balanced Filter",
+            "Thin League Data (No xG/Corners Table)",
+            "Learned Pre-XI Haircut (-4)",
+            "xG-Gap Haircut (-5)",
+            "Learned Fatigue Haircut (-3)"
+          ],
+          "draw": [
+            "1X2 vetoed by Trap/Balanced Filter",
+            "Thin League Data (No xG/Corners Table)",
+            "Learned Pre-XI Haircut (-4)",
+            "xG-Gap Haircut (-5)",
+            "Learned Fatigue Haircut (-3)"
+          ],
+          "away": [
+            "1X2 vetoed by Trap/Balanced Filter",
+            "Away Squad Crisis / Star-Shock",
+            "Thin League Data (No xG/Corners Table)",
+            "Learned Pre-XI Haircut (-4)",
+            "xG-Gap Haircut (-5)",
+            "Learned Fatigue Haircut (-3)"
+          ]
+        },
+        "filter_warnings": [
+          "2. European Hangover & Wed–Sat Fatigue",
+          "4. Derby & Balanced Match Rule",
+          "11. Star-Shock & Leaky Defense Audit",
+          "12. Official Starting XI Gate (T-60')"
+        ],
+        "paper_risk": {
+          "probabilities": {
+            "home": 0.3379549393414211,
+            "draw": 0.31455805892547656,
+            "away": 0.34748700173310226
+          },
+          "xg": false,
+          "confidence": 63,
+          "fatigue": true,
+          "drift": false,
+          "balanced": true,
+          "fortress": false,
+          "injury_shock": true,
+          "home_injury_shock": false,
+          "away_injury_shock": true,
+          "blocked_yes": [
+            "home",
+            "draw",
+            "away"
+          ]
+        }
+      },
+      "saved_at": "2026-11-30T23:21:19.556Z",
+      "market_ids": {
+        "home": "7437040",
+        "draw": "7437041",
+        "away": "7437042"
+      },
+      "asks": {
+        "home": 0.47,
+        "draw": 0.3,
+        "away": 0.26
+      },
+      "bids": {
+        "home": 0.44,
+        "draw": 0.27,
+        "away": 0.23
+      },
+      "quotes": {
+        "home": {
+          "id": "7437040",
+          "ask": 0.47,
+          "bid": 0.44,
+          "liquidity": 5466.0792,
+          "volume": null,
+          "feesEnabled": true,
+          "feeSchedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "tick_size": 0.01,
+          "condition_id": "0x7700507b2cd13518ecd390780964221ee43422f4144c02e4af27d1b68d7292d0",
+          "primary_token": "3174876372037643077135340831601491672128167922605676747214470972502648355197",
+          "secondary_token": "62925796137624510488328481365095287692624195127130927129323183387941442049215"
+        },
+        "draw": {
+          "id": "7437041",
+          "ask": 0.3,
+          "bid": 0.27,
+          "liquidity": 3439.7122,
+          "volume": null,
+          "feesEnabled": true,
+          "feeSchedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "tick_size": 0.01,
+          "condition_id": "0x039ab3f09ecb3974fdc541730238a1e96a4d13fd79417a1c09d64db6769d004b",
+          "primary_token": "110977667852862425186951180866807060480767645529958806744666811295518508965608",
+          "secondary_token": "17793973341825087593682327880551852037615387408905805576128248971766714800627"
+        },
+        "away": {
+          "id": "7437042",
+          "ask": 0.26,
+          "bid": 0.23,
+          "liquidity": 4615.5096,
+          "volume": null,
+          "feesEnabled": true,
+          "feeSchedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "tick_size": 0.01,
+          "condition_id": "0xeb5930dc7180ded84493239fda8a385f1f47efd1e52365f658b7d240f6ed7335",
+          "primary_token": "43670732714993959620013285976660251439314950263917553858661960120735526529788",
+          "secondary_token": "95666544593290197247654770769813203290110406634924101911441474106284800275865"
+        }
+      },
+      "extra_markets": {
+        "totals_2_5": {
+          "primary_key": "over_2_5",
+          "secondary_key": "under_2_5",
+          "ask": 0.46,
+          "bid": 0.43,
+          "feesEnabled": true,
+          "feeSchedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "tick_size": 0.01
+        },
+        "totals_3_5": {
+          "primary_key": "over_3_5",
+          "secondary_key": "under_3_5",
+          "ask": 0.25,
+          "bid": 0.22,
+          "feesEnabled": true,
+          "feeSchedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "tick_size": 0.01
+        },
+        "btts": {
+          "primary_key": "btts_yes",
+          "secondary_key": "btts_no",
+          "ask": 0.53,
+          "bid": 0.48,
+          "feesEnabled": true,
+          "feeSchedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "tick_size": 0.01
+        }
+      },
+      "signal": null
+    },
+    {
       "slug": "epl-ast-eve-2026-12-02",
       "home": "Aston Villa FC",
       "away": "Everton FC",
