@@ -1,7 +1,88 @@
 {
   "version": "OBSIDIAN_V18_7",
-  "exported_at": "2026-11-30T17:31:57.799Z",
+  "exported_at": "2026-11-30T19:53:24.141Z",
   "predictions": [
+    {
+      "id": 1796068404976,
+      "source_type": "AUTO",
+      "match_id": "1000022084",
+      "match_date": "2026-11-30",
+      "kickoff_utc": "2026-11-30T20:30:00.000Z",
+      "league_id": "246",
+      "country_code": "ECU",
+      "league_name": "Serie A",
+      "home_team": "Mushuc Runa",
+      "away_team": "Técnico Universitario",
+      "home_team_id": "304929",
+      "away_team_id": "113054",
+      "market_family": "Team Totals",
+      "market_key": "home_over_0_5",
+      "market_label": "Individual Total 1 Over (0.5) · Mushuc Runa",
+      "model_prob": 76,
+      "raw_prob": 73.9,
+      "fair_odds": 1.32,
+      "opening_odds": null,
+      "bookmaker_odds": null,
+      "steam_pct": null,
+      "confidence": 68,
+      "tier": "TIER 2: VALUE HUNTER",
+      "stake_units": 0.63,
+      "home_lambda": 1.34,
+      "away_lambda": 1.39,
+      "home_corners_lambda": 5.77,
+      "away_corners_lambda": 4.59,
+      "projected_score": "1–1",
+      "value_booster": null,
+      "pre_xi_snapshot": {
+        "market_key": "home_over_0_5",
+        "market_label": "Individual Total 1 Over (0.5) · Mushuc Runa",
+        "model_prob": 76,
+        "fair_odds": 1.32,
+        "bookmaker_odds": null,
+        "projected_score": "1–1",
+        "home_lambda": 1.34,
+        "away_lambda": 1.39,
+        "total_lambda": 2.73,
+        "tier": "TIER 2: VALUE HUNTER",
+        "formation_home": "4-3-3",
+        "formation_away": "5-3-2",
+        "captured_at": "2026-11-30T19:53:24.138Z"
+      },
+      "xi_shift": null,
+      "factors": {
+        "xi_confirmed": false,
+        "xi_status": "PROJECTED XI (WAIT T-60')",
+        "has_xg_data": false,
+        "has_corner_data": true,
+        "market_anchored": true,
+        "fatigue_flagged": false,
+        "home_rest_days": 8.06,
+        "away_rest_days": 9.06,
+        "star_absences": [],
+        "filter_warnings": [
+          "4. Derby & Balanced Match Rule",
+          "12. Official Starting XI Gate (T-60')",
+          "13. Matchday Weather & Pitch (Open-Meteo)"
+        ],
+        "chaos_index": 37,
+        "data_confidence": 74,
+        "venue": "Estadio Mushuc Runa Cooperativa de Ahorro y Crédito",
+        "referee": "Bryan Loayza",
+        "league_avg_goals": 1.18
+      },
+      "status": "PENDING",
+      "closing_odds": null,
+      "clv_pct": null,
+      "actual_home_goals": null,
+      "actual_away_goals": null,
+      "actual_home_corners": null,
+      "actual_away_corners": null,
+      "actual_1h_goals": null,
+      "pnl_units": null,
+      "brier_score": null,
+      "post_mortem": null,
+      "created_at": "2026-11-30T19:53:24.138Z"
+    },
     {
       "id": 1796059918501,
       "source_type": "AUTO",
@@ -54,18 +135,31 @@
         "referee": "Gal Leibovitz",
         "league_avg_goals": 1.46
       },
-      "status": "PENDING",
+      "status": "WON",
       "closing_odds": null,
       "clv_pct": null,
-      "actual_home_goals": null,
-      "actual_away_goals": null,
-      "actual_home_corners": null,
-      "actual_away_corners": null,
-      "actual_1h_goals": null,
-      "pnl_units": null,
-      "brier_score": null,
-      "post_mortem": null,
-      "created_at": "2026-11-30T17:31:57.796Z"
+      "actual_home_goals": 4,
+      "actual_away_goals": 0,
+      "actual_home_corners": 2,
+      "actual_away_corners": 4,
+      "actual_1h_goals": 2,
+      "pnl_units": 0.286,
+      "brier_score": 0.11089,
+      "post_mortem": {
+        "root_cause": "HIERARCHY_TRIUMPH",
+        "goal_residual": 1.19,
+        "corner_residual": -6.9,
+        "missed_value_tags": [],
+        "missed_value_note": null,
+        "what": "Asian Handicap 1 (-0.25) · Maccabi Netanya (66.7%, Fair 1.5) -> WON. Skor aktual 4–0 vs proyeksi 1–1 · Corners 6 (selisih -6.9).",
+        "who": "Deviasi terbesar di Maccabi Netanya (4 gol vs 1.92 λ, +2.08).",
+        "when": "2026-11-30 (22:00 AMT / 01:00 WIB) · Status XI: CONFIRMED XI (11v11) · Rest: 23.1d vs 4.01d.",
+        "where": "Ligat ha'Al (Miriam Stadium · Ref: Gal Leibovitz).",
+        "why": "Prediksi tepat (WON). Proses xG/λ (1.92–0.89) sejalan dengan skor aktual 4–0.",
+        "how": "Memperkuat kalibrasi positif untuk keluarga market Result & AH & menjaga bobot λ stabil."
+      },
+      "created_at": "2026-11-30T17:31:57.796Z",
+      "settled_at": "2026-11-30T19:53:14.386Z"
     },
     {
       "id": 1796059917277,
@@ -334,18 +428,31 @@
         "referee": "Wojciech Myć",
         "league_avg_goals": 1.64
       },
-      "status": "PENDING",
+      "status": "PUSH",
       "closing_odds": null,
       "clv_pct": null,
-      "actual_home_goals": null,
-      "actual_away_goals": null,
-      "actual_home_corners": null,
-      "actual_away_corners": null,
-      "actual_1h_goals": null,
-      "pnl_units": null,
+      "actual_home_goals": 0,
+      "actual_away_goals": 1,
+      "actual_home_corners": 11,
+      "actual_away_corners": 1,
+      "actual_1h_goals": 1,
+      "pnl_units": 0,
       "brier_score": null,
-      "post_mortem": null,
-      "created_at": "2026-11-30T17:31:50.504Z"
+      "post_mortem": {
+        "root_cause": "PROTECTED_REFUND",
+        "goal_residual": -1.49,
+        "corner_residual": 0.2,
+        "missed_value_tags": [],
+        "missed_value_note": null,
+        "what": "Asian Handicap 1 (+1) · Korona Kielce (76%, Fair 1.32) -> PUSH. Skor aktual 0–1 vs proyeksi 1–1 · Corners 12 (selisih +0.2).",
+        "who": "Deviasi terbesar di Korona Kielce (0 gol vs 1.1 λ, -1.1).",
+        "when": "2026-11-30 (22:00 AMT / 01:00 WIB) · Status XI: CONFIRMED XI (11v11) · Rest: 10.04d vs 9.18d.",
+        "where": "Ekstraklasa (EXBUD Arena · Ref: Wojciech Myć).",
+        "why": "Proteksi garis Asia bekerja sempurna (PUSH di skor 0–1) sehingga modal kembali utuh.",
+        "how": "Pertahankan prioritas Asian Push/DNB pada pertandingan dengan selisih λ rapat."
+      },
+      "created_at": "2026-11-30T17:31:50.504Z",
+      "settled_at": "2026-11-30T19:53:15.306Z"
     },
     {
       "id": 1796053139685,
@@ -779,18 +886,33 @@
         "referee": "DATA GAP",
         "league_avg_goals": 1.36
       },
-      "status": "PENDING",
+      "status": "WON",
       "closing_odds": null,
       "clv_pct": null,
-      "actual_home_goals": null,
-      "actual_away_goals": null,
+      "actual_home_goals": 2,
+      "actual_away_goals": 1,
       "actual_home_corners": null,
       "actual_away_corners": null,
-      "actual_1h_goals": null,
-      "pnl_units": null,
-      "brier_score": null,
-      "post_mortem": null,
-      "created_at": "2026-11-30T14:54:53.324Z"
+      "actual_1h_goals": 2,
+      "pnl_units": 0.127,
+      "brier_score": 0.07952,
+      "post_mortem": {
+        "root_cause": "HIERARCHY_TRIUMPH",
+        "goal_residual": 0.31,
+        "corner_residual": null,
+        "missed_value_tags": [
+          "Miedź Legnica IT O1.5"
+        ],
+        "missed_value_note": "Skor 2–1 (3 gol) melebihi safe line (Handicap 1 (0) · Miedź Legnica DNB, Fair 1.39) — market value lebih tinggi yang tembus: Miedź Legnica IT O1.5 (sinyal pra-match: totλ 2.69, |Δλ| 0.73).",
+        "what": "Handicap 1 (0) · Miedź Legnica DNB (71.8%, Fair 1.39) -> WON. Skor aktual 2–1 vs proyeksi 1–1.",
+        "who": "Deviasi terbesar di Miedź Legnica (2 gol vs 1.71 λ, +0.29).",
+        "when": "2026-11-30 (20:15 AMT / 23:15 WIB) · Status XI: LINEUP DATA GAP · Rest: 9.86d vs 8.01d.",
+        "where": "I Liga (Stadion Miejski im. Orła Białego · Ref: DATA GAP).",
+        "why": "Prediksi tepat (WON). Proses xG/λ (1.71–0.98) sejalan dengan skor aktual 2–1.",
+        "how": "Memperkuat kalibrasi positif untuk keluarga market Result & AH & menjaga bobot λ stabil. | Upside Lesson: Miedź Legnica IT O1.5 layak masuk track Value Booster pada profil λ serupa."
+      },
+      "created_at": "2026-11-30T14:54:53.324Z",
+      "settled_at": "2026-11-30T19:53:15.421Z"
     },
     {
       "id": 1796050492948,
@@ -860,18 +982,31 @@
         "referee": "DATA GAP",
         "league_avg_goals": 1.18
       },
-      "status": "PENDING",
+      "status": "WON",
       "closing_odds": null,
       "clv_pct": null,
-      "actual_home_goals": null,
-      "actual_away_goals": null,
-      "actual_home_corners": null,
-      "actual_away_corners": null,
-      "actual_1h_goals": null,
-      "pnl_units": null,
-      "brier_score": null,
-      "post_mortem": null,
-      "created_at": "2026-11-30T14:54:52.284Z"
+      "actual_home_goals": 0,
+      "actual_away_goals": 0,
+      "actual_home_corners": 12,
+      "actual_away_corners": 3,
+      "actual_1h_goals": 0,
+      "pnl_units": 0.116,
+      "brier_score": 0.07076,
+      "post_mortem": {
+        "root_cause": "HIERARCHY_TRIUMPH",
+        "goal_residual": -2.05,
+        "corner_residual": 6.2,
+        "missed_value_tags": [],
+        "missed_value_note": null,
+        "what": "Asian Handicap 2 (+1) · Bukovyna Chernivtsi (73.4%, Fair 1.36) -> WON. Skor aktual 0–0 vs proyeksi 1–1 · Corners 15 (selisih +6.2).",
+        "who": "Deviasi terbesar di Shakhtar Donetsk (0 gol vs 1.21 λ, -1.21) · Absen: Kauã Elias (Shakhtar Donetsk, Tier A).",
+        "when": "2026-11-30 (20:00 AMT / 23:00 WIB) · Status XI: PROJECTED XI (WAIT T-60') · Rest: 4.83d vs 8.21d.",
+        "where": "Premier League (Arena Lviv · Ref: DATA GAP).",
+        "why": "Prediksi tepat (WON). Proses xG/λ (1.21–0.84) sejalan dengan skor aktual 0–0.",
+        "how": "Memperkuat kalibrasi positif untuk keluarga market Result & AH & menjaga bobot λ stabil."
+      },
+      "created_at": "2026-11-30T14:54:52.284Z",
+      "settled_at": "2026-11-30T19:53:15.548Z"
     },
     {
       "id": 1796050492256,
@@ -1193,13 +1328,13 @@
       "market_family": "Result & AH",
       "market_key": "home_ah_p1",
       "market_label": "Asian Handicap 1 (+1) · P17 FC",
-      "model_prob": 73.1,
+      "model_prob": 73.3,
       "raw_prob": 73.9,
       "fair_odds": 1.37,
       "opening_odds": null,
       "bookmaker_odds": null,
       "steam_pct": null,
-      "confidence": 56,
+      "confidence": 55,
       "tier": "TIER 3: HIGH-VARIANCE PIVOT",
       "stake_units": 0.38,
       "home_lambda": 3.55,
@@ -1211,7 +1346,7 @@
       "pre_xi_snapshot": {
         "market_key": "home_ah_p1",
         "market_label": "Asian Handicap 1 (+1) · P17 FC",
-        "model_prob": 73.1,
+        "model_prob": 73.3,
         "fair_odds": 1.37,
         "bookmaker_odds": null,
         "projected_score": "3–3",
@@ -1221,7 +1356,7 @@
         "tier": "TIER 3: HIGH-VARIANCE PIVOT",
         "formation_home": "DATA GAP",
         "formation_away": "DATA GAP",
-        "captured_at": "2026-11-30T06:02:48.526Z"
+        "captured_at": "2026-11-30T19:53:23.370Z"
       },
       "xi_shift": null,
       "factors": {
@@ -1255,7 +1390,8 @@
       "pnl_units": null,
       "brier_score": null,
       "post_mortem": null,
-      "created_at": "2026-11-30T06:02:48.526Z"
+      "created_at": "2026-11-30T06:02:48.526Z",
+      "updated_at": "2026-11-30T19:53:23.370Z"
     },
     {
       "id": 1796018568992,
@@ -1354,13 +1490,13 @@
       "market_family": "Result & AH",
       "market_key": "home_ah_p1",
       "market_label": "Asian Handicap 1 (+1) · Toma",
-      "model_prob": 73.1,
+      "model_prob": 73.3,
       "raw_prob": 73.9,
       "fair_odds": 1.37,
       "opening_odds": null,
       "bookmaker_odds": null,
       "steam_pct": null,
-      "confidence": 56,
+      "confidence": 55,
       "tier": "TIER 3: HIGH-VARIANCE PIVOT",
       "stake_units": 0.38,
       "home_lambda": 3.55,
@@ -1372,7 +1508,7 @@
       "pre_xi_snapshot": {
         "market_key": "home_ah_p1",
         "market_label": "Asian Handicap 1 (+1) · Toma",
-        "model_prob": 73.1,
+        "model_prob": 73.3,
         "fair_odds": 1.37,
         "bookmaker_odds": null,
         "projected_score": "3–3",
@@ -1382,7 +1518,7 @@
         "tier": "TIER 3: HIGH-VARIANCE PIVOT",
         "formation_home": "DATA GAP",
         "formation_away": "DATA GAP",
-        "captured_at": "2026-11-30T06:02:48.372Z"
+        "captured_at": "2026-11-30T19:53:22.859Z"
       },
       "xi_shift": null,
       "factors": {
@@ -1416,7 +1552,8 @@
       "pnl_units": null,
       "brier_score": null,
       "post_mortem": null,
-      "created_at": "2026-11-30T06:02:48.372Z"
+      "created_at": "2026-11-30T06:02:48.372Z",
+      "updated_at": "2026-11-30T19:53:22.859Z"
     },
     {
       "id": 1796018567773,
@@ -1485,19 +1622,34 @@
         "referee": "DATA GAP",
         "league_avg_goals": 1.38
       },
-      "status": "PENDING",
+      "status": "LOST",
       "closing_odds": null,
       "clv_pct": null,
-      "actual_home_goals": null,
-      "actual_away_goals": null,
+      "actual_home_goals": 0,
+      "actual_away_goals": 4,
       "actual_home_corners": null,
       "actual_away_corners": null,
-      "actual_1h_goals": null,
-      "pnl_units": null,
-      "brier_score": null,
-      "post_mortem": null,
+      "actual_1h_goals": 4,
+      "pnl_units": -0.38,
+      "brier_score": 0.5329,
+      "post_mortem": {
+        "root_cause": "LINEUP_ROTATION_SHOCK",
+        "goal_residual": -2.7,
+        "corner_residual": null,
+        "missed_value_tags": [
+          "Over 3.5"
+        ],
+        "missed_value_note": "Skor 0–4 (4 gol) melebihi safe line (Asian Handicap 1 (+1) · VZN FC, Fair 1.37) — market value lebih tinggi yang tembus: Over 3.5 (sinyal pra-match: totλ 6.70, |Δλ| 0.40).",
+        "what": "Asian Handicap 1 (+1) · VZN FC (73%, Fair 1.37) -> LOST. Skor aktual 0–4 vs proyeksi 3–3.",
+        "who": "Deviasi terbesar di VZN FC (0 gol vs 3.55 λ, -3.55).",
+        "when": "2026-11-30 (22:05 AMT / 01:05 WIB) · Status XI: LINEUP DATA GAP · Rest: 7d vs 6.87d.",
+        "where": "Baller League (DATA GAP · Ref: DATA GAP).",
+        "why": "Prediksi dibuat sebelum XI resmi (LINEUP DATA GAP) — perubahan komposisi starter memengaruhi output gol (0–4 vs proj 3–3).",
+        "how": "Naikkan penalti Pre-XI & tunggu CONFIRMED XI di T-60' sebelum mengeksekusi stake penuh. | Upside Lesson: Over 3.5 layak masuk track Value Booster pada profil λ serupa."
+      },
       "created_at": "2026-11-30T06:02:47.667Z",
-      "updated_at": "2026-11-30T17:31:49.076Z"
+      "updated_at": "2026-11-30T17:31:49.076Z",
+      "settled_at": "2026-11-30T19:53:15.685Z"
     },
     {
       "id": 1796018567815,
@@ -1649,18 +1801,36 @@
         "referee": "DATA GAP",
         "league_avg_goals": 1.38
       },
-      "status": "PENDING",
+      "status": "WON",
       "closing_odds": null,
       "clv_pct": null,
-      "actual_home_goals": null,
-      "actual_away_goals": null,
+      "actual_home_goals": 9,
+      "actual_away_goals": 6,
       "actual_home_corners": null,
       "actual_away_corners": null,
-      "actual_1h_goals": null,
-      "pnl_units": null,
-      "brier_score": null,
-      "post_mortem": null,
-      "created_at": "2026-11-30T06:02:47.386Z"
+      "actual_1h_goals": 15,
+      "pnl_units": 0.12,
+      "brier_score": 0.07236,
+      "post_mortem": {
+        "root_cause": "HIERARCHY_TRIUMPH",
+        "goal_residual": 8.3,
+        "corner_residual": null,
+        "missed_value_tags": [
+          "Over 4.5",
+          "Over 3.5",
+          "Gold Devils AH -1.5",
+          "Gold Devils IT O2.5"
+        ],
+        "missed_value_note": "Skor 9–6 (15 gol) melebihi safe line (Asian Handicap 1 (+1) · Gold Devils, Fair 1.37) — market value lebih tinggi yang tembus: Over 4.5, Over 3.5, Gold Devils AH -1.5, Gold Devils IT O2.5 (sinyal pra-match: totλ 6.70, |Δλ| 0.40).",
+        "what": "Asian Handicap 1 (+1) · Gold Devils (73.1%, Fair 1.37) -> WON. Skor aktual 9–6 vs proyeksi 3–3.",
+        "who": "Deviasi terbesar di Gold Devils (9 gol vs 3.55 λ, +5.45).",
+        "when": "2026-11-30 (21:15 AMT / 00:15 WIB) · Status XI: LINEUP DATA GAP · Rest: 6.83d vs 6.92d.",
+        "where": "Baller League (DATA GAP · Ref: DATA GAP).",
+        "why": "Prediksi tepat (WON). Proses xG/λ (3.55–3.15) sejalan dengan skor aktual 9–6.",
+        "how": "Memperkuat kalibrasi positif untuk keluarga market Result & AH & menjaga bobot λ stabil. | Upside Lesson: Over 4.5 / Over 3.5 layak masuk track Value Booster pada profil λ serupa."
+      },
+      "created_at": "2026-11-30T06:02:47.386Z",
+      "settled_at": "2026-11-30T19:53:15.861Z"
     },
     {
       "id": 1796018567072,
@@ -1760,19 +1930,32 @@
         "referee": "Cihan Aydın",
         "league_avg_goals": 1.47
       },
-      "status": "PENDING",
+      "status": "WON",
       "closing_odds": null,
       "clv_pct": null,
-      "actual_home_goals": null,
-      "actual_away_goals": null,
-      "actual_home_corners": null,
-      "actual_away_corners": null,
-      "actual_1h_goals": null,
-      "pnl_units": null,
-      "brier_score": null,
-      "post_mortem": null,
+      "actual_home_goals": 0,
+      "actual_away_goals": 1,
+      "actual_home_corners": 10,
+      "actual_away_corners": 5,
+      "actual_1h_goals": 0,
+      "pnl_units": 0.314,
+      "brier_score": 0.10693,
+      "post_mortem": {
+        "root_cause": "HIERARCHY_TRIUMPH",
+        "goal_residual": -2.41,
+        "corner_residual": 4.2,
+        "missed_value_tags": [],
+        "missed_value_note": null,
+        "what": "Asian Handicap 2 (+1) · Trabzonspor (67.3%, Fair 1.49) -> WON. Skor aktual 0–1 vs proyeksi 1–1 · Corners 15 (selisih +4.2).",
+        "who": "Deviasi terbesar di Göztepe (0 gol vs 1.95 λ, -1.95) · Absen: Aral Şimşir (Trabzonspor, Tier A), Franculino (Trabzonspor, Tier A).",
+        "when": "2026-11-30 (20:00 AMT / 23:00 WIB) · Status XI: CONFIRMED XI (11v11) · Rest: 8.23d vs 3.83d.",
+        "where": "Süper Lig (ISONEM Park Gürsel Aksel Stadyumu · Ref: Cihan Aydın).",
+        "why": "Prediksi tepat (WON). Proses xG/λ (1.95–1.46) sejalan dengan skor aktual 0–1.",
+        "how": "Memperkuat kalibrasi positif untuk keluarga market Result & AH & menjaga bobot λ stabil."
+      },
       "created_at": "2026-11-30T06:02:46.503Z",
-      "updated_at": "2026-11-30T15:38:55.366Z"
+      "updated_at": "2026-11-30T15:38:55.366Z",
+      "settled_at": "2026-11-30T19:53:16.171Z"
     },
     {
       "id": 1796018565941,
@@ -1901,20 +2084,20 @@
       "away_team": "Braga",
       "home_team_id": "212821",
       "away_team_id": "10264",
-      "market_family": "BTTS",
-      "market_key": "btts_no",
-      "market_label": "BTTS No",
-      "model_prob": 63.4,
-      "raw_prob": 62.1,
-      "fair_odds": 1.58,
+      "market_family": "Goals",
+      "market_key": "under_3_0_asian",
+      "market_label": "Total Under (3)",
+      "model_prob": 70,
+      "raw_prob": 74.6,
+      "fair_odds": 1.43,
       "opening_odds": null,
       "bookmaker_odds": null,
       "steam_pct": null,
-      "confidence": 63,
-      "tier": "TIER 3: HIGH-VARIANCE PIVOT",
-      "stake_units": 0.33,
-      "home_lambda": 0.6,
-      "away_lambda": 1.68,
+      "confidence": 71,
+      "tier": "TIER 2: VALUE HUNTER",
+      "stake_units": 1,
+      "home_lambda": 0.61,
+      "away_lambda": 1.7,
       "home_corners_lambda": 4.02,
       "away_corners_lambda": 4.57,
       "projected_score": "0–1",
@@ -1934,10 +2117,38 @@
         "formation_away": "3-4-3",
         "captured_at": "2026-11-30T15:38:55.076Z"
       },
-      "xi_shift": null,
+      "xi_shift": {
+        "status": "PICK_CHANGED",
+        "changed": true,
+        "significant": true,
+        "before": {
+          "market_key": "btts_no",
+          "market_label": "BTTS No",
+          "model_prob": 63.4,
+          "fair_odds": 1.58,
+          "projected_score": "0–1",
+          "total_lambda": 2.28,
+          "tier": "TIER 3: HIGH-VARIANCE PIVOT",
+          "captured_at": "2026-11-30T15:38:55.076Z"
+        },
+        "after": {
+          "market_key": "under_3_0_asian",
+          "market_label": "Total Under (3)",
+          "model_prob": 70,
+          "fair_odds": 1.43,
+          "projected_score": "0–1",
+          "total_lambda": 2.31,
+          "tier": "TIER 2: VALUE HUNTER",
+          "confirmed_at": "2026-11-30T19:53:22.128Z"
+        },
+        "prob_delta": 6.6,
+        "lambda_delta": 0.03,
+        "why": "Komposisi 11 starter resmi mengubah ranking probabilitas & skor kualitas antar market 1xBet.",
+        "how": "Model melakukan PIVOT dari \"BTTS No\" (63.4%) → \"Total Under (3)\" (70%, Fair 1.43). Gunakan pilihan terbaru pasca Starting XI resmi dan hindari eksekusi pick lama."
+      },
       "factors": {
-        "xi_confirmed": false,
-        "xi_status": "PROJECTED XI (WAIT T-60')",
+        "xi_confirmed": true,
+        "xi_status": "CONFIRMED XI (11v11)",
         "has_xg_data": true,
         "has_corner_data": true,
         "market_anchored": true,
@@ -1957,7 +2168,7 @@
         "data_confidence": 95,
         "venue": "Estádio Municipal de Rio Maior",
         "referee": "António Nobre",
-        "league_avg_goals": 1.3
+        "league_avg_goals": 1.28
       },
       "status": "PENDING",
       "closing_odds": null,
@@ -1971,7 +2182,7 @@
       "brier_score": null,
       "post_mortem": null,
       "created_at": "2026-11-30T06:02:45.514Z",
-      "updated_at": "2026-11-30T15:38:55.076Z"
+      "updated_at": "2026-11-30T19:53:22.128Z"
     },
     {
       "id": 1796018565379,
@@ -2048,19 +2259,34 @@
         "referee": "Mattia Drigo",
         "league_avg_goals": 1.54
       },
-      "status": "PENDING",
+      "status": "WON",
       "closing_odds": null,
       "clv_pct": null,
-      "actual_home_goals": null,
-      "actual_away_goals": null,
-      "actual_home_corners": null,
-      "actual_away_corners": null,
-      "actual_1h_goals": null,
-      "pnl_units": null,
-      "brier_score": null,
-      "post_mortem": null,
+      "actual_home_goals": 1,
+      "actual_away_goals": 2,
+      "actual_home_corners": 10,
+      "actual_away_corners": 2,
+      "actual_1h_goals": 3,
+      "pnl_units": 0.124,
+      "brier_score": 0.0818,
+      "post_mortem": {
+        "root_cause": "HIERARCHY_TRIUMPH",
+        "goal_residual": -0.48,
+        "corner_residual": 3.5,
+        "missed_value_tags": [
+          "Atalanta IT O1.5"
+        ],
+        "missed_value_note": "Skor 1–2 (3 gol) melebihi safe line (Double Chance 2X (Atalanta), Fair 1.4) — market value lebih tinggi yang tembus: Atalanta IT O1.5 (sinyal pra-match: totλ 3.48, |Δλ| 0.28).",
+        "what": "Double Chance 2X (Atalanta) (71.4%, Fair 1.4) -> WON. Skor aktual 1–2 vs proyeksi 1–1 · Corners 12 (selisih +3.5).",
+        "who": "Deviasi terbesar di Lecce (1 gol vs 1.6 λ, -0.6) · Absen: Giacomo Raspadori (Atalanta, Tier A), Marco Carnesecchi (Atalanta, Tier A).",
+        "when": "2026-11-30 (21:30 AMT / 00:30 WIB) · Status XI: PROJECTED XI (WAIT T-60') · Rest: 9.15d vs 3.9d.",
+        "where": "Serie A (Stadio Ettore Giardiniero - Via del Mare · Ref: Mattia Drigo).",
+        "why": "Prediksi tepat (WON). Proses xG/λ (1.6–1.88) sejalan dengan skor aktual 1–2.",
+        "how": "Memperkuat kalibrasi positif untuk keluarga market Result & AH & menjaga bobot λ stabil. | Upside Lesson: Atalanta IT O1.5 layak masuk track Value Booster pada profil λ serupa."
+      },
       "created_at": "2026-11-30T06:02:44.673Z",
-      "updated_at": "2026-11-30T15:38:54.331Z"
+      "updated_at": "2026-11-30T15:38:54.331Z",
+      "settled_at": "2026-11-30T19:53:16.395Z"
     },
     {
       "id": 1796018564700,
@@ -2168,21 +2394,32 @@
       "market_family": "Result & AH",
       "market_key": "home_dnb",
       "market_label": "Handicap 1 (0) · Benfica DNB",
-      "model_prob": 73.4,
-      "raw_prob": 69.8,
+      "model_prob": 73.3,
+      "raw_prob": 70.8,
       "fair_odds": 1.36,
       "opening_odds": null,
       "bookmaker_odds": null,
       "steam_pct": null,
-      "confidence": 73,
+      "confidence": 78,
       "tier": "TIER 2: VALUE HUNTER",
-      "stake_units": 0.81,
-      "home_lambda": 2.12,
-      "away_lambda": 1.36,
-      "home_corners_lambda": 8.06,
-      "away_corners_lambda": 4.79,
+      "stake_units": 1,
+      "home_lambda": 2.09,
+      "away_lambda": 1.3,
+      "home_corners_lambda": 7.33,
+      "away_corners_lambda": 4.37,
       "projected_score": "1–1",
-      "value_booster": null,
+      "value_booster": {
+        "strategy_id": "GOALFEST_OVER_25",
+        "strategy_label": "High-Prob Over 2.5",
+        "market_key": "over_2_5",
+        "market_label": "Total Over (2.5)",
+        "model_prob": 61.3,
+        "fair_odds": 1.63,
+        "bookmaker_odds": null,
+        "booster_stake": 0.59,
+        "status": "PENDING",
+        "pnl_units": null
+      },
       "pre_xi_snapshot": {
         "market_key": "home_dnb",
         "market_label": "Handicap 1 (0) · Benfica DNB",
@@ -2198,10 +2435,38 @@
         "formation_away": "4-2-3-1",
         "captured_at": "2026-11-30T15:38:54.362Z"
       },
-      "xi_shift": null,
+      "xi_shift": {
+        "status": "CONFIRMED_UNCHANGED",
+        "changed": false,
+        "significant": false,
+        "before": {
+          "market_key": "home_dnb",
+          "market_label": "Handicap 1 (0) · Benfica DNB",
+          "model_prob": 73.4,
+          "fair_odds": 1.36,
+          "projected_score": "1–1",
+          "total_lambda": 3.48,
+          "tier": "TIER 2: VALUE HUNTER",
+          "captured_at": "2026-11-30T15:38:54.362Z"
+        },
+        "after": {
+          "market_key": "home_dnb",
+          "market_label": "Handicap 1 (0) · Benfica DNB",
+          "model_prob": 73.3,
+          "fair_odds": 1.36,
+          "projected_score": "1–1",
+          "total_lambda": 3.39,
+          "tier": "TIER 2: VALUE HUNTER",
+          "confirmed_at": "2026-11-30T19:53:21.449Z"
+        },
+        "prob_delta": -0.1,
+        "lambda_delta": -0.09,
+        "why": "Absensi resmi di Starting XI: Leandro Barreiro (Benfica)",
+        "how": "Starting XI resmi mengonfirmasi proyeksi awal: \"Handicap 1 (0) · Benfica DNB\" tetap konsisten (73.4% → 73.3%)."
+      },
       "factors": {
-        "xi_confirmed": false,
-        "xi_status": "PROJECTED XI (WAIT T-60')",
+        "xi_confirmed": true,
+        "xi_status": "CONFIRMED XI (11v11)",
         "has_xg_data": true,
         "has_corner_data": true,
         "market_anchored": true,
@@ -2209,19 +2474,17 @@
         "home_rest_days": 4.1,
         "away_rest_days": 23.98,
         "star_absences": [
-          "Fredrik Aursnes (Benfica, Tier A)",
           "Leandro Barreiro (Benfica, Tier A)"
         ],
         "filter_warnings": [
           "2. European Hangover & Wed–Sat Fatigue",
-          "7. France Rule (Sterile Possession)",
-          "12. Official Starting XI Gate (T-60')"
+          "7. France Rule (Sterile Possession)"
         ],
         "chaos_index": 35,
         "data_confidence": 90,
         "venue": "Estádio do Sport Lisboa e Benfica (da Luz)",
         "referee": "Miguel Nogueira",
-        "league_avg_goals": 1.3
+        "league_avg_goals": 1.28
       },
       "status": "PENDING",
       "closing_odds": null,
@@ -2235,7 +2498,7 @@
       "brier_score": null,
       "post_mortem": null,
       "created_at": "2026-11-30T06:02:44.622Z",
-      "updated_at": "2026-11-30T15:38:54.362Z"
+      "updated_at": "2026-11-30T19:53:21.449Z"
     },
     {
       "id": 1795981237017,
@@ -26895,8 +27158,8 @@
   ],
   "weights": {
     "home_advantage": 1.12,
-    "goal_lambda_scale": 1.0023,
-    "corner_lambda_scale": 0.9905,
+    "goal_lambda_scale": 1.0026,
+    "corner_lambda_scale": 0.9932,
     "dixon_coles_rho": -0.11,
     "xg_blend_weight": 0.58,
     "form_blend_weight": 0.42,
@@ -26951,24 +27214,29 @@
         "roi": 15
       },
       "Result & AH": {
-        "prob_shift": 0.0344,
+        "prob_shift": 0.0376,
         "confidence_mult": 1,
         "blocked": false,
-        "samples": 172,
-        "brier": 0.1739,
-        "roi": 1.3
+        "samples": 179,
+        "brier": 0.173,
+        "roi": 1.6
       }
     },
     "factor_penalties": {
       "pre_xi": 4,
       "data_gap": 0,
-      "fatigue": 4
+      "fatigue": 3
     },
-    "total_settled": 269,
-    "last_trained_at": "2026-11-30T17:31:42.056Z",
-    "first_half_ratio": 0.4407
+    "total_settled": 277,
+    "last_trained_at": "2026-11-30T19:53:17.375Z",
+    "first_half_ratio": 0.456
   },
   "logs": [
+    {
+      "created_at": "2026-11-30T19:53:17.376Z",
+      "settled_count": 277,
+      "summary": "Calibrated on 277 bets (Brier 0.1836, ROI -1.8%, Goal×1.0026, Corner×0.9932, 1H=0.456). Goals trim (-7.0%); Corners trim (-5.6%); First Half Edge-Policy haircut; Team Totals boost; Pre-XI haircut -4; Fatigue haircut -3; Top Miss: LINEUP_ROTATION_SHOCK (41x)"
+    },
     {
       "created_at": "2026-11-30T17:31:42.057Z",
       "settled_count": 269,
@@ -27063,11 +27331,6 @@
       "created_at": "2026-11-26T19:51:35.754Z",
       "settled_count": 77,
       "summary": "Calibrated on 77 bets (Brier 0.1904, ROI -3.7%, Goal×0.9889, Corner×0.9427). Goals Edge-Policy haircut; First Half trim (-3.7%); Pre-XI haircut -7; Fatigue haircut -4; Top Miss: LINEUP_ROTATION_SHOCK (14x)"
-    },
-    {
-      "created_at": "2026-11-26T17:29:14.807Z",
-      "settled_count": 63,
-      "summary": "Calibrated on 63 bets (Brier 0.1948, ROI -4.2%, Goal×0.9752, Corner×0.9486). Goals Edge-Policy haircut; Pre-XI haircut -7; Fatigue haircut -3; Top Miss: LINEUP_ROTATION_SHOCK (13x)"
     }
   ],
   "bankroll": {
@@ -27080,9 +27343,9 @@
   "synced_by": "github_actions_xi_sniper",
   "usage": {
     "date": "2026-11-30",
-    "fotmob": 226,
-    "espn": 22,
-    "api_football": 8
+    "fotmob": 266,
+    "espn": 25,
+    "api_football": 9
   },
   "emoji_cache": {
     "teams": {
@@ -27257,6 +27520,7 @@
       "158085": "6075692038643262597",
       "188199": "6084537120062447790",
       "212820": "6071168707936135191",
+      "212821": "6082341661629752901",
       "213534": "6082271176921457766",
       "279309": "6084442729566183815",
       "307690": "6080155707959681429",
