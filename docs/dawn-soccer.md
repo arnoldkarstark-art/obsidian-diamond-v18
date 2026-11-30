@@ -48,3 +48,15 @@ The thin-data adjustment blends 30% of the normalized Polymarket midpoint probab
 For baseline evaluation, [Penaltyblog](https://github.com/martineastwood/penaltyblog) provides a reproducible Dixon–Coles implementation. [The Open Model](https://theopenmodel.com/record/) publishes dated forecasts and a comparison with bookmaker closing prices. Its reported closing-price benchmark outscored the model on the same 249 matches. [The odds-fetcher repository](https://github.com/kevbowl/odds-fetcher) illustrates timestamped snapshots that join bookmaker and Polymarket data. Use prices from the same decision time to benchmark forecasts prospectively and reserve closing prices for CLV and retrospective evaluation.
 
 Market discovery follows the soccer tag and the [Gamma keyset documentation](https://docs.polymarket.com/api-reference/markets/list-markets-keyset-pagination). The [Polymarket Agents repository](https://github.com/Polymarket/agents/blob/main/agents/polymarket/gamma.py) provides reference examples for nested event and market payloads.
+
+### Paper Copy RN1
+
+The paper-copy tab follows the public RN1 wallet with an independent $10 simulated balance. The GitHub job is scheduled every five minutes and can start late. It reads fills up to eight minutes old and checks the exact outcome token against a regulation-time soccer market before kickoff. Eligible contracts include 1X2 YES/NO, O/U 2.5 and 3.5, and BTTS. Only one observation per fixture is counted, even when RN1 fills multiple orders or trades several contracts on the same game. All simulated exits use official settlement.
+
+The ledger learns from prospective fillable observations at the prices available to the follower, including taker fees and market minimums. It groups observations by contract type and RN1's price band. The last 20 settled observations in each group are reserved for validation. At least 40 earlier observations must already have settled when that validation period starts. Both samples need positive simulated ROI and a conservative win-rate lower bound of at least 60%. Each new paper trade needs at least 3 percentage points of edge relative to the lower of those bounds and an all-in price at or below 80¢. The system collects evidence while a group is warming up and uses only results published before the new decision.
+
+Orders use the verified minimum share size, an ask no more than 1¢ above RN1's fill for every share, a spread at or below 6¢, and a maximum cost of 32% of paper equity. At most one position is open. The tab shows skipped observations, simulated fills and P&L in a separate history. To run a local check with a separate ledger:
+
+~~~bash
+python3 -B scripts/dawn_soccer_rn1.py --ledger /tmp/rn1-paper.json
+~~~

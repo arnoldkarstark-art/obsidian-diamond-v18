@@ -1,7 +1,7 @@
 import { fetchLiveQuotes, refreshExtraQuotes, refreshPredictionResults } from "./polymarket-data.mjs";
 import { evaluateExtraMarkets, evaluatePolymarket, LOW_LIQUIDITY, recordAnalytics } from "./polymarket-signals.mjs";
 import { isFreshForecast, SOCCER_OUTCOMES } from "./soccer-forecast.mjs";
-import { loadPaperTrading, loadSavedLiveTrading } from "./polymarket-trading.mjs";
+import { loadPaperTrading, loadRn1Paper, loadSavedLiveTrading } from "./polymarket-trading.mjs";
 import { matchStub, openMatchAnalysis } from "./polymarket-analysis.mjs";
 
 const MEMORY_KEY = "enginebola_polymarket_memory_v1";
@@ -357,6 +357,7 @@ function setView(next) {
   if (next === "matches") loadMatches();
   else if (next === "memory") loadMemory();
   else if (next === "paper") loadPaperTrading();
+  else if (next === "rn1") loadRn1Paper();
   else if (next === "live") loadSavedLiveTrading();
   const url = new URL(location.href);
   if (mode === "polymarket") {
@@ -448,5 +449,6 @@ window.addEventListener("storage", (event) => {
 setInterval(() => {
   if (mode === "polymarket" && view === "matches" && !document.hidden) loadMatches();
   if (mode === "polymarket" && view === "paper" && !document.hidden) loadPaperTrading();
+  if (mode === "polymarket" && view === "rn1" && !document.hidden) loadRn1Paper();
 }, MARKET_CACHE_MS);
 setMode(new URLSearchParams(location.search).get("mode") === "polymarket" ? "polymarket" : "standard");
