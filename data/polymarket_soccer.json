@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T10:32:32.397Z",
+  "generated_at": "2026-11-30T11:42:56.915Z",
   "forecasts": [
     {
       "match_id": "5904816",
@@ -9,36 +9,36 @@
       "home": "Göztepe",
       "away": "Trabzonspor",
       "kickoff_utc": "2026-11-30T16:00:00.000Z",
-      "generated_at": "2026-11-30T05:22:59.617Z",
+      "generated_at": "2026-11-30T11:42:56.860Z",
       "xi_confirmed": false,
       "bookmaker_anchored": false,
       "vetoed": false,
       "probabilities": {
-        "home": 0.40721196130167103,
-        "draw": 0.26033421284080915,
-        "away": 0.33245382585751976
+        "home": 0.4097472924187725,
+        "draw": 0.2572202166064982,
+        "away": 0.3330324909747292
       },
       "raw_probabilities": {
-        "home": 0.41700000000000004,
-        "draw": 0.25,
-        "away": 0.33299999999999996
+        "home": 0.41800000000000004,
+        "draw": 0.24900000000000003,
+        "away": 0.333
       },
       "totals": {
-        "over_2_5": 0.644,
-        "under_2_5": 0.356,
-        "over_3_5": 0.424,
-        "under_3_5": 0.5760000000000001,
-        "btts_yes": 0.665,
-        "btts_no": 0.33499999999999996
+        "over_2_5": 0.6509999999999999,
+        "under_2_5": 0.3490000000000001,
+        "over_3_5": 0.431,
+        "under_3_5": 0.569,
+        "btts_yes": 0.67,
+        "btts_no": 0.32999999999999996
       },
       "home_team_id": "1925",
       "away_team_id": "9752",
       "league_id": "71",
       "has_xg_data": true,
       "data_confidence": 90,
-      "chaos_index": 69,
-      "home_lambda": 1.76,
-      "away_lambda": 1.56,
+      "chaos_index": 57,
+      "home_lambda": 1.78,
+      "away_lambda": 1.57,
       "projected_score": "1–1",
       "tier_code": "TIER_2",
       "primary_bet": "Asian Handicap 2 (+1) · Trabzonspor",
@@ -47,8 +47,8 @@
       "home_injury_shock": true,
       "away_injury_shock": true,
       "drift_trap": false,
-      "balanced_1x2_veto": true,
-      "veto_1x2": true,
+      "balanced_1x2_veto": false,
+      "veto_1x2": false,
       "foundation_home_fortress": false,
       "standard_filters": [
         {
@@ -65,7 +65,7 @@
         },
         {
           "name": "4. Derby & Balanced Match Rule",
-          "status": "WARN"
+          "status": "PASS"
         },
         {
           "name": "5. Atmosphere Illusion Filter",
@@ -101,41 +101,40 @@
         },
         {
           "name": "13. Matchday Weather & Pitch (Open-Meteo)",
-          "status": "DATA GAP"
+          "status": "PASS"
         }
       ],
       "outcome_vetoes": {
         "home": [
-          "1X2 vetoed by Trap/Balanced Filter",
           "Home Squad Crisis / Star-Shock",
-          "Learned Pre-XI Haircut (-3)"
+          "Learned Pre-XI Haircut (-3)",
+          "Learned Fatigue Haircut (-4)"
         ],
         "draw": [
-          "1X2 vetoed by Trap/Balanced Filter",
-          "Learned Pre-XI Haircut (-3)"
+          "Learned Pre-XI Haircut (-3)",
+          "Learned Fatigue Haircut (-4)"
         ],
         "away": [
-          "1X2 vetoed by Trap/Balanced Filter",
           "Away Squad Crisis / Star-Shock",
-          "Learned Pre-XI Haircut (-3)"
+          "Learned Pre-XI Haircut (-3)",
+          "Learned Fatigue Haircut (-4)"
         ]
       },
       "filter_warnings": [
         "2. European Hangover & Wed–Sat Fatigue",
-        "4. Derby & Balanced Match Rule",
         "11. Star-Shock & Leaky Defense Audit",
         "12. Official Starting XI Gate (T-60')"
       ],
       "analysis_details": {
         "goals": {
           "projected_score": "1–1",
-          "home_lambda": 1.76,
-          "away_lambda": 1.56,
-          "total_lambda": 3.32,
+          "home_lambda": 1.78,
+          "away_lambda": 1.57,
+          "total_lambda": 3.35,
           "top_scores": [
             {
               "score": "1–1",
-              "prob": 11
+              "prob": 10.9
             },
             {
               "score": "2–1",
@@ -147,13 +146,13 @@
             },
             {
               "score": "2–2",
-              "prob": 6.8
+              "prob": 6.9
             }
           ],
-          "over_2_5": 64.4,
-          "over_3_5": 42.4,
-          "btts": 66.5,
-          "corners_lambda": 10.9
+          "over_2_5": 65.1,
+          "over_3_5": 43.1,
+          "btts": 67,
+          "corners_lambda": 10.8
         },
         "home": {
           "formation": "3-4-1-2",
@@ -193,10 +192,16 @@
             "status": "OUT"
           }
         ],
-        "weather": null,
+        "weather": {
+          "city": "Izmir",
+          "condition": "Dry / Good Pitch",
+          "temp_c": 9,
+          "wind_kmh": 11.3,
+          "rain_prob": 0
+        },
         "personas": {
           "neville": "Structural spacing pits Göztepe's 3-4-1-2 (xGA 1.58/90, CS 25%) against Trabzonspor's 4-3-3 (xGA 1.44/90).",
-          "henry": "Verticality audit (Mercurius Index 1.11): Göztepe 1.92 xG & 27.3 box touches/90 vs Trabzonspor 2.03 xG & 25.2 box touches/90. Projects 3.32 goal λ (O3.5 42%, O4.5 24%) & 10.9 corners.",
+          "henry": "Verticality audit (Mercurius Index 1.11): Göztepe 1.92 xG & 27.3 box touches/90 vs Trabzonspor 2.03 xG & 25.2 box touches/90. Projects 3.35 goal λ (O3.5 43%, O4.5 25%) & 10.8 corners.",
           "keane": "Mentality & discipline (Ref: Cihan Aydın): Final-3rd recoveries 4.8/90 vs 3.3/90. Fatigue alert: Trabzonspor (Euro hangover, 3.83d)."
         },
         "filters": [
@@ -217,8 +222,8 @@
           },
           {
             "name": "4. Derby & Balanced Match Rule",
-            "status": "WARN",
-            "detail": "50/50 tactical balance — straight 1X2 downgraded; pivot to Quarter AH / DNB / Goals / Corners."
+            "status": "PASS",
+            "detail": "Clear separation (42% vs 33%)."
           },
           {
             "name": "5. Atmosphere Illusion Filter",
@@ -262,8 +267,8 @@
           },
           {
             "name": "13. Matchday Weather & Pitch (Open-Meteo)",
-            "status": "DATA GAP",
-            "detail": "Stadium city unavailable for kickoff weather forecast."
+            "status": "PASS",
+            "detail": "☀️ Izmir: Dry / Good Pitch (9°C · Rain 0mm / 0% · Wind 11.3 km/h)."
           }
         ],
         "failure_condition": "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
@@ -271,22 +276,21 @@
       },
       "paper_risk": {
         "probabilities": {
-          "home": 0.40721196130167103,
-          "draw": 0.26033421284080915,
-          "away": 0.33245382585751976
+          "home": 0.4097472924187725,
+          "draw": 0.2572202166064982,
+          "away": 0.3330324909747292
         },
         "xg": true,
         "confidence": 90,
         "fatigue": true,
         "drift": false,
-        "balanced": true,
+        "balanced": false,
         "fortress": false,
         "injury_shock": true,
         "home_injury_shock": true,
         "away_injury_shock": true,
         "blocked_yes": [
           "home",
-          "draw",
           "away"
         ]
       },
@@ -315,7 +319,7 @@
             "id": "7372021",
             "ask": 0.28,
             "bid": 0.27,
-            "liquidity": 77540.9996,
+            "liquidity": 94237.138,
             "volume": 15294.784238000002,
             "feesEnabled": true,
             "feeSchedule": {
@@ -333,7 +337,7 @@
             "id": "7372023",
             "ask": 0.25,
             "bid": 0.24,
-            "liquidity": 68057.8964,
+            "liquidity": 76163.9018,
             "volume": 15846.89911,
             "feesEnabled": true,
             "feeSchedule": {
@@ -351,8 +355,8 @@
             "id": "7372024",
             "ask": 0.49,
             "bid": 0.48,
-            "liquidity": 59651.1578,
-            "volume": 5038.350928,
+            "liquidity": 62615.0332,
+            "volume": 8573.330258999998,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -369,9 +373,9 @@
         "extra_markets": {
           "totals_2_5": {
             "id": "7394499",
-            "ask": 0.61,
+            "ask": 0.6,
             "bid": 0.59,
-            "liquidity": 26396.108,
+            "liquidity": 28924.9159,
             "volume": 3461.3200089999996,
             "feesEnabled": true,
             "feeSchedule": {
@@ -392,8 +396,8 @@
           "totals_3_5": {
             "id": "7394500",
             "ask": 0.38,
-            "bid": 0.36,
-            "liquidity": 19927.2891,
+            "bid": 0.37,
+            "liquidity": 27670.6909,
             "volume": 775.072428,
             "feesEnabled": true,
             "feeSchedule": {
@@ -413,10 +417,10 @@
           },
           "btts": {
             "id": "7394506",
-            "ask": 0.63,
+            "ask": 0.62,
             "bid": 0.61,
-            "liquidity": 17639.5414,
-            "volume": 125.48387,
+            "liquidity": 23697.1593,
+            "volume": 184.225806,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -443,32 +447,32 @@
       "home": "Casa Pia AC",
       "away": "Braga",
       "kickoff_utc": "2026-11-30T20:15:00.000Z",
-      "generated_at": "2026-11-30T05:23:00.122Z",
+      "generated_at": "2026-11-30T11:42:56.911Z",
       "xi_confirmed": false,
       "bookmaker_anchored": true,
       "vetoed": false,
       "probabilities": {
-        "home": 0.1420911528150134,
-        "draw": 0.2618409294012511,
-        "away": 0.5960679177837355
+        "home": 0.13789954337899543,
+        "draw": 0.2593607305936073,
+        "away": 0.6027397260273972
       },
       "raw_probabilities": {
         "home": 0.11699999999999999,
-        "draw": 0.258,
-        "away": 0.625
+        "draw": 0.257,
+        "away": 0.626
       },
       "bookmaker_1x2": {
-        "home": 0.13502448852736607,
-        "draw": 0.21980730690501454,
-        "away": 0.6451682045676195
+        "home": 0.1356768450665686,
+        "draw": 0.22086928266650704,
+        "away": 0.6434538722669243
       },
       "totals": {
-        "over_2_5": 0.396,
-        "under_2_5": 0.604,
-        "over_3_5": 0.19399999999999998,
-        "under_3_5": 0.806,
-        "btts_yes": 0.376,
-        "btts_no": 0.624
+        "over_2_5": 0.4,
+        "under_2_5": 0.6,
+        "over_3_5": 0.19699999999999998,
+        "under_3_5": 0.803,
+        "btts_yes": 0.379,
+        "btts_no": 0.621
       },
       "home_team_id": "212821",
       "away_team_id": "10264",
@@ -477,7 +481,7 @@
       "data_confidence": 95,
       "chaos_index": 49,
       "home_lambda": 0.6,
-      "away_lambda": 1.67,
+      "away_lambda": 1.68,
       "projected_score": "0–1",
       "tier_code": "TIER_3",
       "primary_bet": "BTTS No",
@@ -540,22 +544,25 @@
         },
         {
           "name": "13. Matchday Weather & Pitch (Open-Meteo)",
-          "status": "DATA GAP"
+          "status": "PASS"
         }
       ],
       "outcome_vetoes": {
         "home": [
           "1X2 vetoed by Trap/Balanced Filter",
           "Leaky Home Defense (xGA ≥ 1.65)",
-          "Learned Pre-XI Haircut (-3)"
+          "Learned Pre-XI Haircut (-3)",
+          "Learned Fatigue Haircut (-4)"
         ],
         "draw": [
           "1X2 vetoed by Trap/Balanced Filter",
-          "Learned Pre-XI Haircut (-3)"
+          "Learned Pre-XI Haircut (-3)",
+          "Learned Fatigue Haircut (-4)"
         ],
         "away": [
           "1X2 vetoed by Trap/Balanced Filter",
-          "Learned Pre-XI Haircut (-3)"
+          "Learned Pre-XI Haircut (-3)",
+          "Learned Fatigue Haircut (-4)"
         ]
       },
       "filter_warnings": [
@@ -568,30 +575,30 @@
         "goals": {
           "projected_score": "0–1",
           "home_lambda": 0.6,
-          "away_lambda": 1.67,
-          "total_lambda": 2.27,
+          "away_lambda": 1.68,
+          "total_lambda": 2.28,
           "top_scores": [
             {
               "score": "0–1",
-              "prob": 16.2
+              "prob": 16
             },
             {
               "score": "0–2",
-              "prob": 14.5
-            },
-            {
-              "score": "0–0",
-              "prob": 11.5
+              "prob": 14.4
             },
             {
               "score": "1–1",
               "prob": 11.4
+            },
+            {
+              "score": "0–0",
+              "prob": 11.3
             }
           ],
-          "over_2_5": 39.6,
-          "over_3_5": 19.4,
-          "btts": 37.6,
-          "corners_lambda": 8.7
+          "over_2_5": 40,
+          "over_3_5": 19.7,
+          "btts": 37.9,
+          "corners_lambda": 8.6
         },
         "home": {
           "formation": "4-2-3-1",
@@ -606,10 +613,16 @@
           "rest_days": 4.01
         },
         "absences": [],
-        "weather": null,
+        "weather": {
+          "city": "Rio Maior",
+          "condition": "Dry / Good Pitch",
+          "temp_c": 10.7,
+          "wind_kmh": 3.9,
+          "rain_prob": 0
+        },
         "personas": {
           "neville": "Structural spacing pits Casa Pia AC's 4-2-3-1 (xGA 1.71/90, CS 18.2%) against Braga's 3-4-3 (xGA 0.7/90).",
-          "henry": "Verticality audit (Mercurius Index 0.88): Casa Pia AC 0.92 xG & 15.9 box touches/90 vs Braga 1.5 xG & 26.1 box touches/90. Projects 2.27 goal λ (O3.5 19%, O4.5 8%) & 8.7 corners.",
+          "henry": "Verticality audit (Mercurius Index 0.89): Casa Pia AC 0.92 xG & 15.9 box touches/90 vs Braga 1.5 xG & 26.1 box touches/90. Projects 2.28 goal λ (O3.5 20%, O4.5 8%) & 8.6 corners.",
           "keane": "Mentality & discipline (Ref: António Nobre): Final-3rd recoveries 4.1/90 vs 5.8/90. Fatigue alert: Braga (Euro hangover, 4.01d)."
         },
         "filters": [
@@ -626,12 +639,12 @@
           {
             "name": "3. Stylistic Matchup Priority",
             "status": "PASS",
-            "detail": "Shape clash: 4-2-3-1 (43.3% poss) vs 3-4-3 (58.7% poss) · Mercurius Attack Index 0.88."
+            "detail": "Shape clash: 4-2-3-1 (43.3% poss) vs 3-4-3 (58.7% poss) · Mercurius Attack Index 0.89."
           },
           {
             "name": "4. Derby & Balanced Match Rule",
             "status": "PASS",
-            "detail": "Clear separation (12% vs 62%)."
+            "detail": "Clear separation (12% vs 63%)."
           },
           {
             "name": "5. Atmosphere Illusion Filter",
@@ -675,8 +688,8 @@
           },
           {
             "name": "13. Matchday Weather & Pitch (Open-Meteo)",
-            "status": "DATA GAP",
-            "detail": "Stadium city unavailable for kickoff weather forecast."
+            "status": "PASS",
+            "detail": "☀️ Rio Maior: Dry / Good Pitch (10.7°C · Rain 0mm / 0% · Wind 3.9 km/h)."
           }
         ],
         "failure_condition": "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
@@ -684,9 +697,9 @@
       },
       "paper_risk": {
         "probabilities": {
-          "home": 0.1420911528150134,
-          "draw": 0.2618409294012511,
-          "away": 0.5960679177837355
+          "home": 0.13789954337899543,
+          "draw": 0.2593607305936073,
+          "away": 0.6027397260273972
         },
         "xg": true,
         "confidence": 95,
@@ -714,22 +727,22 @@
           "away": "7267122"
         },
         "asks": {
-          "home": 0.12,
+          "home": 0.13,
           "draw": 0.22,
           "away": 0.67
         },
         "bids": {
-          "home": 0.11,
+          "home": 0.12,
           "draw": 0.21,
           "away": 0.66
         },
         "quotes": {
           "home": {
             "id": "7267120",
-            "ask": 0.12,
-            "bid": 0.11,
-            "liquidity": 44424.6091,
-            "volume": 728.723062,
+            "ask": 0.13,
+            "bid": 0.12,
+            "liquidity": 42950.682,
+            "volume": 739.959016,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -746,7 +759,7 @@
             "id": "7267121",
             "ask": 0.22,
             "bid": 0.21,
-            "liquidity": 43795.6414,
+            "liquidity": 43920.8026,
             "volume": 15.174050000000001,
             "feesEnabled": true,
             "feeSchedule": {
@@ -764,8 +777,8 @@
             "id": "7267122",
             "ask": 0.67,
             "bid": 0.66,
-            "liquidity": 35606.3051,
-            "volume": 9634.396376,
+            "liquidity": 34175.5799,
+            "volume": 9664.169812,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -784,7 +797,7 @@
             "id": "7283755",
             "ask": 0.49,
             "bid": 0.48,
-            "liquidity": 11250.851,
+            "liquidity": 12961.8754,
             "volume": 70.448981,
             "feesEnabled": true,
             "feeSchedule": {
@@ -804,10 +817,10 @@
           },
           "totals_3_5": {
             "id": "7283756",
-            "ask": 0.27,
-            "bid": 0.26,
-            "liquidity": 8539.2079,
-            "volume": null,
+            "ask": 0.26,
+            "bid": 0.25,
+            "liquidity": 10923.3882,
+            "volume": 3.85135,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -828,7 +841,7 @@
             "id": "7283762",
             "ask": 0.45,
             "bid": 0.43,
-            "liquidity": 6167.7861,
+            "liquidity": 6063.2107,
             "volume": 3.636364,
             "feesEnabled": true,
             "feeSchedule": {
@@ -1127,12 +1140,12 @@
         },
         "asks": {
           "home": 0.25,
-          "draw": 0.24,
+          "draw": 0.25,
           "away": 0.54
         },
         "bids": {
           "home": 0.22,
-          "draw": 0.23,
+          "draw": 0.22,
           "away": 0.52
         },
         "quotes": {
@@ -1140,7 +1153,7 @@
             "id": "7397947",
             "ask": 0.25,
             "bid": 0.22,
-            "liquidity": 3676.5489,
+            "liquidity": 3263.0117,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -1156,9 +1169,9 @@
           },
           "draw": {
             "id": "7397948",
-            "ask": 0.24,
-            "bid": 0.23,
-            "liquidity": 2498.4337,
+            "ask": 0.25,
+            "bid": 0.22,
+            "liquidity": 2266.322,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -1176,7 +1189,7 @@
             "id": "7397949",
             "ask": 0.54,
             "bid": 0.52,
-            "liquidity": 4930.7924,
+            "liquidity": 5290.9634,
             "volume": 5.555556,
             "feesEnabled": true,
             "feeSchedule": {
@@ -1477,14 +1490,14 @@
         "bids": {
           "home": 0.45,
           "draw": 0.24,
-          "away": 0.3
+          "away": 0.29
         },
         "quotes": {
           "home": {
             "id": "7323685",
             "ask": 0.46,
             "bid": 0.45,
-            "liquidity": 5542.9856,
+            "liquidity": 5817.2585,
             "volume": 143.60727300000002,
             "feesEnabled": true,
             "feeSchedule": {
@@ -1502,7 +1515,7 @@
             "id": "7323686",
             "ask": 0.25,
             "bid": 0.24,
-            "liquidity": 5955.1437,
+            "liquidity": 6278.8964,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -1519,8 +1532,8 @@
           "away": {
             "id": "7323688",
             "ask": 0.31,
-            "bid": 0.3,
-            "liquidity": 4690.0964,
+            "bid": 0.29,
+            "liquidity": 5117.7286,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -1540,7 +1553,7 @@
             "id": "7340849",
             "ask": 0.61,
             "bid": 0.59,
-            "liquidity": 5102.63,
+            "liquidity": 5187.1691,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -1562,7 +1575,7 @@
             "id": "7340850",
             "ask": 0.38,
             "bid": 0.37,
-            "liquidity": 4594.8255,
+            "liquidity": 4783.1374,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -1584,7 +1597,7 @@
             "id": "7340856",
             "ask": 0.64,
             "bid": 0.62,
-            "liquidity": 4474.3816,
+            "liquidity": 4824.5412,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -1939,7 +1952,7 @@
             "id": "7401424",
             "ask": 0.75,
             "bid": 0.74,
-            "liquidity": 7894.465,
+            "liquidity": 7967.3231,
             "volume": 964.169356,
             "feesEnabled": true,
             "feeSchedule": {
@@ -1957,7 +1970,7 @@
             "id": "7401425",
             "ask": 0.15,
             "bid": 0.13,
-            "liquidity": 3689.0841,
+            "liquidity": 3021.3957,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -1975,7 +1988,7 @@
             "id": "7401426",
             "ask": 0.12,
             "bid": 0.11,
-            "liquidity": 9104.5658,
+            "liquidity": 7445.5758,
             "volume": 2200.20702,
             "feesEnabled": true,
             "feeSchedule": {
@@ -2272,7 +2285,7 @@
           "away": "7325179"
         },
         "asks": {
-          "home": 0.37,
+          "home": 0.36,
           "draw": 0.25,
           "away": 0.42
         },
@@ -2284,9 +2297,9 @@
         "quotes": {
           "home": {
             "id": "7325174",
-            "ask": 0.37,
+            "ask": 0.36,
             "bid": 0.35,
-            "liquidity": 5593.6937,
+            "liquidity": 5605.9319,
             "volume": 1.538462,
             "feesEnabled": true,
             "feeSchedule": {
@@ -2304,7 +2317,7 @@
             "id": "7325176",
             "ask": 0.25,
             "bid": 0.24,
-            "liquidity": 6187.443,
+            "liquidity": 6325.6025,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -2322,7 +2335,7 @@
             "id": "7325179",
             "ask": 0.42,
             "bid": 0.41,
-            "liquidity": 7520.0999,
+            "liquidity": 6615.3309,
             "volume": 32.979828,
             "feesEnabled": true,
             "feeSchedule": {
@@ -2342,7 +2355,7 @@
             "id": "7340661",
             "ask": 0.64,
             "bid": 0.62,
-            "liquidity": 5209.6593,
+            "liquidity": 5266.1541,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -2364,7 +2377,7 @@
             "id": "7340662",
             "ask": 0.42,
             "bid": 0.4,
-            "liquidity": 4731.2909,
+            "liquidity": 5093.703,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -2385,8 +2398,8 @@
           "btts": {
             "id": "7340668",
             "ask": 0.66,
-            "bid": 0.64,
-            "liquidity": 4360.4887,
+            "bid": 0.63,
+            "liquidity": 4378.0779,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -2701,7 +2714,7 @@
             "id": "7325196",
             "ask": 0.22,
             "bid": 0.2,
-            "liquidity": 2935.979,
+            "liquidity": 3710.0451,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -2719,7 +2732,7 @@
             "id": "7325197",
             "ask": 0.23,
             "bid": 0.21,
-            "liquidity": 4990.3261,
+            "liquidity": 5200.8424,
             "volume": 8.695653,
             "feesEnabled": true,
             "feeSchedule": {
@@ -2737,7 +2750,7 @@
             "id": "7325198",
             "ask": 0.58,
             "bid": 0.57,
-            "liquidity": 4555.0822,
+            "liquidity": 4808.4414,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -2757,7 +2770,7 @@
             "id": "7340501",
             "ask": 0.64,
             "bid": 0.62,
-            "liquidity": 5076.3617,
+            "liquidity": 5258.0092,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -2779,7 +2792,7 @@
             "id": "7340502",
             "ask": 0.41,
             "bid": 0.39,
-            "liquidity": 3811.7807,
+            "liquidity": 4123.7092,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -2801,7 +2814,7 @@
             "id": "7340508",
             "ask": 0.62,
             "bid": 0.6,
-            "liquidity": 3193.9489,
+            "liquidity": 3421.7688,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3121,7 +3134,7 @@
             "id": "7325126",
             "ask": 0.46,
             "bid": 0.45,
-            "liquidity": 2696.5429,
+            "liquidity": 2971.1341,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3139,7 +3152,7 @@
             "id": "7325129",
             "ask": 0.27,
             "bid": 0.25,
-            "liquidity": 2104.3561,
+            "liquidity": 2068.2483,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3157,7 +3170,7 @@
             "id": "7325131",
             "ask": 0.3,
             "bid": 0.29,
-            "liquidity": 2812.2822,
+            "liquidity": 3062.7734,
             "volume": 5,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3177,7 +3190,7 @@
             "id": "7340812",
             "ask": 0.51,
             "bid": 0.5,
-            "liquidity": 5277.2785,
+            "liquidity": 5588.1009,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3198,8 +3211,8 @@
           "totals_3_5": {
             "id": "7340813",
             "ask": 0.29,
-            "bid": 0.27,
-            "liquidity": 5180.543,
+            "bid": 0.28,
+            "liquidity": 5329.3112,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3220,8 +3233,8 @@
           "btts": {
             "id": "7340819",
             "ask": 0.57,
-            "bid": 0.54,
-            "liquidity": 2813.3961,
+            "bid": 0.53,
+            "liquidity": 3027.1416,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3544,7 +3557,7 @@
             "id": "7325184",
             "ask": 0.34,
             "bid": 0.32,
-            "liquidity": 4819.0866,
+            "liquidity": 5296.4741,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3562,7 +3575,7 @@
             "id": "7325185",
             "ask": 0.28,
             "bid": 0.26,
-            "liquidity": 6153.1262,
+            "liquidity": 6094.7613,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3580,7 +3593,7 @@
             "id": "7325187",
             "ask": 0.42,
             "bid": 0.4,
-            "liquidity": 5177.5262,
+            "liquidity": 5485.103,
             "volume": 9.993685,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3600,7 +3613,7 @@
             "id": "7340624",
             "ask": 0.52,
             "bid": 0.51,
-            "liquidity": 2882.4453,
+            "liquidity": 3419.4799,
             "volume": 109.976986,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3622,7 +3635,7 @@
             "id": "7340625",
             "ask": 0.3,
             "bid": 0.28,
-            "liquidity": 4167.9934,
+            "liquidity": 3025.3455,
             "volume": 15.827587000000001,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3644,7 +3657,7 @@
             "id": "7340631",
             "ask": 0.58,
             "bid": 0.56,
-            "liquidity": 4532.4445,
+            "liquidity": 4883.873,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3957,7 +3970,7 @@
             "id": "7325190",
             "ask": 0.28,
             "bid": 0.26,
-            "liquidity": 3202.9082,
+            "liquidity": 3667.8138,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3975,7 +3988,7 @@
             "id": "7325191",
             "ask": 0.26,
             "bid": 0.24,
-            "liquidity": 6004.682,
+            "liquidity": 6329.3976,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3993,8 +4006,8 @@
             "id": "7325192",
             "ask": 0.49,
             "bid": 0.48,
-            "liquidity": 6297.6124,
-            "volume": 113.55254400000001,
+            "liquidity": 6664.3967,
+            "volume": 115.59336100000002,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -4013,7 +4026,7 @@
             "id": "7340587",
             "ask": 0.58,
             "bid": 0.56,
-            "liquidity": 4933.9294,
+            "liquidity": 5023.8193,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -4035,7 +4048,7 @@
             "id": "7340588",
             "ask": 0.36,
             "bid": 0.34,
-            "liquidity": 5498.6791,
+            "liquidity": 5614.5351,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -4057,7 +4070,7 @@
             "id": "7340594",
             "ask": 0.6,
             "bid": 0.58,
-            "liquidity": 4659.258,
+            "liquidity": 4740.628,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -4373,7 +4386,7 @@
             "id": "7325152",
             "ask": 0.66,
             "bid": 0.65,
-            "liquidity": 5668.3594,
+            "liquidity": 6027.475,
             "volume": 27.027028,
             "feesEnabled": true,
             "feeSchedule": {
@@ -4391,7 +4404,7 @@
             "id": "7325154",
             "ask": 0.23,
             "bid": 0.22,
-            "liquidity": 3855.9386,
+            "liquidity": 4095.3665,
             "volume": 1.28205,
             "feesEnabled": true,
             "feeSchedule": {
@@ -4409,7 +4422,7 @@
             "id": "7325156",
             "ask": 0.14,
             "bid": 0.12,
-            "liquidity": 3258.7141,
+            "liquidity": 3680.7749,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -4429,7 +4442,7 @@
             "id": "7340738",
             "ask": 0.54,
             "bid": 0.52,
-            "liquidity": 5519.2562,
+            "liquidity": 5763.8808,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -4451,7 +4464,7 @@
             "id": "7340739",
             "ask": 0.31,
             "bid": 0.3,
-            "liquidity": 5499.737,
+            "liquidity": 4421.6069,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -4471,9 +4484,9 @@
           },
           "btts": {
             "id": "7340745",
-            "ask": 0.51,
+            "ask": 0.5,
             "bid": 0.48,
-            "liquidity": 4397.5622,
+            "liquidity": 5174.7502,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -4778,7 +4791,7 @@
         },
         "bids": {
           "home": 0.21,
-          "draw": 0.24,
+          "draw": 0.23,
           "away": 0.53
         },
         "quotes": {
@@ -4786,7 +4799,7 @@
             "id": "7325162",
             "ask": 0.23,
             "bid": 0.21,
-            "liquidity": 2846.8875,
+            "liquidity": 3822.3732,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -4803,8 +4816,8 @@
           "draw": {
             "id": "7325164",
             "ask": 0.25,
-            "bid": 0.24,
-            "liquidity": 4857.6988,
+            "bid": 0.23,
+            "liquidity": 5087.5062,
             "volume": 2.631574,
             "feesEnabled": true,
             "feeSchedule": {
@@ -4822,7 +4835,7 @@
             "id": "7325165",
             "ask": 0.55,
             "bid": 0.53,
-            "liquidity": 5815.2575,
+            "liquidity": 6157.5662,
             "volume": 9.983062,
             "feesEnabled": true,
             "feeSchedule": {
@@ -4842,7 +4855,7 @@
             "id": "7340698",
             "ask": 0.58,
             "bid": 0.55,
-            "liquidity": 5525.5959,
+            "liquidity": 5774.2632,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -4864,7 +4877,7 @@
             "id": "7340699",
             "ask": 0.36,
             "bid": 0.34,
-            "liquidity": 5189.7462,
+            "liquidity": 5587.3262,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -4885,8 +4898,8 @@
           "btts": {
             "id": "7340705",
             "ask": 0.58,
-            "bid": 0.56,
-            "liquidity": 4595.3272,
+            "bid": 0.57,
+            "liquidity": 4944.3906,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -5191,7 +5204,7 @@
           "away": 0.19
         },
         "bids": {
-          "home": 0.58,
+          "home": 0.57,
           "draw": 0.23,
           "away": 0.17
         },
@@ -5199,8 +5212,8 @@
           "home": {
             "id": "7325193",
             "ask": 0.59,
-            "bid": 0.58,
-            "liquidity": 3065.9571,
+            "bid": 0.57,
+            "liquidity": 3207.41,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -5218,7 +5231,7 @@
             "id": "7325194",
             "ask": 0.25,
             "bid": 0.23,
-            "liquidity": 3214.6799,
+            "liquidity": 3320.1233,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -5236,7 +5249,7 @@
             "id": "7325195",
             "ask": 0.19,
             "bid": 0.17,
-            "liquidity": 2617.9507,
+            "liquidity": 2794.5307,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -5256,7 +5269,7 @@
             "id": "7340550",
             "ask": 0.52,
             "bid": 0.5,
-            "liquidity": 5432.405,
+            "liquidity": 5808.4857,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -5278,7 +5291,7 @@
             "id": "7340551",
             "ask": 0.31,
             "bid": 0.28,
-            "liquidity": 4007.0766,
+            "liquidity": 4123.2753,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -5300,7 +5313,7 @@
             "id": "7340557",
             "ask": 0.53,
             "bid": 0.5,
-            "liquidity": 1686.3528,
+            "liquidity": 2172.3824,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -5616,7 +5629,7 @@
             "id": "7325142",
             "ask": 0.45,
             "bid": 0.43,
-            "liquidity": 6010.7763,
+            "liquidity": 6373.1495,
             "volume": 18.78,
             "feesEnabled": true,
             "feeSchedule": {
@@ -5634,7 +5647,7 @@
             "id": "7325144",
             "ask": 0.27,
             "bid": 0.25,
-            "liquidity": 4567.6442,
+            "liquidity": 4620.3062,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -5652,7 +5665,7 @@
             "id": "7325146",
             "ask": 0.32,
             "bid": 0.3,
-            "liquidity": 4730.1273,
+            "liquidity": 3367.0384,
             "volume": 137.416667,
             "feesEnabled": true,
             "feeSchedule": {
@@ -5672,7 +5685,7 @@
             "id": "7340775",
             "ask": 0.59,
             "bid": 0.57,
-            "liquidity": 3955.0817,
+            "liquidity": 4258.9216,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -5694,7 +5707,7 @@
             "id": "7340776",
             "ask": 0.37,
             "bid": 0.35,
-            "liquidity": 4790.8682,
+            "liquidity": 5106.5714,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -5716,7 +5729,7 @@
             "id": "7340782",
             "ask": 0.62,
             "bid": 0.6,
-            "liquidity": 4290.1671,
+            "liquidity": 4582.9778,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -6030,7 +6043,7 @@
             "id": "7325199",
             "ask": 0.68,
             "bid": 0.66,
-            "liquidity": 2632.8571,
+            "liquidity": 3070.1414,
             "volume": 5,
             "feesEnabled": true,
             "feeSchedule": {
@@ -6048,7 +6061,7 @@
             "id": "7325200",
             "ask": 0.21,
             "bid": 0.18,
-            "liquidity": 2769.0196,
+            "liquidity": 2461.9242,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -6066,7 +6079,7 @@
             "id": "7325201",
             "ask": 0.14,
             "bid": 0.12,
-            "liquidity": 2037.7459,
+            "liquidity": 2718.8005,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -6086,7 +6099,7 @@
             "id": "7340464",
             "ask": 0.62,
             "bid": 0.6,
-            "liquidity": 2498.4251,
+            "liquidity": 2746.8499,
             "volume": 103.632574,
             "feesEnabled": true,
             "feeSchedule": {
@@ -6108,7 +6121,7 @@
             "id": "7340465",
             "ask": 0.4,
             "bid": 0.38,
-            "liquidity": 2408.0812,
+            "liquidity": 2724.4248,
             "volume": 5,
             "feesEnabled": true,
             "feeSchedule": {
@@ -6129,8 +6142,8 @@
           "btts": {
             "id": "7340471",
             "ask": 0.55,
-            "bid": 0.52,
-            "liquidity": 1477.7977,
+            "bid": 0.53,
+            "liquidity": 1863.8221,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -6444,7 +6457,7 @@
             "id": "7323897",
             "ask": 0.48,
             "bid": 0.47,
-            "liquidity": 5998.3333,
+            "liquidity": 6430.6541,
             "volume": 33.698114000000004,
             "feesEnabled": true,
             "feeSchedule": {
@@ -6462,7 +6475,7 @@
             "id": "7323898",
             "ask": 0.28,
             "bid": 0.26,
-            "liquidity": 5939.0195,
+            "liquidity": 6051.6848,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -6480,7 +6493,7 @@
             "id": "7323899",
             "ask": 0.27,
             "bid": 0.25,
-            "liquidity": 4408.9746,
+            "liquidity": 4772.0266,
             "volume": 7.91,
             "feesEnabled": true,
             "feeSchedule": {
@@ -6500,7 +6513,7 @@
             "id": "7342037",
             "ask": 0.52,
             "bid": 0.49,
-            "liquidity": 2485.1886,
+            "liquidity": 4328.7691,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -6522,7 +6535,7 @@
             "id": "7342038",
             "ask": 0.3,
             "bid": 0.28,
-            "liquidity": 2453.7166,
+            "liquidity": 3989.2232,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -6544,7 +6557,7 @@
             "id": "7342043",
             "ask": 0.56,
             "bid": 0.54,
-            "liquidity": 4541.302,
+            "liquidity": 4941.0363,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -6860,7 +6873,7 @@
             "id": "7323917",
             "ask": 0.62,
             "bid": 0.59,
-            "liquidity": 5361.7563,
+            "liquidity": 5955.4268,
             "volume": 5,
             "feesEnabled": true,
             "feeSchedule": {
@@ -6878,7 +6891,7 @@
             "id": "7323918",
             "ask": 0.23,
             "bid": 0.21,
-            "liquidity": 4943.7278,
+            "liquidity": 5080.9342,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -6896,7 +6909,7 @@
             "id": "7323920",
             "ask": 0.19,
             "bid": 0.16,
-            "liquidity": 3434.3948,
+            "liquidity": 4892.5829,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -6916,7 +6929,7 @@
             "id": "7341880",
             "ask": 0.59,
             "bid": 0.57,
-            "liquidity": 5204.2865,
+            "liquidity": 5582.585,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -6938,7 +6951,7 @@
             "id": "7341881",
             "ask": 0.36,
             "bid": 0.35,
-            "liquidity": 5152.0041,
+            "liquidity": 5539.0509,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -6960,7 +6973,7 @@
             "id": "7341887",
             "ask": 0.57,
             "bid": 0.54,
-            "liquidity": 4418.8103,
+            "liquidity": 4818.2735,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -7267,7 +7280,7 @@
         },
         "bids": {
           "home": 0.43,
-          "draw": 0.25,
+          "draw": 0.26,
           "away": 0.28
         },
         "quotes": {
@@ -7275,7 +7288,7 @@
             "id": "7323912",
             "ask": 0.46,
             "bid": 0.43,
-            "liquidity": 2828.639,
+            "liquidity": 3202.82,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -7292,8 +7305,8 @@
           "draw": {
             "id": "7323913",
             "ask": 0.27,
-            "bid": 0.25,
-            "liquidity": 2682.5895,
+            "bid": 0.26,
+            "liquidity": 2646.8865,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -7311,7 +7324,7 @@
             "id": "7323915",
             "ask": 0.31,
             "bid": 0.28,
-            "liquidity": 2859.767,
+            "liquidity": 3237.6725,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -7329,9 +7342,9 @@
         "extra_markets": {
           "totals_2_5": {
             "id": "7341926",
-            "ask": 0.55,
+            "ask": 0.56,
             "bid": 0.53,
-            "liquidity": 2428.4522,
+            "liquidity": 4243.1249,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -7353,7 +7366,7 @@
             "id": "7341927",
             "ask": 0.34,
             "bid": 0.31,
-            "liquidity": 2532.4402,
+            "liquidity": 2761.5714,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -7373,9 +7386,9 @@
           },
           "btts": {
             "id": "7341933",
-            "ask": 0.67,
-            "bid": 0.5,
-            "liquidity": 929.6678,
+            "ask": 0.63,
+            "bid": 0.52,
+            "liquidity": 2859.3682,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -7692,7 +7705,7 @@
             "id": "7323902",
             "ask": 0.63,
             "bid": 0.61,
-            "liquidity": 5769.144,
+            "liquidity": 5826.154,
             "volume": 5,
             "feesEnabled": true,
             "feeSchedule": {
@@ -7710,7 +7723,7 @@
             "id": "7323903",
             "ask": 0.24,
             "bid": 0.22,
-            "liquidity": 4853.9895,
+            "liquidity": 5041.3452,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -7728,7 +7741,7 @@
             "id": "7323905",
             "ask": 0.16,
             "bid": 0.14,
-            "liquidity": 2750.8946,
+            "liquidity": 3912.978,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -7748,7 +7761,7 @@
             "id": "7342000",
             "ask": 0.53,
             "bid": 0.51,
-            "liquidity": 2389.8096,
+            "liquidity": 3303.1017,
             "volume": 4.993914,
             "feesEnabled": true,
             "feeSchedule": {
@@ -7770,7 +7783,7 @@
             "id": "7342001",
             "ask": 0.32,
             "bid": 0.29,
-            "liquidity": 2617.9489,
+            "liquidity": 3140.4416,
             "volume": 5,
             "feesEnabled": true,
             "feeSchedule": {
@@ -7792,7 +7805,7 @@
             "id": "7342007",
             "ask": 0.51,
             "bid": 0.48,
-            "liquidity": 4319.3024,
+            "liquidity": 4420.4723,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -8107,7 +8120,7 @@
             "id": "7323907",
             "ask": 0.26,
             "bid": 0.24,
-            "liquidity": 2899.5336,
+            "liquidity": 2847.4892,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -8125,7 +8138,7 @@
             "id": "7323908",
             "ask": 0.28,
             "bid": 0.26,
-            "liquidity": 5577.1154,
+            "liquidity": 5159.6729,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -8143,7 +8156,7 @@
             "id": "7323909",
             "ask": 0.49,
             "bid": 0.46,
-            "liquidity": 6252.9503,
+            "liquidity": 6647.0729,
             "volume": 10,
             "feesEnabled": true,
             "feeSchedule": {
@@ -8163,7 +8176,7 @@
             "id": "7341963",
             "ask": 0.52,
             "bid": 0.5,
-            "liquidity": 5309.0995,
+            "liquidity": 5959.3042,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -8184,8 +8197,8 @@
           "totals_3_5": {
             "id": "7341964",
             "ask": 0.31,
-            "bid": 0.28,
-            "liquidity": 5193.3796,
+            "bid": 0.29,
+            "liquidity": 5459.4399,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -8207,7 +8220,7 @@
             "id": "7341970",
             "ask": 0.55,
             "bid": 0.52,
-            "liquidity": 4064.5238,
+            "liquidity": 4421.324,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -8521,7 +8534,7 @@
             "id": "7323932",
             "ask": 0.51,
             "bid": 0.48,
-            "liquidity": 5870.627,
+            "liquidity": 6204.4775,
             "volume": 9.996171,
             "feesEnabled": true,
             "feeSchedule": {
@@ -8539,7 +8552,7 @@
             "id": "7323934",
             "ask": 0.27,
             "bid": 0.25,
-            "liquidity": 5218.0081,
+            "liquidity": 5452.6713,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -8557,7 +8570,7 @@
             "id": "7323935",
             "ask": 0.26,
             "bid": 0.24,
-            "liquidity": 2740.0743,
+            "liquidity": 3459.6611,
             "volume": 32.499541,
             "feesEnabled": true,
             "feeSchedule": {
@@ -8577,7 +8590,7 @@
             "id": "7341757",
             "ask": 0.56,
             "bid": 0.53,
-            "liquidity": 2667.4632,
+            "liquidity": 4348.2534,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -8599,7 +8612,7 @@
             "id": "7341758",
             "ask": 0.33,
             "bid": 0.32,
-            "liquidity": 2516.953,
+            "liquidity": 2805.6096,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -8621,7 +8634,7 @@
             "id": "7341764",
             "ask": 0.6,
             "bid": 0.57,
-            "liquidity": 4372.9092,
+            "liquidity": 4732.5252,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -8919,21 +8932,21 @@
           "away": "7323883"
         },
         "asks": {
-          "home": 0.6,
-          "draw": 0.23,
-          "away": 0.2
+          "home": 0.61,
+          "draw": 0.22,
+          "away": 0.19
         },
         "bids": {
-          "home": 0.58,
+          "home": 0.59,
           "draw": 0.21,
           "away": 0.18
         },
         "quotes": {
           "home": {
             "id": "7323881",
-            "ask": 0.6,
-            "bid": 0.58,
-            "liquidity": 3690.5971,
+            "ask": 0.61,
+            "bid": 0.59,
+            "liquidity": 6056.7563,
             "volume": 1695.708871,
             "feesEnabled": true,
             "feeSchedule": {
@@ -8949,9 +8962,9 @@
           },
           "draw": {
             "id": "7323882",
-            "ask": 0.23,
+            "ask": 0.22,
             "bid": 0.21,
-            "liquidity": 5067.0687,
+            "liquidity": 5360.1137,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -8967,9 +8980,9 @@
           },
           "away": {
             "id": "7323883",
-            "ask": 0.2,
+            "ask": 0.19,
             "bid": 0.18,
-            "liquidity": 3221.0226,
+            "liquidity": 3178.9953,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -8988,8 +9001,8 @@
           "totals_2_5": {
             "id": "7342150",
             "ask": 0.6,
-            "bid": 0.58,
-            "liquidity": 2650.2557,
+            "bid": 0.59,
+            "liquidity": 2529.4579,
             "volume": 23.372094,
             "feesEnabled": true,
             "feeSchedule": {
@@ -9011,7 +9024,7 @@
             "id": "7342151",
             "ask": 0.38,
             "bid": 0.36,
-            "liquidity": 2665.852,
+            "liquidity": 2808.2571,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -9033,7 +9046,7 @@
             "id": "7342157",
             "ask": 0.6,
             "bid": 0.57,
-            "liquidity": 4358.0168,
+            "liquidity": 4799.3246,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -9347,7 +9360,7 @@
             "id": "7323922",
             "ask": 0.42,
             "bid": 0.4,
-            "liquidity": 5878.2221,
+            "liquidity": 6255.0885,
             "volume": 22,
             "feesEnabled": true,
             "feeSchedule": {
@@ -9365,7 +9378,7 @@
             "id": "7323923",
             "ask": 0.27,
             "bid": 0.26,
-            "liquidity": 5587.013,
+            "liquidity": 5783.4005,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -9383,7 +9396,7 @@
             "id": "7323925",
             "ask": 0.34,
             "bid": 0.32,
-            "liquidity": 4509.8435,
+            "liquidity": 4897.1589,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -9403,7 +9416,7 @@
             "id": "7341831",
             "ask": 0.56,
             "bid": 0.54,
-            "liquidity": 2740.5343,
+            "liquidity": 2826.5339,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -9425,7 +9438,7 @@
             "id": "7341832",
             "ask": 0.33,
             "bid": 0.31,
-            "liquidity": 2496.6506,
+            "liquidity": 2508.4691,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -9447,7 +9460,7 @@
             "id": "7341838",
             "ask": 0.61,
             "bid": 0.58,
-            "liquidity": 4178.5473,
+            "liquidity": 4494.8584,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -9768,7 +9781,7 @@
             "id": "7323892",
             "ask": 0.38,
             "bid": 0.36,
-            "liquidity": 3567.854,
+            "liquidity": 3201.935,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -9786,7 +9799,7 @@
             "id": "7323893",
             "ask": 0.29,
             "bid": 0.28,
-            "liquidity": 6087.6706,
+            "liquidity": 6186.3498,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -9804,7 +9817,7 @@
             "id": "7323894",
             "ask": 0.35,
             "bid": 0.33,
-            "liquidity": 3209.8125,
+            "liquidity": 3646.4044,
             "volume": 17.428572,
             "feesEnabled": true,
             "feeSchedule": {
@@ -9824,7 +9837,7 @@
             "id": "7342076",
             "ask": 0.46,
             "bid": 0.44,
-            "liquidity": 2447.2263,
+            "liquidity": 2769.1605,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -9846,7 +9859,7 @@
             "id": "7342077",
             "ask": 0.25,
             "bid": 0.23,
-            "liquidity": 2252.6287,
+            "liquidity": 2354.9723,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -9868,7 +9881,7 @@
             "id": "7342083",
             "ask": 0.53,
             "bid": 0.51,
-            "liquidity": 1653.5607,
+            "liquidity": 2097.6726,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -10190,7 +10203,7 @@
             "id": "7323887",
             "ask": 0.43,
             "bid": 0.4,
-            "liquidity": 4901.3908,
+            "liquidity": 5194.1372,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -10208,7 +10221,7 @@
             "id": "7323888",
             "ask": 0.28,
             "bid": 0.26,
-            "liquidity": 5608.9966,
+            "liquidity": 5733.1216,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -10226,7 +10239,7 @@
             "id": "7323889",
             "ask": 0.33,
             "bid": 0.31,
-            "liquidity": 4465.1926,
+            "liquidity": 4818.6606,
             "volume": 10,
             "feesEnabled": true,
             "feeSchedule": {
@@ -10246,7 +10259,7 @@
             "id": "7342113",
             "ask": 0.53,
             "bid": 0.5,
-            "liquidity": 2430.6798,
+            "liquidity": 3092.0722,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -10268,7 +10281,7 @@
             "id": "7342114",
             "ask": 0.31,
             "bid": 0.29,
-            "liquidity": 2655.3355,
+            "liquidity": 2874.6432,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -10290,7 +10303,7 @@
             "id": "7342120",
             "ask": 0.58,
             "bid": 0.55,
-            "liquidity": 4407.1378,
+            "liquidity": 4738.8578,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -10605,7 +10618,7 @@
             "id": "7323927",
             "ask": 0.53,
             "bid": 0.52,
-            "liquidity": 5769.176,
+            "liquidity": 5998.3187,
             "volume": 187.27792699999998,
             "feesEnabled": true,
             "feeSchedule": {
@@ -10623,7 +10636,7 @@
             "id": "7323929",
             "ask": 0.26,
             "bid": 0.24,
-            "liquidity": 5348.3112,
+            "liquidity": 5604.7451,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -10641,7 +10654,7 @@
             "id": "7323930",
             "ask": 0.23,
             "bid": 0.21,
-            "liquidity": 2783.6326,
+            "liquidity": 3116.969,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -10661,7 +10674,7 @@
             "id": "7341794",
             "ask": 0.54,
             "bid": 0.51,
-            "liquidity": 2453.5374,
+            "liquidity": 4566.3235,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -10683,7 +10696,7 @@
             "id": "7341795",
             "ask": 0.32,
             "bid": 0.29,
-            "liquidity": 2559.5394,
+            "liquidity": 4210.1911,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -10705,7 +10718,7 @@
             "id": "7341801",
             "ask": 0.56,
             "bid": 0.54,
-            "liquidity": 4399.2184,
+            "liquidity": 4787.4738,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -11005,21 +11018,21 @@
           "away": "7325204"
         },
         "asks": {
-          "home": 0.63,
+          "home": 0.65,
           "draw": 0.21,
-          "away": 0.18
+          "away": 0.17
         },
         "bids": {
-          "home": 0.62,
+          "home": 0.64,
           "draw": 0.2,
-          "away": 0.16
+          "away": 0.15
         },
         "quotes": {
           "home": {
             "id": "7325202",
-            "ask": 0.63,
-            "bid": 0.62,
-            "liquidity": 6031.9606,
+            "ask": 0.65,
+            "bid": 0.64,
+            "liquidity": 4886.8994,
             "volume": 5,
             "feesEnabled": true,
             "feeSchedule": {
@@ -11037,7 +11050,7 @@
             "id": "7325203",
             "ask": 0.21,
             "bid": 0.2,
-            "liquidity": 5240.1063,
+            "liquidity": 3096.0068,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -11053,9 +11066,9 @@
           },
           "away": {
             "id": "7325204",
-            "ask": 0.18,
-            "bid": 0.16,
-            "liquidity": 2987.2453,
+            "ask": 0.17,
+            "bid": 0.15,
+            "liquidity": 3122.0869,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -11075,7 +11088,7 @@
             "id": "7340427",
             "ask": 0.64,
             "bid": 0.62,
-            "liquidity": 4997.3798,
+            "liquidity": 4011.8957,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -11097,7 +11110,7 @@
             "id": "7340428",
             "ask": 0.41,
             "bid": 0.39,
-            "liquidity": 5232.5153,
+            "liquidity": 5275.4034,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -11119,7 +11132,7 @@
             "id": "7340434",
             "ask": 0.59,
             "bid": 0.58,
-            "liquidity": 3144.9098,
+            "liquidity": 3385.0105,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -11455,7 +11468,7 @@
             "id": "7292348",
             "ask": 0.41,
             "bid": 0.4,
-            "liquidity": 66337.0972,
+            "liquidity": 65464.5254,
             "volume": 241.44659000000001,
             "feesEnabled": true,
             "feeSchedule": {
@@ -11473,8 +11486,8 @@
             "id": "7292349",
             "ask": 0.28,
             "bid": 0.27,
-            "liquidity": 128225.2166,
-            "volume": 197.562859,
+            "liquidity": 126597.8581,
+            "volume": 208.27714500000002,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -11491,8 +11504,8 @@
             "id": "7292350",
             "ask": 0.33,
             "bid": 0.32,
-            "liquidity": 73087.7927,
-            "volume": 3210.476138,
+            "liquidity": 70755.5157,
+            "volume": 3258.3637139999996,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -11511,7 +11524,7 @@
             "id": "7292559",
             "ask": 0.57,
             "bid": 0.55,
-            "liquidity": 33983.257,
+            "liquidity": 36003.8852,
             "volume": 31.35,
             "feesEnabled": true,
             "feeSchedule": {
@@ -11533,7 +11546,7 @@
             "id": "7292560",
             "ask": 0.35,
             "bid": 0.34,
-            "liquidity": 20410.6508,
+            "liquidity": 21082.4346,
             "volume": 16.666667,
             "feesEnabled": true,
             "feeSchedule": {
@@ -11555,8 +11568,8 @@
             "id": "7292566",
             "ask": 0.61,
             "bid": 0.6,
-            "liquidity": 12365.9155,
-            "volume": 10,
+            "liquidity": 12601.4053,
+            "volume": 13.278689,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -11863,7 +11876,7 @@
         "asks": {
           "home": 0.41,
           "draw": 0.34,
-          "away": 0.29
+          "away": 0.28
         },
         "bids": {
           "home": 0.39,
@@ -11875,7 +11888,7 @@
             "id": "7410493",
             "ask": 0.41,
             "bid": 0.39,
-            "liquidity": 4119.6345,
+            "liquidity": 4719.079,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -11893,7 +11906,7 @@
             "id": "7410494",
             "ask": 0.34,
             "bid": 0.31,
-            "liquidity": 4324.9824,
+            "liquidity": 2654.9384,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -11909,9 +11922,9 @@
           },
           "away": {
             "id": "7410495",
-            "ask": 0.29,
+            "ask": 0.28,
             "bid": 0.26,
-            "liquidity": 4119.6335,
+            "liquidity": 5023.7083,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -11931,7 +11944,7 @@
             "id": "7418624",
             "ask": 0.41,
             "bid": 0.38,
-            "liquidity": 2952.2152,
+            "liquidity": 4628.6647,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -11953,7 +11966,7 @@
             "id": "7418626",
             "ask": 0.22,
             "bid": 0.19,
-            "liquidity": 1658.443,
+            "liquidity": 3392.4096,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
@@ -11973,9 +11986,9 @@
           },
           "btts": {
             "id": "7418637",
-            "ask": 0.53,
+            "ask": 0.52,
             "bid": 0.47,
-            "liquidity": 3376.9795,
+            "liquidity": 4069.9365,
             "volume": null,
             "feesEnabled": true,
             "feeSchedule": {
