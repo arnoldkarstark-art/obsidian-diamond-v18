@@ -1,7 +1,490 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T12:24:41.196Z",
+  "generated_at": "2026-11-30T14:54:53.346Z",
   "forecasts": [
+    {
+      "match_id": "1000018527",
+      "league": "Saudi First Division",
+      "country_code": "KSA",
+      "home": "Al-Wehda",
+      "away": "Al Najma",
+      "kickoff_utc": "2026-11-30T15:15:00.000Z",
+      "generated_at": "2026-11-30T14:54:53.346Z",
+      "xi_confirmed": true,
+      "bookmaker_anchored": false,
+      "vetoed": false,
+      "probabilities": {
+        "home": 0.5103324348607368,
+        "draw": 0.25157232704402516,
+        "away": 0.2380952380952381
+      },
+      "raw_probabilities": {
+        "home": 0.552,
+        "draw": 0.23199999999999998,
+        "away": 0.21600000000000003
+      },
+      "totals": {
+        "over_2_5": 0.6409999999999999,
+        "under_2_5": 0.3590000000000001,
+        "over_3_5": 0.42100000000000004,
+        "under_3_5": 0.579,
+        "btts_yes": 0.631,
+        "btts_no": 0.369
+      },
+      "home_team_id": "6354",
+      "away_team_id": "1523707",
+      "league_id": "10721",
+      "has_xg_data": false,
+      "data_confidence": 74,
+      "chaos_index": 25,
+      "home_lambda": 2.06,
+      "away_lambda": 1.24,
+      "projected_score": "1–1",
+      "tier_code": "TIER_2",
+      "primary_bet": "Handicap 1 (0) · Al-Wehda DNB",
+      "fatigue_flagged": false,
+      "star_shock": false,
+      "home_injury_shock": false,
+      "away_injury_shock": false,
+      "drift_trap": false,
+      "balanced_1x2_veto": false,
+      "veto_1x2": false,
+      "foundation_home_fortress": true,
+      "standard_filters": [
+        {
+          "name": "1. Bookmaker Trap Veto",
+          "status": "DATA GAP"
+        },
+        {
+          "name": "2. European Hangover & Wed–Sat Fatigue",
+          "status": "PASS"
+        },
+        {
+          "name": "3. Stylistic Matchup Priority",
+          "status": "PASS"
+        },
+        {
+          "name": "4. Derby & Balanced Match Rule",
+          "status": "PASS"
+        },
+        {
+          "name": "5. Atmosphere Illusion Filter",
+          "status": "PASS"
+        },
+        {
+          "name": "6. Mirassol Rule (Defensive Walls)",
+          "status": "PASS"
+        },
+        {
+          "name": "7. France Rule (Sterile Possession)",
+          "status": "WARN"
+        },
+        {
+          "name": "8. Foundation Rule (Home Fortress)",
+          "status": "WARN"
+        },
+        {
+          "name": "9. Friendly & Volatile League Veto",
+          "status": "PASS"
+        },
+        {
+          "name": "10. Motivation & UEFA Strength Index",
+          "status": "PASS"
+        },
+        {
+          "name": "11. Star-Shock & Leaky Defense Audit",
+          "status": "PASS"
+        },
+        {
+          "name": "12. Official Starting XI Gate (T-60')",
+          "status": "PASS"
+        },
+        {
+          "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+          "status": "DATA GAP"
+        }
+      ],
+      "outcome_vetoes": {
+        "home": [
+          "xG-Gap Haircut (-5)"
+        ],
+        "draw": [
+          "xG-Gap Haircut (-5)"
+        ],
+        "away": [
+          "Foundation Rule: Top-3 Home Fortress",
+          "xG-Gap Haircut (-5)"
+        ]
+      },
+      "filter_warnings": [
+        "7. France Rule (Sterile Possession)",
+        "8. Foundation Rule (Home Fortress)"
+      ],
+      "analysis_details": {
+        "goals": {
+          "projected_score": "1–1",
+          "home_lambda": 2.06,
+          "away_lambda": 1.24,
+          "total_lambda": 3.3,
+          "top_scores": [
+            {
+              "score": "1–1",
+              "prob": 10.4
+            },
+            {
+              "score": "2–1",
+              "prob": 9.7
+            },
+            {
+              "score": "2–0",
+              "prob": 7.8
+            },
+            {
+              "score": "3–1",
+              "prob": 6.7
+            }
+          ],
+          "over_2_5": 64.1,
+          "over_3_5": 42.1,
+          "btts": 63.1,
+          "corners_lambda": 11.1
+        },
+        "home": {
+          "formation": "4-2-3-1",
+          "xg": null,
+          "xga": null,
+          "rest_days": 5.13
+        },
+        "away": {
+          "formation": "5-4-1",
+          "xg": null,
+          "xga": null,
+          "rest_days": 6.12
+        },
+        "absences": [],
+        "weather": null,
+        "personas": {
+          "neville": "Structural spacing pits Al-Wehda's 4-2-3-1 (xGA DATA GAP/90, CS 25%) against Al Najma's 5-4-1 (xGA DATA GAP/90).",
+          "henry": "Verticality audit (Mercurius Index 1.03): Al-Wehda DATA GAP xG & 26.1 box touches/90 vs Al Najma DATA GAP xG & 21.3 box touches/90. Projects 3.30 goal λ (O3.5 42%, O4.5 24%) & 11.1 corners.",
+          "keane": "Mentality & discipline (Ref: Ahmed Al-Barakati): Final-3rd recoveries 2.9/90 vs 3.8/90. Rest: 5.13d vs 6.12d."
+        },
+        "filters": [
+          {
+            "name": "1. Bookmaker Trap Veto",
+            "status": "DATA GAP",
+            "detail": "No live 1X2 odds to validate trap."
+          },
+          {
+            "name": "2. European Hangover & Wed–Sat Fatigue",
+            "status": "PASS",
+            "detail": "Normal rest: Al-Wehda 5.13d vs Al Najma 6.12d."
+          },
+          {
+            "name": "3. Stylistic Matchup Priority",
+            "status": "PASS",
+            "detail": "Shape clash: 4-2-3-1 (63.2% poss) vs 5-4-1 (60.7% poss) · Mercurius Attack Index 1.03."
+          },
+          {
+            "name": "4. Derby & Balanced Match Rule",
+            "status": "PASS",
+            "detail": "Clear separation (55% vs 22%)."
+          },
+          {
+            "name": "5. Atmosphere Illusion Filter",
+            "status": "PASS",
+            "detail": "Home projection supported by underlying telemetry."
+          },
+          {
+            "name": "6. Mirassol Rule (Defensive Walls)",
+            "status": "PASS",
+            "detail": "No dual elite low-xGA lock."
+          },
+          {
+            "name": "7. France Rule (Sterile Possession)",
+            "status": "WARN",
+            "detail": "Conversion volatility flagged on Al-Wehda, Al Najma — prefer Corners/AH over 1X2."
+          },
+          {
+            "name": "8. Foundation Rule (Home Fortress)",
+            "status": "WARN",
+            "detail": "Al-Wehda is Top-3 (#3) at home — naked Away Win vetoed."
+          },
+          {
+            "name": "9. Friendly & Volatile League Veto",
+            "status": "PASS",
+            "detail": "Competitive tournament verified (Saudi First Division)."
+          },
+          {
+            "name": "10. Motivation & UEFA Strength Index",
+            "status": "PASS",
+            "detail": "Dynamic League Baseline: 1.27 xG/team · 4.2 corners/team (18 clubs)."
+          },
+          {
+            "name": "11. Star-Shock & Leaky Defense Audit",
+            "status": "PASS",
+            "detail": "No acute Tier-S injury shock or leaky-defense flag."
+          },
+          {
+            "name": "12. Official Starting XI Gate (T-60')",
+            "status": "PASS",
+            "detail": "Official Starting XI confirmed; full execution authorized."
+          },
+          {
+            "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+            "status": "DATA GAP",
+            "detail": "Stadium city unavailable for kickoff weather forecast."
+          }
+        ],
+        "failure_condition": "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
+        "live_hedge_trigger": "If backed side trails at HT with <0.45 live xG, protect bankroll."
+      }
+    },
+    {
+      "match_id": "5897683",
+      "league": "First League",
+      "country_code": "RUS",
+      "home": "Arsenal Tula",
+      "away": "PFC Sochi",
+      "kickoff_utc": "2026-11-30T15:30:00.000Z",
+      "generated_at": "2026-11-30T14:54:53.346Z",
+      "xi_confirmed": true,
+      "bookmaker_anchored": false,
+      "vetoed": false,
+      "probabilities": {
+        "home": 0.3099209833187006,
+        "draw": 0.27129060579455666,
+        "away": 0.4187884108867428
+      },
+      "raw_probabilities": {
+        "home": 0.3013013013013013,
+        "draw": 0.2492492492492492,
+        "away": 0.4494494494494494
+      },
+      "totals": {
+        "over_2_5": 0.637,
+        "under_2_5": 0.363,
+        "over_3_5": 0.41600000000000004,
+        "under_3_5": 0.584,
+        "btts_yes": 0.655,
+        "btts_no": 0.345
+      },
+      "home_team_id": "1677",
+      "away_team_id": "195601",
+      "league_id": "338",
+      "has_xg_data": false,
+      "data_confidence": 63,
+      "chaos_index": 40,
+      "home_lambda": 1.47,
+      "away_lambda": 1.82,
+      "projected_score": "1–1",
+      "tier_code": "TIER_3",
+      "primary_bet": "Individual Total 1 Over (0.5) · Arsenal Tula",
+      "fatigue_flagged": false,
+      "star_shock": false,
+      "home_injury_shock": false,
+      "away_injury_shock": false,
+      "drift_trap": false,
+      "balanced_1x2_veto": false,
+      "veto_1x2": false,
+      "foundation_home_fortress": false,
+      "standard_filters": [
+        {
+          "name": "1. Bookmaker Trap Veto",
+          "status": "DATA GAP"
+        },
+        {
+          "name": "2. European Hangover & Wed–Sat Fatigue",
+          "status": "PASS"
+        },
+        {
+          "name": "3. Stylistic Matchup Priority",
+          "status": "PASS"
+        },
+        {
+          "name": "4. Derby & Balanced Match Rule",
+          "status": "PASS"
+        },
+        {
+          "name": "5. Atmosphere Illusion Filter",
+          "status": "PASS"
+        },
+        {
+          "name": "6. Mirassol Rule (Defensive Walls)",
+          "status": "PASS"
+        },
+        {
+          "name": "7. France Rule (Sterile Possession)",
+          "status": "PASS"
+        },
+        {
+          "name": "8. Foundation Rule (Home Fortress)",
+          "status": "PASS"
+        },
+        {
+          "name": "9. Friendly & Volatile League Veto",
+          "status": "PASS"
+        },
+        {
+          "name": "10. Motivation & UEFA Strength Index",
+          "status": "PASS"
+        },
+        {
+          "name": "11. Star-Shock & Leaky Defense Audit",
+          "status": "WARN"
+        },
+        {
+          "name": "12. Official Starting XI Gate (T-60')",
+          "status": "WARN"
+        },
+        {
+          "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+          "status": "PASS"
+        }
+      ],
+      "outcome_vetoes": {
+        "home": [
+          "Leaky Home Defense (xGA ≥ 1.65)",
+          "Thin League Data (No xG/Corners Table)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "draw": [
+          "Thin League Data (No xG/Corners Table)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "away": [
+          "Thin League Data (No xG/Corners Table)",
+          "xG-Gap Haircut (-5)"
+        ]
+      },
+      "filter_warnings": [
+        "11. Star-Shock & Leaky Defense Audit",
+        "12. Official Starting XI Gate (T-60')"
+      ],
+      "analysis_details": {
+        "goals": {
+          "projected_score": "1–1",
+          "home_lambda": 1.47,
+          "away_lambda": 1.82,
+          "total_lambda": 3.28,
+          "top_scores": [
+            {
+              "score": "1–1",
+              "prob": 11.1
+            },
+            {
+              "score": "1–2",
+              "prob": 9.1
+            },
+            {
+              "score": "2–1",
+              "prob": 7.3
+            },
+            {
+              "score": "2–2",
+              "prob": 6.7
+            }
+          ],
+          "over_2_5": 63.7,
+          "over_3_5": 41.6,
+          "btts": 65.5,
+          "corners_lambda": 10.1
+        },
+        "home": {
+          "formation": "DATA GAP",
+          "xg": null,
+          "xga": null,
+          "rest_days": 4.06
+        },
+        "away": {
+          "formation": "DATA GAP",
+          "xg": null,
+          "xga": null,
+          "rest_days": 9.06
+        },
+        "absences": [],
+        "weather": {
+          "city": "Tula",
+          "condition": "Freezing / Cold Pitch",
+          "temp_c": -5.6,
+          "wind_kmh": 6.2,
+          "rain_prob": 0
+        },
+        "personas": {
+          "neville": "Structural spacing pits Arsenal Tula's DATA GAP (xGA DATA GAP/90, CS 10.5%) against PFC Sochi's DATA GAP (xGA DATA GAP/90).",
+          "henry": "Verticality audit (Mercurius Index 0.98): Arsenal Tula DATA GAP xG & DATA GAP box touches/90 vs PFC Sochi DATA GAP xG & DATA GAP box touches/90. Projects 3.28 goal λ (O3.5 42%, O4.5 23%) & 10.1 corners.",
+          "keane": "Mentality & discipline (Ref: DATA GAP): Final-3rd recoveries DATA GAP/90 vs DATA GAP/90. Rest: 4.06d vs 9.06d."
+        },
+        "filters": [
+          {
+            "name": "1. Bookmaker Trap Veto",
+            "status": "DATA GAP",
+            "detail": "No live 1X2 odds to validate trap."
+          },
+          {
+            "name": "2. European Hangover & Wed–Sat Fatigue",
+            "status": "PASS",
+            "detail": "Normal rest: Arsenal Tula 4.06d vs PFC Sochi 9.06d."
+          },
+          {
+            "name": "3. Stylistic Matchup Priority",
+            "status": "PASS",
+            "detail": "Shape clash: DATA GAP (GAP% poss) vs DATA GAP (GAP% poss) · Mercurius Attack Index 0.98."
+          },
+          {
+            "name": "4. Derby & Balanced Match Rule",
+            "status": "PASS",
+            "detail": "Clear separation (30% vs 45%)."
+          },
+          {
+            "name": "5. Atmosphere Illusion Filter",
+            "status": "PASS",
+            "detail": "Home projection supported by underlying telemetry."
+          },
+          {
+            "name": "6. Mirassol Rule (Defensive Walls)",
+            "status": "PASS",
+            "detail": "No dual elite low-xGA lock."
+          },
+          {
+            "name": "7. France Rule (Sterile Possession)",
+            "status": "PASS",
+            "detail": "No extreme sterile-possession breach."
+          },
+          {
+            "name": "8. Foundation Rule (Home Fortress)",
+            "status": "PASS",
+            "detail": "Host outside Top-3 fortress tier."
+          },
+          {
+            "name": "9. Friendly & Volatile League Veto",
+            "status": "PASS",
+            "detail": "Competitive tournament verified (First League)."
+          },
+          {
+            "name": "10. Motivation & UEFA Strength Index",
+            "status": "PASS",
+            "detail": "Dynamic League Baseline: 1.36 xG/team · 4.8 corners/team (18 clubs)."
+          },
+          {
+            "name": "11. Star-Shock & Leaky Defense Audit",
+            "status": "WARN",
+            "detail": "Leaky defense flagged (Arsenal Tula xGA null) — win/DNB guarded."
+          },
+          {
+            "name": "12. Official Starting XI Gate (T-60')",
+            "status": "WARN",
+            "detail": "Official XI confirmed; elevated post-75' stamina risk."
+          },
+          {
+            "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+            "status": "PASS",
+            "detail": "❄️ Tula: Freezing / Cold Pitch (-5.6°C · Rain 0mm / 0% · Wind 6.2 km/h)."
+          }
+        ],
+        "failure_condition": "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
+        "live_hedge_trigger": "If 0-0 at 55' with live xG < 0.75, hedge partially into Under 1.5."
+      }
+    },
     {
       "match_id": "5904816",
       "league": "Süper Lig",
