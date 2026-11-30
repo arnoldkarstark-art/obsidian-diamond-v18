@@ -5300,14 +5300,14 @@
         "home": "Leyton Orient",
         "away": "Peterborough United",
         "kickoff_utc": "2026-12-01T19:00:00.000Z",
-        "generated_at": "2026-11-29T19:01:07.405Z",
+        "generated_at": "2026-11-30T01:28:09.017Z",
         "xi_confirmed": false,
         "bookmaker_anchored": true,
         "vetoed": false,
         "probabilities": {
-          "home": 0.4950584007187781,
-          "draw": 0.25067385444743934,
-          "away": 0.25426774483378256
+          "home": 0.49419124218051824,
+          "draw": 0.2511170688114388,
+          "away": 0.2546916890080429
         },
         "raw_probabilities": {
           "home": 0.5214785214785215,
@@ -5324,8 +5324,8 @@
           "under_2_5": 0.371,
           "over_3_5": 0.40700000000000003,
           "under_3_5": 0.593,
-          "btts_yes": 0.632,
-          "btts_no": 0.368
+          "btts_yes": 0.631,
+          "btts_no": 0.369
         },
         "home_team_id": "8351",
         "away_team_id": "8677",
@@ -5348,16 +5348,13 @@
         "foundation_home_fortress": false,
         "outcome_vetoes": {
           "home": [
-            "Learned Pre-XI Haircut (-5)",
-            "Learned Fatigue Haircut (-3)"
+            "Learned Pre-XI Haircut (-3)"
           ],
           "draw": [
-            "Learned Pre-XI Haircut (-5)",
-            "Learned Fatigue Haircut (-3)"
+            "Learned Pre-XI Haircut (-3)"
           ],
           "away": [
-            "Learned Pre-XI Haircut (-5)",
-            "Learned Fatigue Haircut (-3)"
+            "Learned Pre-XI Haircut (-3)"
           ]
         },
         "filter_warnings": [
@@ -5366,9 +5363,9 @@
         ],
         "paper_risk": {
           "probabilities": {
-            "home": 0.4950584007187781,
-            "draw": 0.25067385444743934,
-            "away": 0.25426774483378256
+            "home": 0.49419124218051824,
+            "draw": 0.2511170688114388,
+            "away": 0.2546916890080429
           },
           "xg": true,
           "confidence": 95,
@@ -5382,7 +5379,7 @@
           "blocked_yes": []
         }
       },
-      "saved_at": "2026-11-29T19:01:07.405Z",
+      "saved_at": "2026-11-30T01:28:09.018Z",
       "market_ids": {
         "home": "7323685",
         "draw": "7323686",
@@ -5390,11 +5387,11 @@
       },
       "asks": {
         "home": 0.47,
-        "draw": 0.26,
-        "away": 0.32
+        "draw": 0.25,
+        "away": 0.31
       },
       "bids": {
-        "home": 0.46,
+        "home": 0.45,
         "draw": 0.24,
         "away": 0.3
       },
@@ -5402,9 +5399,9 @@
         "home": {
           "id": "7323685",
           "ask": 0.47,
-          "bid": 0.46,
-          "liquidity": 4428.3815,
-          "volume": 9.997273,
+          "bid": 0.45,
+          "liquidity": 6079.4255,
+          "volume": 143.60727300000002,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -5419,9 +5416,9 @@
         },
         "draw": {
           "id": "7323686",
-          "ask": 0.26,
+          "ask": 0.25,
           "bid": 0.24,
-          "liquidity": 4598.2556,
+          "liquidity": 7116.4713,
           "volume": null,
           "feesEnabled": true,
           "feeSchedule": {
@@ -5437,9 +5434,9 @@
         },
         "away": {
           "id": "7323688",
-          "ask": 0.32,
+          "ask": 0.31,
           "bid": 0.3,
-          "liquidity": 4678.6335,
+          "liquidity": 6222.2606,
           "volume": null,
           "feesEnabled": true,
           "feeSchedule": {
@@ -5459,7 +5456,7 @@
           "primary_key": "over_2_5",
           "secondary_key": "under_2_5",
           "ask": 0.63,
-          "bid": 0.6,
+          "bid": 0.61,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -5473,7 +5470,7 @@
           "primary_key": "over_3_5",
           "secondary_key": "under_3_5",
           "ask": 0.41,
-          "bid": 0.38,
+          "bid": 0.39,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -5486,8 +5483,8 @@
         "btts": {
           "primary_key": "btts_yes",
           "secondary_key": "btts_no",
-          "ask": 0.65,
-          "bid": 0.63,
+          "ask": 0.64,
+          "bid": 0.62,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -7174,7 +7171,8 @@
         "home": 0.65,
         "draw": 0.18,
         "away": 0.15
-      }
+      },
+      "result": "home"
     },
     {
       "slug": "por-por-spo-2026-11-29",
@@ -7474,7 +7472,8 @@
         "home": 0.5,
         "draw": 0.28,
         "away": 0.22
-      }
+      },
+      "result": "home"
     },
     {
       "slug": "itsb-are-pis-2026-11-29",
