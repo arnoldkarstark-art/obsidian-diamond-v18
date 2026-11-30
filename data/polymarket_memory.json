@@ -2,6 +2,205 @@
   "schema_version": 1,
   "predictions": [
     {
+      "slug": "pt2-ben-avs-2026-12-02",
+      "home": "SL Benfica B",
+      "away": "AVS Futebol SAD",
+      "league": "Liga Portugal 2",
+      "kickoff": "2026-12-02T18:00:00.000Z",
+      "source": "scheduled",
+      "forecast": {
+        "match_id": "5888108",
+        "league": "Liga Portugal 2",
+        "country_code": "POR",
+        "home": "Benfica B",
+        "away": "AVS Futebol SAD",
+        "kickoff_utc": "2026-12-02T18:00:00.000Z",
+        "generated_at": "2026-11-30T18:41:05.678Z",
+        "xi_confirmed": false,
+        "bookmaker_anchored": false,
+        "vetoed": false,
+        "probabilities": {
+          "home": 0.5089974293059125,
+          "draw": 0.2699228791773779,
+          "away": 0.2210796915167095
+        },
+        "raw_probabilities": {
+          "home": 0.578,
+          "draw": 0.245,
+          "away": 0.177
+        },
+        "totals": {
+          "over_2_5": 0.542,
+          "under_2_5": 0.45799999999999996,
+          "over_3_5": 0.319,
+          "under_3_5": 0.681,
+          "btts_yes": 0.536,
+          "btts_no": 0.46399999999999997
+        },
+        "home_team_id": "338302",
+        "away_team_id": "1889",
+        "league_id": "185",
+        "has_xg_data": false,
+        "data_confidence": 63,
+        "chaos_index": 40,
+        "home_lambda": 1.88,
+        "away_lambda": 0.96,
+        "projected_score": "1–1",
+        "tier_code": "TIER_3",
+        "primary_bet": "Handicap 1 (0) · Benfica B DNB",
+        "fatigue_flagged": false,
+        "star_shock": false,
+        "home_injury_shock": false,
+        "away_injury_shock": false,
+        "drift_trap": false,
+        "balanced_1x2_veto": false,
+        "veto_1x2": false,
+        "foundation_home_fortress": false,
+        "outcome_vetoes": {
+          "home": [
+            "Thin League Data (No xG/Corners Table)",
+            "Learned Pre-XI Haircut (-4)",
+            "xG-Gap Haircut (-5)"
+          ],
+          "draw": [
+            "Thin League Data (No xG/Corners Table)",
+            "Learned Pre-XI Haircut (-4)",
+            "xG-Gap Haircut (-5)"
+          ],
+          "away": [
+            "Leaky Away Defense (xGA ≥ 1.65)",
+            "Thin League Data (No xG/Corners Table)",
+            "Learned Pre-XI Haircut (-4)",
+            "xG-Gap Haircut (-5)"
+          ]
+        },
+        "filter_warnings": [
+          "11. Star-Shock & Leaky Defense Audit",
+          "12. Official Starting XI Gate (T-60')"
+        ],
+        "paper_risk": {
+          "probabilities": {
+            "home": 0.5089974293059125,
+            "draw": 0.2699228791773779,
+            "away": 0.2210796915167095
+          },
+          "xg": false,
+          "confidence": 63,
+          "fatigue": false,
+          "drift": false,
+          "balanced": false,
+          "fortress": false,
+          "injury_shock": false,
+          "home_injury_shock": false,
+          "away_injury_shock": false,
+          "blocked_yes": []
+        }
+      },
+      "saved_at": "2026-11-30T18:41:05.681Z",
+      "market_ids": {
+        "home": "7460658",
+        "draw": "7460659",
+        "away": "7460660"
+      },
+      "asks": {
+        "home": 0.58,
+        "draw": 0.23,
+        "away": 0.22
+      },
+      "bids": {
+        "home": 0.55,
+        "draw": 0.21,
+        "away": 0.18
+      },
+      "quotes": {
+        "home": {
+          "id": "7460658",
+          "ask": 0.58,
+          "bid": 0.55,
+          "liquidity": 5106.7616,
+          "volume": null,
+          "feesEnabled": true,
+          "feeSchedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "tick_size": 0.01,
+          "condition_id": "0x65c8903a00ad2c629c9993dbaf8de752b1cc68d5dc488992ed9e8e3345bbe106",
+          "primary_token": "55561822873721556435454954461040392188489066103691222224025436634535786745509",
+          "secondary_token": "55541268651614910693167934787946444916005132579355688549292619748640173578518"
+        },
+        "draw": {
+          "id": "7460659",
+          "ask": 0.23,
+          "bid": 0.21,
+          "liquidity": 1851.1863,
+          "volume": null,
+          "feesEnabled": true,
+          "feeSchedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "tick_size": 0.01,
+          "condition_id": "0x2455502544c176bc329ee510a676a9676fd770bddfa4c9643f62c305c8ec6f29",
+          "primary_token": "104501989397502143159774165639476024212173363177198229749485072019266669093677",
+          "secondary_token": "5523955916745589126787826842136752739967300313083898705982287382999351317540"
+        },
+        "away": {
+          "id": "7460660",
+          "ask": 0.22,
+          "bid": 0.18,
+          "liquidity": 1835.4909,
+          "volume": null,
+          "feesEnabled": true,
+          "feeSchedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "tick_size": 0.01,
+          "condition_id": "0xa108f16dc9022ae39367bea949029cea4150bc7a8019c956d5a4d507cd5c786a",
+          "primary_token": "2478989971672581970942367443488451578469448497803878735267551509579732673174",
+          "secondary_token": "86640521312779631008365688574847660928689129841096607391707141026495233907046"
+        }
+      },
+      "extra_markets": {
+        "totals_2_5": {
+          "primary_key": "over_2_5",
+          "secondary_key": "under_2_5",
+          "ask": 0.6,
+          "bid": 0.57,
+          "feesEnabled": true,
+          "feeSchedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "tick_size": 0.01
+        },
+        "totals_3_5": {
+          "primary_key": "over_3_5",
+          "secondary_key": "under_3_5",
+          "ask": 0.36,
+          "bid": 0.34,
+          "feesEnabled": true,
+          "feeSchedule": {
+            "exponent": 1,
+            "rate": 0.05,
+            "takerOnly": true,
+            "rebateRate": 0.15
+          },
+          "tick_size": 0.01
+        }
+      },
+      "signal": null
+    },
+    {
       "slug": "col1-ad1-mif-2026-12-01",
       "home": "América de Cali",
       "away": "Millonarios FC",
