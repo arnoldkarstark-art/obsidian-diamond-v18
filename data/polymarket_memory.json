@@ -15,18 +15,18 @@
         "home": "Once Caldas",
         "away": "Independiente Medellín",
         "kickoff_utc": "2026-12-02T23:20:00.000Z",
-        "generated_at": "2026-11-30T23:21:19.115Z",
+        "generated_at": "2026-12-01T07:28:09.606Z",
         "xi_confirmed": false,
         "bookmaker_anchored": true,
         "vetoed": false,
         "probabilities": {
-          "home": 0.3379549393414211,
-          "draw": 0.31455805892547656,
-          "away": 0.34748700173310226
+          "home": 0.33771929824561403,
+          "draw": 0.31491228070175437,
+          "away": 0.3473684210526316
         },
         "raw_probabilities": {
-          "home": 0.321,
-          "draw": 0.311,
+          "home": 0.32,
+          "draw": 0.312,
           "away": 0.368
         },
         "bookmaker_1x2": {
@@ -35,12 +35,12 @@
           "away": 0.2562798738940303
         },
         "totals": {
-          "over_2_5": 0.408,
-          "under_2_5": 0.5920000000000001,
-          "over_3_5": 0.203,
-          "under_3_5": 0.7969999999999999,
-          "btts_yes": 0.484,
-          "btts_no": 0.516
+          "over_2_5": 0.405,
+          "under_2_5": 0.595,
+          "over_3_5": 0.20199999999999999,
+          "under_3_5": 0.798,
+          "btts_yes": 0.48200000000000004,
+          "btts_no": 0.518
         },
         "home_team_id": "6024",
         "away_team_id": "2528",
@@ -48,8 +48,8 @@
         "has_xg_data": false,
         "data_confidence": 63,
         "chaos_index": 74,
-        "home_lambda": 1.11,
-        "away_lambda": 1.21,
+        "home_lambda": 1.1,
+        "away_lambda": 1.2,
         "projected_score": "1–1",
         "tier_code": "TIER_3",
         "primary_bet": "Asian Handicap 1 (+1) · Once Caldas",
@@ -65,14 +65,14 @@
           "home": [
             "1X2 vetoed by Trap/Balanced Filter",
             "Thin League Data (No xG/Corners Table)",
-            "Learned Pre-XI Haircut (-4)",
+            "Learned Pre-XI Haircut (-3)",
             "xG-Gap Haircut (-5)",
             "Learned Fatigue Haircut (-3)"
           ],
           "draw": [
             "1X2 vetoed by Trap/Balanced Filter",
             "Thin League Data (No xG/Corners Table)",
-            "Learned Pre-XI Haircut (-4)",
+            "Learned Pre-XI Haircut (-3)",
             "xG-Gap Haircut (-5)",
             "Learned Fatigue Haircut (-3)"
           ],
@@ -80,7 +80,7 @@
             "1X2 vetoed by Trap/Balanced Filter",
             "Away Squad Crisis / Star-Shock",
             "Thin League Data (No xG/Corners Table)",
-            "Learned Pre-XI Haircut (-4)",
+            "Learned Pre-XI Haircut (-3)",
             "xG-Gap Haircut (-5)",
             "Learned Fatigue Haircut (-3)"
           ]
@@ -93,9 +93,9 @@
         ],
         "paper_risk": {
           "probabilities": {
-            "home": 0.3379549393414211,
-            "draw": 0.31455805892547656,
-            "away": 0.34748700173310226
+            "home": 0.33771929824561403,
+            "draw": 0.31491228070175437,
+            "away": 0.3473684210526316
           },
           "xg": false,
           "confidence": 63,
@@ -113,7 +113,7 @@
           ]
         }
       },
-      "saved_at": "2026-11-30T23:21:19.556Z",
+      "saved_at": "2026-12-01T07:28:09.607Z",
       "market_ids": {
         "home": "7437040",
         "draw": "7437041",
@@ -127,14 +127,14 @@
       "bids": {
         "home": 0.44,
         "draw": 0.27,
-        "away": 0.23
+        "away": 0.24
       },
       "quotes": {
         "home": {
           "id": "7437040",
           "ask": 0.47,
           "bid": 0.44,
-          "liquidity": 5466.0792,
+          "liquidity": 6025.5485,
           "volume": null,
           "feesEnabled": true,
           "feeSchedule": {
@@ -152,7 +152,7 @@
           "id": "7437041",
           "ask": 0.3,
           "bid": 0.27,
-          "liquidity": 3439.7122,
+          "liquidity": 4175.7683,
           "volume": null,
           "feesEnabled": true,
           "feeSchedule": {
@@ -169,8 +169,8 @@
         "away": {
           "id": "7437042",
           "ask": 0.26,
-          "bid": 0.23,
-          "liquidity": 4615.5096,
+          "bid": 0.24,
+          "liquidity": 2867.8575,
           "volume": null,
           "feesEnabled": true,
           "feeSchedule": {
@@ -217,8 +217,8 @@
         "btts": {
           "primary_key": "btts_yes",
           "secondary_key": "btts_no",
-          "ask": 0.53,
-          "bid": 0.48,
+          "ask": 0.52,
+          "bid": 0.5,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
