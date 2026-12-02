@@ -1,6 +1,6 @@
 {
   "version": "OBSIDIAN_V18_7",
-  "exported_at": "2026-12-02T18:26:49.707Z",
+  "exported_at": "2026-12-02T20:52:06.062Z",
   "predictions": [
     {
       "id": 1796108804095,
@@ -151,18 +151,31 @@
         "referee": "Lewis Sandoe",
         "league_avg_goals": 1.48
       },
-      "status": "PENDING",
+      "status": "LOST",
       "closing_odds": null,
       "clv_pct": null,
-      "actual_home_goals": null,
-      "actual_away_goals": null,
+      "actual_home_goals": 1,
+      "actual_away_goals": 2,
       "actual_home_corners": null,
       "actual_away_corners": null,
       "actual_1h_goals": null,
-      "pnl_units": null,
-      "brier_score": null,
-      "post_mortem": null,
-      "created_at": "2026-12-01T07:06:43.830Z"
+      "pnl_units": -0.81,
+      "brier_score": 0.52708,
+      "post_mortem": {
+        "root_cause": "LINEUP_ROTATION_SHOCK",
+        "goal_residual": -0.88,
+        "corner_residual": null,
+        "missed_value_tags": [],
+        "missed_value_note": null,
+        "what": "Asian Handicap 1 (-0.25) · Reading (72.6%, Fair 1.38) -> LOST. Skor aktual 1–2 vs proyeksi 2–1.",
+        "who": "Deviasi terbesar di Reading (1 gol vs 2.59 λ, -1.59).",
+        "when": "2026-12-01 (00:00 AMT / 03:00 WIB) · Status XI: PROJECTED XI (WAIT T-60') · Rest: 3.21d vs 5d.",
+        "where": "League One (Select Car Leasing Stadium · Ref: Lewis Sandoe).",
+        "why": "Prediksi dibuat sebelum XI resmi (PROJECTED XI (WAIT T-60')) — perubahan komposisi starter memengaruhi output gol (1–2 vs proj 2–1).",
+        "how": "Naikkan penalti Pre-XI & tunggu CONFIRMED XI di T-60' sebelum mengeksekusi stake penuh."
+      },
+      "created_at": "2026-12-01T07:06:43.830Z",
+      "settled_at": "2026-12-02T20:51:58.297Z"
     },
     {
       "id": 1796108803468,
@@ -28516,7 +28529,7 @@
   ],
   "weights": {
     "home_advantage": 1.12,
-    "goal_lambda_scale": 0.9971,
+    "goal_lambda_scale": 0.9965,
     "corner_lambda_scale": 0.9898,
     "dixon_coles_rho": -0.11,
     "xg_blend_weight": 0.58,
@@ -28572,24 +28585,29 @@
         "roi": 16.2
       },
       "Result & AH": {
-        "prob_shift": 0.0319,
+        "prob_shift": 0.0305,
         "confidence_mult": 1,
         "blocked": false,
-        "samples": 185,
-        "brier": 0.1745,
-        "roi": 1.1
+        "samples": 186,
+        "brier": 0.1764,
+        "roi": 0.7
       }
     },
     "factor_penalties": {
-      "pre_xi": 3,
+      "pre_xi": 4,
       "data_gap": 0,
       "fatigue": 3
     },
-    "total_settled": 291,
-    "last_trained_at": "2026-12-01T07:06:35.801Z",
+    "total_settled": 292,
+    "last_trained_at": "2026-12-02T20:52:02.486Z",
     "first_half_ratio": 0.4674
   },
   "logs": [
+    {
+      "created_at": "2026-12-02T20:52:02.488Z",
+      "settled_count": 292,
+      "summary": "Calibrated on 292 bets (Brier 0.1844, ROI -2.1%, Goal×0.9965, Corner×0.9898, 1H=0.4674). Goals trim (-6.2%); Corners trim (-5.6%); First Half Edge-Policy haircut; Team Totals boost; Pre-XI haircut -4; Fatigue haircut -3; Top Miss: LINEUP_ROTATION_SHOCK (42x)"
+    },
     {
       "created_at": "2026-12-01T07:06:35.802Z",
       "settled_count": 291,
@@ -28684,11 +28702,6 @@
       "created_at": "2026-11-27T14:44:13.321Z",
       "settled_count": 92,
       "summary": "Calibrated on 92 bets (Brier 0.1731, ROI -0.4%, Goal×1.0101, Corner×0.9285, 1H=0.432). First Half trim (-5.8%); Result & AH boost; Pre-XI haircut -9; Fatigue haircut -5; Top Miss: LINEUP_ROTATION_SHOCK (14x)"
-    },
-    {
-      "created_at": "2026-11-27T05:55:03.366Z",
-      "settled_count": 90,
-      "summary": "Calibrated on 90 bets (Brier 0.174, ROI -0.5%, Goal×1.0016, Corner×0.9474). Goals Edge-Policy haircut; First Half trim (-3.7%); Pre-XI haircut -7; Fatigue haircut -4; Top Miss: LINEUP_ROTATION_SHOCK (14x)"
     }
   ],
   "bankroll": {
@@ -28701,8 +28714,8 @@
   "synced_by": "github_actions_xi_sniper",
   "usage": {
     "date": "2026-12-02",
-    "fotmob": 0,
-    "espn": 100,
+    "fotmob": 1,
+    "espn": 107,
     "api_football": 12
   },
   "emoji_cache": {
