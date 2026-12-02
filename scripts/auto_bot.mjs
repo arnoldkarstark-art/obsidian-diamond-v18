@@ -797,6 +797,16 @@ function chunkTelegramHtml(htmlText) {
   return chunks;
 }
 
+// Parse "@group/2357", "-100123/2357", "https://t.me/group/2357" -> { chatId, threadId }
+function parseTelegramTarget(raw) {
+  let s = String(raw || "").trim();
+  const m = s.match(/^(?:https?:\/\/)?t(?:elegram)?\.me\/([A-Za-z0-9_]{4,})(?:\/(\d+))?\/?$/i);
+  if (m) return { chatId: `@${m[1]}`, threadId: m[2] ? Number(m[2]) : null };
+  const t = s.match(/^(@[A-Za-z0-9_]{4,}|-?\d+)\/(\d+)$/);
+  if (t) return { chatId: t[1], threadId: Number(t[2]) };
+  return { chatId: s, threadId: null };
+}
+
 async function sendTelegram(token, chatId, htmlText, channelFallbackHtml = null, chatTypeMap = {}, opts = {}) {
   if (!token || !chatId) {
     console.log("TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID not set — printing message to stdout instead:\n" + htmlText);
@@ -857,8 +867,9 @@ async function sendTelegram(token, chatId, htmlText, channelFallbackHtml = null,
 
   const results = [];
   for (let rIdx = 0; rIdx < chatIds.length; rIdx++) {
-    const targetId = chatIds[rIdx];
-    let chatType = chatTypeMap?.[targetId] || "";
+    const rawTarget = chatIds[rIdx];
+    const { chatId: targetId, threadId } = parseTelegramTarget(rawTarget);
+    let chatType = chatTypeMap?.[rawTarget] || chatTypeMap?.[targetId] || "";
     if (!chatType) {
       if (/^\d{6,}$/.test(targetId)) {
         chatType = "private";
@@ -870,7 +881,7 @@ async function sendTelegram(token, chatId, htmlText, channelFallbackHtml = null,
         } catch {}
       }
     }
-    const isBroadcastChannel = chatType === "channel" || (!chatType && targetId.startsWith("@"));
+    const isBroadcastChannel = !threadId && (chatType === "channel" || (!chatType && targetId.startsWith("@")));
     if (isBroadcastChannel && hasPremiumPublisher) {
       delegatedChannels.push(targetId);
       results.push({ recipient: rIdx + 1, type: "channel", mode: "delegated_to_premium_mtproto", ok: true });
@@ -893,6 +904,7 @@ async function sendTelegram(token, chatId, htmlText, channelFallbackHtml = null,
           : baseChunk;
         const body = {
           chat_id: targetId,
+          ...(threadId ? { message_thread_id: threadId } : {}),
           text: textOut,
           parse_mode: "HTML",
           disable_web_page_preview: true,
@@ -1295,13 +1307,14 @@ async function main() {
           continue;
         }
         try {
-          const cR = await fetch(`https://api.telegram.org/bot${tgTok}/getChat?chat_id=${encodeURIComponent(cid)}`);
+          const { chatId: baseCid, threadId: cidThread } = parseTelegramTarget(cid);
+          const cR = await fetch(`https://api.telegram.org/bot${tgTok}/getChat?chat_id=${encodeURIComponent(baseCid)}`);
           const cJ = await cR.json().catch(() => ({}));
           if (cR.ok && cJ.ok && cJ.result) {
             const cType = cJ.result.type || "";
             const canonicalId = cJ.result.id != null ? String(cJ.result.id) : "";
             chatTypeMap[cid] = cType;
-            if (canonicalId) {
+            if (canonicalId && !cidThread) {
               chatTypeMap[canonicalId] = cType;
               seenCanonicalIds.add(canonicalId);
             }
