@@ -5078,7 +5078,9 @@ const ObsidianEngine = (() => {
     return {
       provider: o.provider?.name || "DraftKings (ESPN)", source: "espn",
       home_win: hml, home_win_open: hOpen, draw: dml, away_win: aml,
-      ou_line: parseNum(o.overUnder) || 2.5, over: ov, under: un
+      ou_line: parseNum(o.overUnder) || 2.5, over: ov, under: un,
+      banker_totals: parseNum(o.overUnder) && tot.over?.close?.odds != null && tot.under?.close?.odds != null
+        ? { [`match_${parseNum(o.overUnder)}`]: { over: ov, under: un, provider: o.provider?.name || "ESPN" } } : {}
     };
   }
 
@@ -5456,11 +5458,19 @@ const ObsidianEngine = (() => {
         if (!chosenBk) chosenBk = bookmakers[0];
         const bets = chosenBk?.bets || [];
         const parsed = { provider: `${chosenBk?.name || "API-Football"} (API-FB)`, source: "api_football" };
+        const bankerTotals = {};
         for (const b of bets) {
           const bn = (b.name || "").toLowerCase();
           for (const v of (b.values || [])) {
             const val = String(v.value || ""), odd = parseNum(v.odd);
             if (!odd || odd <= 1.01) continue;
+            const sideLine = val.match(/^(Over|Under) (0\.5|1\.5|2\.5|3\.5)$/i);
+            const scope = bn === "goals over/under" ? "match" :
+              /^(total - (home|away)|goals over\/under - (home|away))$/.test(bn) ? bn.split(" - ")[1] : "";
+            if (scope && sideLine && (scope === "match" || sideLine[2] === "0.5")) {
+              const key = `${scope}_${sideLine[2]}`;
+              (bankerTotals[key] ||= { provider: parsed.provider })[sideLine[1].toLowerCase()] = odd;
+            }
             if (bn === "match winner") {
               if (val.toLowerCase() === "home") parsed.home_win = odd;
               if (val.toLowerCase() === "draw") parsed.draw = odd;
@@ -5482,6 +5492,7 @@ const ObsidianEngine = (() => {
             }
           }
         }
+        if (Object.keys(bankerTotals).length) parsed.banker_totals = bankerTotals;
         if (Object.keys(parsed).length > 2) { result.odds = parsed; result.filled.push("Odds"); }
       }
 
@@ -5832,7 +5843,8 @@ const ObsidianEngine = (() => {
     const hasSeasonGoals = (statPM(hSS, "xg") !== null || statPM(hSS, "goals_per_match", true) !== null || (hTbl.all?.played || 0) >= 3) &&
                            (statPM(aSS, "xg") !== null || statPM(aSS, "goals_per_match", true) !== null || (aTbl.all?.played || 0) >= 3);
     const hasRecentBoth = (hRest.recent_matches?.length || 0) >= 3 && (aRest.recent_matches?.length || 0) >= 3;
-    const needOdds = !espnOdds;
+    const needOdds = !espnOdds || ((fallbackAf || getAfAutoFill()) && (fotmobXiOfficial || espnEnrich?.xi_confirmed) &&
+      !isLive && !finished);
     const needInjuries = !raw && hUnav.length === 0 && aUnav.length === 0;
     const needLineups = !fotmobXiOfficial && !espnEnrich?.xi_confirmed;
     const needStats = !hasSeasonGoals || !hasRecentBoth || fallbackAf;
@@ -5842,6 +5854,7 @@ const ObsidianEngine = (() => {
       if (afEnrich) {
         if (afEnrich.odds && !espnOdds) odds = afEnrich.odds;
         else if (afEnrich.odds && espnOdds) {
+          odds.banker_totals = { ...afEnrich.odds.banker_totals, ...odds.banker_totals };
           // Complement ESPN odds with 1xBet/Pinnacle BTTS, Over 3.5, 1H, Corners when ESPN didn't have them
           if (!odds.btts_yes && afEnrich.odds.btts_yes) { odds.btts_yes = afEnrich.odds.btts_yes; odds.btts_no = afEnrich.odds.btts_no; }
           if (!odds.over_3_5 && afEnrich.odds.over_3_5) { odds.over_3_5 = afEnrich.odds.over_3_5; odds.under_3_5 = afEnrich.odds.under_3_5; }
@@ -6579,6 +6592,7 @@ const ObsidianEngine = (() => {
       active_learning_weights: { home_advantage: weights.home_advantage, goal_lambda_scale: weights.goal_lambda_scale, corner_lambda_scale: weights.corner_lambda_scale, first_half_ratio: +fhRatio.toFixed(3), dixon_coles_rho: weights.dixon_coles_rho, total_settled: weights.total_settled || 0 }
     };
 
+    resultObj.value_banker = valueBankerSnapshot(resultObj, loadLS(STORE_PREDS, []));
     // Autonomous Memory & Pre-XI -> Post-XI Shift Detection
     if (recordMemory) {
       if (!resultObj.finished) {
@@ -6665,6 +6679,7 @@ const ObsidianEngine = (() => {
 
     return {
       scanned: results.length,
+      value_banker_report: valueBankerReport(),
       sniper_anchors: sniperAnchors,
       value_boosters: valueBoosters,
       anchors: anchors.slice(0, 6),
@@ -7032,12 +7047,92 @@ const ObsidianEngine = (() => {
     };
   }
 
+  const BANKER_LINES = ["home_over_0_5", "away_over_0_5", "over_1_5", "under_3_5", "over_2_5", "under_2_5"];
+
+  function valueBankerSnapshot(a, history, now = Date.now()) {
+    if (a.finished || a.is_live || !(Date.parse(a.kickoff_utc) > now)) return null;
+    const risk = a.risk_audit;
+    const rows = a.all_markets.filter(m => BANKER_LINES.includes(m.key)).map(m => {
+      const scope = m.key.startsWith("home_") ? "home" : m.key.startsWith("away_") ? "away" : "match";
+      const pair = a.odds?.banker_totals?.[`${scope}_${m.line}`];
+      const [over, under] = devig2(pair?.over, pair?.under);
+      const isUnder = m.key.startsWith("under_");
+      const market = isUnder ? under : over;
+      const odds = market === null ? null : isUnder ? pair.under : pair.over;
+      const model = (m.pure_prob ?? m.model_prob) / 100;
+      const band = Math.floor(model * 20);
+      const past = history.filter(r => r.match_id !== a.match_id && Date.parse(r.settled_at) < now)
+        .flatMap(r => r.value_banker?.confirmed?.rows || [])
+        .filter(r => r.key === m.key && r.band === band && typeof r.won === "boolean");
+      const calibrated = (past.filter(r => r.won).length + model * 20) / (past.length + 20);
+      const blended = market === null ? null : (calibrated + market) / 2;
+      const edge = blended === null ? null : (blended * odds - 1) * 100;
+      const reason = !a.xi_confirmed ? "Menunggu XI resmi" :
+        !risk.has_xg_data || ![a.home, a.away].every(t => Number.isFinite(t.metrics.xga_pm)) ? "Data xG/xGA kurang" :
+        risk.fatigue_flagged || risk.star_shock || risk.drift_trap || a.verdict.tier_code === "TIER_4" || m.veto_reasons.length ? "Peringatan risiko" :
+        market === null ? "Harga aktual kedua sisi belum tersedia" :
+        Math.abs(calibrated - market) >= 0.10 ? "Selisih model dan pasar ≥10 pp" :
+        past.length < 50 ? "Menunggu 50 hasil per line dan rentang peluang" :
+        blended < 0.90 ? "Peluang di bawah 90%" : edge < 3 ? "Value di bawah +3%" : null;
+      return { key: m.key, label: m.label, band, raw: m.raw_prob / 100, model, calibrated, market, blended, odds,
+        edge, reason, sample: past.length, odds_source: odds === null ? null : pair.provider };
+    });
+    const pick = rows.filter(row => !row.reason).sort((a, b) => b.edge - a.edge || a.key.localeCompare(b.key))[0];
+    return { captured_at: new Date(now).toISOString(), confirmed: a.xi_confirmed, rows, pick: pick?.key ?? null };
+  }
+
+  function gradeValueBanker(banker, hg, ag) {
+    if (!Number.isInteger(hg) || !Number.isInteger(ag)) return;
+    for (const snapshot of Object.values(banker || {})) {
+      for (const row of snapshot.rows) {
+        const result = gradeMarket(row.key, hg, ag);
+        if (result === "WON" || result === "LOST") row.won = result === "WON";
+      }
+    }
+  }
+
+  function valueBankerReport() {
+    const records = listPredictions("ALL", "AUTO").filter(r => r.value_banker?.confirmed);
+    const byLine = BANKER_LINES.map(key => {
+      const rows = records.map(r => r.value_banker.confirmed.rows.find(row => row.key === key))
+        .filter(row => typeof row?.won === "boolean");
+      const paired = rows.filter(row => row.market !== null);
+      const score = field => paired.length ? paired.reduce((s, r) => s + (r[field] - Number(r.won)) ** 2, 0) / paired.length : null;
+      return { key, rows: rows.length, wins: rows.filter(row => row.won).length, paired: paired.length,
+        model: score("model"), market: score("market"), blended: score("blended") };
+    });
+    const singles = records.filter(r => r.value_banker.confirmed.pick).map(r => ({
+      ...r.value_banker.confirmed.rows.find(row => row.key === r.value_banker.confirmed.pick),
+      kickoff: Date.parse(r.kickoff_utc), captured: Date.parse(r.value_banker.confirmed.captured_at), day: r.match_date,
+    })).sort((a, b) => a.kickoff - b.kickoff || a.captured - b.captured);
+    const tickets = [];
+    const days = [...new Set(singles.map(row => row.day))];
+    for (const day of days) {
+      const remaining = singles.filter(row => row.day === day);
+      while (remaining.length >= 2) {
+        const a = remaining.shift();
+        const next = remaining.findIndex(b => b.captured < a.kickoff);
+        if (next < 0) continue;
+        const [b] = remaining.splice(next, 1);
+        const won = typeof a.won === "boolean" && typeof b.won === "boolean" ? a.won && b.won : null;
+        tickets.push({ won, odds: a.odds * b.odds });
+      }
+    }
+    const tally = rows => {
+      const settled = rows.filter(row => typeof row.won === "boolean");
+      return { settled: settled.length, wins: settled.filter(r => r.won).length,
+        roi: settled.length ? settled.reduce((s, r) => s + (r.won ? r.odds - 1 : -1), 0) / settled.length : null };
+    };
+    return { fixtures: records.length, byLine, singles: tally(singles), tickets: tally(tickets) };
+  }
+
   function autoRecordPrediction(a) {
     try {
       const all = loadLS(STORE_PREDS, []);
       const v = a.verdict;
       const isVetoed = v.tier_code === "TIER_4" || v.command === "VETO" || !(v.stake_units > 0);
       const factors = buildFactorSnapshot(a);
+      const snapshot = a.value_banker;
       const makePreSnap = () => ({
         market_key: v.market_key,
         market_label: v.primary_bet,
@@ -7087,9 +7182,13 @@ const ObsidianEngine = (() => {
             };
           }
           const xiShift = (a.xi_confirmed && preSnap) ? buildXiShiftAnalysis(preSnap, a) : (prev.xi_shift || null);
+          const banker = { ...prev.value_banker };
+          const stage = snapshot?.confirmed ? "confirmed" : "pre_xi";
+          if (snapshot && !banker[stage]) banker[stage] = snapshot;
 
           all[existingIdx] = {
             ...prev,
+            value_banker: banker,
             market_family: v.market_family, market_key: v.market_key, market_label: v.primary_bet,
             model_prob: v.model_prob, raw_prob: v.raw_prob, fair_odds: v.fair_odds,
             opening_odds: openOdd,
@@ -7124,6 +7223,7 @@ const ObsidianEngine = (() => {
       // V18.12: Never log TIER_4 / STRICT VETO (0u) matches (e.g. U17/U18/Friendlies/Traps) as auto bets!
       if (isVetoed) return null;
       const item = {
+        value_banker: snapshot ? { [snapshot.confirmed ? "confirmed" : "pre_xi"]: snapshot } : {},
         id: Date.now() + Math.floor(Math.random() * 999),
         source_type: "AUTO",
         match_id: String(a.match_id), match_date: a.match_date, kickoff_utc: a.kickoff_utc,
@@ -7362,6 +7462,7 @@ const ObsidianEngine = (() => {
     p.pnl_units = +pnl.toFixed(3);
     p.brier_score = brier !== null ? +brier.toFixed(5) : null;
     p.settled_at = new Date().toISOString();
+    gradeValueBanker(p.value_banker, hg, ag);
     if (closingOdds && closingOdds > 1.01 && p.bookmaker_odds && p.bookmaker_odds > 1.01) {
       p.closing_odds = +closingOdds;
       p.clv_pct = +(((1 / closingOdds) - (1 / p.bookmaker_odds)) * 100).toFixed(2);
@@ -7833,6 +7934,11 @@ const ObsidianEngine = (() => {
         added++;
       } else {
         const lp = local[idx];
+        const banker = {};
+        for (const stage of ["pre_xi", "confirmed"]) {
+          const candidates = [lp.value_banker?.[stage], cp.value_banker?.[stage]].filter(Boolean);
+          if (candidates.length) banker[stage] = candidates.sort((a, b) => a.captured_at.localeCompare(b.captured_at))[0];
+        }
         // Upgrade local PENDING with cloud SETTLED (full corners/1H/5W1H from GitHub Actions!)
         if (!isSettled(lp.status) && isSettled(cp.status)) {
           local[idx] = { ...lp, ...cp, pre_xi_snapshot: cp.pre_xi_snapshot || lp.pre_xi_snapshot || null, xi_shift: cp.xi_shift || lp.xi_shift || null };
@@ -7840,6 +7946,10 @@ const ObsidianEngine = (() => {
         } else if (!isSettled(lp.status) && !isSettled(cp.status) && (((cp.updated_at || "") > (lp.updated_at || "")) || (!lp.xi_shift && cp.xi_shift))) {
           local[idx] = { ...lp, ...cp, pre_xi_snapshot: cp.pre_xi_snapshot || lp.pre_xi_snapshot || null, xi_shift: cp.xi_shift || lp.xi_shift || null };
           upgraded++;
+        }
+        if (Object.keys(banker).length) {
+          local[idx].value_banker = banker;
+          gradeValueBanker(banker, local[idx].actual_home_goals, local[idx].actual_away_goals);
         }
       }
     }
@@ -9188,6 +9298,24 @@ async function runDailyScanner() {
       </div>
     `;
 
+    const bankerReport = res.value_banker_report;
+    const bankerPct = value => value == null ? "—" : `${(100 * value).toFixed(1)}%`;
+    const bankerScore = value => value == null ? "—" : value.toFixed(3);
+    const bankerStats = group => `${group.wins}/${group.settled} menang · ROI ${bankerPct(group.roi)}`;
+    const bankerPanel = `<section class="surface-card" style="margin-bottom:18px">
+      <div class="card-head"><h2>Value Banker · Paper</h2><span class="tag tag-gold">Target 90% per leg</span></div>
+      <p>XI resmi, xG/xGA, odds dua sisi pada line yang sama, dan estimasi EV minimal +3%.</p>
+      <p>${bankerReport.fixtures} laga terekam · Single ${bankerStats(bankerReport.singles)} · Parlay 2 leg ${bankerStats(bankerReport.tickets)}</p>
+      <div class="table-wrap"><table><thead><tr><th>Line</th><th>Menang / selesai</th><th>Dengan odds</th><th>Brier model / pasar / gabungan</th></tr></thead>
+      <tbody>${bankerReport.byLine.map(row => `<tr><td>${esc(row.key.replaceAll("_", " "))}</td><td>${row.wins}/${row.rows}</td>
+        <td>${row.paired}</td><td>${bankerScore(row.model)} / ${bankerScore(row.market)} / ${bankerScore(row.blended)}</td></tr>`).join("")}</tbody></table></div>
+      <div class="table-wrap"><table><thead><tr><th>Laga dan line</th><th>Model / pasar / gabungan</th><th>Odds</th><th>EV</th><th>Status</th></tr></thead>
+      <tbody>${res.analyses.flatMap(a => (a.value_banker?.rows || []).map(row => `<tr>
+        <td>${esc(a.home.name)} – ${esc(a.away.name)}<br>${esc(row.label)}</td>
+        <td>${bankerPct(row.calibrated)} / ${bankerPct(row.market)} / ${bankerPct(row.blended)}</td>
+        <td>${row.odds?.toFixed(2) ?? "—"}</td><td>${row.edge?.toFixed(1) ?? "—"}${row.edge == null ? "" : "%"}</td>
+        <td>${a.value_banker.pick === row.key ? "Paper pick" : row.reason ? `SKIP · ${esc(row.reason)}` : "SKIP · Satu leg per laga"}</td></tr>`)).join("")}</tbody></table></div>
+    </section>`;
     out.innerHTML = `
       <div class="xi-gate-banner">
         <span class="xi-gate-dot"></span>
@@ -9196,6 +9324,7 @@ async function runDailyScanner() {
           <div class="xi-gate-desc">Kartu bertanda <strong>⏳ BELUM XI</strong> belum menyertakan daftar pemain resmi (Starting XI rilis <strong>T-75' s/d T-60'</strong> sebelum kickoff). Tunggu status <strong>XI✓ RESMI</strong> atau alert Confirmed-XI Telegram — jika prediksi berubah setelah XI keluar, badge <strong>🔄 XI SHIFT</strong> akan otomatis muncul.</div>
         </div>
       </div>
+      ${bankerPanel}
       ${renderPickCards(res.sniper_anchors || [], "🛡️ SNIPER Safe Anchors (85–90% Bank Builder · Max 4 Plays)", "tag-gold")}
       ${renderValueBoosters}
       ${renderPickCards(res.anchors.map(a => ({ analysis: a, market: a.all_markets.find(x => x.key === a.verdict.market_key) || a.radar[0] })), "Top Titanium Anchors & Value Hunters Today", "tag-emerald")}
