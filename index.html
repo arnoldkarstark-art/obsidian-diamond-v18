@@ -5464,7 +5464,7 @@ const ObsidianEngine = (() => {
           for (const v of (b.values || [])) {
             const val = String(v.value || ""), odd = parseNum(v.odd);
             if (!odd || odd <= 1.01) continue;
-            const sideLine = val.match(/^(Over|Under) (0\.5|1\.5|2\.5|3\.5)$/i);
+            const sideLine = val.match(/^(Over|Under) (0\.5|1\.5|2\.5|3\.5|4\.5)$/i);
             const scope = bn === "goals over/under" ? "match" :
               /^(total - (home|away)|goals over\/under - (home|away))$/.test(bn) ? bn.split(" - ")[1] : "";
             if (scope && sideLine && (scope === "match" || sideLine[2] === "0.5")) {
@@ -7048,11 +7048,14 @@ const ObsidianEngine = (() => {
   }
 
   const BANKER_LINES = ["home_over_0_5", "away_over_0_5", "over_1_5", "under_3_5", "over_2_5", "under_2_5"];
+  const GOAL_VALUE_LINES = ["over_3_5", "over_4_5"];
+  const VALUE_LINES = [...BANKER_LINES, ...GOAL_VALUE_LINES];
 
   function valueBankerSnapshot(a, history, now = Date.now()) {
     if (a.finished || a.is_live || !(Date.parse(a.kickoff_utc) > now)) return null;
     const risk = a.risk_audit;
-    const rows = a.all_markets.filter(m => BANKER_LINES.includes(m.key)).map(m => {
+    const rows = a.all_markets.filter(m => VALUE_LINES.includes(m.key)).map(m => {
+      const upside = GOAL_VALUE_LINES.includes(m.key);
       const scope = m.key.startsWith("home_") ? "home" : m.key.startsWith("away_") ? "away" : "match";
       const pair = a.odds?.banker_totals?.[`${scope}_${m.line}`];
       const [over, under] = devig2(pair?.over, pair?.under);
@@ -7072,13 +7075,16 @@ const ObsidianEngine = (() => {
         risk.fatigue_flagged || risk.star_shock || risk.drift_trap || a.verdict.tier_code === "TIER_4" || m.veto_reasons.length ? "Peringatan risiko" :
         market === null ? "Harga aktual kedua sisi belum tersedia" :
         Math.abs(calibrated - market) >= 0.10 ? "Selisih model dan pasar ≥10 pp" :
-        past.length < 50 ? "Menunggu 50 hasil per line dan rentang peluang" :
+        past.length < (upside ? 30 : 50) ? `Menunggu ${upside ? 30 : 50} hasil per line dan rentang peluang` :
+        upside ? odds < 1.50 ? "Odds di bawah 1,50" : edge < 5 ? "Value di bawah +5%" : null :
         blended < 0.90 ? "Peluang di bawah 90%" : edge < 3 ? "Value di bawah +3%" : null;
-      return { key: m.key, label: m.label, band, raw: m.raw_prob / 100, model, calibrated, market, blended, odds,
+      return { key: m.key, label: m.label, upside, band, raw: m.raw_prob / 100, model, calibrated, market, blended, odds,
         edge, reason, sample: past.length, odds_source: odds === null ? null : pair.provider };
     });
-    const pick = rows.filter(row => !row.reason).sort((a, b) => b.edge - a.edge || a.key.localeCompare(b.key))[0];
-    return { captured_at: new Date(now).toISOString(), confirmed: a.xi_confirmed, rows, pick: pick?.key ?? null };
+    const ranked = rows.filter(row => !row.reason).sort((a, b) => b.edge - a.edge || a.key.localeCompare(b.key));
+    return { captured_at: new Date(now).toISOString(), confirmed: a.xi_confirmed, rows,
+      pick: ranked.find(row => !row.upside)?.key ?? null,
+      goal_value_pick: ranked.find(row => row.upside)?.key ?? null };
   }
 
   function gradeValueBanker(banker, hg, ag) {
@@ -7093,7 +7099,7 @@ const ObsidianEngine = (() => {
 
   function valueBankerReport() {
     const records = listPredictions("ALL", "AUTO").filter(r => r.value_banker?.confirmed);
-    const byLine = BANKER_LINES.map(key => {
+    const byLine = VALUE_LINES.map(key => {
       const rows = records.map(r => r.value_banker.confirmed.rows.find(row => row.key === key))
         .filter(row => typeof row?.won === "boolean");
       const paired = rows.filter(row => row.market !== null);
@@ -7123,7 +7129,11 @@ const ObsidianEngine = (() => {
       return { settled: settled.length, wins: settled.filter(r => r.won).length,
         roi: settled.length ? settled.reduce((s, r) => s + (r.won ? r.odds - 1 : -1), 0) / settled.length : null };
     };
-    return { fixtures: records.length, byLine, singles: tally(singles), tickets: tally(tickets) };
+    const upside = records.flatMap(r => {
+      const snapshot = r.value_banker.confirmed;
+      return snapshot.rows.filter(row => row.key === snapshot.goal_value_pick);
+    });
+    return { fixtures: records.length, byLine, singles: tally(singles), tickets: tally(tickets), upside: tally(upside) };
   }
 
   function autoRecordPrediction(a) {
@@ -9306,15 +9316,17 @@ async function runDailyScanner() {
       <div class="card-head"><h2>Value Banker · Paper</h2><span class="tag tag-gold">Target 90% per leg</span></div>
       <p>XI resmi, xG/xGA, odds dua sisi pada line yang sama, dan estimasi EV minimal +3%.</p>
       <p>${bankerReport.fixtures} laga terekam · Single ${bankerStats(bankerReport.singles)} · Parlay 2 leg ${bankerStats(bankerReport.tickets)}</p>
+      <p><strong>Value Gol Tinggi</strong> · Over 3.5 / 4.5 · Odds minimal 1,50 · Estimasi EV minimal +5% · ${bankerStats(bankerReport.upside)}</p>
       <div class="table-wrap"><table><thead><tr><th>Line</th><th>Menang / selesai</th><th>Dengan odds</th><th>Brier model / pasar / gabungan</th></tr></thead>
       <tbody>${bankerReport.byLine.map(row => `<tr><td>${esc(row.key.replaceAll("_", " "))}</td><td>${row.wins}/${row.rows}</td>
         <td>${row.paired}</td><td>${bankerScore(row.model)} / ${bankerScore(row.market)} / ${bankerScore(row.blended)}</td></tr>`).join("")}</tbody></table></div>
       <div class="table-wrap"><table><thead><tr><th>Laga dan line</th><th>Model / pasar / gabungan</th><th>Odds</th><th>EV</th><th>Status</th></tr></thead>
       <tbody>${res.analyses.flatMap(a => (a.value_banker?.rows || []).map(row => `<tr>
-        <td>${esc(a.home.name)} – ${esc(a.away.name)}<br>${esc(row.label)}</td>
+        <td>${esc(a.home.name)} – ${esc(a.away.name)}<br>${esc(row.label)}${row.upside ? ` · λ total ${esc(a.goal_model.total_lambda)}` : ""}<br>Pick Standard · ${esc(a.verdict.primary_bet)}</td>
         <td>${bankerPct(row.calibrated)} / ${bankerPct(row.market)} / ${bankerPct(row.blended)}</td>
         <td>${row.odds?.toFixed(2) ?? "—"}</td><td>${row.edge?.toFixed(1) ?? "—"}${row.edge == null ? "" : "%"}</td>
-        <td>${a.value_banker.pick === row.key ? "Paper pick" : row.reason ? `SKIP · ${esc(row.reason)}` : "SKIP · Satu leg per laga"}</td></tr>`)).join("")}</tbody></table></div>
+        <td>${a.value_banker.pick === row.key ? "Paper Banker" : a.value_banker.goal_value_pick === row.key ? "Paper Value Gol" :
+          row.reason ? `SKIP · ${esc(row.reason)}` : "SKIP · Pilihan lain lebih tinggi EV"}</td></tr>`)).join("")}</tbody></table></div>
     </section>`;
     out.innerHTML = `
       <div class="xi-gate-banner">
