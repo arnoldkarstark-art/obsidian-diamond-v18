@@ -2718,7 +2718,18 @@
           "tick_size": 0.01
         }
       },
-      "signal": null
+      "signal": null,
+      "closing_at": "2026-12-02T01:18:47.135Z",
+      "closing_asks": {
+        "home": 0.44,
+        "draw": 0.32,
+        "away": 0.26
+      },
+      "closing_bids": {
+        "home": 0.43,
+        "draw": 0.31,
+        "away": 0.25
+      }
     },
     {
       "slug": "el1-rea-don-2026-12-01",
@@ -3392,7 +3403,8 @@
         "home": 0.78,
         "draw": 0.13,
         "away": 0.07
-      }
+      },
+      "result": "home"
     },
     {
       "slug": "el1-bar-wyc-2026-12-01",
@@ -8647,7 +8659,8 @@
         "home": 0.55,
         "draw": 0.21,
         "away": 0.21
-      }
+      },
+      "result": "home"
     },
     {
       "slug": "el1-ley-pet-2026-12-01",
