@@ -6594,7 +6594,7 @@ const ObsidianEngine = (() => {
 
     resultObj.value_banker = valueBankerSnapshot(resultObj, loadLS(STORE_PREDS, []));
     // Autonomous Memory & Pre-XI -> Post-XI Shift Detection
-    if (recordMemory) {
+    if (recordMemory && (!isEspnId || isPublishableFallback(resultObj))) {
       if (!resultObj.finished) {
         const rec = autoRecordPrediction(resultObj);
         if (rec?.xi_shift) resultObj.xi_shift = rec.xi_shift;
@@ -6607,18 +6607,25 @@ const ObsidianEngine = (() => {
   }
 
   // ---- Daily Top Picks Auto-Scanner ----
+  function isPublishableFallback(a) {
+    return !String(a.match_id).startsWith("espn:") ||
+      (a.xi_confirmed === true && a.risk_audit.has_xg_data === true &&
+       a.risk_audit.data_confidence >= 68 && a.verdict.tier_code !== "TIER_4" &&
+       Number.isFinite(a.verdict.bookmaker_odds) && a.verdict.bookmaker_odds > 1);
+  }
+
   async function scanDailyTopPicks(matchesList, limit = 14, onProgress = null) {
-    const baseValid = matchesList.filter(m => !String(m.match_id).startsWith("espn:") && m.state !== "CANC");
+    const baseValid = matchesList.filter(m => m.state !== "CANC" && !m.finished && !m.is_live &&
+      Date.parse(m.kickoff_utc) > Date.now());
     const nonVolatile = baseValid.filter(m => !isVolatileLeague(m.league_name));
     const valid = nonVolatile.length >= 3 ? nonVolatile : baseValid;
-    const open = valid.filter(m => !m.finished);
-    const queue = (open.length >= 3 ? open : valid).slice(0, limit);
+    const queue = valid.slice(0, limit);
     const results = [];
     const batchSize = 3;
     for (let i = 0; i < queue.length; i += batchSize) {
       const batch = queue.slice(i, i + batchSize);
       const settled = await Promise.all(batch.map(async m => {
-        try { return await analyzeMatchById(m.match_id); } catch { return null; }
+        try { return await analyzeMatchById(m.match_id, { matchStub: m }); } catch { return null; }
       }));
       settled.forEach(a => { if (a) results.push(a); });
       if (onProgress) onProgress(Math.min(queue.length, i + batchSize), queue.length);
@@ -6633,15 +6640,17 @@ const ObsidianEngine = (() => {
         + (hasXg ? 6 : -8)
         + (effOdds >= 1.25 ? 5 : -10);
     };
-    const anchors = [...results].filter(a => a.verdict.tier_code === "TIER_1" || a.verdict.tier_code === "TIER_2")
+    const publishable = results.filter(isPublishableFallback);
+    const hasPickOdds = (a, m) => !String(a.match_id).startsWith("espn:") || Number.isFinite(m.bookmaker_odds) && m.bookmaker_odds > 1;
+    const anchors = publishable.filter(a => a.verdict.tier_code === "TIER_1" || a.verdict.tier_code === "TIER_2")
       .sort((a, b) => anchorRank(b) - anchorRank(a));
-    const sniperAnchors = [...results]
-      .filter(a => a.verdict.sniper_pick)
+    const sniperAnchors = publishable
+      .filter(a => a.verdict.sniper_pick && hasPickOdds(a, a.verdict.sniper_pick))
       .map(a => ({ analysis: a, market: a.verdict.sniper_pick }))
       .sort((x, y) => ((y.analysis.xi_confirmed ? 6 : 0) + y.market.model_prob + y.market.push_prob * 0.3) - ((x.analysis.xi_confirmed ? 6 : 0) + x.market.model_prob + x.market.push_prob * 0.3))
       .slice(0, 4);
-    const highCorners1015 = [...results]
-      .filter(a => (a.corners_model?.total_corners_lambda || 0) >= 10.5)
+    const highCorners1015 = publishable
+      .filter(a => !String(a.match_id).startsWith("espn:") && (a.corners_model?.total_corners_lambda || 0) >= 10.5)
       .map(a => {
         const cm = a.corners_model;
         // Pick the highest line in 10.5–14.5 that still carries strong probability (or Over 10.5 baseline)
@@ -6662,16 +6671,16 @@ const ObsidianEngine = (() => {
       .slice(0, 6);
     const traps = results.filter(a => a.verdict.tier_code === "TIER_4" || a.filters.some(f => f.status === "FAIL"));
 
-    const valueBoosters = [...results]
-      .filter(a => a.verdict.value_booster)
+    const valueBoosters = publishable
+      .filter(a => a.verdict.value_booster && hasPickOdds(a, a.verdict.value_booster))
       .map(a => ({ analysis: a, market: a.verdict.value_booster }))
       .sort((x, y) => (y.market.upside_score || 0) - (x.market.upside_score || 0))
       .slice(0, 6);
 
     const bestInFamily = fam => {
       const cands = [];
-      results.forEach(a => {
-        const best = (a.markets_by_family[fam] || []).find(m => m.model_prob >= 56 && m.model_prob <= 82);
+      publishable.forEach(a => {
+        const best = (a.markets_by_family[fam] || []).find(m => m.model_prob >= 56 && m.model_prob <= 82 && hasPickOdds(a, m));
         if (best) cands.push({ analysis: a, market: best });
       });
       return cands.sort((x, y) => y.market.quality_score - x.market.quality_score).slice(0, 3);
@@ -6679,6 +6688,8 @@ const ObsidianEngine = (() => {
 
     return {
       scanned: results.length,
+      attempted: queue.length,
+      fallback_review: results.length - publishable.length,
       value_banker_report: valueBankerReport(),
       sniper_anchors: sniperAnchors,
       value_boosters: valueBoosters,
@@ -7993,6 +8004,7 @@ const ObsidianEngine = (() => {
     fetchMatchesByDate, fetchMatchesNext7Days, analyzeMatchById, scanDailyTopPicks, scanParlayPool, buildAutoParlay, auditSlip,
     countryCodeToFlag, getLeagueEmoji, getTeamFlag, buildXiShiftAnalysis,
     getUsage, getAfKey, setAfKey, getAfAutoFill, setAfAutoFill, syncAfCloudStatus, getAfStatus, getBankrollConfig, setBankrollConfig,
+    isPublishableFallback,
     buildFactorSnapshot, listPredictions, savePrediction, deletePrediction, settleManual, autoSettlePending,
     recalibrateWeights, resetWeights, getAnalytics, mergeCloudMemory, exportBackup, importBackup
   };

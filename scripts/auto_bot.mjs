@@ -1369,12 +1369,13 @@ async function main() {
   let slate = await eng.fetchMatchesByDate(todayAmt, true);
   let flat = (slate.leagues || []).flatMap((l) => l.matches || []);
   let activeDate = todayAmt;
-  const openToday = flat.filter((m) => !m.finished && !String(m.match_id).startsWith("espn:"));
+  const isUpcoming = (m) => !m.finished && !m.is_live && m.state !== "CANC" && Date.parse(m.kickoff_utc) > now.getTime();
+  const openToday = flat.filter(isUpcoming);
   if (openToday.length < 3) {
     const tmrwAmt = fmtDate(new Date(now.getTime() + 86400000), TZ_AMT);
     const tSlate = await eng.fetchMatchesByDate(tmrwAmt, true);
-    const tFlat = (tSlate.leagues || []).flatMap((l) => l.matches || []);
-    flat = [...openToday, ...tFlat.filter((m) => !m.finished)];
+    const tFlat = (tSlate.leagues || []).flatMap((l) => l.matches || []).filter(isUpcoming);
+    flat = [...new Map([...openToday, ...tFlat].map(m => [m.match_id, m])).values()];
     activeDate = openToday.length ? `${todayAmt} + ${tmrwAmt}` : tmrwAmt;
   }
 
@@ -1410,7 +1411,7 @@ async function main() {
     const VOLATILE_LEAGUE_RE = /\b(friendly|friendlies|u16|u17|u18|u19|u20|u21|u23|youth|reserves|primavera|leumit|regionalliga|paulista|carioca|paranaense|mineiro|gaucho)\b/i;
     const soonMatches = flat
       .filter((m) => {
-        if (m.finished || m.is_live || String(m.match_id).startsWith("espn:")) return false;
+        if (!isUpcoming(m)) return false;
         if (VOLATILE_LEAGUE_RE.test(String(m.league_name || ""))) return false;
         if (notified[String(m.match_id)]) return false;
         const ko = m.kickoff_utc ? new Date(m.kickoff_utc).getTime() : NaN;
@@ -1426,8 +1427,9 @@ async function main() {
     const dawnAnalyses = [];
     for (const m of soonMatches) {
       try {
-        const a = await eng.analyzeMatchById(m.match_id, { forceRefresh: true });
+        const a = await eng.analyzeMatchById(m.match_id, { matchStub: m, forceRefresh: true });
         if (!a || !a.xi_confirmed) continue;
+        if (!eng.isPublishableFallback(a)) continue;
         dawnAnalyses.push(a);
         if (a.verdict.tier_code === "TIER_4") continue;
         // V18.12: Skip thin-data / no-xG obscure non-priority leagues so @enginebola stays sharp
@@ -1551,7 +1553,8 @@ async function main() {
   // ---- STAGE 1: FULL BRIEFING MODE ----
   console.log(`[Daily Scanner] Scanning up to ${scanLimit} priority fixtures from ${flat.length} matches (${activeDate})...`);
   const scanRes = await eng.scanDailyTopPicks(flat, scanLimit);
-  publishDawnSoccerFeed(scanRes.analyses || []);
+  console.log(`[Daily Scanner] Analyzed ${scanRes.scanned}/${scanRes.attempted}; ESPN fallback awaiting verified data: ${scanRes.fallback_review}.`);
+  publishDawnSoccerFeed((scanRes.analyses || []).filter(eng.isPublishableFallback));
   const analytics = eng.getAnalytics();
 
   // 3. Persist memory.json (NO secrets!) & daily_picks.json for Browser Auto-Sync
@@ -1635,8 +1638,9 @@ async function main() {
   const topCorners = (scanRes.best_corners || []).slice(0, 3).map(({ analysis, market }) => compactPick(analysis, market));
   const topGoals = (scanRes.best_goals || []).slice(0, 3).map(({ analysis, market }) => compactPick(analysis, market));
   const topBtts = (scanRes.best_btts || []).slice(0, 2).map(({ analysis, market }) => compactPick(analysis, market));
-  const autoParlay3 = (scanRes.analyses && scanRes.analyses.length >= 3 && eng.buildAutoParlay)
-    ? eng.buildAutoParlay(scanRes.analyses, { legs: 3, mode: "SAFE" })
+  const parlayAnalyses = (scanRes.analyses || []).filter(a => !String(a.match_id).startsWith("espn:"));
+  const autoParlay3 = (parlayAnalyses.length >= 3 && eng.buildAutoParlay)
+    ? eng.buildAutoParlay(parlayAnalyses, { legs: 3, mode: "SAFE" })
     : null;
 
   // 2b. NewsAPI.org Pre-Match Intelligence (server-side = zero CORS block, max 6 calls/run to stay well under 100/day!)
@@ -1681,6 +1685,8 @@ async function main() {
       generated_at: now.toISOString(),
       date_label: activeDate,
       scanned: scanRes.scanned,
+      attempted: scanRes.attempted,
+      fallback_review: scanRes.fallback_review,
       sniper_picks: sniperPicks,
       value_boosters: topBoosters,
       top_anchors: topAnchors,
@@ -1718,6 +1724,12 @@ async function main() {
     const lines = [];
     lines.push(`${ep.uiIcon("ball", "⚽")} <b>ENGINE BOLA · DAILY RADAR</b>`);
     lines.push(`<i>${escHtml(fmtDateIndo(now))} · ${fmtTime(now, TZ_AMT)} AMT / ${fmtTime(now, TZ_WIB)} WIB</i>`);
+    if (!sniperPicks.length && !topAnchors.length && !topBoosters.length) {
+      const detail = !scanRes.attempted ? "Tidak ada laga dalam antrean pra-kickoff." :
+        !scanRes.scanned ? `Data analisis belum tersedia untuk ${scanRes.attempted} laga.` :
+        `Dianalisis ${scanRes.scanned}/${scanRes.attempted} laga. ${scanRes.fallback_review ? `${scanRes.fallback_review} laga ESPN menunggu verifikasi XI, xG, atau odds. ` : ""}Belum ada Top Pick yang lolos.`;
+      lines.push(`<i>${escHtml(detail)}</i>`);
+    }
 
     // Compact executive recap (never clutters the channel with verbose debug logs)
     const s = analytics.summary;
