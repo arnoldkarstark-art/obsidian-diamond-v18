@@ -1429,6 +1429,13 @@ async function main() {
       try {
         const a = await eng.analyzeMatchById(m.match_id, { matchStub: m, forceRefresh: true });
         if (!a || !a.xi_confirmed) continue;
+        const watched = Boolean(notified[`watch:${a.match_id}`]);
+        const eligible = eng.isPublishableFallback(a) && a.verdict.tier_code !== "TIER_4" &&
+          (a.is_priority || (a.risk_audit?.data_confidence >= 68 && a.risk_audit?.has_xg_data === true));
+        if (watched && !eligible) {
+          confirmedAudits.push({ ...a, lineupOnly: true });
+          continue;
+        }
         if (!eng.isPublishableFallback(a)) continue;
         dawnAnalyses.push(a);
         if (a.verdict.tier_code === "TIER_4") continue;
@@ -1440,7 +1447,6 @@ async function main() {
           continue;
         }
         confirmedAudits.push(a);
-        notified[String(a.match_id)] = Date.now();
       } catch {}
     }
 
@@ -1476,7 +1482,7 @@ async function main() {
     const shiftedCount = confirmedAudits.filter((a) => a.xi_shift && a.xi_shift.changed).length;
     const buildXiMsg = (ep) => {
       const xiLines = [];
-      xiLines.push(`${ep.uiIcon("ball", "⚽")} <b>ENGINE BOLA · UPDATE LINI PEMAIN RESMI</b>`);
+      xiLines.push(`${ep.uiIcon("ball", "⚽")} <b>ENGINE BOLA · UPDATE STARTING XI RESMI</b>`);
       xiLines.push(`<i>${escHtml(fmtDateIndo(now))} · ${fmtTime(now, TZ_AMT)} AMT / ${fmtTime(now, TZ_WIB)} WIB</i>`);
       xiLines.push(`<i>Susunan pemain (Starting XI) resmi telah terkonfirmasi untuk ${confirmedAudits.length} pertandingan berikut${shiftedCount ? ` · ${ep.uiIcon("shift", "🔄")} <b>${shiftedCount} prediksi berubah pasca XI!</b>` : ""}:</i>`);
 
@@ -1490,10 +1496,16 @@ async function main() {
         const priInfo = humanizeMarket(v.market_key, v.primary_bet, a.home.name, a.away.name);
         const spInfo = sp ? humanizeMarket(sp.key, sp.label, a.home.name, a.away.name) : null;
         const card = [
+          "<b>STARTING XI RESMI · LINI PEMAIN SUDAH DIPERBARUI</b>",
           `<b>${idx + 1}. ${hFlag} ${escHtml(a.home.name)} vs ${aFlag} ${escHtml(a.away.name)}</b>`,
           `${lgEm} ${escHtml(a.league_name)} · <code>${escHtml(fmtKickoffDual(a.kickoff_utc))}</code>`,
-          `Formasi Resmi: <b>${escHtml(a.home.formation)}</b> vs <b>${escHtml(a.away.formation)}</b>`,
+          `FORMASI RESMI · <b>${escHtml(a.home.formation)}</b> vs <b>${escHtml(a.away.formation)}</b>`,
         ];
+        if (a.lineupOnly) {
+          card.push("<b>PREDIKSI SEMENTARA DITARIK · TOP PICK BELUM LOLOS VERIFIKASI</b>");
+          xiLines.push("", `<blockquote>${card.join("\n")}</blockquote>`);
+          return;
+        }
         if (a.xi_shift && a.xi_shift.changed && a.xi_shift.before) {
           const bInfo = humanizeMarket(a.xi_shift.before.market_key, a.xi_shift.before.market_label, a.home.name, a.away.name);
           card.push(`${ep.uiIcon("shift", "🔄")} <b>PERUBAHAN PASCA XI RESMI:</b>`);
@@ -1544,6 +1556,10 @@ async function main() {
         premiumPublisherEnabled: tgCtx.premiumPublisherEnabled,
       });
       console.log("[Telegram XI Sniper]", tgRes);
+      if (tgRes.ok) {
+        for (const a of confirmedAudits) notified[String(a.match_id)] = Date.now();
+        fs.writeFileSync(XI_NOTIFIED_PATH, JSON.stringify(notified, null, 2), "utf8");
+      }
     } catch (e) {
       console.warn(`::warning title=Telegram XI Sniper not delivered::${e?.message || e}`);
     }
@@ -1553,6 +1569,10 @@ async function main() {
   // ---- STAGE 1: FULL BRIEFING MODE ----
   console.log(`[Daily Scanner] Scanning up to ${scanLimit} priority fixtures from ${flat.length} matches (${activeDate})...`);
   const scanRes = await eng.scanDailyTopPicks(flat, scanLimit);
+  const previews = (scanRes.analyses || []).filter(a => !a.xi_confirmed && !a.is_live && !a.finished &&
+    Number.isFinite(a.goal_model?.total_lambda) && a.kickoff_utc && Date.parse(a.kickoff_utc) > Date.now())
+    .sort((a, b) => Number(b.is_priority) - Number(a.is_priority) || b.verdict.confidence - a.verdict.confidence)
+    .slice(0, 3);
   console.log(`[Daily Scanner] Analyzed ${scanRes.scanned}/${scanRes.attempted}; ESPN fallback awaiting verified data: ${scanRes.fallback_review}.`);
   publishDawnSoccerFeed((scanRes.analyses || []).filter(eng.isPublishableFallback));
   const analytics = eng.getAnalytics();
@@ -1724,6 +1744,18 @@ async function main() {
     const lines = [];
     lines.push(`${ep.uiIcon("ball", "⚽")} <b>ENGINE BOLA · DAILY RADAR</b>`);
     lines.push(`<i>${escHtml(fmtDateIndo(now))} · ${fmtTime(now, TZ_AMT)} AMT / ${fmtTime(now, TZ_WIB)} WIB</i>`);
+    if (previews.length) {
+      lines.push("", "<b>PREDIKSI SEMENTARA · STARTING XI BELUM RESMI</b>");
+      for (const a of previews) {
+        const v = a.verdict;
+        const prior = v.tier_code !== "TIER_4" && Number.isFinite(v.model_prob)
+          ? `Prediksi awal · ${escHtml(v.primary_bet)} (${Math.round(v.model_prob)}%)\n` : "";
+        const goals = a.goal_model;
+        const model = `Proyeksi ${escHtml(goals.projected_score)} · Total gol ${goals.total_lambda.toFixed(1)}\n` +
+          `Over 3.5 ${goals.p_over_3_5}% · Over 4.5 ${goals.p_over_4_5}%`;
+        lines.push(`<blockquote><b>${escHtml(a.home.name)} vs ${escHtml(a.away.name)}</b> · ${escHtml(fmtKickoffDual(a.kickoff_utc))}\n${prior}${escHtml(model)}</blockquote>`);
+      }
+    }
     if (!sniperPicks.length && !topAnchors.length && !topBoosters.length) {
       const detail = !scanRes.attempted ? "Tidak ada laga dalam antrean pra-kickoff." :
         !scanRes.scanned ? `Data analisis belum tersedia untuk ${scanRes.attempted} laga.` :
@@ -1928,6 +1960,12 @@ async function main() {
     console.warn(`::warning title=Telegram not delivered::${tgRes.error}`);
   }
   console.log("[Telegram]", tgRes);
+  if (tgRes.ok && previews.length) {
+    let notified = {};
+    try { notified = JSON.parse(fs.readFileSync(XI_NOTIFIED_PATH, "utf8")) || {}; } catch {}
+    for (const a of previews) notified[`watch:${a.match_id}`] = Date.now();
+    fs.writeFileSync(XI_NOTIFIED_PATH, JSON.stringify(notified, null, 2), "utf8");
+  }
   console.log("[Done] Saved data/memory.json, data/daily_picks.json, data/news_intel.json & data/last_report.txt");
 }
 
