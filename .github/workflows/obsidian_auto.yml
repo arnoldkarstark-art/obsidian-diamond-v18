@@ -21,12 +21,18 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: enginebola-telegram-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   run-obsidian-bot:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -76,6 +82,11 @@ jobs:
             fi
             if ! git diff --cached --quiet; then
               git commit -m "chore(auto): update memory.json (5W1H), emoji cache, news intel & daily picks [skip ci]"
-              git push
+              for attempt in 1 2 3; do
+                git pull --rebase origin "${GITHUB_REF_NAME}"
+                if git push origin "HEAD:${GITHUB_REF_NAME}"; then exit 0; fi
+                sleep "$attempt"
+              done
+              exit 1
             fi
           fi

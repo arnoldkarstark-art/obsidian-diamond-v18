@@ -691,14 +691,16 @@ async function createDynamicBadgeEngine({ token, ownerId, botUsername, basePack 
 
   async function prewarmTeam(teamId, teamName, fallbackEmoji) {
     const id = String(teamId || "").trim();
-    if (!id || id.startsWith("espn:") || !/^\d+$/.test(id)) return;
+    if (!/^(?:espn:)?\d+$/.test(id)) return;
     if (cache.teams[id]) return;
     // Skip upload if already covered by existing FootballTimeEmoji / futbolga_doir pack
     const existingPackKey = matchClubCustomKey(teamName);
     if (existingPackKey && basePack?.clubs?.[existingPackKey]) return;
     if (!canUpload || uploadsThisRun >= MAX_UPLOADS) return;
     try {
-      const png = await downloadFirstPng([
+      const png = await downloadFirstPng(id.startsWith("espn:") ? [
+        `https://a.espncdn.com/i/teamlogos/soccer/500/${id.slice(5)}.png`,
+      ] : [
         `https://images.fotmob.com/image_resources/logo/teamlogo/${id}.png`,
         `https://images.fotmob.com/image_resources/logo/teamlogo/${id}_small.png`,
       ]);
@@ -1573,6 +1575,8 @@ async function main() {
     Number.isFinite(a.goal_model?.total_lambda) && a.kickoff_utc && Date.parse(a.kickoff_utc) > Date.now())
     .sort((a, b) => Number(b.is_priority) - Number(a.is_priority) || b.verdict.confidence - a.verdict.confidence)
     .slice(0, 3);
+  const previewTeamId = (a, team) => !team.id ? "" : String(a.match_id).startsWith("espn:") ? `espn:${team.id}` : team.id;
+  const previewLeagueId = a => String(a.match_id).startsWith("espn:") ? "" : a.league_id;
   console.log(`[Daily Scanner] Analyzed ${scanRes.scanned}/${scanRes.attempted}; ESPN fallback awaiting verified data: ${scanRes.fallback_review}.`);
   publishDawnSoccerFeed((scanRes.analyses || []).filter(eng.isPublishableFallback));
   const analytics = eng.getAnalytics();
@@ -1720,6 +1724,11 @@ async function main() {
 
   // 3b. Auto-generate & cache 100x100 custom emoji crests for any new teams/leagues in today's report
   const toPrewarm = [
+    ...previews.map(a => ({
+      league_id: previewLeagueId(a), league: a.league_name, league_emoji: a.league_emoji,
+      home_id: previewTeamId(a, a.home), home: a.home.name, home_flag: a.home.flag,
+      away_id: previewTeamId(a, a.away), away: a.away.name, away_flag: a.away.flag,
+    })),
     ...sniperPicks,
     ...topAnchors,
     ...topBoosters,
@@ -1751,9 +1760,12 @@ async function main() {
         const prior = v.tier_code !== "TIER_4" && Number.isFinite(v.model_prob)
           ? `Prediksi awal · ${escHtml(v.primary_bet)} (${Math.round(v.model_prob)}%)\n` : "";
         const goals = a.goal_model;
-        const model = `Proyeksi ${escHtml(goals.projected_score)} · Total gol ${goals.total_lambda.toFixed(1)}\n` +
+        const model = `Proyeksi ${goals.projected_score} · Total gol ${goals.total_lambda.toFixed(1)}\n` +
           `Over 3.5 ${goals.p_over_3_5}% · Over 4.5 ${goals.p_over_4_5}%`;
-        lines.push(`<blockquote><b>${escHtml(a.home.name)} vs ${escHtml(a.away.name)}</b> · ${escHtml(fmtKickoffDual(a.kickoff_utc))}\n${prior}${escHtml(model)}</blockquote>`);
+        const home = ep.teamIcon(previewTeamId(a, a.home), a.home.name, a.home.flag || "⚽");
+        const away = ep.teamIcon(previewTeamId(a, a.away), a.away.name, a.away.flag || "⚽");
+        const league = ep.leagueIcon(previewLeagueId(a), a.league_name, a.league_emoji || "🏆");
+        lines.push(`<blockquote><b>${home} ${escHtml(a.home.name)} vs ${away} ${escHtml(a.away.name)}</b>\n${league} ${escHtml(a.league_name)} · ${escHtml(fmtKickoffDual(a.kickoff_utc))}\n${prior}${escHtml(model)}</blockquote>`);
       }
     }
     if (!sniperPicks.length && !topAnchors.length && !topBoosters.length) {
