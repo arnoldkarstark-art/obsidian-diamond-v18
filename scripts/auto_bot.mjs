@@ -1415,7 +1415,7 @@ async function main() {
   const newlySettled = eng
     .listPredictions("ALL")
     .filter((p) => p.status !== "PENDING" && !beforeSettledIds.has(p.id));
-  console.log(`[Auto-Settle] Checked ${settleRes.checked}, newly settled: ${settleRes.settled_count}`);
+  console.log(`[Auto-Settle] Checked ${settleRes.checked}, newly settled: ${settleRes.settled_count}; pending reasons: ${JSON.stringify(settleRes.reasons)}`);
 
   // 2. Fetch today's slate (AMT calendar)
   let slate = await eng.fetchMatchesByDate(todayAmt, true);

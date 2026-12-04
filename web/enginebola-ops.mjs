@@ -153,6 +153,7 @@ export function summarizeStandard(records = [], now = Date.now()) {
     sum + (Number(r.model_prob) / 100 - Number(r.status === "WON")) ** 2, 0) / binary.length : null;
   return {
     settled: trusted.length, won: trusted.filter(r => r.status === "WON").length,
+    overdue: records.filter(r => r.status === "PENDING" && Date.parse(r.kickoff_utc) <= now - 3 * HOUR).length,
     lost: trusted.filter(r => r.status === "LOST").length, push: trusted.filter(r => r.status === "PUSH").length,
     half: trusted.filter(r => r.status === "HALF_WON" || r.status === "HALF_LOST").length,
     priced: quoted.length, roi: units > 0 ? pnl / units : null, brier, scored: binary.length,
@@ -222,6 +223,7 @@ export function operationsReply(action, snapshot, standard, banker) {
 
   if (action === "results") return [
     "**Audit Standard · Memory pra-kickoff**",
+    `- ${standard.overdue} laga masih pending lebih dari tiga jam sejak kickoff · Kalibrasi terakhir ${printTime(Date.parse(standard.trainedAt))}`,
     `- ${standard.settled} laga selesai · ${standard.won} menang penuh · ${standard.lost} kalah penuh · ${standard.push} push · ${standard.half} hasil setengah`,
     `- ROI simulasi pada ${standard.priced} laga dengan odds dan stake tercatat · ${printPercent(standard.roi)}`,
     standard.scored ? `- Brier ${standard.brier.toFixed(3)} pada ${standard.scored} hasil menang/kalah penuh · mendekati 0 lebih baik` : null,

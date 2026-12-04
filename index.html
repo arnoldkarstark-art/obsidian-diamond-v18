@@ -7546,33 +7546,73 @@ const ObsidianEngine = (() => {
   async function autoSettlePending() {
     const all = loadLS(STORE_PREDS, []);
     const pending = all.filter(p => p.status === "PENDING");
-    let settledCount = 0;
+    const updates = new Map();
     const nowMs = Date.now();
-    const dateSlateCache = new Map();
+    const scoreboards = new Map();
+    const fotmobSlates = new Map();
+    const afDays = new Map();
+    const reasons = { awaiting: 0, score_unavailable: 0, market_data_missing: 0 };
+    const score = value => /^\d+$/.test(String(value ?? "")) ? Number(value) : null;
+    const normalizedTeam = name => String(name || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const sameTeam = (expected, actual) => Boolean(normalizedTeam(expected)) && normalizedTeam(expected) === normalizedTeam(actual);
+    const sameKickoff = (p, kickoff) => Math.abs(Date.parse(kickoff) - Date.parse(p.kickoff_utc)) <= 30 * 60_000;
 
-    async function findScoreInDateSlate(dateStr, matchId) {
-      if (!dateStr) return null;
-      if (!dateSlateCache.has(dateStr)) {
-        try {
-          const slate = await fetchMatchesByDate(dateStr, true);
-          const flat = (slate.leagues || []).flatMap(l => l.matches || []);
-          dateSlateCache.set(dateStr, flat);
-        } catch {
-          dateSlateCache.set(dateStr, []);
+    async function findVerifiedScore(p) {
+      const utcDay = Number.isFinite(Date.parse(p.kickoff_utc)) ? new Date(p.kickoff_utc).toISOString().slice(0, 10) : null;
+      const days = [...new Set([utcDay, p.match_date].filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d || "")))];
+      const espnMatches = new Map();
+      for (const day of days) {
+        if (!scoreboards.has(day)) scoreboards.set(day, await fetchEspnScoreboardRaw(day));
+        for (const event of scoreboards.get(day)?.events || []) {
+          const match = event.competitions?.[0];
+          if (!match || (match.status?.type ?? event.status?.type)?.name !== "STATUS_FULL_TIME") continue;
+          const home = match.competitors?.find(t => t.homeAway === "home");
+          const away = match.competitors?.find(t => t.homeAway === "away");
+          const exactId = String(p.match_id) === `espn:${event.id}`;
+          const nameMatches = (team, name) => [team?.displayName, team?.shortDisplayName, team?.location].some(alias => sameTeam(name, alias));
+          if (!exactId && !(sameKickoff(p, match.date || event.date) &&
+              nameMatches(home?.team, p.home_team) && nameMatches(away?.team, p.away_team))) continue;
+          const hg = score(home?.score), ag = score(away?.score);
+          if (hg !== null && ag !== null) espnMatches.set(String(event.id), { hg, ag });
         }
       }
-      const m = (dateSlateCache.get(dateStr) || []).find(x => String(x.match_id) === String(matchId));
-      if (m && m.finished && m.home_score !== null && m.away_score !== null) {
-        return { hg: +m.home_score, ag: +m.away_score };
+      if (espnMatches.size === 1 && !p.market_key?.startsWith("1h_")) return espnMatches.values().next().value;
+      if (espnMatches.size > 1) return null;
+      if (!String(p.match_id).startsWith("espn:") && !p.market_key?.startsWith("1h_")) {
+        for (const day of days) {
+          if (!fotmobSlates.has(day)) fotmobSlates.set(day, await fetchMatchesByDate(day).catch(() => null));
+          const match = fotmobSlates.get(day)?.leagues?.flatMap(l => l.matches || [])
+            .find(m => String(m.match_id) === String(p.match_id) && m.finished);
+          const hg = score(match?.home_score), ag = score(match?.away_score);
+          if (hg !== null && ag !== null) return { hg, ag };
+        }
       }
+      if (!getAfAutoFill()) return espnMatches.values().next().value ?? null;
+      for (const day of days) {
+        if (!afDays.has(day) && afDays.size < 4) {
+          const cached = afCacheGet(`afDay:${day}`);
+          const data = await fetchAfEndpoint("fixtures", { date: day }).catch(() => null);
+          const results = Array.isArray(data?.response) ? data.response : cached?.response;
+          afDays.set(day, Array.isArray(results) ? results : []);
+        }
+        const found = (afDays.get(day) || []).filter(m => m.fixture?.status?.short === "FT" &&
+          sameKickoff(p, m.fixture.date) && sameTeam(p.home_team, m.teams?.home?.name) && sameTeam(p.away_team, m.teams?.away?.name));
+        if (found.length !== 1) continue;
+        const hg = score(found[0].score?.fulltime?.home), ag = score(found[0].score?.fulltime?.away);
+        const h1 = score(found[0].score?.halftime?.home), a1 = score(found[0].score?.halftime?.away);
+        if (hg !== null && ag !== null) return { hg, ag, g1h: h1 !== null && a1 !== null ? h1 + a1 : null };
+      }
+      if (espnMatches.size === 1) return espnMatches.values().next().value;
       return null;
     }
 
     for (const p of pending) {
+      const original = JSON.stringify(p);
       // Skip future fixtures or fixtures still likely in play (<95 min past kickoff)
       if (p.kickoff_utc) {
         const koMs = Date.parse(p.kickoff_utc);
-        if (!Number.isNaN(koMs) && koMs > nowMs - 95 * 60 * 1000) continue;
+        if (!Number.isNaN(koMs) && koMs > nowMs - 95 * 60 * 1000) { reasons.awaiting++; continue; }
       }
       try {
         let hg = null, ag = null, hc = null, ac = null, g1h = null;
@@ -7581,8 +7621,8 @@ const ObsidianEngine = (() => {
             const raw = await fetchMatchDetailsRaw(p.match_id, true);
             if (raw?.header?.status?.finished) {
               const ts = raw.header.teams || [];
-              if (ts.length >= 2 && ts[0].score !== null && ts[1].score !== null) {
-                hg = +ts[0].score; ag = +ts[1].score;
+              if (ts.length >= 2 && score(ts[0].score) !== null && score(ts[1].score) !== null) {
+                hg = score(ts[0].score); ag = score(ts[1].score);
                 const ls = extractLiveStats(raw);
                 hc = ls.corners?.[0] ?? null; ac = ls.corners?.[1] ?? null;
                 g1h = extractHalfTimeGoals(raw);
@@ -7595,21 +7635,20 @@ const ObsidianEngine = (() => {
                 const tr = await fetchTeamRaw(p.home_team_id);
                 const fxs = tr?.fixtures?.allFixtures?.fixtures || [];
                 const fx = fxs.find(f => String(f.id) === String(p.match_id) && f.status?.finished);
-                if (fx && fx.home?.score !== null && fx.away?.score !== null) {
-                  hg = +fx.home.score; ag = +fx.away.score;
+                if (fx && score(fx.home?.score) !== null && score(fx.away?.score) !== null) {
+                  hg = score(fx.home.score); ag = score(fx.away.score);
                 }
               } catch {}
             }
           }
         }
-        // CORS fallback #2 (also covers ESPN matches & cup fixtures): FotMob/ESPN Date Scoreboard (ACAO=*)
-        if (hg === null || ag === null) {
-          const fromDate = await findScoreInDateSlate(p.match_date, p.match_id);
-          if (fromDate) { hg = fromDate.hg; ag = fromDate.ag; }
+        if (hg === null || ag === null || (g1h === null && p.market_key?.startsWith("1h_"))) {
+          const verified = await findVerifiedScore(p);
+          if (verified) { hg = verified.hg; ag = verified.ag; g1h = verified.g1h ?? g1h; }
         }
-        if (hg === null || ag === null) continue;
+        if (hg === null || ag === null) { reasons.score_unavailable++; continue; }
         const st = gradeMarket(p.market_key, hg, ag, hc, ac, g1h);
-        if (!st) continue;
+        if (!st) { reasons.market_data_missing++; continue; }
         let closeOdd = null;
         try {
           const eo = await fetchEspnOdds(p.home_team, p.away_team, p.match_date);
@@ -7619,12 +7658,23 @@ const ObsidianEngine = (() => {
           }
         } catch {}
         applySettlement(p, st, hg, ag, hc, ac, g1h, closeOdd);
-        settledCount++;
-      } catch {}
+        updates.set(p.id, { original, prediction: p });
+      } catch { reasons.score_unavailable++; }
     }
-    saveLS(STORE_PREDS, all);
-    if (settledCount > 0) recalibrateWeights();
-    return { checked: pending.length, settled_count: settledCount };
+    let settledCount = 0;
+    if (updates.size) {
+      const latest = loadLS(STORE_PREDS, []).map(p => {
+        const update = updates.get(p.id);
+        if (!update || JSON.stringify(p) !== update.original) return p;
+        settledCount++;
+        return update.prediction;
+      });
+      if (settledCount > 0) {
+        saveLS(STORE_PREDS, latest);
+        recalibrateWeights();
+      }
+    }
+    return { checked: pending.length, settled_count: settledCount, reasons };
   }
 
   function recalibrateWeights() {
@@ -10175,7 +10225,11 @@ async function runAutoSettle() {
   showToast("Syncing Cloud Memory & checking FotMob/ESPN for finished scores & 5W1H...");
   await syncFromCloudMemory(true);
   const r = await ObsidianEngine.autoSettlePending();
-  showToast(`Checked ${r.checked} pending · Auto-settled ${r.settled_count} matches (5W1H & weights updated)`);
+  const pending = r.reasons;
+  const counts = [pending.awaiting && `${pending.awaiting} menunggu waktu`,
+    pending.score_unavailable && `${pending.score_unavailable} skor belum terverifikasi`,
+    pending.market_data_missing && `${pending.market_data_missing} data market kurang`].filter(Boolean).join(" · ");
+  showToast(`${r.settled_count}/${r.checked} laga selesai · ${r.settled_count ? "Bobot dihitung ulang" : "Bobot belum berubah"}${counts ? ` · ${counts}` : ""}`);
   loadMemoryView();
 }
 
@@ -11815,7 +11869,9 @@ function initAiCopilot() {
         if (auditAction === "match") {
           reply = mod.explainMatch(document.body.dataset.marketMode === "polymarket" ? null : state.currentAnalysis);
         } else if (auditAction === "results") {
-          reply = mod.operationsReply(auditAction, {}, mod.summarizeStandard(ObsidianEngine.listPredictions()));
+          const stats = mod.summarizeStandard(ObsidianEngine.listPredictions());
+          stats.trainedAt = ObsidianEngine.getAnalytics().weights?.last_trained_at;
+          reply = mod.operationsReply(auditAction, {}, stats);
         } else if (auditAction === "value") {
           reply = mod.operationsReply(auditAction, {}, null, ObsidianEngine.valueBankerReport());
         } else {
