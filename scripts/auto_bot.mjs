@@ -16,6 +16,7 @@ const ROOT = process.cwd();
 const DATA_DIR = path.join(ROOT, "data");
 const MEMORY_PATH = path.join(DATA_DIR, "memory.json");
 const PICKS_PATH = path.join(DATA_DIR, "daily_picks.json");
+const TELEGRAM_STATUS_PATH = path.join(DATA_DIR, "telegram_status.json");
 const DAWN_SOCCER_PATH = path.join(DATA_DIR, "dawn_soccer.json");
 const NEWS_PATH = path.join(DATA_DIR, "news_intel.json");
 const EMOJI_CACHE_PATH = path.join(DATA_DIR, "emoji_cache.json");
@@ -23,6 +24,28 @@ const DASHBOARD_URL = process.env.DASHBOARD_URL || "https://enginebola.web.id/";
 
 const TZ_AMT = "Asia/Yerevan";
 const TZ_WIB = "Asia/Jakarta";
+
+function saveTelegramStatus(mode, details, delivery = null) {
+  let status = { schema_version: 1 };
+  try {
+    const previous = JSON.parse(fs.readFileSync(TELEGRAM_STATUS_PATH, "utf8"));
+    if (previous.schema_version === 1) status = previous;
+  } catch {}
+  const results = delivery?.results || [];
+  const delegated = results.filter(row => row.mode === "delegated_to_premium_mtproto");
+  const channels = results.filter(row => row.type === "channel" && row.mode !== "delegated_to_premium_mtproto");
+  status[mode] = {
+    at: new Date().toISOString(),
+    run_id: /^\d+$/.test(process.env.GITHUB_RUN_ID || "") ? process.env.GITHUB_RUN_ID : null,
+    ...details,
+    api_delivered: results.filter(row => row.mode !== "delegated_to_premium_mtproto" && row.ok).length,
+    api_failed: results.filter(row => row.mode !== "delegated_to_premium_mtproto" && !row.ok).length,
+    channel: delegated.length ? (delegated.every(row => row.ok) ? "queued" : "failed") :
+      channels.length ? (channels.every(row => row.ok) ? "bot_api" : "failed") :
+      delivery?.error ? "failed" : "not_requested",
+  };
+  fs.writeFileSync(TELEGRAM_STATUS_PATH, JSON.stringify(status, null, 2) + "\n", "utf8");
+}
 
 function publishDawnSoccerFeed(analyses) {
   try {
@@ -964,11 +987,16 @@ async function sendTelegram(token, chatId, htmlText, channelFallbackHtml = null,
           dashboard_url: DASHBOARD_URL,
           html: htmlText,
           channel_fallback_html: channelFallbackHtml || stripTgEmojiTags(htmlText),
+          report_mode: opts.reportMode || null,
+          run_id: process.env.GITHUB_RUN_ID || null,
         }, null, 2),
         "utf8"
       );
     } catch (e) {
       console.warn(`[PremiumPublisher Handoff] Failed to write pending payload: ${e?.message || e}`);
+      for (const result of results) {
+        if (result.mode === "delegated_to_premium_mtproto") result.ok = false;
+      }
     }
   } else if (fs.existsSync(pendingPath)) {
     try { fs.unlinkSync(pendingPath); } catch {}
@@ -1387,7 +1415,7 @@ async function main() {
   const newlySettled = eng
     .listPredictions("ALL")
     .filter((p) => p.status !== "PENDING" && !beforeSettledIds.has(p.id));
-  console.log(`[Auto-Settle] Checked ${settleRes.checked}, newly settled: ${settleRes.settled_count}`);
+  console.log(`[Auto-Settle] Checked ${settleRes.checked}, newly settled: ${settleRes.settled_count}; pending reasons: ${JSON.stringify(settleRes.reasons)}`);
 
   // 2. Fetch today's slate (AMT calendar)
   let slate = await eng.fetchMatchesByDate(todayAmt, true);
@@ -1483,6 +1511,7 @@ async function main() {
     publishDawnSoccerFeed(dawnAnalyses);
 
     if (!confirmedAudits.length) {
+      saveTelegramStatus("confirmed_xi", { outcome: "no_update", attempted: soonMatches.length, updates: 0 });
       console.log("[XI Sniper] No new Confirmed-XI qualifying matches right now — skipping Telegram send (zero spam).");
       return;
     }
@@ -1583,13 +1612,18 @@ async function main() {
       const tgRes = await sendTelegram(tgToken, tgCtx.targetChatIds, richMsg, channelMsg, tgCtx.chatTypeMap, {
         ownerId: tgCtx.ownerId,
         premiumPublisherEnabled: tgCtx.premiumPublisherEnabled,
+        reportMode: "confirmed_xi",
       });
+      saveTelegramStatus("confirmed_xi", {
+        outcome: tgRes.skipped ? "not_configured" : "update", attempted: soonMatches.length, updates: confirmedAudits.length,
+      }, tgRes);
       console.log("[Telegram XI Sniper]", tgRes);
       if (tgRes.ok) {
         for (const a of auditsToSend) notified[String(a.match_id)] = Date.now();
         fs.writeFileSync(XI_NOTIFIED_PATH, JSON.stringify(notified, null, 2), "utf8");
       }
     } catch (e) {
+      saveTelegramStatus("confirmed_xi", { outcome: "delivery_error", attempted: soonMatches.length, updates: confirmedAudits.length }, { error: true });
       console.warn(`::warning title=Telegram XI Sniper not delivered::${e?.message || e}`);
     }
     return;
@@ -1598,6 +1632,13 @@ async function main() {
   // ---- STAGE 1: FULL BRIEFING MODE ----
   console.log(`[Daily Scanner] Scanning up to ${scanLimit} priority fixtures from ${flat.length} matches (${activeDate})...`);
   const scanRes = await eng.scanDailyTopPicks(flat, scanLimit);
+  const fallbackAnalyses = scanRes.analyses.filter(a => String(a.match_id).startsWith("espn:"));
+  const coverage = {
+    espn: fallbackAnalyses.length,
+    missing_xi: fallbackAnalyses.filter(a => a.xi_confirmed !== true).length,
+    missing_xg: fallbackAnalyses.filter(a => a.risk_audit?.has_xg_data !== true).length,
+    missing_odds: fallbackAnalyses.filter(a => !Number.isFinite(a.verdict?.bookmaker_odds) || a.verdict.bookmaker_odds <= 1).length,
+  };
   const previews = (scanRes.analyses || []).filter(a => !a.xi_confirmed && !a.is_live && !a.finished &&
     Number.isFinite(a.goal_model?.total_lambda) && a.kickoff_utc && Date.parse(a.kickoff_utc) > Date.now())
     .sort((a, b) => Number(b.is_priority) - Number(a.is_priority) || b.verdict.confidence - a.verdict.confidence);
@@ -1737,6 +1778,7 @@ async function main() {
       scanned: scanRes.scanned,
       attempted: scanRes.attempted,
       fallback_review: scanRes.fallback_review,
+      coverage,
       sniper_picks: sniperPicks,
       value_boosters: topBoosters,
       top_anchors: topAnchors,
@@ -1992,6 +2034,7 @@ async function main() {
       {
         ownerId: tgCtx.ownerId,
         premiumPublisherEnabled: tgCtx.premiumPublisherEnabled,
+        reportMode: "briefing",
       }
     );
   } catch (e) {
@@ -1999,6 +2042,11 @@ async function main() {
     console.warn(`::warning title=Telegram not delivered::${tgRes.error}`);
   }
   console.log("[Telegram]", tgRes);
+  saveTelegramStatus("briefing", {
+    outcome: tgRes.error ? "delivery_error" : tgRes.skipped ? "not_configured" : "briefing",
+    attempted: scanRes.attempted, scanned: scanRes.scanned, previews: previews.length,
+    picks: new Set([...sniperPicks, ...topAnchors, ...topBoosters].map(p => p.match_id)).size,
+  }, tgRes);
   if (tgRes.ok && previews.length) {
     let notified = {};
     try { notified = JSON.parse(fs.readFileSync(XI_NOTIFIED_PATH, "utf8")) || {}; } catch {}

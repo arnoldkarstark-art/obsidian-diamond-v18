@@ -317,10 +317,44 @@ def classify_mtproto_error(exc: BaseException) -> tuple[str, str]:
     return "MTPROTO_ERROR", f"{name}: {msg[:240]}"
 
 
+def record_channel_delivery(
+    payload_path: Path, payload: dict, channel: str, message_id: int | None, custom_emojis: int
+) -> None:
+    mode, run_id = payload.get("report_mode"), payload.get("run_id")
+    if mode not in ("briefing", "confirmed_xi") or not isinstance(run_id, str) or not run_id.isdigit():
+        return
+    status_path = payload_path.with_name("telegram_status.json")
+    try:
+        status = json.loads(status_path.read_text(encoding="utf-8"))
+        row = status.get(mode, {})
+        if status.get("schema_version") != 1 or not isinstance(row, dict) or row.get("run_id") != run_id:
+            return
+        row["channel"] = channel
+        if message_id is not None:
+            row["public_message_id"] = message_id
+            row["custom_emojis"] = custom_emojis
+        temp = status_path.with_suffix(".tmp")
+        temp.write_text(json.dumps(status, indent=2) + "\n", encoding="utf-8")
+        temp.replace(status_path)
+    except (OSError, ValueError, TypeError):
+        print("[PremiumPublisher] Could not update public delivery status.")
+
+
 async def publish_pending(payload_path: Path) -> None:
     if not payload_path.exists():
         print("[PremiumPublisher] No pending channel post found — nothing to publish.")
         return
+
+    data: dict = {}
+    delivery = "failed"
+    public_message_id = None
+    public_custom_emojis = 0
+
+    def fallback(targets, html, url, owner, code, detail):
+        nonlocal delivery
+        ok = execute_bot_api_failsafe(targets, html, url, owner, code, detail)
+        delivery = "bot_api" if ok else "failed"
+        return ok
 
     try:
         data = json.loads(payload_path.read_text(encoding="utf-8"))
@@ -339,7 +373,7 @@ async def publish_pending(payload_path: Path) -> None:
         session_str = os.environ.get("TG_SESSION_STRING", "").strip()
 
         if not (api_id_raw.isdigit() and api_hash and session_str):
-            execute_bot_api_failsafe(
+            fallback(
                 targets, fallback_html, dashboard_url, expected_owner_id,
                 "SESSION_LOGGED_OUT",
                 "Secret TG_API_ID / TG_API_HASH / TG_SESSION_STRING kosong atau format tidak valid.",
@@ -350,7 +384,7 @@ async def publish_pending(payload_path: Path) -> None:
             from telethon import TelegramClient
             from telethon.sessions import StringSession
         except Exception as imp_err:
-            execute_bot_api_failsafe(
+            fallback(
                 targets, fallback_html, dashboard_url, expected_owner_id,
                 "TELETHON_UNAVAILABLE",
                 f"Telethon tidak tersedia ({imp_err}).",
@@ -366,7 +400,7 @@ async def publish_pending(payload_path: Path) -> None:
         try:
             await client.connect()
             if not await client.is_user_authorized():
-                execute_bot_api_failsafe(
+                fallback(
                     targets, fallback_html, dashboard_url, expected_owner_id,
                     "SESSION_LOGGED_OUT",
                     "Sesi Telegram (TG_SESSION_STRING) sudah di-logout / tidak terotorisasi.",
@@ -380,7 +414,7 @@ async def publish_pending(payload_path: Path) -> None:
 
             # LAYER 1 FAILSAFE: Owner-Override / Takeover Lock
             if expected_owner_id and actual_id and actual_id != expected_owner_id:
-                execute_bot_api_failsafe(
+                fallback(
                     targets, fallback_html, dashboard_url, expected_owner_id,
                     "OWNER_OVERRIDE_MISMATCH",
                     f"Sesi TG_SESSION_STRING milik akun lama (ID {actual_id}), tidak cocok dengan Owner aktif (ID {expected_owner_id}). Posting dari sesi lama diblokir otomatis.",
@@ -389,7 +423,7 @@ async def publish_pending(payload_path: Path) -> None:
 
             # LAYER 2 FAILSAFE: Telegram Premium expired -> fall back to crisp Unicode flags (🟠🇪🇺)
             if not is_prem:
-                execute_bot_api_failsafe(
+                fallback(
                     targets, fallback_html, dashboard_url, expected_owner_id,
                     "PREMIUM_EXPIRED",
                     f"Langganan Telegram Premium pada akun Owner (ID {actual_id}) sedang tidak aktif, sehingga custom logo klub tidak bisa dirender di channel.",
@@ -409,6 +443,10 @@ async def publish_pending(payload_path: Path) -> None:
                         formatting_entities=tl_ents,
                         link_preview=False,
                     )
+                    if target.lower() == "@enginebola":
+                        if idx == 0:
+                            public_message_id = sent.id
+                        public_custom_emojis += custom_cnt
                     print(
                         f"[PremiumPublisher] Published chunk {idx + 1}/{len(chunks)} to {target} "
                         f"(msg_id={sent.id}, utf16_len={utf16_len(text)}, custom_emojis={custom_cnt})"
@@ -416,12 +454,13 @@ async def publish_pending(payload_path: Path) -> None:
                     if idx < len(chunks) - 1:
                         await asyncio.sleep(1.5)
                 published_targets.add(target)
+            delivery = "published"
 
         except Exception as exc:
             remaining = [t for t in targets if t not in published_targets]
             if remaining:
                 code, detail = classify_mtproto_error(exc)
-                ok = execute_bot_api_failsafe(
+                ok = fallback(
                     remaining, fallback_html, dashboard_url, expected_owner_id,
                     code, detail,
                 )
@@ -433,6 +472,8 @@ async def publish_pending(payload_path: Path) -> None:
             except Exception:
                 pass
     finally:
+        if isinstance(data, dict):
+            record_channel_delivery(payload_path, data, delivery, public_message_id, public_custom_emojis)
         # Always clean up ephemeral payload so stale posts are never left behind or re-sent
         try:
             if payload_path.exists():

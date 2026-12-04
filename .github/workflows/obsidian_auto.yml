@@ -80,6 +80,9 @@ jobs:
             if [ -f data/dawn_soccer.json ]; then
               git add -- data/dawn_soccer.json
             fi
+            if [ -f data/telegram_status.json ]; then
+              git add -- data/telegram_status.json
+            fi
             if ! git diff --cached --quiet; then
               git commit -m "chore(auto): update memory.json (5W1H), emoji cache, news intel & daily picks [skip ci]"
               for attempt in 1 2 3; do
