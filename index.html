@@ -3543,6 +3543,12 @@ select option:checked, select option:hover, select option:focus {
 }
 .ai-msg.assistant p { margin: 0 0 6px; }
 .ai-msg.assistant p:last-child { margin-bottom: 0; }
+.ai-ops { min-height: 0; overflow: auto; padding: 14px; color: var(--ink-primary, #e8f3ff); }
+.ai-ops-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.ai-ops-feed { display: grid; gap: 7px; margin: 12px 0; }
+.ai-ops-feed p { margin: 0; font-size: 12px; color: var(--ink-secondary, #b1c1cd); }
+.ai-ops-feed strong { color: var(--ink-primary, #e8f3ff); }
+.ai-ops-feed a { color: var(--ice, #77dcff); font-size: 12px; }
 .ai-msg-meta {
   margin-top: 5px;
   font-family: var(--font-mono);
@@ -4377,6 +4383,7 @@ select option:checked, select option:hover, select option:focus {
         <div id="ai-quota-sub" class="ai-drawer-sub mono">Memeriksa status AI...</div>
       </div>
       <div class="ai-drawer-head-actions">
+        <button id="btn-ai-ops" class="btn btn-secondary btn-xs" type="button" aria-controls="ai-ops-panel" aria-pressed="false">Monitoring</button>
         <button id="btn-ai-clear" class="icon-btn" type="button" title="Bersihkan percakapan" aria-label="Clear chat">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
         </button>
@@ -4384,7 +4391,7 @@ select option:checked, select option:hover, select option:focus {
       </div>
     </div>
 
-    <div class="ai-context-bar">
+    <div id="ai-chat-context" class="ai-context-bar">
       <div id="ai-context-pill" class="ai-context-pill">⚽ Pilih laga untuk konteks otomatis</div>
       <label class="ai-ctx-toggle" title="Kirim data laga / radar aktif ke AI (hemat token ~350t)">
         <input id="ai-include-ctx" type="checkbox" checked />
@@ -4395,6 +4402,22 @@ select option:checked, select option:hover, select option:focus {
     <div id="ai-messages" class="ai-messages"></div>
 
     <div id="ai-quick-chips" class="ai-quick-chips"></div>
+
+    <section id="ai-ops-panel" class="ai-ops hidden" aria-labelledby="ai-ops-title">
+      <div class="ai-ops-actions">
+        <strong id="ai-ops-title">Monitoring Engine Bola</strong>
+        <button id="btn-ai-ops-refresh" class="ai-chip" type="button">Perbarui</button>
+      </div>
+      <p id="ai-ops-status" class="mono" role="status"></p>
+      <div id="ai-ops-feeds" class="ai-ops-feed"></div>
+      <div class="ai-ops-actions">
+        <button type="button" class="ai-chip" data-ai-ops="telegram">Cek Telegram</button>
+        <button type="button" class="ai-chip" data-ai-ops="match">Audit laga aktif</button>
+        <button type="button" class="ai-chip" data-ai-ops="results">Audit hasil Standard</button>
+        <button type="button" class="ai-chip" data-ai-ops="value">Evaluasi Value Banker</button>
+        <button type="button" class="ai-chip" data-ai-ops="paper">Status paper</button>
+      </div>
+    </section>
 
     <form id="ai-chat-form" class="ai-input-bar">
       <textarea id="ai-chat-input" rows="1" maxlength="900" autocomplete="off" placeholder="Ngobrol atau tanya apa saja soal laga, parlay, value, strategi..."></textarea>
@@ -8006,7 +8029,7 @@ const ObsidianEngine = (() => {
     getUsage, getAfKey, setAfKey, getAfAutoFill, setAfAutoFill, syncAfCloudStatus, getAfStatus, getBankrollConfig, setBankrollConfig,
     isPublishableFallback,
     buildFactorSnapshot, listPredictions, savePrediction, deletePrediction, settleManual, autoSettlePending,
-    recalibrateWeights, resetWeights, getAnalytics, mergeCloudMemory, exportBackup, importBackup
+    recalibrateWeights, resetWeights, getAnalytics, valueBankerReport, mergeCloudMemory, exportBackup, importBackup
   };
 })();
 
@@ -11079,9 +11102,75 @@ function initAiCopilot() {
   const modelBadge = document.getElementById("ai-model-badge");
   const quotaSub = document.getElementById("ai-quota-sub");
   const statusDot = document.getElementById("ai-status-dot");
+  const opsToggle = document.getElementById("btn-ai-ops");
+  const opsRefresh = document.getElementById("btn-ai-ops-refresh");
+  const opsPanel = document.getElementById("ai-ops-panel");
+  const opsFeeds = document.getElementById("ai-ops-feeds");
+  const opsStatus = document.getElementById("ai-ops-status");
+  const chatContext = document.getElementById("ai-chat-context");
   if (!fab || !drawer || !msgList || !form || !input) return;
 
   const AI_CONV_KEY = "eb_ai_conv_v1";
+  const opsModule = () => import("./web/enginebola-ops.mjs");
+  let opsCache = {};
+  let opsCheckedAt = 0;
+  let opsRequest = null;
+  let opsVisible = false;
+
+  async function operations(force = false) {
+    const mod = await opsModule();
+    if (!opsRequest && (force || Date.now() - opsCheckedAt > 60_000)) {
+      opsRequest = mod.loadOperations(fetch, opsCache).then(data => {
+        opsCache = data;
+        opsCheckedAt = Date.now();
+      }).finally(() => { opsRequest = null; });
+    }
+    await opsRequest;
+    return { mod, snapshot: mod.summarizeOperations(opsCache) };
+  }
+
+  function setOperationsView(open) {
+    opsVisible = open;
+    opsPanel.classList.toggle("hidden", !open);
+    for (const panel of [chatContext, msgList, chipsWrap, form]) panel.classList.toggle("hidden", open);
+    opsToggle.textContent = open ? "Kembali ke chat" : "Monitoring";
+    opsToggle.setAttribute("aria-pressed", String(open));
+    if (open) renderOperations();
+  }
+
+  async function renderOperations(force = false) {
+    opsRefresh.disabled = true;
+    opsStatus.textContent = "Membaca sumber data…";
+    try {
+      const { mod, snapshot } = await operations(force);
+      const list = snapshot.feeds.map(feed => {
+        const line = document.createElement("p");
+        const title = document.createElement("strong");
+        title.textContent = feed.label;
+        const detail = feed.key === "daily" && snapshot.daily?.upcomingPicks != null ? ` · ${snapshot.daily.upcomingPicks} laga dengan pick` :
+          feed.key === "polymarket" && snapshot.polymarket != null ? ` · ${snapshot.polymarket} laga pra-kickoff` : "";
+        line.append(title, ` · ${mod.feedStatusLabels[feed.phase]} · ${mod.printTime(feed.at)}${feed.cached ? " · snapshot terakhir" : ""}${detail}`);
+        return line;
+      });
+      for (const [label, row] of [["Briefing", snapshot.telegram.briefing], ["Update XI", snapshot.telegram.xi]]) {
+        if (!row) continue;
+        const line = document.createElement("p");
+        line.textContent = `${label} · ${row.label} · ${mod.printTime(row.at)}${row.custom_emojis != null ? ` · ${row.custom_emojis} emoji kustom` : ""}${row.phase === "stale" ? " · log lama" : ""} `;
+        if (row.link) {
+          const link = document.createElement("a");
+          link.href = row.link; link.textContent = "Bukti"; link.target = "_blank"; link.rel = "noopener noreferrer";
+          line.append(link);
+        }
+        list.push(line);
+      }
+      opsFeeds.replaceChildren(...list);
+      opsStatus.textContent = `Dicek ${mod.printTime(opsCheckedAt)}`;
+    } catch {
+      opsStatus.textContent = "Status monitoring belum tersedia. Coba perbarui.";
+    } finally {
+      opsRefresh.disabled = false;
+    }
+  }
   const aiState = {
     open: false,
     busy: false,
@@ -11268,8 +11357,11 @@ function initAiCopilot() {
   // ---- Site-Wide Pool Aggregator (Radar + Parlay + Session Cache + Cloud Daily Picks + Pending Memory) ----
   function collectSiteWidePool(dateFilter = state.currentDate) {
     const map = new Map();
+    const now = Date.now();
+    const upcoming = row => Date.parse(row.kickoff_utc) > now;
     const putFromAnalysis = (a) => {
-      if (!a || !a.match_id || a.finished) return;
+      if (!a?.match_id || a.finished || a.is_live || !upcoming(a) || a.verdict?.tier_code === "TIER_4" ||
+          !ObsidianEngine.isPublishableFallback(a)) return;
       const v = a.verdict || {}, gm = a.goal_model || {}, cm = a.corners_model || {}, vb = v.value_booster;
       map.set(String(a.match_id), {
         match_id: String(a.match_id),
@@ -11305,10 +11397,10 @@ function initAiCopilot() {
 
     // Include Auto-Bot server-scanned daily_picks.json if present
     const dp = state.cloudDailyPicks;
-    if (dp) {
+    if (dp && Date.parse(dp.generated_at) <= now && now - Date.parse(dp.generated_at) <= 18 * 3_600_000) {
       const flatDp = [...(dp.sniper_picks || []), ...(dp.top_anchors || []), ...(dp.value_boosters || [])];
       for (const p of flatDp) {
-        if (!p?.match_id || map.has(String(p.match_id))) continue;
+        if (!p?.match_id || !upcoming(p) || map.has(String(p.match_id))) continue;
         const vb = p.value_booster;
         map.set(String(p.match_id), {
           match_id: String(p.match_id),
@@ -11338,7 +11430,7 @@ function initAiCopilot() {
     try {
       const pending = ObsidianEngine.listPredictions("PENDING") || [];
       for (const p of pending) {
-        if (!p?.match_id || map.has(String(p.match_id))) continue;
+        if (!p?.match_id || !upcoming(p) || p.tier?.startsWith("TIER 4") || map.has(String(p.match_id))) continue;
         if (dateFilter && p.match_date && p.match_date < dateFilter) continue;
         const vb = p.value_booster;
         const xiOk = !!p.factors?.xi_confirmed;
@@ -11547,12 +11639,11 @@ function initAiCopilot() {
       blocks.push(`[BREAKING SQUAD NEWS]\n` + newsEntries.map((n) => `• ${n.match_label || ""}: ${n.headlines[0]?.title || ""}`).join("\n"));
     }
 
-    // Memory Track Record & Strategy Leaderboard
+    // Use the same timestamp and price checks as the local audit.
     try {
-      const an = ObsidianEngine.getAnalytics();
-      const s = an.summary || {};
-      const topSys = (an.strategy_systems || []).slice(0, 4).map((x) => `${x.name} ${x.wins}W-${x.losses}L (${x.hit_rate}%, ROI ${x.est_roi >= 0 ? "+" : ""}${x.est_roi}%)`).join(" | ");
-      blocks.push(`[MEMORY TRACK RECORD] ${s.settled || 0} settled (${s.wins || 0}W-${s.pushes || 0}P-${s.losses || 0}L, Hit ${s.hit_rate || 0}%, PnL ${s.pnl_units || 0}u, ROI ${s.roi_pct || 0}%). Top Systems: ${topSys}`);
+      const mod = await opsModule();
+      const s = mod.summarizeStandard(ObsidianEngine.listPredictions());
+      blocks.push(`[STANDARD MEMORY · SEBELUM KICKOFF] ${s.settled} laga selesai, ${s.won} menang penuh, ${s.lost} kalah penuh, ${s.push} push, ${s.half} setengah. ROI pada ${s.priced} laga dengan odds dan stake tercatat: ${mod.printPercent(s.roi)}.`);
     } catch {}
 
     return {
@@ -11582,7 +11673,7 @@ function initAiCopilot() {
       renderChips([
         { label: "Sinyal Tier A", prompt: "Jelaskan sinyal paper Tier A terkuat di Polymarket sekarang." },
         { label: "Safe NO vs Value YES", prompt: "Bandingkan sinyal Safe NO dan Value YES dari probabilitas dan risiko di Polymarket." },
-        { label: "Kenapa PASS?", prompt: "Jelaskan contoh laga Polymarket yang PASS dan aturan yang memblokir sinyal." },
+        { label: "Status paper", prompt: "Status paper" },
       ]);
       return;
     }
@@ -11619,7 +11710,7 @@ function initAiCopilot() {
       : [
           { label: "🏆 Top 5 Value Hari Ini", prompt: "Carikan 5 partai dengan value paling bagus (+EV) dan probabilitas tinggi dari seluruh jadwal hari ini.", cacheable: true },
           { label: "🚀 Top Value Boosters", prompt: "Cari partai terbaik hari ini untuk Value Booster (+EV) seperti Over 3.5, Over 4.5, AH -1.5, atau Team Over 1.5.", cacheable: true },
-          { label: "🧠 Audit Rekor Kita", prompt: "Ringkas performa historis Memory Engine Bola kita: kenapa menang, kenapa kalah, dan strategi mana yang paling profit?", cacheable: true },
+          { label: "Audit hasil Standard", prompt: "Audit hasil Standard" },
           { label: "💰 Atur Modal Kelly", prompt: "Bagaimana cara membagi stake modal dengan aman antara Safe Pick dan ¼-Kelly Value Booster?" }
         ];
     renderChips(chips);
@@ -11630,18 +11721,19 @@ function initAiCopilot() {
     const a = state.currentAnalysis;
     const ownerHint = `\n\n**Catatan:** Cloud AI belum aktif. Owner cukup ketik \`/setai gemini <API_KEY>\` di DM bot Telegram agar bisa ngobrol bebas.`;
 
-    if (pool.length && /cari|top|partai|value|rekomendasi|terbaik|probabilitas|booster|over|corner/i.test(low)) {
-      const top5 = pool.slice(0, 5).map((p, i) =>
-        `${i + 1}. **${p.home} vs ${p.away}** (${p.league} · ${p.xi_confirmed ? "XI✓" : "Pre-XI"})\n   - 🛡️ **${p.market}** (**${p.prob}%** · ${p.bookie_odds ? `Bookie \`${p.bookie_odds}x\`` : `Fair \`${p.fair_odds}x\``})${p.booster ? `\n   - 🚀 Booster: **${p.booster.label}** (${p.booster.prob}% · Fair \`${p.booster.fair}x\`)` : ""}`
-      ).join("\n");
-      return `**Top ${Math.min(5, pool.length)} Partai Value & Probabilitas Tertinggi (${state.currentDate}):**\n${top5}${ownerHint}`;
+    if (/^(?:cari|carikan|top|rekomendasi)/i.test(low)) {
+      const priced = pool.filter(p => p.xi_confirmed && p.bookie_odds > 1 && p.edge_pct >= 3)
+        .sort((a, b) => b.edge_pct - a.edge_pct).slice(0, 5);
+      if (!priced.length) return "Belum ada kandidat pra-kickoff dengan XI resmi, odds tercatat, dan estimasi EV ≥3% dalam data yang tersedia.";
+      const lines = priced.map((p, i) => `${i + 1}. **${p.home} vs ${p.away}** · ${p.market} · Model ${p.prob}% · Odds ${p.bookie_odds} · Estimasi EV +${p.edge_pct}%`);
+      return `**Kandidat dengan odds tercatat**\n${lines.join("\n")}`;
     }
 
     if (a && /bedah|analisis|laga|match|safe|booster|risiko|hedge|arti|kenapa|over|handicap|skor/i.test(low)) {
       const v = a.verdict || {}, gm = a.goal_model || {}, vb = v.value_booster;
       const lines = [
         `**Bedah Cepat: ${a.home?.name} vs ${a.away?.name}** (${a.league_name})`,
-        `- **Status XI:** ${a.xi_status} ${a.xi_confirmed ? "(eksekusi penuh aman)" : "(⚠️ stake ditahan 50% sampai T-60')"}`,
+        `- **Status XI:** ${a.xi_status}`,
         `- **Proyeksi Gol:** ${gm.home_lambda} vs ${gm.away_lambda} λ (Total **${gm.total_lambda} λ**, skor proyeksi **${gm.projected_score}**, Mercurius Index **${gm.mercurius_attack_index}**)`,
         `- **🛡️ Safe Pick:** **${v.primary_bet}** — peluang **${v.model_prob}%** (Fair \`${v.fair_odds}x\`, Stake \`${v.stake_units}u\`)`,
         vb ? `- **🚀 Value Booster (+EV):** **${vb.label}** (${vb.model_prob}%, Fair \`${vb.fair_odds}x\`, Min +EV \`${vb.min_ev_odds}x\`, ¼-Kelly \`${vb.booster_stake}u\`) — ${vb.rationale}` : `- **🚀 Value Booster:** Belum ada garis agresif yang lolos filter +EV di laga ini.`,
@@ -11712,6 +11804,40 @@ function initAiCopilot() {
 
     const isFollowUp = aiState.history.length >= 2 && !opts.quickChip;
     const typing = appendTyping(isFollowUp ? "💭 Sedang berpikir..." : "🔍 Mengecek data live ENGINE BOLA...");
+
+    let auditAction = opts.opsAction;
+    try {
+      const mod = await opsModule();
+      auditAction ||= mod.operationsIntent(clean);
+      if (auditAction) {
+        typing.setStatus("Memeriksa data sumber…");
+        let reply;
+        if (auditAction === "match") {
+          reply = mod.explainMatch(document.body.dataset.marketMode === "polymarket" ? null : state.currentAnalysis);
+        } else if (auditAction === "results") {
+          reply = mod.operationsReply(auditAction, {}, mod.summarizeStandard(ObsidianEngine.listPredictions()));
+        } else if (auditAction === "value") {
+          reply = mod.operationsReply(auditAction, {}, null, ObsidianEngine.valueBankerReport());
+        } else {
+          const { snapshot } = await operations();
+          reply = mod.operationsReply(auditAction, snapshot);
+        }
+        typing.remove();
+        await streamAssistantMessage(reply, "Audit lokal · 0 kuota AI");
+        aiState.busy = false;
+        sendBtn.disabled = false;
+        input.focus();
+        return;
+      }
+    } catch {
+      if (auditAction) {
+        typing.remove();
+        appendMessage("assistant", "Data audit belum dapat dibaca. Coba lagi dari Monitoring.", "Audit lokal");
+        aiState.busy = false;
+        sendBtn.disabled = false;
+        return;
+      }
+    }
 
     const gateUrl = String(OBSIDIAN_AUTH_GATE_URL || "").trim().replace(/\/$/, "");
     const tok = localStorage.getItem(AUTH_SESSION_KEY) || "";
@@ -11801,11 +11927,22 @@ function initAiCopilot() {
       }
       refreshContextUi();
       syncStatus();
-      setTimeout(() => { resizeInput(); input.focus(); }, 80);
-    }
+      if (opsVisible) {
+        renderOperations();
+        opsToggle.focus();
+      } else setTimeout(() => { resizeInput(); input.focus(); }, 80);
+    } else fab.focus();
   }
 
   fab.addEventListener("click", () => toggleDrawer(true));
+  opsToggle.addEventListener("click", () => setOperationsView(!opsVisible));
+  opsRefresh.addEventListener("click", () => renderOperations(true));
+  opsPanel.querySelectorAll("[data-ai-ops]").forEach(button => {
+    button.addEventListener("click", () => {
+      setOperationsView(false);
+      sendPrompt(button.textContent, { opsAction: button.dataset.aiOps });
+    });
+  });
   closeBtn?.addEventListener("click", () => toggleDrawer(false));
   clearBtn?.addEventListener("click", () => {
     aiState.history = [];
