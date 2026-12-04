@@ -1,6 +1,6 @@
 {
   "version": "OBSIDIAN_V18_7",
-  "exported_at": "2026-12-03T20:52:49.387Z",
+  "exported_at": "2026-12-04T04:50:00.355Z",
   "predictions": [
     {
       "id": 1796108804095,
@@ -70,18 +70,31 @@
         "referee": "Zac Kennard-Kettle",
         "league_avg_goals": 1.42
       },
-      "status": "PENDING",
+      "status": "LOST",
       "closing_odds": null,
       "clv_pct": null,
-      "actual_home_goals": null,
-      "actual_away_goals": null,
+      "actual_home_goals": 0,
+      "actual_away_goals": 2,
       "actual_home_corners": null,
       "actual_away_corners": null,
       "actual_1h_goals": null,
-      "pnl_units": null,
-      "brier_score": null,
-      "post_mortem": null,
-      "created_at": "2026-12-01T07:06:44.048Z"
+      "pnl_units": -0.81,
+      "brier_score": 0.5184,
+      "post_mortem": {
+        "root_cause": "LINEUP_ROTATION_SHOCK",
+        "goal_residual": -1,
+        "corner_residual": null,
+        "missed_value_tags": [],
+        "missed_value_note": null,
+        "what": "Handicap 1 (0) · Accrington Stanley DNB (72%, Fair 1.39) -> LOST. Skor aktual 0–2 vs proyeksi 1–1.",
+        "who": "Deviasi terbesar di Accrington Stanley (0 gol vs 1.82 λ, -1.82).",
+        "when": "2026-12-01 (23:45 AMT / 02:45 WIB) · Status XI: PROJECTED XI (WAIT T-60') · Rest: 3.2d vs 3.2d.",
+        "where": "League Two (Wham Stadium · Ref: Zac Kennard-Kettle).",
+        "why": "Prediksi dibuat sebelum XI resmi (PROJECTED XI (WAIT T-60')) — perubahan komposisi starter memengaruhi output gol (0–2 vs proj 1–1).",
+        "how": "Naikkan penalti Pre-XI & tunggu CONFIRMED XI di T-60' sebelum mengeksekusi stake penuh."
+      },
+      "created_at": "2026-12-01T07:06:44.048Z",
+      "settled_at": "2026-12-04T04:49:53.331Z"
     },
     {
       "id": 1796108804623,
@@ -245,18 +258,31 @@
         "referee": "Leigh Doughty",
         "league_avg_goals": 1.48
       },
-      "status": "PENDING",
+      "status": "HALF_LOST",
       "closing_odds": null,
       "clv_pct": null,
-      "actual_home_goals": null,
-      "actual_away_goals": null,
+      "actual_home_goals": 1,
+      "actual_away_goals": 1,
       "actual_home_corners": null,
       "actual_away_corners": null,
       "actual_1h_goals": null,
-      "pnl_units": null,
-      "brier_score": null,
-      "post_mortem": null,
-      "created_at": "2026-12-01T07:06:43.057Z"
+      "pnl_units": -0.405,
+      "brier_score": 0.17306,
+      "post_mortem": {
+        "root_cause": "LINEUP_ROTATION_SHOCK",
+        "goal_residual": -0.48,
+        "corner_residual": null,
+        "missed_value_tags": [],
+        "missed_value_note": null,
+        "what": "Asian Handicap 1 (-0.25) · Notts County (66.6%, Fair 1.5) -> HALF_LOST. Skor aktual 1–1 vs proyeksi 1–0.",
+        "who": "Deviasi terbesar di Notts County (1 gol vs 1.67 λ, -0.67).",
+        "when": "2026-12-01 (23:45 AMT / 02:45 WIB) · Status XI: PROJECTED XI (WAIT T-60') · Rest: 3.3d vs 3.2d.",
+        "where": "League One (Meadow Lane · Ref: Leigh Doughty).",
+        "why": "Prediksi dibuat sebelum XI resmi (PROJECTED XI (WAIT T-60')) — perubahan komposisi starter memengaruhi output gol (1–1 vs proj 1–0).",
+        "how": "Naikkan penalti Pre-XI & tunggu CONFIRMED XI di T-60' sebelum mengeksekusi stake penuh."
+      },
+      "created_at": "2026-12-01T07:06:43.057Z",
+      "settled_at": "2026-12-04T04:49:53.679Z"
     },
     {
       "id": 1796108803888,
@@ -326,18 +352,34 @@
         "referee": "Declan Brown",
         "league_avg_goals": 1.48
       },
-      "status": "PENDING",
+      "status": "HALF_LOST",
       "closing_odds": null,
       "clv_pct": null,
-      "actual_home_goals": null,
-      "actual_away_goals": null,
+      "actual_home_goals": 2,
+      "actual_away_goals": 2,
       "actual_home_corners": null,
       "actual_away_corners": null,
       "actual_1h_goals": null,
-      "pnl_units": null,
-      "brier_score": null,
-      "post_mortem": null,
-      "created_at": "2026-12-01T07:06:42.950Z"
+      "pnl_units": -0.405,
+      "brier_score": 0.18749,
+      "post_mortem": {
+        "root_cause": "LINEUP_ROTATION_SHOCK",
+        "goal_residual": 1.26,
+        "corner_residual": null,
+        "missed_value_tags": [
+          "Over 3.5",
+          "Plymouth Argyle IT O1.5"
+        ],
+        "missed_value_note": "Skor 2–2 (4 gol) melebihi safe line (Asian Handicap 1 (-0.25) · Plymouth Argyle, Fair 1.46) — market value lebih tinggi yang tembus: Over 3.5, Plymouth Argyle IT O1.5 (sinyal pra-match: totλ 2.74, |Δλ| 0.96).",
+        "what": "Asian Handicap 1 (-0.25) · Plymouth Argyle (68.3%, Fair 1.46) -> HALF_LOST. Skor aktual 2–2 vs proyeksi 1–1.",
+        "who": "Deviasi terbesar di Bromley (2 gol vs 0.89 λ, +1.11).",
+        "when": "2026-12-01 (23:45 AMT / 02:45 WIB) · Status XI: PROJECTED XI (WAIT T-60') · Rest: 3.2d vs 3.2d.",
+        "where": "League One (Home Park · Ref: Declan Brown).",
+        "why": "Prediksi dibuat sebelum XI resmi (PROJECTED XI (WAIT T-60')) — perubahan komposisi starter memengaruhi output gol (2–2 vs proj 1–1).",
+        "how": "Naikkan penalti Pre-XI & tunggu CONFIRMED XI di T-60' sebelum mengeksekusi stake penuh. | Upside Lesson: Over 3.5 / Plymouth Argyle IT O1.5 layak masuk track Value Booster pada profil λ serupa."
+      },
+      "created_at": "2026-12-01T07:06:42.950Z",
+      "settled_at": "2026-12-04T04:49:54.020Z"
     },
     {
       "id": 1796108803032,
@@ -407,18 +449,33 @@
         "referee": "Stephen Martin",
         "league_avg_goals": 1.48
       },
-      "status": "PENDING",
+      "status": "WON",
       "closing_odds": null,
       "clv_pct": null,
-      "actual_home_goals": null,
-      "actual_away_goals": null,
+      "actual_home_goals": 2,
+      "actual_away_goals": 1,
       "actual_home_corners": null,
       "actual_away_corners": null,
       "actual_1h_goals": null,
-      "pnl_units": null,
-      "brier_score": null,
-      "post_mortem": null,
-      "created_at": "2026-12-01T07:06:42.908Z"
+      "pnl_units": 0.286,
+      "brier_score": 0.08468,
+      "post_mortem": {
+        "root_cause": "HIERARCHY_TRIUMPH",
+        "goal_residual": -0.12,
+        "corner_residual": null,
+        "missed_value_tags": [
+          "Oxford United IT O1.5"
+        ],
+        "missed_value_note": "Skor 2–1 (3 gol) melebihi safe line (Handicap 1 (0) · Oxford United DNB, Fair 1.41) — market value lebih tinggi yang tembus: Oxford United IT O1.5 (sinyal pra-match: totλ 3.12, |Δλ| 0.62).",
+        "what": "Handicap 1 (0) · Oxford United DNB (70.9%, Fair 1.41) -> WON. Skor aktual 2–1 vs proyeksi 1–1.",
+        "who": "Deviasi terbesar di Sheffield Wednesday (1 gol vs 1.25 λ, -0.25).",
+        "when": "2026-12-01 (23:45 AMT / 02:45 WIB) · Status XI: PROJECTED XI (WAIT T-60') · Rest: 3.2d vs 3.2d.",
+        "where": "League One (The Kassam Stadium · Ref: Stephen Martin).",
+        "why": "Prediksi tepat (WON). Proses xG/λ (1.87–1.25) sejalan dengan skor aktual 2–1.",
+        "how": "Memperkuat kalibrasi positif untuk keluarga market Result & AH & menjaga bobot λ stabil. | Upside Lesson: Oxford United IT O1.5 layak masuk track Value Booster pada profil λ serupa."
+      },
+      "created_at": "2026-12-01T07:06:42.908Z",
+      "settled_at": "2026-12-04T04:49:54.251Z"
     },
     {
       "id": 1796108802434,
@@ -488,18 +545,34 @@
         "referee": "Sunny Sukhvir Gill",
         "league_avg_goals": 1.48
       },
-      "status": "PENDING",
+      "status": "WON",
       "closing_odds": null,
       "clv_pct": null,
-      "actual_home_goals": null,
-      "actual_away_goals": null,
+      "actual_home_goals": 0,
+      "actual_away_goals": 2,
       "actual_home_corners": null,
       "actual_away_corners": null,
       "actual_1h_goals": null,
-      "pnl_units": null,
-      "brier_score": null,
-      "post_mortem": null,
-      "created_at": "2026-12-01T07:06:42.251Z"
+      "pnl_units": 0.286,
+      "brier_score": 0.08468,
+      "post_mortem": {
+        "root_cause": "HIERARCHY_TRIUMPH",
+        "goal_residual": -1.03,
+        "corner_residual": null,
+        "missed_value_tags": [
+          "Stockport County AH -1.5",
+          "Stockport County IT O1.5"
+        ],
+        "missed_value_note": "Skor 0–2 (2 gol) melebihi safe line (Handicap 2 (0) · Stockport County DNB, Fair 1.41) — market value lebih tinggi yang tembus: Stockport County AH -1.5, Stockport County IT O1.5 (sinyal pra-match: totλ 3.03, |Δλ| 0.61).",
+        "what": "Handicap 2 (0) · Stockport County DNB (70.9%, Fair 1.41) -> WON. Skor aktual 0–2 vs proyeksi 1–1.",
+        "who": "Deviasi terbesar di Mansfield Town (0 gol vs 1.21 λ, -1.21).",
+        "when": "2026-12-01 (23:45 AMT / 02:45 WIB) · Status XI: PROJECTED XI (WAIT T-60') · Rest: 3.2d vs 3.2d.",
+        "where": "League One (One Call Stadium · Ref: Sunny Sukhvir Gill).",
+        "why": "Prediksi tepat (WON). Proses xG/λ (1.21–1.82) sejalan dengan skor aktual 0–2.",
+        "how": "Memperkuat kalibrasi positif untuk keluarga market Result & AH & menjaga bobot λ stabil. | Upside Lesson: Stockport County AH -1.5 / Stockport County IT O1.5 layak masuk track Value Booster pada profil λ serupa."
+      },
+      "created_at": "2026-12-01T07:06:42.251Z",
+      "settled_at": "2026-12-04T04:49:54.493Z"
     },
     {
       "id": 1796108802042,
@@ -569,18 +642,31 @@
         "referee": "Oliver Mackey",
         "league_avg_goals": 1.48
       },
-      "status": "PENDING",
+      "status": "WON",
       "closing_odds": null,
       "clv_pct": null,
-      "actual_home_goals": null,
-      "actual_away_goals": null,
+      "actual_home_goals": 1,
+      "actual_away_goals": 0,
       "actual_home_corners": null,
       "actual_away_corners": null,
       "actual_1h_goals": null,
-      "pnl_units": null,
-      "brier_score": null,
-      "post_mortem": null,
-      "created_at": "2026-12-01T07:06:41.873Z"
+      "pnl_units": 0.17,
+      "brier_score": 0.04244,
+      "post_mortem": {
+        "root_cause": "HIERARCHY_TRIUMPH",
+        "goal_residual": -1.49,
+        "corner_residual": null,
+        "missed_value_tags": [],
+        "missed_value_note": null,
+        "what": "Handicap 1 (0) · Huddersfield Town DNB (79.4%, Fair 1.26) -> WON. Skor aktual 1–0 vs proyeksi 1–1.",
+        "who": "Deviasi terbesar di Stevenage (0 gol vs 0.83 λ, -0.83).",
+        "when": "2026-12-01 (23:45 AMT / 02:45 WIB) · Status XI: PROJECTED XI (WAIT T-60') · Rest: 4.99d vs 3.2d.",
+        "where": "League One (Accu Stadium · Ref: Oliver Mackey).",
+        "why": "Prediksi tepat (WON). Proses xG/λ (1.66–0.83) sejalan dengan skor aktual 1–0.",
+        "how": "Memperkuat kalibrasi positif untuk keluarga market Result & AH & menjaga bobot λ stabil."
+      },
+      "created_at": "2026-12-01T07:06:41.873Z",
+      "settled_at": "2026-12-04T04:49:54.816Z"
     },
     {
       "id": 1796108801994,
@@ -651,18 +737,31 @@
         "referee": "Isaac Searle",
         "league_avg_goals": 1.48
       },
-      "status": "PENDING",
+      "status": "LOST",
       "closing_odds": null,
       "clv_pct": null,
-      "actual_home_goals": null,
-      "actual_away_goals": null,
+      "actual_home_goals": 3,
+      "actual_away_goals": 0,
       "actual_home_corners": null,
       "actual_away_corners": null,
       "actual_1h_goals": null,
-      "pnl_units": null,
-      "brier_score": null,
-      "post_mortem": null,
-      "created_at": "2026-12-01T07:06:41.753Z"
+      "pnl_units": -0.81,
+      "brier_score": 0.45698,
+      "post_mortem": {
+        "root_cause": "LINEUP_ROTATION_SHOCK",
+        "goal_residual": 0.13,
+        "corner_residual": null,
+        "missed_value_tags": [],
+        "missed_value_note": null,
+        "what": "Handicap 2 (0) · Leicester City DNB (67.6%, Fair 1.48) -> LOST. Skor aktual 3–0 vs proyeksi 1–1.",
+        "who": "Deviasi terbesar di Cambridge United (3 gol vs 1.2 λ, +1.8).",
+        "when": "2026-12-01 (23:45 AMT / 02:45 WIB) · Status XI: PROJECTED XI (WAIT T-60') · Rest: 3.3d vs 3.2d.",
+        "where": "League One (Cledara Abbey Stadium · Ref: Isaac Searle).",
+        "why": "Prediksi dibuat sebelum XI resmi (PROJECTED XI (WAIT T-60')) — perubahan komposisi starter memengaruhi output gol (3–0 vs proj 1–1).",
+        "how": "Naikkan penalti Pre-XI & tunggu CONFIRMED XI di T-60' sebelum mengeksekusi stake penuh."
+      },
+      "created_at": "2026-12-01T07:06:41.753Z",
+      "settled_at": "2026-12-04T04:49:55.046Z"
     },
     {
       "id": 1796108801159,
@@ -732,18 +831,31 @@
         "referee": "Scott Oldham",
         "league_avg_goals": 1.48
       },
-      "status": "PENDING",
+      "status": "WON",
       "closing_odds": null,
       "clv_pct": null,
-      "actual_home_goals": null,
-      "actual_away_goals": null,
+      "actual_home_goals": 1,
+      "actual_away_goals": 1,
       "actual_home_corners": null,
       "actual_away_corners": null,
       "actual_1h_goals": null,
-      "pnl_units": null,
-      "brier_score": null,
-      "post_mortem": null,
-      "created_at": "2026-12-01T07:06:41.047Z"
+      "pnl_units": 0.193,
+      "brier_score": 0.05108,
+      "post_mortem": {
+        "root_cause": "HIERARCHY_TRIUMPH",
+        "goal_residual": -0.77,
+        "corner_residual": null,
+        "missed_value_tags": [],
+        "missed_value_note": null,
+        "what": "Asian Handicap 2 (+1) · Milton Keynes Dons (77.4%, Fair 1.29) -> WON. Skor aktual 1–1 vs proyeksi 1–1.",
+        "who": "Deviasi terbesar di Bradford City (1 gol vs 1.49 λ, -0.49).",
+        "when": "2026-12-01 (23:45 AMT / 02:45 WIB) · Status XI: PROJECTED XI (WAIT T-60') · Rest: 3.2d vs 3.3d.",
+        "where": "League One (Mbanq Valley Parade · Ref: Scott Oldham).",
+        "why": "Prediksi tepat (WON). Proses xG/λ (1.49–1.28) sejalan dengan skor aktual 1–1.",
+        "how": "Memperkuat kalibrasi positif untuk keluarga market Result & AH & menjaga bobot λ stabil."
+      },
+      "created_at": "2026-12-01T07:06:41.047Z",
+      "settled_at": "2026-12-04T04:49:55.341Z"
     },
     {
       "id": 1796108801451,
@@ -815,18 +927,31 @@
         "referee": "Andrew Humphries",
         "league_avg_goals": 1.48
       },
-      "status": "PENDING",
+      "status": "WON",
       "closing_odds": null,
       "clv_pct": null,
-      "actual_home_goals": null,
-      "actual_away_goals": null,
+      "actual_home_goals": 1,
+      "actual_away_goals": 1,
       "actual_home_corners": null,
       "actual_away_corners": null,
       "actual_1h_goals": null,
-      "pnl_units": null,
-      "brier_score": null,
-      "post_mortem": null,
-      "created_at": "2026-12-01T07:06:40.937Z"
+      "pnl_units": 0.302,
+      "brier_score": 0.0888,
+      "post_mortem": {
+        "root_cause": "HIERARCHY_TRIUMPH",
+        "goal_residual": -0.89,
+        "corner_residual": null,
+        "missed_value_tags": [],
+        "missed_value_note": null,
+        "what": "Double Chance 2X (Wigan Athletic) (70.2%, Fair 1.43) -> WON. Skor aktual 1–1 vs proyeksi 1–1.",
+        "who": "Deviasi terbesar di Wigan Athletic (1 gol vs 1.52 λ, -0.52).",
+        "when": "2026-12-01 (23:45 AMT / 02:45 WIB) · Status XI: PROJECTED XI (WAIT T-60') · Rest: 3.2d vs 3.2d.",
+        "where": "League One (Pirelli Stadium · Ref: Andrew Humphries).",
+        "why": "Prediksi tepat (WON). Proses xG/λ (1.37–1.52) sejalan dengan skor aktual 1–1.",
+        "how": "Memperkuat kalibrasi positif untuk keluarga market Result & AH & menjaga bobot λ stabil."
+      },
+      "created_at": "2026-12-01T07:06:40.937Z",
+      "settled_at": "2026-12-04T04:49:55.564Z"
     },
     {
       "id": 1796108801163,
@@ -898,18 +1023,34 @@
         "referee": "Aaron Jackson",
         "league_avg_goals": 1.48
       },
-      "status": "PENDING",
+      "status": "LOST",
       "closing_odds": null,
       "clv_pct": null,
-      "actual_home_goals": null,
-      "actual_away_goals": null,
+      "actual_home_goals": 0,
+      "actual_away_goals": 2,
       "actual_home_corners": null,
       "actual_away_corners": null,
       "actual_1h_goals": null,
-      "pnl_units": null,
-      "brier_score": null,
-      "post_mortem": null,
-      "created_at": "2026-12-01T07:06:40.847Z"
+      "pnl_units": -0.81,
+      "brier_score": 0.52853,
+      "post_mortem": {
+        "root_cause": "LINEUP_ROTATION_SHOCK",
+        "goal_residual": -1.13,
+        "corner_residual": null,
+        "missed_value_tags": [
+          "Luton Town AH -1.5",
+          "Luton Town IT O1.5"
+        ],
+        "missed_value_note": "Skor 0–2 (2 gol) melebihi safe line (Individual Total 1 Over (0.5) · Blackpool, Fair 1.38) — market value lebih tinggi yang tembus: Luton Town AH -1.5, Luton Town IT O1.5 (sinyal pra-match: totλ 3.13, |Δλ| 0.93).",
+        "what": "Individual Total 1 Over (0.5) · Blackpool (72.7%, Fair 1.38) -> LOST. Skor aktual 0–2 vs proyeksi 1–1.",
+        "who": "Deviasi terbesar di Blackpool (0 gol vs 1.1 λ, -1.1).",
+        "when": "2026-12-01 (23:45 AMT / 02:45 WIB) · Status XI: PROJECTED XI (WAIT T-60') · Rest: 3.2d vs 3.2d.",
+        "where": "League One (Bloomfield Road · Ref: Aaron Jackson).",
+        "why": "Prediksi dibuat sebelum XI resmi (PROJECTED XI (WAIT T-60')) — perubahan komposisi starter memengaruhi output gol (0–2 vs proj 1–1).",
+        "how": "Naikkan penalti Pre-XI & tunggu CONFIRMED XI di T-60' sebelum mengeksekusi stake penuh. | Upside Lesson: Luton Town AH -1.5 / Luton Town IT O1.5 layak masuk track Value Booster pada profil λ serupa."
+      },
+      "created_at": "2026-12-01T07:06:40.847Z",
+      "settled_at": "2026-12-04T04:49:55.826Z"
     },
     {
       "id": 1796108800869,
@@ -980,18 +1121,34 @@
         "referee": "Ben Speedie",
         "league_avg_goals": 1.48
       },
-      "status": "PENDING",
+      "status": "WON",
       "closing_odds": null,
       "clv_pct": null,
-      "actual_home_goals": null,
-      "actual_away_goals": null,
+      "actual_home_goals": 2,
+      "actual_away_goals": 2,
       "actual_home_corners": null,
       "actual_away_corners": null,
       "actual_1h_goals": null,
-      "pnl_units": null,
-      "brier_score": null,
-      "post_mortem": null,
-      "created_at": "2026-12-01T07:06:40.227Z"
+      "pnl_units": 0.232,
+      "brier_score": 0.06452,
+      "post_mortem": {
+        "root_cause": "HIERARCHY_TRIUMPH",
+        "goal_residual": 0.64,
+        "corner_residual": null,
+        "missed_value_tags": [
+          "Over 3.5",
+          "Wycombe Wanderers IT O1.5"
+        ],
+        "missed_value_note": "Skor 2–2 (4 gol) melebihi safe line (Asian Handicap 1 (+1) · Barnsley, Fair 1.34) — market value lebih tinggi yang tembus: Over 3.5, Wycombe Wanderers IT O1.5 (sinyal pra-match: totλ 3.36, |Δλ| 0.22).",
+        "what": "Asian Handicap 1 (+1) · Barnsley (74.6%, Fair 1.34) -> WON. Skor aktual 2–2 vs proyeksi 1–1.",
+        "who": "Deviasi terbesar di Barnsley (2 gol vs 1.57 λ, +0.43).",
+        "when": "2026-12-01 (23:45 AMT / 02:45 WIB) · Status XI: PROJECTED XI (WAIT T-60') · Rest: 3.2d vs 3.2d.",
+        "where": "League One (Oakwell · Ref: Ben Speedie).",
+        "why": "Prediksi tepat (WON). Proses xG/λ (1.57–1.79) sejalan dengan skor aktual 2–2.",
+        "how": "Memperkuat kalibrasi positif untuk keluarga market Result & AH & menjaga bobot λ stabil. | Upside Lesson: Over 3.5 / Wycombe Wanderers IT O1.5 layak masuk track Value Booster pada profil λ serupa."
+      },
+      "created_at": "2026-12-01T07:06:40.227Z",
+      "settled_at": "2026-12-04T04:49:56.056Z"
     },
     {
       "id": 1796108801135,
@@ -1060,18 +1217,33 @@
         "referee": "Stephen Parkinson",
         "league_avg_goals": 1.48
       },
-      "status": "PENDING",
+      "status": "WON",
       "closing_odds": null,
       "clv_pct": null,
-      "actual_home_goals": null,
-      "actual_away_goals": null,
+      "actual_home_goals": 2,
+      "actual_away_goals": 1,
       "actual_home_corners": null,
       "actual_away_corners": null,
       "actual_1h_goals": null,
-      "pnl_units": null,
-      "brier_score": null,
-      "post_mortem": null,
-      "created_at": "2026-12-01T07:06:40.214Z"
+      "pnl_units": 0.271,
+      "brier_score": 0.0784,
+      "post_mortem": {
+        "root_cause": "HIERARCHY_TRIUMPH",
+        "goal_residual": -0.2,
+        "corner_residual": null,
+        "missed_value_tags": [
+          "Leyton Orient IT O1.5"
+        ],
+        "missed_value_note": "Skor 2–1 (3 gol) melebihi safe line (Handicap 1 (0) · Leyton Orient DNB, Fair 1.39) — market value lebih tinggi yang tembus: Leyton Orient IT O1.5 (sinyal pra-match: totλ 3.20, |Δλ| 0.68).",
+        "what": "Handicap 1 (0) · Leyton Orient DNB (72%, Fair 1.39) -> WON. Skor aktual 2–1 vs proyeksi 1–1.",
+        "who": "Deviasi terbesar di Peterborough United (1 gol vs 1.26 λ, -0.26).",
+        "when": "2026-12-01 (23:00 AMT / 02:00 WIB) · Status XI: PROJECTED XI (WAIT T-60') · Rest: 3.17d vs 3.27d.",
+        "where": "League One (BetWright Stadium · Ref: Stephen Parkinson).",
+        "why": "Prediksi tepat (WON). Proses xG/λ (1.94–1.26) sejalan dengan skor aktual 2–1.",
+        "how": "Memperkuat kalibrasi positif untuk keluarga market Result & AH & menjaga bobot λ stabil. | Upside Lesson: Leyton Orient IT O1.5 layak masuk track Value Booster pada profil λ serupa."
+      },
+      "created_at": "2026-12-01T07:06:40.214Z",
+      "settled_at": "2026-12-04T04:49:56.298Z"
     },
     {
       "id": 1796108800839,
@@ -1146,18 +1318,34 @@
         "referee": "Andrew Kitchen",
         "league_avg_goals": 1.48
       },
-      "status": "PENDING",
+      "status": "LOST",
       "closing_odds": null,
       "clv_pct": null,
-      "actual_home_goals": null,
-      "actual_away_goals": null,
-      "actual_home_corners": null,
-      "actual_away_corners": null,
-      "actual_1h_goals": null,
-      "pnl_units": null,
-      "brier_score": null,
-      "post_mortem": null,
-      "created_at": "2026-12-01T07:06:40.195Z"
+      "actual_home_goals": 2,
+      "actual_away_goals": 0,
+      "actual_home_corners": 4,
+      "actual_away_corners": 7,
+      "actual_1h_goals": 1,
+      "pnl_units": -0.36,
+      "brier_score": 0.61152,
+      "post_mortem": {
+        "root_cause": "LINEUP_ROTATION_SHOCK",
+        "goal_residual": -1.24,
+        "corner_residual": 4.3,
+        "missed_value_tags": [
+          "Coventry City AH -1.5",
+          "Coventry City IT O1.5"
+        ],
+        "missed_value_note": "Skor 2–0 (2 gol) melebihi safe line (Asian Handicap 2 (+1) · Ipswich Town, Fair 1.28) — market value lebih tinggi yang tembus: Coventry City AH -1.5, Coventry City IT O1.5 (sinyal pra-match: totλ 3.24, |Δλ| 0.08).",
+        "what": "Asian Handicap 2 (+1) · Ipswich Town (78.2%, Fair 1.28) -> LOST. Skor aktual 2–0 vs proyeksi 1–1 · Corners 11 (selisih +4.3).",
+        "who": "Deviasi terbesar di Ipswich Town (0 gol vs 1.58 λ, -1.58) · Absen: Caleb Yirenkyi (Coventry City, Tier A), Aurèle Amenda (Coventry City, Tier A).",
+        "when": "2026-12-01 (00:00 AMT / 03:00 WIB) · Status XI: PROJECTED XI (WAIT T-60') · Rest: 3.21d vs 3.1d.",
+        "where": "Premier League (Coventry Building Society Arena · Ref: Andrew Kitchen).",
+        "why": "Prediksi dibuat sebelum XI resmi (PROJECTED XI (WAIT T-60')) dengan absensi penting (Caleb Yirenkyi (Coventry City, Tier A), Aurèle Amenda (Coventry City, Tier A)) — perubahan komposisi starter memengaruhi output gol (2–0 vs proj 1–1).",
+        "how": "Naikkan penalti Pre-XI & tunggu CONFIRMED XI di T-60' sebelum mengeksekusi stake penuh. | Upside Lesson: Coventry City AH -1.5 / Coventry City IT O1.5 layak masuk track Value Booster pada profil λ serupa."
+      },
+      "created_at": "2026-12-01T07:06:40.195Z",
+      "settled_at": "2026-12-04T04:49:56.370Z"
     },
     {
       "id": 1796068404976,
@@ -28529,8 +28717,8 @@
   ],
   "weights": {
     "home_advantage": 1.12,
-    "goal_lambda_scale": 0.9965,
-    "corner_lambda_scale": 0.9898,
+    "goal_lambda_scale": 0.993,
+    "corner_lambda_scale": 0.9913,
     "dixon_coles_rho": -0.11,
     "xg_blend_weight": 0.58,
     "form_blend_weight": 0.42,
@@ -28577,32 +28765,37 @@
         "roi": -100
       },
       "Team Totals": {
-        "prob_shift": 0.0585,
+        "prob_shift": 0.0501,
         "confidence_mult": 1.05,
         "blocked": false,
-        "samples": 15,
-        "brier": 0.0871,
-        "roi": 16.2
+        "samples": 16,
+        "brier": 0.1147,
+        "roi": 10.2
       },
       "Result & AH": {
-        "prob_shift": 0.0305,
+        "prob_shift": 0.0281,
         "confidence_mult": 1,
         "blocked": false,
-        "samples": 186,
-        "brier": 0.1764,
-        "roi": 0.7
+        "samples": 198,
+        "brier": 0.178,
+        "roi": 0.3
       }
     },
     "factor_penalties": {
       "pre_xi": 4,
       "data_gap": 0,
-      "fatigue": 3
+      "fatigue": 4
     },
-    "total_settled": 292,
-    "last_trained_at": "2026-12-02T20:52:02.486Z",
-    "first_half_ratio": 0.4674
+    "total_settled": 305,
+    "last_trained_at": "2026-12-04T04:50:00.351Z",
+    "first_half_ratio": 0.4675
   },
   "logs": [
+    {
+      "created_at": "2026-12-04T04:50:00.354Z",
+      "settled_count": 305,
+      "summary": "Calibrated on 305 bets (Brier 0.1866, ROI -2.6%, Goal×0.993, Corner×0.9913, 1H=0.4675). Goals trim (-6.2%); Corners trim (-5.6%); First Half Edge-Policy haircut; Team Totals boost; Pre-XI haircut -4; Fatigue haircut -4; Top Miss: LINEUP_ROTATION_SHOCK (48x)"
+    },
     {
       "created_at": "2026-12-02T20:52:02.488Z",
       "settled_count": 292,
@@ -28697,11 +28890,6 @@
       "created_at": "2026-11-27T15:29:12.104Z",
       "settled_count": 103,
       "summary": "Calibrated on 103 bets (Brier 0.1787, ROI -0.6%, Goal×1.0162, Corner×0.9361, 1H=0.425). First Half trim (-5.8%); Result & AH boost; Pre-XI haircut -8; Fatigue haircut -3; Top Miss: LINEUP_ROTATION_SHOCK (17x)"
-    },
-    {
-      "created_at": "2026-11-27T14:44:13.321Z",
-      "settled_count": 92,
-      "summary": "Calibrated on 92 bets (Brier 0.1731, ROI -0.4%, Goal×1.0101, Corner×0.9285, 1H=0.432). First Half trim (-5.8%); Result & AH boost; Pre-XI haircut -9; Fatigue haircut -5; Top Miss: LINEUP_ROTATION_SHOCK (14x)"
     }
   ],
   "bankroll": {
@@ -28711,7 +28899,7 @@
     "max_daily_pct": 10,
     "max_drawdown_pct": 15
   },
-  "synced_by": "github_actions_xi_sniper",
+  "synced_by": "verified_settlement_backfill",
   "usage": {
     "date": "2026-12-03",
     "fotmob": 0,
