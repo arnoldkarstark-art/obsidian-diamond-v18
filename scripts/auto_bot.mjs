@@ -1221,6 +1221,28 @@ function humanizeMarket(key, fallbackLabel, home, away) {
   return { title: fallbackLabel || key, explain: "" };
 }
 
+const isEspnMatch = (analysis) => String(analysis.match_id).startsWith("espn:");
+const teamBadgeId = (analysis, team) => {
+  const id = String(team.id || "");
+  return id && isEspnMatch(analysis) && !id.startsWith("espn:") ? `espn:${id}` : id;
+};
+const leagueBadgeId = (analysis) => isEspnMatch(analysis) ? "" : analysis.league_id;
+
+function xiPassReasons(analysis, fallbackEligible) {
+  const { verdict, risk_audit: risk } = analysis;
+  const reasons = [];
+  if (verdict.tier_code === "TIER_4") reasons.push("veto risiko dari model");
+  if ((isEspnMatch(analysis) && !fallbackEligible) || !analysis.is_priority) {
+    if (risk?.has_xg_data !== true) reasons.push("data xG belum lengkap");
+    if (!Number.isFinite(risk?.data_confidence)) reasons.push("skor kualitas data belum tersedia");
+    else if (risk.data_confidence < 68) reasons.push(`skor kualitas data ${risk.data_confidence}/100 (minimum 68)`);
+  }
+  if (isEspnMatch(analysis) && !fallbackEligible &&
+      (!Number.isFinite(verdict.bookmaker_odds) || verdict.bookmaker_odds <= 1)) reasons.push("odds bandar belum terverifikasi");
+  if (!fallbackEligible && !reasons.length) reasons.push("data dari sumber fallback belum lolos verifikasi");
+  return reasons;
+}
+
 async function main() {
   fs.mkdirSync(DATA_DIR, { recursive: true });
   const localStorage = createFileBackedStorage(MEMORY_PATH);
@@ -1398,7 +1420,7 @@ async function main() {
   };
   console.log(`[AutoBadge] Dynamic crest auto-gen: ${emojiPack.canUpload ? `ACTIVE (@${tgCtx.botUsername}, pack #${emojiPack.cache.pack_index})` : "OFF (dry-run or missing owner_id)"} | cached teams=${Object.keys(emojiPack.cache.teams).length}, leagues=${Object.keys(emojiPack.cache.leagues).length}`);
 
-  // ---- STAGE 2: CONFIRMED-XI SNIPER MODE (T-75' to T-10' pre-kickoff window, zero spam) ----
+  // ---- STAGE 2: CONFIRMED-XI SNIPER MODE ----
   if (botMode === "xi_sniper") {
     let notified = {};
     if (fs.existsSync(XI_NOTIFIED_PATH)) {
@@ -1411,6 +1433,7 @@ async function main() {
     }
 
     const VOLATILE_LEAGUE_RE = /\b(friendly|friendlies|u16|u17|u18|u19|u20|u21|u23|youth|reserves|primavera|leumit|regionalliga|paulista|carioca|paranaense|mineiro|gaucho)\b/i;
+    const isWatched = (match) => Boolean(notified[`watch:${match.match_id}`]);
     const soonMatches = flat
       .filter((m) => {
         if (!isUpcoming(m)) return false;
@@ -1419,37 +1442,35 @@ async function main() {
         const ko = m.kickoff_utc ? new Date(m.kickoff_utc).getTime() : NaN;
         if (Number.isNaN(ko)) return false;
         const minsToKo = (ko - now.getTime()) / 60000;
-        return minsToKo >= 8 && minsToKo <= 88;
+        return minsToKo >= (isWatched(m) ? 2 : 8) && minsToKo <= 88;
       })
-      .sort((a, b) => (a.is_priority ? 0 : 1) - (b.is_priority ? 0 : 1))
+      .sort((a, b) => Number(isWatched(b)) - Number(isWatched(a)) ||
+        Number(b.is_priority) - Number(a.is_priority) || Date.parse(a.kickoff_utc) - Date.parse(b.kickoff_utc))
       .slice(0, 12);
 
-    console.log(`[XI Sniper] Checking ${soonMatches.length} fixture(s) kicking off in 8–88 mins for Official Starting XI...`);
+    console.log(`[XI Sniper] Checking ${soonMatches.length} fixture(s) before kickoff, ${soonMatches.filter(isWatched).length} from the watchlist.`);
     const confirmedAudits = [];
     const dawnAnalyses = [];
     for (const m of soonMatches) {
       try {
         const a = await eng.analyzeMatchById(m.match_id, { matchStub: m, forceRefresh: true });
-        if (!a || !a.xi_confirmed) continue;
-        const watched = Boolean(notified[`watch:${a.match_id}`]);
-        const eligible = eng.isPublishableFallback(a) && a.verdict.tier_code !== "TIER_4" &&
-          (a.is_priority || (a.risk_audit?.data_confidence >= 68 && a.risk_audit?.has_xg_data === true));
-        if (watched && !eligible) {
-          confirmedAudits.push({ ...a, lineupOnly: true });
+        if (!a?.xi_confirmed) {
+          console.log(`[XI Sniper] ${m.match_id}: ${a ? "XI belum resmi" : "analisis belum tersedia"}.`);
           continue;
         }
-        if (!eng.isPublishableFallback(a)) continue;
-        dawnAnalyses.push(a);
-        if (a.verdict.tier_code === "TIER_4") continue;
-        // V18.12: Skip thin-data / no-xG obscure non-priority leagues so @enginebola stays sharp
-        const dConf = Number(a.risk_audit?.data_confidence ?? 0);
-        const hasXg = a.home?.metrics?.xg_pm !== null && a.away?.metrics?.xg_pm !== null;
-        if (!a.is_priority && (dConf < 68 || !hasXg)) {
-          console.log(`[XI Sniper] Skipping thin-data/no-xG non-priority match: ${a.home.name} vs ${a.away.name} (${a.league_name}, conf=${dConf}, xG=${hasXg})`);
+        const fallbackEligible = eng.isPublishableFallback(a);
+        const passReasons = xiPassReasons(a, fallbackEligible);
+        if (isWatched(m) && passReasons.length) {
+          console.log(`[XI Sniper] ${m.match_id}: PASS · ${passReasons.join(" · ")}`);
+          confirmedAudits.push({ ...a, passReasons });
           continue;
         }
-        confirmedAudits.push(a);
-      } catch {}
+        if (fallbackEligible) dawnAnalyses.push(a);
+        if (passReasons.length) console.log(`[XI Sniper] ${m.match_id}: PASS · ${passReasons.join(" · ")}`);
+        else confirmedAudits.push(a);
+      } catch {
+        console.warn(`[XI Sniper] ${m.match_id}: gagal membaca analisis.`);
+      }
     }
 
     // Save updated memory (with Confirmed-XI updates & preserved emoji_cache)
@@ -1469,32 +1490,37 @@ async function main() {
     // Auto-generate & cache 100x100 custom emoji crests for any new teams/leagues in this Confirmed-XI alert
     await emojiPack.prewarmBatch(
       confirmedAudits.map((a) => ({
-        leagueId: a.league_id,
+        leagueId: leagueBadgeId(a),
         leagueName: a.league_name,
         leagueFallback: a.league_emoji || eng.getLeagueEmoji(a.league_name, a.country_code),
-        homeId: a.home.id,
+        homeId: teamBadgeId(a, a.home),
         homeName: a.home.name,
         homeFallback: a.home.flag || eng.getTeamFlag(a.home.name, a.league_name, a.country_code),
-        awayId: a.away.id,
+        awayId: teamBadgeId(a, a.away),
         awayName: a.away.name,
         awayFallback: a.away.flag || eng.getTeamFlag(a.away.name, a.league_name, a.country_code),
       }))
     );
 
-    const shiftedCount = confirmedAudits.filter((a) => a.xi_shift && a.xi_shift.changed).length;
+    const auditsToSend = confirmedAudits.filter((a) => !a.is_live && !a.finished && Date.parse(a.kickoff_utc) > Date.now());
+    if (!auditsToSend.length) {
+      console.log("[XI Sniper] Kickoff sudah lewat untuk semua update yang disiapkan.");
+      return;
+    }
+    const shiftedCount = auditsToSend.filter((a) => !a.passReasons?.length && a.xi_shift?.changed).length;
     const buildXiMsg = (ep) => {
       const xiLines = [];
       xiLines.push(`${ep.uiIcon("ball", "⚽")} <b>ENGINE BOLA · UPDATE STARTING XI RESMI</b>`);
       xiLines.push(`<i>${escHtml(fmtDateIndo(now))} · ${fmtTime(now, TZ_AMT)} AMT / ${fmtTime(now, TZ_WIB)} WIB</i>`);
-      xiLines.push(`<i>Susunan pemain (Starting XI) resmi telah terkonfirmasi untuk ${confirmedAudits.length} pertandingan berikut${shiftedCount ? ` · ${ep.uiIcon("shift", "🔄")} <b>${shiftedCount} prediksi berubah pasca XI!</b>` : ""}:</i>`);
+      xiLines.push(`<i>${auditsToSend.length} update XI resmi dari ${soonMatches.length} laga yang diperiksa${shiftedCount ? ` · ${ep.uiIcon("shift", "🔄")} <b>${shiftedCount} prediksi berubah pasca XI!</b>` : ""}.</i>`);
 
-      confirmedAudits.forEach((a, idx) => {
+      auditsToSend.forEach((a, idx) => {
         const sp = a.verdict.sniper_pick;
         const v = a.verdict;
         const cm = a.corners_model;
-        const lgEm = ep.leagueIcon(a.league_id, a.league_name, a.league_emoji || eng.getLeagueEmoji(a.league_name, a.country_code));
-        const hFlag = ep.teamIcon(a.home.id, a.home.name, a.home.flag || eng.getTeamFlag(a.home.name, a.league_name, a.country_code));
-        const aFlag = ep.teamIcon(a.away.id, a.away.name, a.away.flag || eng.getTeamFlag(a.away.name, a.league_name, a.country_code));
+        const lgEm = ep.leagueIcon(leagueBadgeId(a), a.league_name, a.league_emoji || eng.getLeagueEmoji(a.league_name, a.country_code));
+        const hFlag = ep.teamIcon(teamBadgeId(a, a.home), a.home.name, a.home.flag || eng.getTeamFlag(a.home.name, a.league_name, a.country_code));
+        const aFlag = ep.teamIcon(teamBadgeId(a, a.away), a.away.name, a.away.flag || eng.getTeamFlag(a.away.name, a.league_name, a.country_code));
         const priInfo = humanizeMarket(v.market_key, v.primary_bet, a.home.name, a.away.name);
         const spInfo = sp ? humanizeMarket(sp.key, sp.label, a.home.name, a.away.name) : null;
         const card = [
@@ -1503,8 +1529,9 @@ async function main() {
           `${lgEm} ${escHtml(a.league_name)} · <code>${escHtml(fmtKickoffDual(a.kickoff_utc))}</code>`,
           `FORMASI RESMI · <b>${escHtml(a.home.formation)}</b> vs <b>${escHtml(a.away.formation)}</b>`,
         ];
-        if (a.lineupOnly) {
-          card.push("<b>PREDIKSI SEMENTARA DITARIK · TOP PICK BELUM LOLOS VERIFIKASI</b>");
+        if (a.passReasons?.length) {
+          card.push("<b>PASS · PREDIKSI AWAL TIDAK DILANJUTKAN</b>");
+          card.push(`Alasan · ${escHtml(a.passReasons.join(" · "))}`);
           xiLines.push("", `<blockquote>${card.join("\n")}</blockquote>`);
           return;
         }
@@ -1559,7 +1586,7 @@ async function main() {
       });
       console.log("[Telegram XI Sniper]", tgRes);
       if (tgRes.ok) {
-        for (const a of confirmedAudits) notified[String(a.match_id)] = Date.now();
+        for (const a of auditsToSend) notified[String(a.match_id)] = Date.now();
         fs.writeFileSync(XI_NOTIFIED_PATH, JSON.stringify(notified, null, 2), "utf8");
       }
     } catch (e) {
@@ -1573,10 +1600,9 @@ async function main() {
   const scanRes = await eng.scanDailyTopPicks(flat, scanLimit);
   const previews = (scanRes.analyses || []).filter(a => !a.xi_confirmed && !a.is_live && !a.finished &&
     Number.isFinite(a.goal_model?.total_lambda) && a.kickoff_utc && Date.parse(a.kickoff_utc) > Date.now())
-    .sort((a, b) => Number(b.is_priority) - Number(a.is_priority) || b.verdict.confidence - a.verdict.confidence)
-    .slice(0, 3);
-  const previewTeamId = (a, team) => !team.id ? "" : String(a.match_id).startsWith("espn:") ? `espn:${team.id}` : team.id;
-  const previewLeagueId = a => String(a.match_id).startsWith("espn:") ? "" : a.league_id;
+    .sort((a, b) => Number(b.is_priority) - Number(a.is_priority) || b.verdict.confidence - a.verdict.confidence);
+  const previewCount = previews.length;
+  previews.splice(6);
   console.log(`[Daily Scanner] Analyzed ${scanRes.scanned}/${scanRes.attempted}; ESPN fallback awaiting verified data: ${scanRes.fallback_review}.`);
   publishDawnSoccerFeed((scanRes.analyses || []).filter(eng.isPublishableFallback));
   const analytics = eng.getAnalytics();
@@ -1725,9 +1751,9 @@ async function main() {
   // 3b. Auto-generate & cache 100x100 custom emoji crests for any new teams/leagues in today's report
   const toPrewarm = [
     ...previews.map(a => ({
-      league_id: previewLeagueId(a), league: a.league_name, league_emoji: a.league_emoji,
-      home_id: previewTeamId(a, a.home), home: a.home.name, home_flag: a.home.flag,
-      away_id: previewTeamId(a, a.away), away: a.away.name, away_flag: a.away.flag,
+      league_id: leagueBadgeId(a), league: a.league_name, league_emoji: a.league_emoji,
+      home_id: teamBadgeId(a, a.home), home: a.home.name, home_flag: a.home.flag,
+      away_id: teamBadgeId(a, a.away), away: a.away.name, away_flag: a.away.flag,
     })),
     ...sniperPicks,
     ...topAnchors,
@@ -1754,7 +1780,8 @@ async function main() {
     lines.push(`${ep.uiIcon("ball", "⚽")} <b>ENGINE BOLA · DAILY RADAR</b>`);
     lines.push(`<i>${escHtml(fmtDateIndo(now))} · ${fmtTime(now, TZ_AMT)} AMT / ${fmtTime(now, TZ_WIB)} WIB</i>`);
     if (previews.length) {
-      lines.push("", "<b>PREDIKSI SEMENTARA · STARTING XI BELUM RESMI</b>");
+      lines.push("", "<b>PREDIKSI SEMENTARA · STARTING XI BELUM RESMI</b>",
+        `<i>${previews.length} dari ${previewCount} laga dengan proyeksi pra-XI ditampilkan.</i>`);
       for (const a of previews) {
         const v = a.verdict;
         const prior = v.tier_code !== "TIER_4" && Number.isFinite(v.model_prob)
@@ -1762,9 +1789,9 @@ async function main() {
         const goals = a.goal_model;
         const model = `Proyeksi ${goals.projected_score} · Total gol ${goals.total_lambda.toFixed(1)}\n` +
           `Over 3.5 ${goals.p_over_3_5}% · Over 4.5 ${goals.p_over_4_5}%`;
-        const home = ep.teamIcon(previewTeamId(a, a.home), a.home.name, a.home.flag || "⚽");
-        const away = ep.teamIcon(previewTeamId(a, a.away), a.away.name, a.away.flag || "⚽");
-        const league = ep.leagueIcon(previewLeagueId(a), a.league_name, a.league_emoji || "🏆");
+        const home = ep.teamIcon(teamBadgeId(a, a.home), a.home.name, a.home.flag || "⚽");
+        const away = ep.teamIcon(teamBadgeId(a, a.away), a.away.name, a.away.flag || "⚽");
+        const league = ep.leagueIcon(leagueBadgeId(a), a.league_name, a.league_emoji || "🏆");
         lines.push(`<blockquote><b>${home} ${escHtml(a.home.name)} vs ${away} ${escHtml(a.away.name)}</b>\n${league} ${escHtml(a.league_name)} · ${escHtml(fmtKickoffDual(a.kickoff_utc))}\n${prior}${escHtml(model)}</blockquote>`);
       }
     }
@@ -1942,7 +1969,7 @@ async function main() {
     }
 
     lines.push("");
-    lines.push(`<i>Catatan: Analisis bertanda "Menunggu rilis resmi" belum menyertakan daftar pemain starter. Update otomatis dikirim 1 jam sebelum kickoff saat Starting XI resmi keluar — termasuk penanda ${ep.uiIcon("shift", "🔄")} jika prediksi berubah.</i>`);
+    lines.push(`<i>Prediksi sementara memakai data sebelum susunan starter resmi. Pada pemeriksaan terjadwal menjelang kickoff, bot mengirim update jika XI sudah tersedia, termasuk alasan PASS atau penanda ${ep.uiIcon("shift", "🔄")} jika pick berubah.</i>`);
     return lines.join("\n");
   };
 
