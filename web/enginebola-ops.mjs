@@ -37,6 +37,7 @@ export function operationsIntent(prompt) {
   if (/^(?:cek |lihat )?(?:status engine bola|status data|monitoring|kesehatan data)\b/.test(query)) return "feeds";
   if (/^(?:cek |lihat )?(?:status paper|hasil simulasi|evaluasi rn1|hasil rn1|status pol[y]?market)\b/.test(query)) return "paper";
   if (/^(?:cek |lihat )?(?:evaluasi value banker|rekor value banker|hasil value banker)\b/.test(query)) return "value";
+  if (/^(?:cek |lihat )?(?:evaluasi radar|audit radar|akurasi gol)\b/.test(query)) return "radar";
   if (/^(?:audit laga ini|audit pertandingan aktif|bukti laga ini)\b/.test(query)) return "match";
   if (/^(?:audit rekor kita|audit hasil|evaluasi standard|kenapa pick kalah|hasil standard)\b/.test(query)) return "results";
   return null;
@@ -184,7 +185,7 @@ export function explainMatch(match, now = Date.now()) {
   ].filter(Boolean).join("\n");
 }
 
-export function operationsReply(action, snapshot, standard, banker) {
+export function operationsReply(action, snapshot, standard, banker, radar) {
   const { daily, telegram, feeds, dawn, polymarket, paper, rn1 } = snapshot;
   if (action === "feeds") return [
     "**Status data Engine Bola**", ...feeds.map(f => `- ${f.label} · ${feedStatusLabels[f.phase]} · ${printTime(f.at)}${f.cached ? " · snapshot terakhir" : ""}`),
@@ -220,6 +221,16 @@ export function operationsReply(action, snapshot, standard, banker) {
       lines.every(row => !row.rows) ? "- Menunggu snapshot XI resmi dengan hasil yang sudah selesai." : null,
     ].filter(Boolean).join("\n");
   }
+
+  if (action === "radar") return [
+    "**Evaluasi Prediksi Radar**",
+    `- ${radar.tracked} laga · ${radar.settled} hasil terverifikasi · ${radar.pending} menunggu skor`,
+    ...radar.stages.filter(row => row.recorded > 0).map(row =>
+      `- ${row.stage === "confirmed" ? "XI resmi" : "Pra-XI"} · ${row.recorded} proyeksi · ${row.no_xg} tanpa xG${row.results ? ` · Rata-rata gol ${row.goals_predicted.toFixed(2)} prediksi vs ${row.goals_actual.toFixed(2)} aktual (n=${row.results})` : ""}`),
+    ...radar.lines.filter(row => row.count > 0 && ["over_3_5", "over_4_5"].includes(row.key)).map(row =>
+      `- ${row.stage === "confirmed" ? "XI resmi" : "Pra-XI"} · ${row.key === "over_3_5" ? "Over 3.5" : "Over 4.5"} · ${row.count} laga · proyeksi ${printPercent(row.forecast_rate)} · aktual ${printPercent(row.rate)} · Brier ${row.brier.toFixed(3)}${row.paired ? ` · Brier Radar vs pasar ${row.forecast_brier_paired.toFixed(3)} vs ${row.market_brier.toFixed(3)} (n=${row.paired})` : ""}`),
+    radar.settled === 0 ? "- Perbandingan muncul setelah skor Radar terverifikasi." : null,
+  ].filter(Boolean).join("\n");
 
   if (action === "results") return [
     "**Audit Standard · Memory pra-kickoff**",
