@@ -1416,6 +1416,7 @@ async function main() {
     .listPredictions("ALL")
     .filter((p) => p.status !== "PENDING" && !beforeSettledIds.has(p.id));
   console.log(`[Auto-Settle] Checked ${settleRes.checked}, newly settled: ${settleRes.settled_count}; pending reasons: ${JSON.stringify(settleRes.reasons)}`);
+  console.log(`[Radar Evaluation] Verified ${settleRes.radar_settled}/${settleRes.radar_checked} scores for frozen forecasts.`);
 
   // 2. Fetch today's slate (AMT calendar)
   let slate = await eng.fetchMatchesByDate(todayAmt, true);
@@ -1479,9 +1480,11 @@ async function main() {
     console.log(`[XI Sniper] Checking ${soonMatches.length} fixture(s) before kickoff, ${soonMatches.filter(isWatched).length} from the watchlist.`);
     const confirmedAudits = [];
     const dawnAnalyses = [];
+    const observedAnalyses = [];
     for (const m of soonMatches) {
       try {
         const a = await eng.analyzeMatchById(m.match_id, { matchStub: m, forceRefresh: true });
+        if (a) observedAnalyses.push(a);
         if (!a?.xi_confirmed) {
           console.log(`[XI Sniper] ${m.match_id}: ${a ? "XI belum resmi" : "analisis belum tersedia"}.`);
           continue;
@@ -1502,6 +1505,7 @@ async function main() {
     }
 
     // Save updated memory (with Confirmed-XI updates & preserved emoji_cache)
+    eng.recordRadarObservations(observedAnalyses);
     const backupObj = JSON.parse(eng.exportBackup());
     backupObj.synced_by = "github_actions_xi_sniper";
     backupObj.usage = eng.getUsage();
@@ -1632,6 +1636,7 @@ async function main() {
   // ---- STAGE 1: FULL BRIEFING MODE ----
   console.log(`[Daily Scanner] Scanning up to ${scanLimit} priority fixtures from ${flat.length} matches (${activeDate})...`);
   const scanRes = await eng.scanDailyTopPicks(flat, scanLimit);
+  const radarObserved = eng.recordRadarObservations(scanRes.analyses);
   const fallbackAnalyses = scanRes.analyses.filter(a => String(a.match_id).startsWith("espn:"));
   const coverage = {
     espn: fallbackAnalyses.length,
@@ -1830,13 +1835,14 @@ async function main() {
           ? `Prediksi awal · ${escHtml(v.primary_bet)} (${Math.round(v.model_prob)}%)\n` : "";
         const goals = a.goal_model;
         const model = `Proyeksi ${goals.projected_score} · Total gol ${goals.total_lambda.toFixed(1)}\n` +
-          `Over 3.5 ${goals.p_over_3_5}% · Over 4.5 ${goals.p_over_4_5}%`;
+          `Over 3.5 ${a.all_markets.find(m => m.key === "over_3_5")?.model_prob ?? goals.p_over_3_5}% · Over 4.5 ${a.all_markets.find(m => m.key === "over_4_5")?.model_prob ?? goals.p_over_4_5}%`;
         const home = ep.teamIcon(teamBadgeId(a, a.home), a.home.name, a.home.flag || "⚽");
         const away = ep.teamIcon(teamBadgeId(a, a.away), a.away.name, a.away.flag || "⚽");
         const league = ep.leagueIcon(leagueBadgeId(a), a.league_name, a.league_emoji || "🏆");
         lines.push(`<blockquote><b>${home} ${escHtml(a.home.name)} vs ${away} ${escHtml(a.away.name)}</b>\n${league} ${escHtml(a.league_name)} · ${escHtml(fmtKickoffDual(a.kickoff_utc))}\n${prior}${escHtml(model)}</blockquote>`);
       }
     }
+    if (radarObserved) lines.push(`<i>${radarObserved} proyeksi dicatat untuk evaluasi setelah laga.</i>`);
     if (!sniperPicks.length && !topAnchors.length && !topBoosters.length) {
       const detail = !scanRes.attempted ? "Tidak ada laga dalam antrean pra-kickoff." :
         !scanRes.scanned ? `Data analisis belum tersedia untuk ${scanRes.attempted} laga.` :

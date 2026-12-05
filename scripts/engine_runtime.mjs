@@ -29,6 +29,7 @@ export function createFileBackedStorage(memoryFile) {
     try {
       const parsed = JSON.parse(fs.readFileSync(memoryFile, "utf8"));
       if (Array.isArray(parsed.predictions)) store["obsidian_v18_live_predictions"] = JSON.stringify(parsed.predictions);
+      if (Array.isArray(parsed.radar_observations)) store["obsidian_v18_radar_observations"] = JSON.stringify(parsed.radar_observations);
       if (parsed.weights) store["obsidian_v18_live_weights"] = JSON.stringify(parsed.weights);
       if (Array.isArray(parsed.logs)) store["obsidian_v18_live_logs"] = JSON.stringify(parsed.logs);
       if (parsed.bankroll) store["obsidian_v18_bankroll"] = JSON.stringify(parsed.bankroll);

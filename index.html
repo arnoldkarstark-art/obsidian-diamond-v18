@@ -4068,7 +4068,7 @@ select option:checked, select option:hover, select option:focus {
         <div class="page-head">
           <div>
             <h1 class="page-title page-title-flex"><span class="title-ico nav-ico-brain" aria-hidden="true">🧠</span><span>Autonomous Memory, 5W1H &amp; Neural Learning</span></h1>
-            <p class="page-sub">Auto-records every analyzed fixture, settles completed scores automatically next day, runs 5W1H root-cause post-mortems, and learns historical factor penalties.</p>
+            <p class="page-sub">Simpan pick Standard dan nilai proyeksi Radar dari skor setelah pertandingan.</p>
           </div>
           <div class="page-actions">
             <button id="btn-auto-settle" class="btn btn-primary">Auto-Settle Completed</button>
@@ -4083,6 +4083,10 @@ select option:checked, select option:hover, select option:focus {
         <div id="tilt-guard-banner" class="hidden"></div>
         <div id="bankroll-bar" class="bankroll-bar"></div>
         <div id="memory-kpis" class="kpi-strip"></div>
+        <section id="memory-radar-audit" class="surface-card" aria-labelledby="radar-audit-title">
+          <div class="card-head"><h2 id="radar-audit-title">Evaluasi Prediksi Radar</h2></div>
+          <div id="memory-radar-audit-content"></div>
+        </section>
 
         <div class="two-col-grid">
           <div class="surface-card">
@@ -4414,6 +4418,7 @@ select option:checked, select option:hover, select option:focus {
         <button type="button" class="ai-chip" data-ai-ops="telegram">Cek Telegram</button>
         <button type="button" class="ai-chip" data-ai-ops="match">Audit laga aktif</button>
         <button type="button" class="ai-chip" data-ai-ops="results">Audit hasil Standard</button>
+        <button type="button" class="ai-chip" data-ai-ops="radar">Evaluasi Radar</button>
         <button type="button" class="ai-chip" data-ai-ops="value">Evaluasi Value Banker</button>
         <button type="button" class="ai-chip" data-ai-ops="paper">Status paper</button>
       </div>
@@ -4454,6 +4459,7 @@ const ObsidianEngine = (() => {
   };
 
   const STORE_PREDS = "obsidian_v18_live_predictions";
+  const STORE_RADAR = "obsidian_v18_radar_observations";
   const STORE_WEIGHTS = "obsidian_v18_live_weights";
   const STORE_LOGS = "obsidian_v18_live_logs";
   const STORE_AF_KEY = "obsidian_v18_af_key";
@@ -6093,15 +6099,18 @@ const ObsidianEngine = (() => {
     const pBttsO25 = sumIf((h, a) => h >= 1 && a >= 1 && (h + a) >= 3);
     const pHCS = sumIf((_, a) => a === 0), pACS = sumIf(h => h === 0);
     const pO15 = sumIf((h, a) => h + a > 1.5), pO25 = sumIf((h, a) => h + a > 2.5), pU25 = 1 - pO25;
-    const pO35Base = sumIf((h, a) => h + a > 3.5), pU35 = 1 - pO35Base;
+    const pO35Base = sumIf((h, a) => h + a > 3.5);
     const pO45Base = sumIf((h, a) => h + a > 4.5);
     // Mercurius Shot-Location / Box-Threat Index + Empirical Over-Dispersion Tail (90-match Var/Mean = 1.063)
     const boxH = hm.box_touches_pm ?? 22, boxA = am.box_touches_pm ?? 20;
     const f3H = hm.final_third_pm ?? 4.2, f3A = am.final_third_pm ?? 3.8;
     const mercuriusAttackIdx = +clamp(((boxH + boxA) / 46) * 0.55 + ((lamH + lamA) / 3.0) * 0.35 + ((f3H + f3A) / 8.5) * 0.10, 0.55, 1.65).toFixed(2);
-    const fatTailMult = (mercuriusAttackIdx >= 1.12 && (lamH + lamA) >= 3.25) ? 1.06 : ((lamH + lamA) >= 3.45 ? 1.04 : 1.0);
-    const pO35 = clamp(pO35Base * fatTailMult, 0.03, 0.92);
-    const pO45 = clamp(pO45Base * (fatTailMult > 1 ? fatTailMult * 1.03 : 1.0), 0.02, 0.84);
+    const hasGoalTailData = [hm, am].every(team => Number.isFinite(team.xg_pm) && Number.isFinite(team.box_touches_pm));
+    const fatTailMult = !hasGoalTailData ? 1.0 :
+      mercuriusAttackIdx >= 1.12 && (lamH + lamA) >= 3.25 ? 1.06 : (lamH + lamA) >= 3.45 ? 1.04 : 1.0;
+    const pO35 = Math.min(pO25, clamp(pO35Base * fatTailMult, 0.03, 0.92));
+    const pU35 = 1 - pO35;
+    const pO45 = Math.min(pO35, clamp(pO45Base * (fatTailMult > 1 ? fatTailMult * 1.03 : 1.0), 0.02, 0.84));
     const pEq2 = sumIf((h, a) => h + a === 2), pEq3 = sumIf((h, a) => h + a === 3);
     const pO20 = pO25 / Math.max(0.05, 1 - pEq2), pU30 = pU25 / Math.max(0.05, 1 - pEq3);
     const pO225 = clamp(pO25 + 0.25 * pEq2, 0.03, 0.96);
@@ -6267,16 +6276,20 @@ const ObsidianEngine = (() => {
       const cal = weights.market_calibration?.[c.family] || { prob_shift: 0, confidence_mult: 1, blocked: false };
       // V18.8 XI-Aware Calibration: Confirmed XI bets bypass Pre-XI-induced Goals block
       const effBlocked = Boolean(cal.blocked) && !(xiConfirmed && hasXgData && c.family === "Goals" && (lamH + lamA) >= 3.10);
-      let pPure = clamp(c.raw + (cal.prob_shift || 0) * (xiConfirmed ? 0.65 : 1.0), 0.03, 0.96);
+      // Binary goal totals use the same symmetric bounds on both sides. The legacy
+      // family-wide shift mixes Overs and Unders and cannot calibrate either direction.
+      const binaryTotal = c.family === "Goals" && c.line % 1 === 0.5;
+      const probabilityFloor = binaryTotal ? 0.04 : 0.03;
+      let pPure = clamp(c.raw + (binaryTotal ? 0 : (cal.prob_shift || 0) * (xiConfirmed ? 0.65 : 1.0)), probabilityFloor, 0.96);
       // V18.12 Data-Gap Bayesian shrinkage prevents overconfident ratings on minor leagues without full xG telemetry
       if (isThinData) {
-        pPure = clamp(0.5 + (pPure - 0.5) * 0.84, 0.05, 0.88);
+        pPure = clamp(0.5 + (pPure - 0.5) * 0.84, binaryTotal ? 0.12 : 0.05, 0.88);
       } else if (!hasXgData) {
-        pPure = clamp(0.5 + (pPure - 0.5) * 0.90, 0.05, 0.91);
+        pPure = clamp(0.5 + (pPure - 0.5) * 0.90, binaryTotal ? 0.09 : 0.05, 0.91);
       }
       const [bk, mktImp] = oddsMap[c.key] || [null, null];
       const isLiveMkt = bk && mktImp && (!customOdds || !customOdds[c.key]);
-      const p = (isLiveMkt && anchorW > 0) ? clamp((1 - anchorW) * pPure + anchorW * mktImp, 0.03, 0.96) : pPure;
+      const p = (isLiveMkt && anchorW > 0) ? clamp((1 - anchorW) * pPure + anchorW * mktImp, probabilityFloor, 0.96) : pPure;
       const fair = +(1 / p).toFixed(2);
       const minOdds = +(1 / Math.max(0.03, p - 0.035)).toFixed(2);
       const edge = bk ? +(((p * bk - 1) * (1 - (c.push || 0))) * 100).toFixed(2) : null;
@@ -7085,6 +7098,80 @@ const ObsidianEngine = (() => {
   const GOAL_VALUE_LINES = ["over_3_5", "over_4_5"];
   const VALUE_LINES = [...BANKER_LINES, ...GOAL_VALUE_LINES];
 
+  function mergeRadarObservations(incoming) {
+    const combined = new Map(loadLS(STORE_RADAR, []).map(row => [String(row.match_id), row]));
+    for (const next of incoming) {
+      const id = String(next.match_id);
+      const previous = combined.get(id);
+      const { pre_xi, confirmed, result, ...match } = next;
+      const row = previous ? { ...previous } : match;
+      for (const stage of ["pre_xi", "confirmed"]) {
+        const snapshot = next[stage];
+        const captured = Date.parse(snapshot?.captured_at);
+        if (Number.isFinite(captured) && captured < Date.parse(next.kickoff_utc) &&
+            (!row[stage] || captured < Date.parse(row[stage].captured_at))) row[stage] = snapshot;
+      }
+      if (result && (!row.result || result.settled_at > row.result.settled_at)) row.result = result;
+      if (row.pre_xi || row.confirmed) combined.set(id, row);
+    }
+    const rows = [...combined.values()].sort((a, b) => Date.parse(b.kickoff_utc) - Date.parse(a.kickoff_utc)).slice(0, 600);
+    if (incoming.length) saveLS(STORE_RADAR, rows);
+    return rows;
+  }
+
+  function recordRadarObservations(analyses) {
+    const observations = [];
+    const now = Date.now();
+    for (const a of analyses) {
+      if (!a?.match_id || a.finished || a.is_live) continue;
+      const snapshot = a.value_banker;
+      const captured = Date.parse(snapshot?.captured_at);
+      if (!snapshot?.rows?.length || !(captured <= now && captured < Date.parse(a.kickoff_utc))) continue;
+      const pricedMarkets = new Map(a.all_markets.map(market => [market.key, market]));
+      const lines = snapshot.rows.map(line => ({ key: line.key, model: line.model,
+        forecast: pricedMarkets.get(line.key)?.model_prob / 100, market: line.market, odds: line.odds }));
+      const stage = a.xi_confirmed ? "confirmed" : "pre_xi";
+      observations.push({ match_id: String(a.match_id), match_date: a.match_date, kickoff_utc: a.kickoff_utc,
+        home_team: a.home.name, away_team: a.away.name, [stage]: { captured_at: snapshot.captured_at,
+          under_review: !isPublishableFallback(a) || a.verdict.tier_code === "TIER_4", has_xg: a.risk_audit.has_xg_data === true,
+          expected_goals: a.goal_model.total_lambda, lines } });
+    }
+    mergeRadarObservations(observations);
+    return new Set(observations.map(row => row.match_id)).size;
+  }
+
+  function radarEvaluation() {
+    const rows = loadLS(STORE_RADAR, []);
+    const completed = rows.filter(row => row.result);
+    const stages = ["pre_xi", "confirmed"];
+    const mean = (items, fn) => items.length ? items.reduce((sum, row) => sum + fn(row), 0) / items.length : null;
+    return { tracked: rows.length, settled: completed.length, pending: rows.length - completed.length,
+      stages: stages.map(stage => {
+        const recorded = rows.filter(row => row[stage]);
+        const paired = completed.filter(row => Number.isFinite(row[stage]?.expected_goals));
+        return { stage, recorded: recorded.length, results: paired.length,
+          no_xg: recorded.filter(row => !row[stage].has_xg).length,
+          under_review: recorded.filter(row => row[stage].under_review).length,
+          goals_predicted: mean(paired, row => row[stage].expected_goals),
+          goals_actual: mean(paired, row => row.result.hg + row.result.ag) };
+      }),
+      lines: stages.flatMap(stage => VALUE_LINES.map(key => {
+        const observed = completed.flatMap(row => {
+          const line = row[stage]?.lines.find(entry => entry.key === key);
+          const { hg, ag } = row.result;
+          const outcome = gradeMarket(key, hg, ag, null, null);
+          return Number.isFinite(line?.forecast) && ["WON", "LOST"].includes(outcome)
+            ? [{ ...line, won: Number(outcome === "WON") }] : [];
+        });
+        const paired = observed.filter(row => Number.isFinite(row.market) && Number.isFinite(row.model) && row.odds > 1);
+        const brier = (items, field) => mean(items, row => (row[field] - row.won) ** 2);
+        return { stage, key, count: observed.length, paired: paired.length,
+          forecast_rate: mean(observed, row => row.forecast), rate: mean(observed, row => row.won),
+          brier: brier(observed, "forecast"), model_brier_paired: brier(paired, "model"),
+          forecast_brier_paired: brier(paired, "forecast"), market_brier: brier(paired, "market") };
+      })) };
+  }
+
   function valueBankerSnapshot(a, history, now = Date.now()) {
     if (a.finished || a.is_live || !(Date.parse(a.kickoff_utc) > now)) return null;
     const risk = a.risk_audit;
@@ -7558,7 +7645,7 @@ const ObsidianEngine = (() => {
     const sameTeam = (expected, actual) => Boolean(normalizedTeam(expected)) && normalizedTeam(expected) === normalizedTeam(actual);
     const sameKickoff = (p, kickoff) => Math.abs(Date.parse(kickoff) - Date.parse(p.kickoff_utc)) <= 30 * 60_000;
 
-    async function findVerifiedScore(p) {
+    async function findVerifiedScore(p, regulationOnly = false) {
       const utcDay = Number.isFinite(Date.parse(p.kickoff_utc)) ? new Date(p.kickoff_utc).toISOString().slice(0, 10) : null;
       const days = [...new Set([utcDay, p.match_date].filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d || "")))];
       const espnMatches = new Map();
@@ -7583,7 +7670,8 @@ const ObsidianEngine = (() => {
         for (const day of days) {
           if (!fotmobSlates.has(day)) fotmobSlates.set(day, await fetchMatchesByDate(day).catch(() => null));
           const match = fotmobSlates.get(day)?.leagues?.flatMap(l => l.matches || [])
-            .find(m => String(m.match_id) === String(p.match_id) && m.finished);
+            .find(m => String(m.match_id) === String(p.match_id) && m.finished &&
+              (!regulationOnly || /^(?:FT|full[ -]time)$/i.test(String(m.status_label).trim())));
           const hg = score(match?.home_score), ag = score(match?.away_score);
           if (hg !== null && ag !== null) return { hg, ag };
         }
@@ -7674,7 +7762,20 @@ const ObsidianEngine = (() => {
         recalibrateWeights();
       }
     }
-    return { checked: pending.length, settled_count: settledCount, reasons };
+    const radarPending = loadLS(STORE_RADAR, []).filter(row =>
+      !row.result && Date.parse(row.kickoff_utc) <= nowMs - 95 * 60_000);
+    const verifiedRadar = [];
+    for (const row of radarPending.slice(0, 30)) {
+      try {
+        const verified = await findVerifiedScore(row, true);
+        if (verified) verifiedRadar.push({ ...row, result: {
+          hg: verified.hg, ag: verified.ag, settled_at: new Date().toISOString()
+        } });
+      } catch {}
+    }
+    mergeRadarObservations(verifiedRadar);
+    return { checked: pending.length, settled_count: settledCount, reasons,
+      radar_checked: Math.min(radarPending.length, 30), radar_settled: verifiedRadar.length };
   }
 
   function recalibrateWeights() {
@@ -8014,6 +8115,7 @@ const ObsidianEngine = (() => {
 
   function mergeCloudMemory(cloudObj) {
     if (!cloudObj || !Array.isArray(cloudObj.predictions)) return { added: 0, upgraded: 0 };
+    if (Array.isArray(cloudObj.radar_observations)) mergeRadarObservations(cloudObj.radar_observations);
     const local = loadLS(STORE_PREDS, []);
     let added = 0, upgraded = 0;
     const isSettled = st => ["WON", "HALF_WON", "LOST", "HALF_LOST", "PUSH"].includes(st);
@@ -8057,6 +8159,7 @@ const ObsidianEngine = (() => {
     return JSON.stringify({
       version: "OBSIDIAN_V18_7", exported_at: new Date().toISOString(),
       predictions: loadLS(STORE_PREDS, []),
+      radar_observations: loadLS(STORE_RADAR, []),
       weights: getWeights(),
       logs: loadLS(STORE_LOGS, []),
       bankroll: getBankrollConfig()
@@ -8067,6 +8170,7 @@ const ObsidianEngine = (() => {
     const parsed = JSON.parse(jsonText);
     if (!Array.isArray(parsed.predictions)) throw new Error("Invalid backup file format.");
     saveLS(STORE_PREDS, parsed.predictions);
+    if (Array.isArray(parsed.radar_observations)) mergeRadarObservations(parsed.radar_observations);
     if (parsed.weights) saveLS(STORE_WEIGHTS, parsed.weights);
     if (Array.isArray(parsed.logs)) saveLS(STORE_LOGS, parsed.logs);
     if (parsed.bankroll) saveLS(STORE_BANKROLL, parsed.bankroll);
@@ -8079,7 +8183,7 @@ const ObsidianEngine = (() => {
     getUsage, getAfKey, setAfKey, getAfAutoFill, setAfAutoFill, syncAfCloudStatus, getAfStatus, getBankrollConfig, setBankrollConfig,
     isPublishableFallback,
     buildFactorSnapshot, listPredictions, savePrediction, deletePrediction, settleManual, autoSettlePending,
-    recalibrateWeights, resetWeights, getAnalytics, valueBankerReport, mergeCloudMemory, exportBackup, importBackup
+    recalibrateWeights, resetWeights, getAnalytics, valueBankerReport, recordRadarObservations, radarEvaluation, mergeCloudMemory, exportBackup, importBackup
   };
 })();
 
@@ -9948,7 +10052,30 @@ function renderPostMortemFeed(postMortems) {
   }).join("");
 }
 
+function renderRadarEvaluation() {
+  const panel = document.getElementById("memory-radar-audit-content");
+  const audit = ObsidianEngine.radarEvaluation();
+  const labels = { home_over_0_5: "Gol kandang Over 0.5", away_over_0_5: "Gol tandang Over 0.5",
+    over_1_5: "Over 1.5", under_3_5: "Under 3.5", over_2_5: "Over 2.5", under_2_5: "Under 2.5",
+    over_3_5: "Over 3.5", over_4_5: "Over 4.5" };
+  const pct = value => value === null ? "—" : `${(value * 100).toFixed(1)}%`;
+  const score = value => value === null ? "—" : value.toFixed(3);
+  const lines = audit.lines.filter(row => row.count > 0);
+  const groups = audit.stages.filter(stage => stage.recorded > 0).map(stage =>
+    `<p>${stage.stage === "confirmed" ? "XI resmi" : "Pra-XI"} · ${stage.recorded} proyeksi · ${stage.no_xg} tanpa xG · ${stage.under_review} belum lolos verifikasi${stage.results ?
+      ` · Rata-rata gol ${stage.goals_predicted.toFixed(2)} prediksi vs ${stage.goals_actual.toFixed(2)} aktual (n=${stage.results})` : ""}</p>`);
+  panel.innerHTML = `<p>${audit.tracked} laga dicatat · ${audit.settled} skor terverifikasi · ${audit.pending} menunggu hasil</p>
+    ${groups.join("")}
+    ${lines.length ? `<p>Brier lebih rendah berarti prediksi lebih dekat ke hasil. Perbandingan dengan pasar memakai laga yang sama dan odds kedua sisi yang tersedia sebelum kickoff.</p>
+      <div class="table-wrap"><table><thead><tr><th>Market</th><th>Tahap</th><th>Sampel</th><th>Prediksi</th><th>Terjadi</th><th>Brier</th><th>Brier pasar vs Radar</th></tr></thead>
+      <tbody>${lines.map(row => `<tr><td>${labels[row.key]}</td><td>${row.stage === "confirmed" ? "XI resmi" : "Pra-XI"}</td>
+        <td>${row.count}</td><td>${pct(row.forecast_rate)}</td><td>${pct(row.rate)}</td><td>${score(row.brier)}</td>
+        <td>${row.paired ? `${score(row.market_brier)} vs ${score(row.forecast_brier_paired)} (n=${row.paired})` : "—"}` + "</td></tr>").join("")}</tbody></table></div>`
+      : "<p>Perbandingan muncul setelah skor laga dari Radar berikutnya terverifikasi.</p>"}`;
+}
+
 function loadMemoryView() {
+  renderRadarEvaluation();
   const data = ObsidianEngine.getAnalytics();
   const s = data.summary, bk = data.bankroll;
 
@@ -10229,7 +10356,7 @@ async function runAutoSettle() {
   const counts = [pending.awaiting && `${pending.awaiting} menunggu waktu`,
     pending.score_unavailable && `${pending.score_unavailable} skor belum terverifikasi`,
     pending.market_data_missing && `${pending.market_data_missing} data market kurang`].filter(Boolean).join(" · ");
-  showToast(`${r.settled_count}/${r.checked} laga selesai · ${r.settled_count ? "Bobot dihitung ulang" : "Bobot belum berubah"}${counts ? ` · ${counts}` : ""}`);
+  showToast(`${r.settled_count}/${r.checked} pick selesai · ${r.settled_count ? "Bobot dihitung ulang" : "Bobot belum berubah"}${r.radar_checked ? ` · Radar ${r.radar_settled}/${r.radar_checked} skor terverifikasi` : ""}${counts ? ` · ${counts}` : ""}`);
   loadMemoryView();
 }
 
@@ -10305,12 +10432,12 @@ let silentSettleInFlight = false;
 async function runSilentAutoSettle() {
   if (silentSettleInFlight) return;
   const pending = ObsidianEngine.listPredictions("PENDING");
-  if (!pending.length) return;
+  if (!pending.length && !ObsidianEngine.radarEvaluation().pending) return;
   silentSettleInFlight = true;
   try {
     const r = await ObsidianEngine.autoSettlePending();
-    if (r.settled_count > 0) {
-      if (document.body.dataset.marketMode !== "polymarket") {
+    if (r.settled_count > 0 || r.radar_settled > 0) {
+      if (r.settled_count > 0 && document.body.dataset.marketMode !== "polymarket") {
         showToast(`Auto-settled ${r.settled_count} completed prediction${r.settled_count > 1 ? "s" : ""} · 5W1H & weights updated`);
       }
       refreshStatus();
@@ -11872,6 +11999,8 @@ function initAiCopilot() {
           const stats = mod.summarizeStandard(ObsidianEngine.listPredictions());
           stats.trainedAt = ObsidianEngine.getAnalytics().weights?.last_trained_at;
           reply = mod.operationsReply(auditAction, {}, stats);
+        } else if (auditAction === "radar") {
+          reply = mod.operationsReply(auditAction, {}, null, null, ObsidianEngine.radarEvaluation());
         } else if (auditAction === "value") {
           reply = mod.operationsReply(auditAction, {}, null, ObsidianEngine.valueBankerReport());
         } else {
