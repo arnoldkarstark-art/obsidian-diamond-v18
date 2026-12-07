@@ -52,6 +52,27 @@
       "payout": "0.00",
       "payout_per_share": "0",
       "pnl": "-4.48"
+    },
+    {
+      "game_id": "90111247",
+      "slug": "sea-ven-sas-2026-12-07",
+      "kickoff": "2026-12-07T17:30:00+00:00",
+      "title": "Will Venezia FC vs. US Sassuolo Calcio end in a draw?",
+      "outcome": "No",
+      "family": "1X2 NO",
+      "pattern": "1X2 NO · ≥70¢",
+      "token_id": "102564374063647592812823684701371201836916109061958206440088468950838405530793",
+      "condition_id": "0x3c4021e1414644068d4328638d082dd12857ada7c9bf92f50779748a97508d7b",
+      "source_price": "0.7100000158",
+      "source_at": "2026-12-07T16:55:26+00:00",
+      "shares": 5,
+      "fill_price": "0.72",
+      "cost": "3.66",
+      "slippage_pp": 0.99999842,
+      "observed_at": "2026-12-07T17:02:05.710268+00:00",
+      "status": "open",
+      "paper": false,
+      "decision": "Pola belum lolos validasi"
     }
   ],
   "skips": [],
@@ -75,13 +96,15 @@
     }
   ],
   "latest": {
-    "at": "2026-12-07T15:59:38.904403+00:00",
-    "source_fills": 11,
-    "eligible_fixtures": 0,
+    "at": "2026-12-07T17:02:05.205996+00:00",
+    "source_fills": 22,
+    "eligible_fixtures": 1,
     "cash": "10",
     "equity": "10",
     "exposure": "0",
-    "reasons": {},
+    "reasons": {
+      "Pola belum lolos validasi": 1
+    },
     "open": 0
   }
 }
