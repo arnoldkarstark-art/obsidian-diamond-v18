@@ -1643,6 +1643,7 @@ async function main() {
     missing_xi: fallbackAnalyses.filter(a => a.xi_confirmed !== true).length,
     missing_xg: fallbackAnalyses.filter(a => a.risk_audit?.has_xg_data !== true).length,
     missing_odds: fallbackAnalyses.filter(a => !Number.isFinite(a.verdict?.bookmaker_odds) || a.verdict.bookmaker_odds <= 1).length,
+    with_market_quotes: fallbackAnalyses.filter(a => a.all_markets.some(m => Number.isFinite(m.bookmaker_odds) && m.bookmaker_odds > 1)).length,
   };
   const previews = (scanRes.analyses || []).filter(a => !a.xi_confirmed && !a.is_live && !a.finished &&
     Number.isFinite(a.goal_model?.total_lambda) && a.kickoff_utc && Date.parse(a.kickoff_utc) > Date.now())
@@ -1846,7 +1847,7 @@ async function main() {
     if (!sniperPicks.length && !topAnchors.length && !topBoosters.length) {
       const detail = !scanRes.attempted ? "Tidak ada laga dalam antrean pra-kickoff." :
         !scanRes.scanned ? `Data analisis belum tersedia untuk ${scanRes.attempted} laga.` :
-        `Dianalisis ${scanRes.scanned}/${scanRes.attempted} laga. ${scanRes.fallback_review ? `${scanRes.fallback_review} laga ESPN menunggu verifikasi XI, xG, atau odds. ` : ""}Belum ada Top Pick yang lolos.`;
+        `Dianalisis ${scanRes.scanned}/${scanRes.attempted} laga. ${scanRes.fallback_review ? `Data ESPN · ${coverage.missing_xi} tanpa XI, ${coverage.missing_xg} tanpa xG, ${coverage.with_market_quotes} punya odds pada setidaknya satu market. ` : ""}Belum ada Top Pick yang lolos.`;
       lines.push(`<i>${escHtml(detail)}</i>`);
     }
 
