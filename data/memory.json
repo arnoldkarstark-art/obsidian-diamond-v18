@@ -1,6 +1,6 @@
 {
   "version": "OBSIDIAN_V18_7",
-  "exported_at": "2026-12-07T12:22:39.627Z",
+  "exported_at": "2026-12-07T14:54:11.492Z",
   "predictions": [
     {
       "id": 1796108804095,
@@ -29569,6 +29569,166 @@
       }
     },
     {
+      "match_id": "espn:401937011",
+      "match_date": "2026-12-07",
+      "kickoff_utc": "2026-12-07T16:00Z",
+      "home_team": "Spain U17",
+      "away_team": "Argentina U17",
+      "pre_xi": {
+        "captured_at": "2026-12-07T14:54:11.489Z",
+        "under_review": true,
+        "has_xg": false,
+        "has_market_quote": false,
+        "expected_goals": 4.01,
+        "lines": [
+          {
+            "key": "over_2_5",
+            "model": 0.7190000000000001,
+            "forecast": 0.7190000000000001,
+            "baseline": 0.7190000000000001,
+            "market": null,
+            "odds": null
+          },
+          {
+            "key": "home_over_0_5",
+            "model": 0.88,
+            "forecast": 0.88,
+            "baseline": 0.88,
+            "market": null,
+            "odds": null
+          },
+          {
+            "key": "over_1_5",
+            "model": 0.846,
+            "forecast": 0.846,
+            "baseline": 0.846,
+            "market": null,
+            "odds": null
+          },
+          {
+            "key": "over_3_5",
+            "model": 0.5539999999999999,
+            "forecast": 0.5539999999999999,
+            "baseline": 0.5539999999999999,
+            "market": null,
+            "odds": null
+          },
+          {
+            "key": "away_over_0_5",
+            "model": 0.43200000000000005,
+            "forecast": 0.43200000000000005,
+            "baseline": 0.43200000000000005,
+            "market": null,
+            "odds": null
+          },
+          {
+            "key": "under_3_5",
+            "model": 0.446,
+            "forecast": 0.446,
+            "baseline": 0.446,
+            "market": null,
+            "odds": null
+          },
+          {
+            "key": "over_4_5",
+            "model": 0.38799999999999996,
+            "forecast": 0.38799999999999996,
+            "baseline": 0.38799999999999996,
+            "market": null,
+            "odds": null
+          },
+          {
+            "key": "under_2_5",
+            "model": 0.281,
+            "forecast": 0.281,
+            "baseline": 0.281,
+            "market": null,
+            "odds": null
+          }
+        ]
+      }
+    },
+    {
+      "match_id": "espn:401882293",
+      "match_date": "2026-12-07",
+      "kickoff_utc": "2026-12-07T15:15Z",
+      "home_team": "Burgos",
+      "away_team": "Cádiz",
+      "confirmed": {
+        "captured_at": "2026-12-07T14:54:10.770Z",
+        "under_review": true,
+        "has_xg": false,
+        "has_market_quote": true,
+        "expected_goals": 2.92,
+        "lines": [
+          {
+            "key": "home_over_0_5",
+            "model": 0.7070000000000001,
+            "forecast": 0.7070000000000001,
+            "baseline": 0.7070000000000001,
+            "market": null,
+            "odds": null
+          },
+          {
+            "key": "away_over_0_5",
+            "model": 0.79,
+            "forecast": 0.79,
+            "baseline": 0.79,
+            "market": null,
+            "odds": null
+          },
+          {
+            "key": "over_1_5",
+            "model": 0.753,
+            "forecast": 0.753,
+            "baseline": 0.753,
+            "market": null,
+            "odds": null
+          },
+          {
+            "key": "under_3_5",
+            "model": 0.638,
+            "forecast": 0.638,
+            "baseline": 0.638,
+            "market": null,
+            "odds": null
+          },
+          {
+            "key": "over_2_5",
+            "model": 0.55,
+            "forecast": 0.536,
+            "baseline": 0.536,
+            "market": 0.43673041655750594,
+            "odds": 2.15
+          },
+          {
+            "key": "over_3_5",
+            "model": 0.36200000000000004,
+            "forecast": 0.36200000000000004,
+            "baseline": 0.36200000000000004,
+            "market": null,
+            "odds": null
+          },
+          {
+            "key": "under_2_5",
+            "model": 0.45,
+            "forecast": 0.46399999999999997,
+            "baseline": 0.46399999999999997,
+            "market": 0.5632695834424941,
+            "odds": 1.667
+          },
+          {
+            "key": "over_4_5",
+            "model": 0.225,
+            "forecast": 0.141,
+            "baseline": 0.225,
+            "market": null,
+            "odds": null
+          }
+        ]
+      }
+    },
+    {
       "match_id": "espn:401912580",
       "match_date": "2026-12-07",
       "kickoff_utc": "2026-12-07T13:45Z",
@@ -29779,6 +29939,11 @@
             "odds": null
           }
         ]
+      },
+      "result": {
+        "hg": 0,
+        "ag": 1,
+        "settled_at": "2026-12-07T14:54:05.604Z"
       }
     },
     {
@@ -39237,8 +39402,8 @@
   "usage": {
     "date": "2026-12-07",
     "fotmob": 0,
-    "espn": 41,
-    "api_football": 12
+    "espn": 57,
+    "api_football": 17
   },
   "emoji_cache": {
     "teams": {
