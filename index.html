@@ -4917,8 +4917,9 @@ const ObsidianEngine = (() => {
         if (cs.length < 2) continue;
         const hc = cs.find(c => c.homeAway === "home") || cs[0];
         const ac = cs.find(c => c.homeAway === "away") || cs[1];
-        const stType = ev.status?.type || {};
+        const stType = comp.status?.type || ev.status?.type || {};
         const isLive = stType.state === "in", finished = stType.state === "post";
+        const cancelled = /CANCEL|POSTPON|ABANDON|SUSPEND/.test(stType.name || "");
         if (isLive) liveCount++;
         const slug = ev.season?.slug || "espn-soccer";
         const lgName = slug.replace(/-/g, " ").replace(/\b\w/g, c => c.toUpperCase());
@@ -4928,7 +4929,8 @@ const ObsidianEngine = (() => {
         const aName = ac.team?.displayName || "Away";
         const eItem = {
           match_id: `espn:${ev.id}`, source: "espn", league_id: slug, league_name: lgName, league_emoji: lgEmoji,
-          date: dateIso, kickoff_utc: ev.date || "", state: isLive ? "LIVE" : finished ? "FT" : "UPCOMING",
+          date: dateIso, kickoff_utc: ev.date || "", state: cancelled ? "CANC" : isLive ? "LIVE" : finished ? "FT" : "UPCOMING",
+          has_market_quote: Boolean(parseEspnEventOdds(comp)),
           is_live: isLive, finished, live_minute: isLive ? (ev.status?.displayClock || "LIVE") : "", status_label: stType.shortDetail || "",
           home_id: String(hc.id || ""), home_name: hName, home_flag: getTeamFlag(hName, lgName, ""), home_score: (isLive || finished) ? parseInt(hc.score, 10) : null, home_logo: hc.team?.logo || "",
           away_id: String(ac.id || ""), away_name: aName, away_flag: getTeamFlag(aName, lgName, ""), away_score: (isLive || finished) ? parseInt(ac.score, 10) : null, away_logo: ac.team?.logo || "",
@@ -5145,7 +5147,7 @@ const ObsidianEngine = (() => {
         const hc = cs.find(c => c.homeAway === "home") || cs[0];
         const ac = cs.find(c => c.homeAway === "away") || cs[1];
         const idHit = eventId && String(ev.id) === eventId;
-        const nameHit = namesMatch(homeName, hc.team?.displayName) && namesMatch(awayName, ac.team?.displayName);
+        const nameHit = !explicitEspnId && namesMatch(homeName, hc.team?.displayName) && namesMatch(awayName, ac.team?.displayName);
         if (idHit || nameHit) {
           eventId = String(ev.id);
           leagueSlug = ev.season?.slug || leagueSlug || "eng.1";
@@ -5181,6 +5183,7 @@ const ObsidianEngine = (() => {
     }
     if (!sum) return out;
 
+    if (!out.odds) out.odds = parseEspnEventOdds({ odds: sum.pickcenter });
     const gv = sum.gameInfo?.venue;
     if (gv?.fullName && !out.venue_name) out.venue_name = gv.fullName;
     if (gv?.address?.city && !out.venue_city) out.venue_city = gv.address.city;
@@ -5239,13 +5242,13 @@ const ObsidianEngine = (() => {
     // 3. Parse Rosters / Confirmed XI Backup
     const ros = sum.rosters || [];
     if (ros.length >= 2) {
-      const hR = ros.find(r => namesMatch(homeName, r.team?.displayName)) || ros[0];
-      const aR = ros.find(r => namesMatch(awayName, r.team?.displayName)) || ros[1];
+      const hR = ros.find(r => r.homeAway === "home") || ros.find(r => namesMatch(homeName, r.team?.displayName));
+      const aR = ros.find(r => r.homeAway === "away") || ros.find(r => namesMatch(awayName, r.team?.displayName));
       if (hR?.formation) out.home_formation = hR.formation;
       if (aR?.formation) out.away_formation = aR.formation;
       const hSt = (hR?.roster || []).filter(p => p.starter).length;
       const aSt = (aR?.roster || []).filter(p => p.starter).length;
-      if (hSt >= 11 && aSt >= 11) {
+      if (hR !== aR && hSt >= 11 && aSt >= 11) {
         out.xi_confirmed = true;
         out.filled.push("XI");
       }
@@ -5554,7 +5557,8 @@ const ObsidianEngine = (() => {
         let lu = afCacheGet(ckL);
         if (!lu) {
           lu = await fetchAfEndpoint("fixtures/lineups", { fixture: String(fid) });
-          if (lu) afCacheSet(ckL, lu, 1800);
+          const teams = lu?.response || [];
+          if (lu) afCacheSet(ckL, lu, teams.length >= 2 && teams.every(team => team.startXI?.length >= 11) ? 1800 : 120);
         }
         const teamsLu = lu?.response || [];
         if (teamsLu.length >= 2) {
@@ -6211,6 +6215,16 @@ const ObsidianEngine = (() => {
     if (pby) { oddsMap["btts_yes"] = [odds.btts_yes, pby]; oddsMap["btts_no"] = [odds.btts_no, pbn]; }
     const [pco, pcu] = devig2(odds.corners_over, odds.corners_under);
     if (pco) { oddsMap["corners_over_9_5"] = [odds.corners_over, pco]; oddsMap["corners_under_9_5"] = [odds.corners_under, pcu]; }
+    for (const [key, pair] of Object.entries(odds.banker_totals || {})) {
+      const [scope, line] = key.split("_");
+      if (!["match", "home", "away"].includes(scope) || !/^\d+\.5$/.test(line)) continue;
+      const [over, under] = devig2(pair?.over, pair?.under);
+      if (over === null || under === null) continue;
+      const prefix = scope === "match" ? "" : `${scope}_`;
+      const suffix = line.replace(".", "_");
+      oddsMap[`${prefix}over_${suffix}`] ||= [pair.over, over];
+      oddsMap[`${prefix}under_${suffix}`] ||= [pair.under, under];
+    }
     if (customOdds) Object.entries(customOdds).forEach(([k, v]) => { if (v > 1.01) oddsMap[k] = [+v, 1 / +v]; });
 
     const cands = [
@@ -6272,6 +6286,7 @@ const ObsidianEngine = (() => {
     const isThinData = !hasXgData && !hasCData;
     const anchorW = marketAnchored ? (lambdaMarketAnchored ? 0.12 : (weights.market_anchor_weight ?? 0.30)) : 0.0;
 
+    const over45Adjustment = radarOver45Adjustment(xiConfirmed, hasXgData, Date.now());
     const scored = cands.map(c => {
       const cal = weights.market_calibration?.[c.family] || { prob_shift: 0, confidence_mult: 1, blocked: false };
       // V18.8 XI-Aware Calibration: Confirmed XI bets bypass Pre-XI-induced Goals block
@@ -6289,7 +6304,8 @@ const ObsidianEngine = (() => {
       }
       const [bk, mktImp] = oddsMap[c.key] || [null, null];
       const isLiveMkt = bk && mktImp && (!customOdds || !customOdds[c.key]);
-      const p = (isLiveMkt && anchorW > 0) ? clamp((1 - anchorW) * pPure + anchorW * mktImp, probabilityFloor, 0.96) : pPure;
+      const baseline = (isLiveMkt && anchorW > 0) ? clamp((1 - anchorW) * pPure + anchorW * mktImp, probabilityFloor, 0.96) : pPure;
+      const p = c.key === "over_4_5" ? clamp(baseline + over45Adjustment, probabilityFloor, 0.96) : baseline;
       const fair = +(1 / p).toFixed(2);
       const minOdds = +(1 / Math.max(0.03, p - 0.035)).toFixed(2);
       const edge = bk ? +(((p * bk - 1) * (1 - (c.push || 0))) * 100).toFixed(2) : null;
@@ -6337,6 +6353,7 @@ const ObsidianEngine = (() => {
       return {
         key: c.key, label: c.label, family: c.family, line: c.line,
         raw_prob: +(c.raw * 100).toFixed(1), pure_prob: +(pPure * 100).toFixed(1), model_prob: +(p * 100).toFixed(1),
+        baseline_prob: +(baseline * 100).toFixed(1),
         anchored: !!(lambdaMarketAnchored || (isLiveMkt && anchorW > 0)), push_prob: +(c.push * 100).toFixed(1),
         fair_odds: fair, min_acceptable_odds: minOdds, bookmaker_odds: bk,
         edge_pct: edge, value_status: valStatus, kelly_units: qKelly(p, bk),
@@ -6344,17 +6361,21 @@ const ObsidianEngine = (() => {
       };
     }).sort((a, b) => b.quality_score - a.quality_score);
 
-    const primary = scored[0];
+    const pricedFallback = isEspnId && xiConfirmed && hasXgData && dataConf >= 68
+      ? scored.find(market => market.bookmaker_odds > 1 && market.edge_pct >= 3 && !market.veto_reasons.length)
+      : null;
+    const primary = pricedFallback || scored[0];
     const radar = [{ ...primary, verdict: "PRIMARY" }];
     const uF = new Set([primary.family]), uK = new Set([primary.key]);
-    for (const m of scored.slice(1)) {
+    for (const m of scored) {
       if (radar.length >= 4) break;
       if (!uF.has(m.family) && m.model_prob >= 48) {
         radar.push({ ...m, verdict: radar.length === 1 ? "BACKUP" : m.model_prob >= 66 ? "SAFER PIVOT" : "SECONDARY" });
         uF.add(m.family); uK.add(m.key);
       }
     }
-    const avoid = scored.filter(m => !uK.has(m.key) && (m.veto_reasons.length || (m.edge_pct !== null && m.edge_pct <= -2) || m.key.startsWith("1x2_"))).sort((a, b) => a.quality_score - b.quality_score)[0] || scored[scored.length - 1];
+    const avoid = scored.filter(m => !uK.has(m.key) && (m.veto_reasons.length || (m.edge_pct !== null && m.edge_pct <= -2) || m.key.startsWith("1x2_"))).sort((a, b) => a.quality_score - b.quality_score)[0] ||
+      scored.findLast(m => !uK.has(m.key));
     radar.push({ ...avoid, verdict: "AVOID / VETO" });
 
     const marketsByFam = {};
@@ -6593,7 +6614,7 @@ const ObsidianEngine = (() => {
         dixon_coles_rho: rho, projected_score: projScore,
         top_scores: topScores.map(s => ({ score: `${s.h}–${s.a}`, prob: +(s.p * 100).toFixed(1) })),
         p_over_1_5: +(pO15 * 100).toFixed(1), p_over_2_5: +(pO25 * 100).toFixed(1), p_under_2_5: +(pU25 * 100).toFixed(1),
-        p_over_3_5: +(pO35 * 100).toFixed(1), p_over_4_5: +(pO45 * 100).toFixed(1),
+        p_over_3_5: scored.find(m => m.key === "over_3_5").model_prob, p_over_4_5: scored.find(m => m.key === "over_4_5").model_prob,
         p_btts_yes: +(pBY * 100).toFixed(1), p_btts_over_2_5: +(pBttsO25 * 100).toFixed(1),
         p_home_cs: +(pHCS * 100).toFixed(1), p_away_cs: +(pACS * 100).toFixed(1),
         p_1h_over_0_5: +(p1HO05 * 100).toFixed(1), p_1h_over_1_5: +(p1HO15 * 100).toFixed(1)
@@ -6655,7 +6676,9 @@ const ObsidianEngine = (() => {
       Date.parse(m.kickoff_utc) > Date.now());
     const nonVolatile = baseValid.filter(m => !isVolatileLeague(m.league_name));
     const valid = nonVolatile.length >= 3 ? nonVolatile : baseValid;
-    const queue = valid.slice(0, limit);
+    const queue = [...valid].sort((a, b) => Number(Boolean(b.has_market_quote)) - Number(Boolean(a.has_market_quote)) ||
+      Number(Boolean(b.is_priority)) - Number(Boolean(a.is_priority)) ||
+      Date.parse(a.kickoff_utc) - Date.parse(b.kickoff_utc)).slice(0, limit);
     const results = [];
     const batchSize = 3;
     for (let i = 0; i < queue.length; i += batchSize) {
@@ -7098,6 +7121,32 @@ const ObsidianEngine = (() => {
   const GOAL_VALUE_LINES = ["over_3_5", "over_4_5"];
   const VALUE_LINES = [...BANKER_LINES, ...GOAL_VALUE_LINES];
 
+  function radarOver45Adjustment(confirmed, hasXg, now) {
+    const stage = confirmed ? "confirmed" : "pre_xi";
+    const scored = loadLS(STORE_RADAR, []).flatMap(row => {
+      const kickoff = Date.parse(row.kickoff_utc);
+      const settled = Date.parse(row.result?.settled_at);
+      const snap = row[stage];
+      if (!snap || snap.has_xg !== hasXg || !(Date.parse(snap.captured_at) < kickoff && kickoff < settled && settled < now)) return [];
+      const line = snap.lines?.find(entry => entry.key === "over_4_5");
+      const probability = line?.baseline ?? line?.forecast;
+      if (!Number.isFinite(probability) || probability < 0 || probability > 1) return [];
+      const goals = row.result.hg + row.result.ag;
+      if (!Number.isInteger(row.result.hg) || !Number.isInteger(row.result.ag) || goals < 0) return [];
+      return [{ kickoff, settled, probability, actual: Number(goals >= 5) }];
+    }).sort((a, b) => a.kickoff - b.kickoff);
+    if (scored.length < 48) return 0;
+    const cut = Math.floor(scored.length * 0.7);
+    const holdoutStart = scored[cut].kickoff;
+    const training = scored.slice(0, cut).filter(row => row.settled < holdoutStart);
+    const validation = scored.slice(cut);
+    if (training.length < 28 || validation.length < 12) return 0;
+    const shift = clamp(training.reduce((sum, row) => sum + row.actual - row.probability, 0) / (training.length + 20), -0.10, 0);
+    const gain = validation.reduce((sum, row) => sum + (row.probability - row.actual) ** 2 -
+      (clamp(row.probability + shift, 0.04, 0.96) - row.actual) ** 2, 0) / validation.length;
+    return gain >= 0.005 ? shift : 0;
+  }
+
   function mergeRadarObservations(incoming) {
     const combined = new Map(loadLS(STORE_RADAR, []).map(row => [String(row.match_id), row]));
     for (const next of incoming) {
@@ -7128,12 +7177,16 @@ const ObsidianEngine = (() => {
       const captured = Date.parse(snapshot?.captured_at);
       if (!snapshot?.rows?.length || !(captured <= now && captured < Date.parse(a.kickoff_utc))) continue;
       const pricedMarkets = new Map(a.all_markets.map(market => [market.key, market]));
-      const lines = snapshot.rows.map(line => ({ key: line.key, model: line.model,
-        forecast: pricedMarkets.get(line.key)?.model_prob / 100, market: line.market, odds: line.odds }));
+      const lines = snapshot.rows.map(line => {
+        const market = pricedMarkets.get(line.key);
+        return { key: line.key, model: line.model, forecast: market?.model_prob / 100,
+          baseline: market?.baseline_prob / 100, market: line.market, odds: line.odds };
+      });
       const stage = a.xi_confirmed ? "confirmed" : "pre_xi";
       observations.push({ match_id: String(a.match_id), match_date: a.match_date, kickoff_utc: a.kickoff_utc,
         home_team: a.home.name, away_team: a.away.name, [stage]: { captured_at: snapshot.captured_at,
           under_review: !isPublishableFallback(a) || a.verdict.tier_code === "TIER_4", has_xg: a.risk_audit.has_xg_data === true,
+          has_market_quote: lines.some(line => Number.isFinite(line.odds) && line.odds > 1),
           expected_goals: a.goal_model.total_lambda, lines } });
     }
     mergeRadarObservations(observations);
@@ -7146,6 +7199,10 @@ const ObsidianEngine = (() => {
     const stages = ["pre_xi", "confirmed"];
     const mean = (items, fn) => items.length ? items.reduce((sum, row) => sum + fn(row), 0) / items.length : null;
     return { tracked: rows.length, settled: completed.length, pending: rows.length - completed.length,
+      over45_adjustment: {
+        pre_xi: radarOver45Adjustment(false, false, Date.now()),
+        confirmed: radarOver45Adjustment(true, false, Date.now())
+      },
       stages: stages.map(stage => {
         const recorded = rows.filter(row => row[stage]);
         const paired = completed.filter(row => Number.isFinite(row[stage]?.expected_goals));
@@ -7170,6 +7227,10 @@ const ObsidianEngine = (() => {
           brier: brier(observed, "forecast"), model_brier_paired: brier(paired, "model"),
           forecast_brier_paired: brier(paired, "forecast"), market_brier: brier(paired, "market") };
       })) };
+  }
+
+  function radarObservationCount() {
+    return loadLS(STORE_RADAR, []).length;
   }
 
   function valueBankerSnapshot(a, history, now = Date.now()) {
@@ -8183,7 +8244,7 @@ const ObsidianEngine = (() => {
     getUsage, getAfKey, setAfKey, getAfAutoFill, setAfAutoFill, syncAfCloudStatus, getAfStatus, getBankrollConfig, setBankrollConfig,
     isPublishableFallback,
     buildFactorSnapshot, listPredictions, savePrediction, deletePrediction, settleManual, autoSettlePending,
-    recalibrateWeights, resetWeights, getAnalytics, valueBankerReport, recordRadarObservations, radarEvaluation, mergeCloudMemory, exportBackup, importBackup
+    recalibrateWeights, resetWeights, getAnalytics, valueBankerReport, recordRadarObservations, radarEvaluation, radarObservationCount, mergeCloudMemory, exportBackup, importBackup
   };
 })();
 
@@ -8612,9 +8673,10 @@ function refreshStatus() {
   const afLbl = af.mode === "cloud" ? `AF Cloud ${af.used}/${af.limit}` : af.mode === "local" ? `AF ${af.used}/${af.limit}` : `AF 0/${af.limit}`;
   document.getElementById("header-af-quota").textContent = afLbl;
   const savedCount = ObsidianEngine.listPredictions("ALL").length;
+  const radarCount = ObsidianEngine.radarObservationCount();
   const memBadge = document.getElementById("memory-badge");
-  memBadge.textContent = savedCount;
-  memBadge.classList.toggle("hidden", savedCount === 0);
+  memBadge.textContent = radarCount ? `${savedCount} pick · ${radarCount} Radar` : savedCount;
+  memBadge.classList.toggle("hidden", savedCount === 0 && radarCount === 0);
 
   const afRole = af.mode === "cloud"
     ? "Cloud Secret Proxy Active (6h Shared KV Cache · 1xBet Odds, Injuries, XI, Stats & H2H)"
@@ -10065,6 +10127,7 @@ function renderRadarEvaluation() {
     `<p>${stage.stage === "confirmed" ? "XI resmi" : "Pra-XI"} · ${stage.recorded} proyeksi · ${stage.no_xg} tanpa xG · ${stage.under_review} belum lolos verifikasi${stage.results ?
       ` · Rata-rata gol ${stage.goals_predicted.toFixed(2)} prediksi vs ${stage.goals_actual.toFixed(2)} aktual (n=${stage.results})` : ""}</p>`);
   panel.innerHTML = `<p>${audit.tracked} laga dicatat · ${audit.settled} skor terverifikasi · ${audit.pending} menunggu hasil</p>
+    <p>Koreksi Over 4.5 tanpa xG · Pra-XI ${(audit.over45_adjustment.pre_xi * 100).toFixed(1)} pp · XI resmi ${(audit.over45_adjustment.confirmed * 100).toFixed(1)} pp. Koreksi aktif jika memperbaiki Brier pada laga setelah periode pelatihan.</p>
     ${groups.join("")}
     ${lines.length ? `<p>Brier lebih rendah berarti prediksi lebih dekat ke hasil. Perbandingan dengan pasar memakai laga yang sama dan odds kedua sisi yang tersedia sebelum kickoff.</p>
       <div class="table-wrap"><table><thead><tr><th>Market</th><th>Tahap</th><th>Sampel</th><th>Prediksi</th><th>Terjadi</th><th>Brier</th><th>Brier pasar vs Radar</th></tr></thead>
