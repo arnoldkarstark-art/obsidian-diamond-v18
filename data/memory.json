@@ -1,6 +1,6 @@
 {
   "version": "OBSIDIAN_V18_7",
-  "exported_at": "2026-12-07T15:41:22.869Z",
+  "exported_at": "2026-12-07T17:30:21.213Z",
   "predictions": [
     {
       "id": 1796108804095,
@@ -29682,6 +29682,79 @@
             "odds": 2
           }
         ]
+      },
+      "confirmed": {
+        "captured_at": "2026-12-07T17:30:21.034Z",
+        "under_review": true,
+        "has_xg": false,
+        "has_market_quote": true,
+        "expected_goals": 3.45,
+        "lines": [
+          {
+            "key": "away_over_0_5",
+            "model": 0.5820000000000001,
+            "forecast": 0.5820000000000001,
+            "baseline": 0.5820000000000001,
+            "market": null,
+            "odds": null
+          },
+          {
+            "key": "over_2_5",
+            "model": 0.643,
+            "forecast": 0.643,
+            "baseline": 0.643,
+            "market": null,
+            "odds": null
+          },
+          {
+            "key": "home_over_0_5",
+            "model": 0.88,
+            "forecast": 0.88,
+            "baseline": 0.88,
+            "market": null,
+            "odds": null
+          },
+          {
+            "key": "over_1_5",
+            "model": 0.8079999999999999,
+            "forecast": 0.8079999999999999,
+            "baseline": 0.8079999999999999,
+            "market": null,
+            "odds": null
+          },
+          {
+            "key": "under_3_5",
+            "model": 0.54,
+            "forecast": 0.54,
+            "baseline": 0.54,
+            "market": 0.5446333687566419,
+            "odds": 1.714
+          },
+          {
+            "key": "under_2_5",
+            "model": 0.35700000000000004,
+            "forecast": 0.35700000000000004,
+            "baseline": 0.35700000000000004,
+            "market": null,
+            "odds": null
+          },
+          {
+            "key": "over_4_5",
+            "model": 0.302,
+            "forecast": 0.302,
+            "baseline": 0.302,
+            "market": null,
+            "odds": null
+          },
+          {
+            "key": "over_3_5",
+            "model": 0.46,
+            "forecast": 0.46,
+            "baseline": 0.46,
+            "market": 0.4553666312433582,
+            "odds": 2.05
+          }
+        ]
       }
     },
     {
@@ -30432,6 +30505,11 @@
             "odds": null
           }
         ]
+      },
+      "result": {
+        "hg": 4,
+        "ag": 3,
+        "settled_at": "2026-12-07T17:30:15.935Z"
       }
     },
     {
@@ -40114,12 +40192,12 @@
     "max_daily_pct": 10,
     "max_drawdown_pct": 15
   },
-  "synced_by": "github_actions_auto_bot",
+  "synced_by": "github_actions_xi_sniper",
   "usage": {
     "date": "2026-12-07",
     "fotmob": 0,
-    "espn": 83,
-    "api_football": 24
+    "espn": 99,
+    "api_football": 29
   },
   "emoji_cache": {
     "teams": {
