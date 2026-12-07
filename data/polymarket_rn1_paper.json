@@ -70,9 +70,13 @@
       "cost": "3.66",
       "slippage_pp": 0.99999842,
       "observed_at": "2026-12-07T17:02:05.710268+00:00",
-      "status": "open",
+      "status": "settled",
       "paper": false,
-      "decision": "Pola belum lolos validasi"
+      "decision": "Pola belum lolos validasi",
+      "settled_at": "2026-12-07T20:39:33.970795+00:00",
+      "payout": "5.00",
+      "payout_per_share": "1",
+      "pnl": "1.34"
     }
   ],
   "skips": [],
@@ -86,18 +90,18 @@
         "win_lower": null
       },
       "test": {
-        "count": 2,
-        "wins": 1,
-        "roi_pct": -39.6135,
-        "win_lower": 0.120866
+        "count": 3,
+        "wins": 2,
+        "roi_pct": -16.2479,
+        "win_lower": 0.253534
       },
       "qualified": false,
-      "settled": 2
+      "settled": 3
     }
   ],
   "latest": {
-    "at": "2026-12-07T18:05:09.395800+00:00",
-    "source_fills": 36,
+    "at": "2026-12-07T20:39:33.970795+00:00",
+    "source_fills": 35,
     "eligible_fixtures": 0,
     "cash": "10",
     "equity": "10",
