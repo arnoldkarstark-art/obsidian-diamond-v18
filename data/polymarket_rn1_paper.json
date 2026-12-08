@@ -77,6 +77,27 @@
       "payout": "5.00",
       "payout_per_share": "1",
       "pnl": "1.34"
+    },
+    {
+      "game_id": "90122527",
+      "slug": "ucl-mnu-rbl-2026-12-08-more-markets",
+      "kickoff": "2026-12-08T20:00:00+00:00",
+      "title": "Manchester United FC vs. RB Leipzig: O/U 2.5",
+      "outcome": "Under",
+      "family": "Totals 2.5",
+      "pattern": "Totals 2.5 · <50¢",
+      "token_id": "66370005827157336790153750736724966997506009442150489094520217231915332979093",
+      "condition_id": "0x640a38ec883bffb2c61a553144f7dd06f8fce9e1758a26fcd3a4e0a961730686",
+      "source_price": "0.24",
+      "source_at": "2026-12-08T16:04:12+00:00",
+      "shares": 5,
+      "fill_price": "0.25",
+      "cost": "1.30",
+      "slippage_pp": 1.0,
+      "observed_at": "2026-12-08T16:06:36.334344+00:00",
+      "status": "open",
+      "paper": false,
+      "decision": "Pola belum lolos validasi"
     }
   ],
   "skips": [],
@@ -100,13 +121,15 @@
     }
   ],
   "latest": {
-    "at": "2026-12-08T15:02:21.917691+00:00",
-    "source_fills": 15,
-    "eligible_fixtures": 0,
+    "at": "2026-12-08T16:06:35.962868+00:00",
+    "source_fills": 23,
+    "eligible_fixtures": 1,
     "cash": "10",
     "equity": "10",
     "exposure": "0",
-    "reasons": {},
+    "reasons": {
+      "Pola belum lolos validasi": 1
+    },
     "open": 0
   }
 }
