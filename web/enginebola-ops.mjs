@@ -185,6 +185,23 @@ export function explainMatch(match, now = Date.now()) {
   ].filter(Boolean).join("\n");
 }
 
+export function explainRadarEvidence({ match, status, evidence }) {
+  const names = {
+    not_scanned: "Belum dipindai", unavailable: "Analisa gagal", pre_xi: "Pra-XI",
+    confirmed: "XI resmi", pass: "PASS", finished: "Selesai", live: "Sedang live", cancelled: "Ditunda / batal",
+  };
+  return [
+    `**${match.home_name || "—"} vs ${match.away_name || "—"}**`,
+    `- ${names[status]} · Kickoff ${printTime(Date.parse(match.kickoff_utc))}`,
+    evidence ? `- Snapshot ${names[evidence.status] || "Radar"} · ${printTime(Date.parse(evidence.forecast_at))}` :
+      "- Belum ada proyeksi tersimpan.",
+    evidence?.reason ? `- ${evidence.reason}` : null,
+    evidence?.factors.length ? `- ${evidence.factors.map(factor => `${factor.label} ${factor.available ? "tersedia" : "kurang"}`).join(" · ")}` : null,
+    ...(evidence?.markets || []).map(market =>
+      `- ${market.key.replace("over_", "Over ").replace("_", ".")} · Model ${printPercent(market.forecast)} · Pasar ${printPercent(market.market)}`),
+  ].filter(Boolean).join("\n");
+}
+
 export function operationsReply(action, snapshot, standard, banker, radar) {
   const { daily, telegram, feeds, dawn, polymarket, paper, rn1 } = snapshot;
   if (action === "feeds") return [
@@ -217,6 +234,7 @@ export function operationsReply(action, snapshot, standard, banker, radar) {
     return [
       "**Value Banker dan Value Gol Tinggi · paper**",
       `- Banker single ${group(banker?.singles)} · Parlay dua laga ${group(banker?.tickets)} · Over 3.5/4.5 ${group(banker?.upside)}`,
+      banker?.singles?.settled ? `- Banker single · batas bawah hit rate 95% ${printPercent(banker.singles.hit_rate_lower95)}` : null,
       ...lines.filter(row => row.rows > 0).map(row => `- ${row.key.replaceAll("_", " ")} · ${row.wins}/${row.rows} menang · ${row.paired} dengan harga pembanding`),
       lines.every(row => !row.rows) ? "- Menunggu snapshot XI resmi dengan hasil yang sudah selesai." : null,
     ].filter(Boolean).join("\n");
@@ -229,6 +247,8 @@ export function operationsReply(action, snapshot, standard, banker, radar) {
       `- ${row.stage === "confirmed" ? "XI resmi" : "Pra-XI"} · ${row.recorded} proyeksi · ${row.no_xg} tanpa xG${row.results ? ` · Rata-rata gol ${row.goals_predicted.toFixed(2)} prediksi vs ${row.goals_actual.toFixed(2)} aktual (n=${row.results})` : ""}`),
     ...radar.lines.filter(row => row.count > 0 && ["over_3_5", "over_4_5"].includes(row.key)).map(row =>
       `- ${row.stage === "confirmed" ? "XI resmi" : "Pra-XI"} · ${row.key === "over_3_5" ? "Over 3.5" : "Over 4.5"} · ${row.count} laga · proyeksi ${printPercent(row.forecast_rate)} · aktual ${printPercent(row.rate)} · Brier ${row.brier.toFixed(3)}${row.paired ? ` · Brier Radar vs pasar ${row.forecast_brier_paired.toFixed(3)} vs ${row.market_brier.toFixed(3)} (n=${row.paired})` : ""}`),
+    ...radar.lines.filter(row => row.shadow_count > 0).map(row =>
+      `- Kandidat uji vs Radar · ${row.stage === "confirmed" ? "XI resmi" : "Pra-XI"} · ${row.key.replaceAll("_", " ")} · Brier ${row.shadow_brier.toFixed(3)} vs ${row.forecast_brier_shadow.toFixed(3)} (n=${row.shadow_count})`),
     radar.settled === 0 ? "- Perbandingan muncul setelah skor Radar terverifikasi." : null,
   ].filter(Boolean).join("\n");
 

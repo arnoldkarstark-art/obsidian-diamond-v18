@@ -1271,6 +1271,29 @@ function xiPassReasons(analysis, fallbackEligible) {
   return reasons;
 }
 
+function formatBankerLine(pick) {
+  return `${escHtml(pick.label)} · Model ${(pick.blended * 100).toFixed(1)}% · Odds ${pick.odds.toFixed(2)}${pick.odds_source ? ` (${escHtml(pick.odds_source)})` : ""} · Est. EV +${pick.edge.toFixed(1)}%`;
+}
+
+function renderValueBankerBrief(brief, report) {
+  const lines = ["", "<b>VALUE BANKER · TARGET 90% · SINGLE</b>"];
+  if (brief.picks.length) {
+    for (const pick of brief.picks.slice(0, 3)) {
+      lines.push(`<blockquote><b>${escHtml(pick.home)} vs ${escHtml(pick.away)}</b> · ${escHtml(fmtKickoffDual(pick.kickoff_utc))}\n${formatBankerLine(pick)}</blockquote>`);
+    }
+  } else {
+    lines.push("<b>PASS · BELUM ADA PICK YANG LOLOS</b>",
+      `${brief.fixtures} laga dianalisis · ${brief.without_xi} tanpa XI resmi · ${brief.without_xg} tanpa xG · ${brief.without_odds} tanpa odds kedua sisi di market Banker.`);
+    for (const pick of brief.watch) {
+      lines.push(`<blockquote><b>PANTAU · ${escHtml(pick.home)} vs ${escHtml(pick.away)}</b>\n${formatBankerLine(pick)}\nAlasan tertahan · ${escHtml(pick.reason)}</blockquote>`);
+    }
+  }
+  const record = report.singles;
+  lines.push(record.settled ? `<i>Rekor simulasi pada odds pertama tercatat · ${record.wins}/${record.settled} menang · ROI ${(100 * record.roi).toFixed(1)}% · batas bawah hit rate 95% ${(100 * record.hit_rate_lower95).toFixed(1)}%.</i>` :
+    "<i>Rekor simulasi · belum ada pick dengan odds dan hasil terverifikasi. 90% adalah target.</i>");
+  return lines;
+}
+
 async function main() {
   fs.mkdirSync(DATA_DIR, { recursive: true });
   const localStorage = createFileBackedStorage(MEMORY_PATH);
@@ -1491,7 +1514,7 @@ async function main() {
         }
         const fallbackEligible = eng.isPublishableFallback(a);
         const passReasons = xiPassReasons(a, fallbackEligible);
-        if (isWatched(m) && passReasons.length) {
+        if (passReasons.length && (isWatched(m) || eng.valueBankerBrief([a]).picks.length > 0)) {
           console.log(`[XI Sniper] ${m.match_id}: PASS · ${passReasons.join(" · ")}`);
           confirmedAudits.push({ ...a, passReasons });
           continue;
@@ -1562,8 +1585,15 @@ async function main() {
           `${lgEm} ${escHtml(a.league_name)} · <code>${escHtml(fmtKickoffDual(a.kickoff_utc))}</code>`,
           `FORMASI RESMI · <b>${escHtml(a.home.formation)}</b> vs <b>${escHtml(a.away.formation)}</b>`,
         ];
+        const bankerBrief = eng.valueBankerBrief([a]);
+        const banker = bankerBrief.picks[0];
+        if (banker) card.push(`<b>VALUE BANKER · SINGLE</b> · ${formatBankerLine(banker)}`);
+        else {
+          const watch = bankerBrief.watch[0];
+          card.push(`<b>VALUE BANKER · PASS</b>${watch ? ` · ${escHtml(watch.reason)}` : ""}`);
+        }
         if (a.passReasons?.length) {
-          card.push("<b>PASS · PREDIKSI AWAL TIDAK DILANJUTKAN</b>");
+          card.push("<b>TOP PICK STANDARD · PASS</b>");
           card.push(`Alasan · ${escHtml(a.passReasons.join(" · "))}`);
           xiLines.push("", `<blockquote>${card.join("\n")}</blockquote>`);
           return;
@@ -1827,6 +1857,7 @@ async function main() {
     const lines = [];
     lines.push(`${ep.uiIcon("ball", "⚽")} <b>ENGINE BOLA · DAILY RADAR</b>`);
     lines.push(`<i>${escHtml(fmtDateIndo(now))} · ${fmtTime(now, TZ_AMT)} AMT / ${fmtTime(now, TZ_WIB)} WIB</i>`);
+    lines.push(...renderValueBankerBrief(eng.valueBankerBrief(scanRes.analyses), eng.valueBankerReport()));
     if (previews.length) {
       lines.push("", "<b>PREDIKSI SEMENTARA · STARTING XI BELUM RESMI</b>",
         `<i>${previews.length} dari ${previewCount} laga dengan proyeksi pra-XI ditampilkan.</i>`);
