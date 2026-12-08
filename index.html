@@ -3550,6 +3550,23 @@ select option:checked, select option:hover, select option:focus {
 .ai-ops-feed strong { color: var(--ink-primary, #e8f3ff); }
 .ai-ops-feed a { color: var(--ice, #77dcff); font-size: 12px; }
 .radar-evidence { margin-bottom: 18px; }
+.memory-overview { margin-bottom: 20px; }
+.memory-overview-grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 14px; }
+.memory-overview-card { min-width: 0; border: 1px solid var(--border, #273c52); border-radius: 16px; padding: clamp(16px, 2.2vw, 26px); background: #101b28; }
+.memory-overview-card:first-child { background: linear-gradient(145deg, #14313c, #101b28 78%); border-color: #2b5263; }
+.memory-overview-card h2 { font-size: 14px; margin: 0 0 14px; }
+.memory-overview-card strong { font-size: clamp(30px, 4vw, 48px); line-height: 1; display: block; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.memory-overview-card p { color: var(--ink-secondary); margin: 8px 0 0; font-size: 13px; }
+.memory-overview-card progress { display: block; width: 100%; height: 9px; margin: 16px 0 0; accent-color: #75dce8; }
+.memory-overview-card a { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; margin-top: 4px; }
+.memory-archive { margin: 0 0 20px; }
+.memory-archive summary { cursor: pointer; font-weight: 650; min-height: 44px; padding-block: 11px; }
+.memory-archive:not([open]) > :not(summary) { display: none; }
+.memory-archive #bankroll-bar { margin-top: 8px; }
+@media (max-width: 690px) {
+  .memory-overview-grid { grid-template-columns: minmax(0, 1fr); }
+  .memory-overview-card strong { font-size: 36px; }
+}
 .radar-evidence-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.5fr); gap: 16px; }
 .radar-evidence-list { display: grid; align-content: start; gap: 6px; max-height: 420px; overflow: auto; padding: 4px; }
 .radar-evidence-list .btn { width: 100%; min-height: 44px; display: grid; text-align: left; white-space: normal; gap: 3px; }
@@ -4089,26 +4106,32 @@ select option:checked, select option:hover, select option:focus {
       <div class="page-container">
         <div class="page-head">
           <div>
-            <h1 class="page-title page-title-flex"><span class="title-ico nav-ico-brain" aria-hidden="true">🧠</span><span>Autonomous Memory, 5W1H &amp; Neural Learning</span></h1>
-            <p class="page-sub">Simpan pick Standard dan nilai proyeksi Radar dari skor setelah pertandingan.</p>
+            <h1 class="page-title page-title-flex"><span class="title-ico nav-ico-brain" aria-hidden="true">🧠</span><span>Memory &amp; Evaluasi</span></h1>
+            <p class="page-sub">Progres proyeksi Radar, hasil Value Banker, dan riwayat pick Standard.</p>
           </div>
           <div class="page-actions">
-            <button id="btn-auto-settle" class="btn btn-primary">Auto-Settle Completed</button>
-            <button id="btn-recalibrate" class="btn btn-secondary">Recalibrate</button>
+            <button id="btn-auto-settle" class="btn btn-primary">Perbarui hasil</button>
+          </div>
+        </div>
+
+        <div id="memory-overview" class="memory-overview" aria-label="Ringkasan Memory"></div>
+        <section id="memory-radar-audit" class="surface-card" aria-labelledby="radar-audit-title">
+          <div class="card-head"><h2 id="radar-audit-title">Evaluasi Prediksi Radar</h2></div>
+          <div id="memory-radar-audit-content"></div>
+        </section>
+        <details id="memory-standard-archive" class="surface-card memory-archive">
+          <summary>Detail performa Standard dan pengaturan</summary>
+          <div class="page-actions">
+            <button id="btn-recalibrate" class="btn btn-secondary">Kalibrasi ulang</button>
             <button id="btn-export-backup" class="btn btn-ghost">Export JSON</button>
             <button id="btn-import-backup" class="btn btn-ghost">Import JSON</button>
             <input id="import-file-input" type="file" accept="application/json" class="hidden" />
             <button id="btn-reset-weights" class="btn btn-ghost">Reset Weights</button>
           </div>
-        </div>
-
-        <div id="tilt-guard-banner" class="hidden"></div>
-        <div id="bankroll-bar" class="bankroll-bar"></div>
-        <div id="memory-kpis" class="kpi-strip"></div>
-        <section id="memory-radar-audit" class="surface-card" aria-labelledby="radar-audit-title">
-          <div class="card-head"><h2 id="radar-audit-title">Evaluasi Prediksi Radar</h2></div>
-          <div id="memory-radar-audit-content"></div>
-        </section>
+          <div id="tilt-guard-banner" class="hidden"></div>
+          <div id="bankroll-bar" class="bankroll-bar"></div>
+          <div id="memory-kpis" class="kpi-strip"></div>
+        </details>
 
         <div class="two-col-grid">
           <div class="surface-card">
@@ -10428,7 +10451,7 @@ function renderPostMortemFeed(postMortems) {
   }).join("");
 }
 
-function renderRadarEvaluation() {
+function renderRadarEvaluation(standard) {
   const panel = document.getElementById("memory-radar-audit-content");
   const audit = ObsidianEngine.radarEvaluation();
   const banker = ObsidianEngine.valueBankerReport().singles;
@@ -10436,6 +10459,23 @@ function renderRadarEvaluation() {
     over_1_5: "Over 1.5", under_3_5: "Under 3.5", over_2_5: "Over 2.5", under_2_5: "Under 2.5",
     over_3_5: "Over 3.5", over_4_5: "Over 4.5" };
   const pct = value => value === null ? "—" : `${(value * 100).toFixed(1)}%`;
+  document.getElementById("memory-overview").innerHTML = `
+    <div class="memory-overview-grid">
+      <article class="memory-overview-card"><h2>Proyeksi Radar</h2><strong>${audit.tracked}</strong>
+        <p>${audit.settled} skor terverifikasi · ${audit.pending} menunggu hasil</p>
+        ${audit.tracked ? `<progress value="${audit.settled}" max="${audit.tracked}" aria-label="Progres verifikasi skor Radar"></progress>` : ""}
+        <a href="#memory-radar-audit" class="text-ice">Lihat evaluasi Radar ↓</a>
+      </article>
+      <article class="memory-overview-card"><h2>Value Banker · single</h2>
+        <strong>${banker.settled ? pct(banker.hit_rate) : "—"}</strong>
+        <p>${banker.settled ? `${banker.wins}/${banker.settled} menang · ROI simulasi ${pct(banker.roi)}` : "Belum ada hasil pick yang lolos."}</p>
+        <p>Target hit rate 90%</p>
+      </article>
+      <article class="memory-overview-card"><h2>Pick Standard</h2><strong>${standard.total_saved}</strong>
+        <p>${standard.settled} selesai · ${standard.pending} menunggu hasil</p>
+        <p class="mono">${standard.hit_rate}% hit rate historis</p>
+      </article>
+    </div>`;
   const score = value => value === null ? "—" : value.toFixed(3);
   const lines = audit.lines.filter(row => row.count > 0);
   const groups = audit.stages.filter(stage => stage.recorded > 0).map(stage =>
@@ -10458,9 +10498,9 @@ function renderRadarEvaluation() {
 }
 
 function loadMemoryView() {
-  renderRadarEvaluation();
   const data = ObsidianEngine.getAnalytics();
   const s = data.summary, bk = data.bankroll;
+  renderRadarEvaluation(s);
 
   // Anti-Tilt & Exposure Guardrail Banner
   const guardEl = document.getElementById("tilt-guard-banner");
