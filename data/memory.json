@@ -1,6 +1,6 @@
 {
   "version": "OBSIDIAN_V18_7",
-  "exported_at": "2026-12-08T05:54:24.829Z",
+  "exported_at": "2026-12-08T12:21:38.060Z",
   "predictions": [
     {
       "id": 1796108804095,
@@ -29677,6 +29677,86 @@
       }
     },
     {
+      "match_id": "espn:401930677",
+      "match_date": "2026-12-08",
+      "kickoff_utc": "2026-12-08T13:00Z",
+      "home_team": "Gokulam Kerala FC",
+      "away_team": "Real Kashmir",
+      "pre_xi": {
+        "captured_at": "2026-12-08T12:21:38.055Z",
+        "under_review": true,
+        "has_xg": false,
+        "has_market_quote": false,
+        "expected_goals": 4.16,
+        "lines": [
+          {
+            "key": "away_over_0_5",
+            "model": 0.7140000000000001,
+            "forecast": 0.7140000000000001,
+            "baseline": 0.7140000000000001,
+            "market": null,
+            "odds": null
+          },
+          {
+            "key": "over_2_5",
+            "model": 0.738,
+            "forecast": 0.738,
+            "baseline": 0.738,
+            "market": null,
+            "odds": null
+          },
+          {
+            "key": "home_over_0_5",
+            "model": 0.88,
+            "forecast": 0.88,
+            "baseline": 0.88,
+            "market": null,
+            "odds": null
+          },
+          {
+            "key": "over_3_5",
+            "model": 0.58,
+            "forecast": 0.58,
+            "baseline": 0.58,
+            "market": null,
+            "odds": null
+          },
+          {
+            "key": "over_1_5",
+            "model": 0.857,
+            "forecast": 0.857,
+            "baseline": 0.857,
+            "market": null,
+            "odds": null
+          },
+          {
+            "key": "under_3_5",
+            "model": 0.42,
+            "forecast": 0.42,
+            "baseline": 0.42,
+            "market": null,
+            "odds": null
+          },
+          {
+            "key": "over_4_5",
+            "model": 0.41600000000000004,
+            "forecast": 0.41600000000000004,
+            "baseline": 0.41600000000000004,
+            "market": null,
+            "odds": null
+          },
+          {
+            "key": "under_2_5",
+            "model": 0.262,
+            "forecast": 0.262,
+            "baseline": 0.262,
+            "market": null,
+            "odds": null
+          }
+        ]
+      }
+    },
+    {
       "match_id": "espn:401882439",
       "match_date": "2026-12-08",
       "kickoff_utc": "2026-12-08T12:00Z",
@@ -41407,12 +41487,12 @@
     "max_daily_pct": 10,
     "max_drawdown_pct": 15
   },
-  "synced_by": "github_actions_auto_bot",
+  "synced_by": "github_actions_xi_sniper",
   "usage": {
     "date": "2026-12-08",
     "fotmob": 0,
-    "espn": 29,
-    "api_football": 7
+    "espn": 43,
+    "api_football": 12
   },
   "emoji_cache": {
     "teams": {
