@@ -1,6 +1,6 @@
 {
   "version": "OBSIDIAN_V18_7",
-  "exported_at": "2026-12-08T15:35:46.189Z",
+  "exported_at": "2026-12-08T17:30:37.479Z",
   "predictions": [
     {
       "id": 1796108804095,
@@ -29349,6 +29349,163 @@
       }
     },
     {
+      "match_id": "espn:401912566",
+      "match_date": "2026-12-08",
+      "kickoff_utc": "2026-12-08T18:15Z",
+      "home_team": "Al Ahli",
+      "away_team": "Shabab Al Ahli",
+      "league_id": "league-stage",
+      "league_name": "League Stage",
+      "banker_pick": null,
+      "goal_value_pick": null,
+      "confirmed": {
+        "captured_at": "2026-12-08T17:30:37.469Z",
+        "evidence": {
+          "status": "pass",
+          "forecast_at": "2026-12-08T17:30:37.469Z",
+          "score": "1–1",
+          "confidence": 42,
+          "primary": "Asian Handicap 2 (+1) · Shabab Al Ahli",
+          "reason": "xG / xGA kurang · Odds pick utama kurang · Skor kualitas data di bawah 68",
+          "sources": [
+            "ESPN",
+            "ESPN (Venue+Form+XI)",
+            "Open-Meteo (23.9°C)"
+          ],
+          "factors": [
+            {
+              "label": "Starting XI",
+              "available": true,
+              "detail": "CONFIRMED XI (OFFICIAL)"
+            },
+            {
+              "label": "xG / xGA",
+              "available": false,
+              "detail": null
+            },
+            {
+              "label": "Odds pick utama",
+              "available": false,
+              "detail": null
+            },
+            {
+              "label": "Istirahat",
+              "available": false,
+              "detail": null
+            },
+            {
+              "label": "Cuaca",
+              "available": true,
+              "detail": "Dry / Good Pitch"
+            }
+          ],
+          "markets": [
+            {
+              "key": "over_2_5",
+              "forecast": 0.45399999999999996,
+              "market": null,
+              "odds": null,
+              "odds_source": null
+            },
+            {
+              "key": "over_3_5",
+              "forecast": 0.276,
+              "market": null,
+              "odds": null,
+              "odds_source": null
+            },
+            {
+              "key": "over_4_5",
+              "forecast": 0.166,
+              "market": null,
+              "odds": null,
+              "odds_source": null
+            }
+          ]
+        },
+        "shadow_version": null,
+        "shadow_sample": 0,
+        "under_review": true,
+        "has_xg": false,
+        "has_market_quote": false,
+        "expected_goals": 2.46,
+        "lines": [
+          {
+            "key": "home_over_0_5",
+            "model": 0.73,
+            "forecast": 0.73,
+            "baseline": 0.73,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "away_over_0_5",
+            "model": 0.669,
+            "forecast": 0.669,
+            "baseline": 0.669,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "under_3_5",
+            "model": 0.7240000000000001,
+            "forecast": 0.7240000000000001,
+            "baseline": 0.7240000000000001,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "over_1_5",
+            "model": 0.6829999999999999,
+            "forecast": 0.6829999999999999,
+            "baseline": 0.6829999999999999,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "under_2_5",
+            "model": 0.546,
+            "forecast": 0.546,
+            "baseline": 0.546,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "over_2_5",
+            "model": 0.45399999999999996,
+            "forecast": 0.45399999999999996,
+            "baseline": 0.45399999999999996,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "over_3_5",
+            "model": 0.276,
+            "forecast": 0.276,
+            "baseline": 0.276,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "over_4_5",
+            "model": 0.166,
+            "forecast": 0.166,
+            "baseline": 0.166,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          }
+        ]
+      }
+    },
+    {
       "match_id": "espn:401882438",
       "match_date": "2026-12-08",
       "kickoff_utc": "2026-12-08T18:00Z",
@@ -29504,6 +29661,153 @@
             "shadow": null
           }
         ]
+      },
+      "confirmed": {
+        "captured_at": "2026-12-08T17:30:36.905Z",
+        "evidence": {
+          "status": "pass",
+          "forecast_at": "2026-12-08T17:30:36.905Z",
+          "score": "1–1",
+          "confidence": 47,
+          "primary": "Asian Handicap 1 (+1) · Real Madrid",
+          "reason": "xG / xGA kurang · Odds pick utama kurang · Skor kualitas data di bawah 68",
+          "sources": [
+            "ESPN",
+            "ESPN Odds",
+            "ESPN (Venue+Form+XI)",
+            "Open-Meteo (8.4°C)"
+          ],
+          "factors": [
+            {
+              "label": "Starting XI",
+              "available": true,
+              "detail": "CONFIRMED XI (OFFICIAL)"
+            },
+            {
+              "label": "xG / xGA",
+              "available": false,
+              "detail": null
+            },
+            {
+              "label": "Odds pick utama",
+              "available": false,
+              "detail": null
+            },
+            {
+              "label": "Istirahat",
+              "available": false,
+              "detail": null
+            },
+            {
+              "label": "Cuaca",
+              "available": true,
+              "detail": "Dry / Good Pitch"
+            }
+          ],
+          "markets": [
+            {
+              "key": "over_2_5",
+              "forecast": 0.6920000000000001,
+              "market": null,
+              "odds": null,
+              "odds_source": null
+            },
+            {
+              "key": "over_3_5",
+              "forecast": 0.524,
+              "market": 0.5574727900185825,
+              "odds": 1.667,
+              "odds_source": "DraftKings"
+            },
+            {
+              "key": "over_4_5",
+              "forecast": 0.35600000000000004,
+              "market": null,
+              "odds": null,
+              "odds_source": null
+            }
+          ]
+        },
+        "shadow_version": null,
+        "shadow_sample": 0,
+        "under_review": true,
+        "has_xg": false,
+        "has_market_quote": true,
+        "expected_goals": 3.78,
+        "lines": [
+          {
+            "key": "away_over_0_5",
+            "model": 0.799,
+            "forecast": 0.799,
+            "baseline": 0.799,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "over_2_5",
+            "model": 0.6920000000000001,
+            "forecast": 0.6920000000000001,
+            "baseline": 0.6920000000000001,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "home_over_0_5",
+            "model": 0.8390000000000001,
+            "forecast": 0.8390000000000001,
+            "baseline": 0.8390000000000001,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "over_1_5",
+            "model": 0.836,
+            "forecast": 0.836,
+            "baseline": 0.836,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "over_3_5",
+            "model": 0.519,
+            "forecast": 0.524,
+            "baseline": 0.524,
+            "market": 0.5574727900185825,
+            "odds": 1.667,
+            "shadow": null
+          },
+          {
+            "key": "under_3_5",
+            "model": 0.48100000000000004,
+            "forecast": 0.47600000000000003,
+            "baseline": 0.47600000000000003,
+            "market": 0.44252720998141765,
+            "odds": 2.1,
+            "shadow": null
+          },
+          {
+            "key": "over_4_5",
+            "model": 0.35600000000000004,
+            "forecast": 0.35600000000000004,
+            "baseline": 0.35600000000000004,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "under_2_5",
+            "model": 0.308,
+            "forecast": 0.308,
+            "baseline": 0.308,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          }
+        ]
       }
     },
     {
@@ -29586,7 +29890,154 @@
         ]
       },
       "league_id": "league-phase",
-      "league_name": "League Phase"
+      "league_name": "League Phase",
+      "confirmed": {
+        "captured_at": "2026-12-08T17:30:36.541Z",
+        "evidence": {
+          "status": "pass",
+          "forecast_at": "2026-12-08T17:30:36.541Z",
+          "score": "3–1",
+          "confidence": 58,
+          "primary": "Handicap 1 (0) · Viking FK DNB",
+          "reason": "xG / xGA kurang · Odds pick utama kurang · Skor kualitas data di bawah 68",
+          "sources": [
+            "ESPN",
+            "ESPN Odds",
+            "ESPN (Venue+Form+XI)",
+            "Open-Meteo (2.4°C)"
+          ],
+          "factors": [
+            {
+              "label": "Starting XI",
+              "available": true,
+              "detail": "CONFIRMED XI (OFFICIAL)"
+            },
+            {
+              "label": "xG / xGA",
+              "available": false,
+              "detail": null
+            },
+            {
+              "label": "Odds pick utama",
+              "available": false,
+              "detail": null
+            },
+            {
+              "label": "Istirahat",
+              "available": false,
+              "detail": null
+            },
+            {
+              "label": "Cuaca",
+              "available": true,
+              "detail": "Light Rain / Slick Surface"
+            }
+          ],
+          "markets": [
+            {
+              "key": "over_2_5",
+              "forecast": 0.813,
+              "market": null,
+              "odds": null,
+              "odds_source": null
+            },
+            {
+              "key": "over_3_5",
+              "forecast": 0.67,
+              "market": 0.4948399047367029,
+              "odds": 1.909,
+              "odds_source": "DraftKings"
+            },
+            {
+              "key": "over_4_5",
+              "forecast": 0.545,
+              "market": null,
+              "odds": null,
+              "odds_source": null
+            }
+          ]
+        },
+        "shadow_version": null,
+        "shadow_sample": 0,
+        "under_review": true,
+        "has_xg": false,
+        "has_market_quote": true,
+        "expected_goals": 4.98,
+        "lines": [
+          {
+            "key": "over_3_5",
+            "model": 0.6940000000000001,
+            "forecast": 0.67,
+            "baseline": 0.67,
+            "market": 0.4948399047367029,
+            "odds": 1.909,
+            "shadow": null
+          },
+          {
+            "key": "away_over_0_5",
+            "model": 0.821,
+            "forecast": 0.821,
+            "baseline": 0.821,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "home_over_0_5",
+            "model": 0.88,
+            "forecast": 0.88,
+            "baseline": 0.88,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "over_4_5",
+            "model": 0.545,
+            "forecast": 0.545,
+            "baseline": 0.545,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "over_2_5",
+            "model": 0.813,
+            "forecast": 0.813,
+            "baseline": 0.813,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "over_1_5",
+            "model": 0.88,
+            "forecast": 0.88,
+            "baseline": 0.88,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "under_2_5",
+            "model": 0.187,
+            "forecast": 0.187,
+            "baseline": 0.187,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "under_3_5",
+            "model": 0.306,
+            "forecast": 0.33,
+            "baseline": 0.33,
+            "market": 0.5051600952632972,
+            "odds": 1.87,
+            "shadow": null
+          }
+        ]
+      }
     },
     {
       "match_id": "espn:401915372",
@@ -29668,7 +30119,154 @@
         ]
       },
       "league_id": "league-phase",
-      "league_name": "League Phase"
+      "league_name": "League Phase",
+      "confirmed": {
+        "captured_at": "2026-12-08T17:30:37.302Z",
+        "evidence": {
+          "status": "pass",
+          "forecast_at": "2026-12-08T17:30:37.302Z",
+          "score": "3–0",
+          "confidence": 58,
+          "primary": "Asian Handicap 1 (-1) · Villarreal",
+          "reason": "xG / xGA kurang · Odds pick utama kurang · Skor kualitas data di bawah 68",
+          "sources": [
+            "ESPN",
+            "ESPN Odds",
+            "ESPN (Venue+Form+XI)",
+            "Open-Meteo (14.7°C)"
+          ],
+          "factors": [
+            {
+              "label": "Starting XI",
+              "available": true,
+              "detail": "CONFIRMED XI (OFFICIAL)"
+            },
+            {
+              "label": "xG / xGA",
+              "available": false,
+              "detail": null
+            },
+            {
+              "label": "Odds pick utama",
+              "available": false,
+              "detail": null
+            },
+            {
+              "label": "Istirahat",
+              "available": false,
+              "detail": null
+            },
+            {
+              "label": "Cuaca",
+              "available": true,
+              "detail": "Dry / Good Pitch"
+            }
+          ],
+          "markets": [
+            {
+              "key": "over_2_5",
+              "forecast": 0.753,
+              "market": null,
+              "odds": null,
+              "odds_source": null
+            },
+            {
+              "key": "over_3_5",
+              "forecast": 0.601,
+              "market": null,
+              "odds": null,
+              "odds_source": null
+            },
+            {
+              "key": "over_4_5",
+              "forecast": 0.434,
+              "market": 0.4111623143881209,
+              "odds": 2.3,
+              "odds_source": "DraftKings"
+            }
+          ]
+        },
+        "shadow_version": null,
+        "shadow_sample": 0,
+        "under_review": true,
+        "has_xg": false,
+        "has_market_quote": true,
+        "expected_goals": 4.3,
+        "lines": [
+          {
+            "key": "away_over_0_5",
+            "model": 0.627,
+            "forecast": 0.627,
+            "baseline": 0.627,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "over_2_5",
+            "model": 0.753,
+            "forecast": 0.753,
+            "baseline": 0.753,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "over_3_5",
+            "model": 0.601,
+            "forecast": 0.601,
+            "baseline": 0.601,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "home_over_0_5",
+            "model": 0.88,
+            "forecast": 0.88,
+            "baseline": 0.88,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "over_1_5",
+            "model": 0.863,
+            "forecast": 0.863,
+            "baseline": 0.863,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "over_4_5",
+            "model": 0.43799999999999994,
+            "forecast": 0.434,
+            "baseline": 0.434,
+            "market": 0.4111623143881209,
+            "odds": 2.3,
+            "shadow": null
+          },
+          {
+            "key": "under_3_5",
+            "model": 0.39899999999999997,
+            "forecast": 0.39899999999999997,
+            "baseline": 0.39899999999999997,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "under_2_5",
+            "model": 0.247,
+            "forecast": 0.247,
+            "baseline": 0.247,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          }
+        ]
+      }
     },
     {
       "match_id": "espn:401876061",
@@ -29750,7 +30348,154 @@
         ]
       },
       "league_id": "2026-27-keuken-kampioen-divisie",
-      "league_name": "2026 27 Keuken Kampioen Divisie"
+      "league_name": "2026 27 Keuken Kampioen Divisie",
+      "confirmed": {
+        "captured_at": "2026-12-08T17:30:36.718Z",
+        "evidence": {
+          "status": "pass",
+          "forecast_at": "2026-12-08T17:30:36.718Z",
+          "score": "1–1",
+          "confidence": 58,
+          "primary": "Individual Total 1 Over (0.5) · VVV-Venlo",
+          "reason": "xG / xGA kurang · Odds pick utama kurang · Skor kualitas data di bawah 68",
+          "sources": [
+            "ESPN",
+            "ESPN Odds",
+            "ESPN (Venue+Form+XI)",
+            "Open-Meteo (2.2°C)"
+          ],
+          "factors": [
+            {
+              "label": "Starting XI",
+              "available": true,
+              "detail": "CONFIRMED XI (OFFICIAL)"
+            },
+            {
+              "label": "xG / xGA",
+              "available": false,
+              "detail": null
+            },
+            {
+              "label": "Odds pick utama",
+              "available": false,
+              "detail": null
+            },
+            {
+              "label": "Istirahat",
+              "available": false,
+              "detail": null
+            },
+            {
+              "label": "Cuaca",
+              "available": true,
+              "detail": "Dry / Good Pitch"
+            }
+          ],
+          "markets": [
+            {
+              "key": "over_2_5",
+              "forecast": 0.61,
+              "market": null,
+              "odds": null,
+              "odds_source": null
+            },
+            {
+              "key": "over_3_5",
+              "forecast": 0.426,
+              "market": 0.445910290237467,
+              "odds": 2.1,
+              "odds_source": "DraftKings"
+            },
+            {
+              "key": "over_4_5",
+              "forecast": 0.272,
+              "market": null,
+              "odds": null,
+              "odds_source": null
+            }
+          ]
+        },
+        "shadow_version": null,
+        "shadow_sample": 0,
+        "under_review": true,
+        "has_xg": false,
+        "has_market_quote": true,
+        "expected_goals": 3.25,
+        "lines": [
+          {
+            "key": "home_over_0_5",
+            "model": 0.7440000000000001,
+            "forecast": 0.7440000000000001,
+            "baseline": 0.7440000000000001,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "away_over_0_5",
+            "model": 0.813,
+            "forecast": 0.813,
+            "baseline": 0.813,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "over_1_5",
+            "model": 0.7909999999999999,
+            "forecast": 0.7909999999999999,
+            "baseline": 0.7909999999999999,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "over_2_5",
+            "model": 0.61,
+            "forecast": 0.61,
+            "baseline": 0.61,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "under_3_5",
+            "model": 0.5760000000000001,
+            "forecast": 0.574,
+            "baseline": 0.574,
+            "market": 0.554089709762533,
+            "odds": 1.69,
+            "shadow": null
+          },
+          {
+            "key": "under_2_5",
+            "model": 0.39,
+            "forecast": 0.39,
+            "baseline": 0.39,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "over_4_5",
+            "model": 0.272,
+            "forecast": 0.272,
+            "baseline": 0.272,
+            "market": null,
+            "odds": null,
+            "shadow": null
+          },
+          {
+            "key": "over_3_5",
+            "model": 0.424,
+            "forecast": 0.426,
+            "baseline": 0.426,
+            "market": 0.445910290237467,
+            "odds": 2.1,
+            "shadow": null
+          }
+        ]
+      }
     },
     {
       "match_id": "espn:401901994",
@@ -30912,7 +31657,12 @@
         ]
       },
       "league_id": "2026-27-spanish-liga-f",
-      "league_name": "2026 27 Spanish Liga F"
+      "league_name": "2026 27 Spanish Liga F",
+      "result": {
+        "hg": 1,
+        "ag": 0,
+        "settled_at": "2026-12-08T17:30:32.246Z"
+      }
     },
     {
       "match_id": "espn:401899506",
@@ -31141,6 +31891,11 @@
             "shadow": null
           }
         ]
+      },
+      "result": {
+        "hg": 2,
+        "ag": 0,
+        "settled_at": "2026-12-08T17:30:32.246Z"
       }
     },
     {
@@ -31370,6 +32125,11 @@
             "shadow": null
           }
         ]
+      },
+      "result": {
+        "hg": 1,
+        "ag": 4,
+        "settled_at": "2026-12-08T17:30:32.246Z"
       }
     },
     {
@@ -43198,12 +43958,12 @@
     "max_daily_pct": 10,
     "max_drawdown_pct": 15
   },
-  "synced_by": "github_actions_auto_bot",
+  "synced_by": "github_actions_xi_sniper",
   "usage": {
     "date": "2026-12-08",
     "fotmob": 0,
-    "espn": 114,
-    "api_football": 30
+    "espn": 133,
+    "api_football": 35
   },
   "emoji_cache": {
     "teams": {
