@@ -98,9 +98,47 @@
       "status": "open",
       "paper": false,
       "decision": "Pola belum lolos validasi"
+    },
+    {
+      "game_id": "90122526",
+      "slug": "ucl-ast-psg-2026-12-08",
+      "kickoff": "2026-12-08T20:00:00+00:00",
+      "title": "Will Paris Saint-Germain FC win on 2026-12-08?",
+      "outcome": "No",
+      "family": "1X2 NO",
+      "pattern": "1X2 NO · 50–69¢",
+      "token_id": "19433886358919938754905759794288623170308091484860216790655532107786140784929",
+      "condition_id": "0x8798119922c1943d472de4b56e1f55f41376eb49662ba46e03a30718b33fbc1e",
+      "source_price": "0.53",
+      "source_at": "2026-12-08T19:04:58+00:00",
+      "shares": 5,
+      "fill_price": "0.53",
+      "cost": "2.72",
+      "slippage_pp": 0.0,
+      "observed_at": "2026-12-08T19:11:55.157347+00:00",
+      "status": "open",
+      "paper": false,
+      "decision": "Pola belum lolos validasi"
     }
   ],
-  "skips": [],
+  "skips": [
+    {
+      "game_id": "90122529",
+      "slug": "ucl-fcb-mnc-2026-12-08",
+      "kickoff": "2026-12-08T20:00:00+00:00",
+      "title": "Will FC Barcelona win on 2026-12-08?",
+      "outcome": "No",
+      "family": "1X2 NO",
+      "pattern": "1X2 NO · 50–69¢",
+      "token_id": "96972688280715421261015503617271681614546235076761729542623874698791017457482",
+      "condition_id": "0x7f445846e3430abfe555e4b1440e1a4ea3784b04cd5350c2afdf3e5ecbe6664e",
+      "source_price": "0.51",
+      "source_at": "2026-12-08T19:05:07+00:00",
+      "observed_at": "2026-12-08T19:11:54.575134+00:00",
+      "decision": "Harga naik >1¢ atau kedalaman kurang",
+      "status": "skipped"
+    }
+  ],
   "patterns": [
     {
       "pattern": "1X2 NO · ≥70¢",
@@ -121,13 +159,16 @@
     }
   ],
   "latest": {
-    "at": "2026-12-08T18:10:04.496860+00:00",
-    "source_fills": 66,
-    "eligible_fixtures": 0,
+    "at": "2026-12-08T19:11:54.575134+00:00",
+    "source_fills": 51,
+    "eligible_fixtures": 2,
     "cash": "10",
     "equity": "10",
     "exposure": "0",
-    "reasons": {},
+    "reasons": {
+      "Pola belum lolos validasi": 1,
+      "Harga naik >1¢ atau kedalaman kurang": 1
+    },
     "open": 0
   }
 }
