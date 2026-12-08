@@ -4174,8 +4174,7 @@ select option:checked, select option:hover, select option:focus {
 
         <div class="surface-card" style="margin-top: 20px;">
           <div class="card-head">
-            <h2>🧠 Predictology Strategy Systems (Safe vs High-Value +EV)</h2>
-            <span class="muted-tag">Live Backtest Across All Settled Matches</span>
+            <h2>Uji Historis Aturan Strategi</h2>
           </div>
           <div id="strategy-systems-wrap" class="table-wrap"></div>
         </div>
@@ -4191,8 +4190,7 @@ select option:checked, select option:hover, select option:focus {
 
           <div class="surface-card">
             <div class="card-head">
-              <h2>💎 Missed-Value Upside Audit (4–5+ Goals &amp; Blowouts)</h2>
-              <span class="muted-tag">Where Higher-Odds Lines Smashed</span>
+              <h2>Pola Skor Setelah Laga</h2>
             </div>
             <div id="missed-value-wrap"></div>
           </div>
@@ -8258,50 +8256,64 @@ const ObsidianEngine = (() => {
       };
     }).sort((a, b) => b.bets - a.bets || (b.roi ?? -999) - (a.roi ?? -999)).slice(0, 12);
 
-    // =========================================================================
-    // V18.8 PREDICTOLOGY STRATEGY SYSTEMS LEADERBOARD + CALIBRATION CURVE + MISSED VALUE AUDIT
-    // Dynamically backtests 8 proven Safe & Value-Booster strategies across ALL settled matches!
-    // =========================================================================
-    const scoredSettled = settled.filter(p => p.actual_home_goals !== null && p.actual_away_goals !== null && Number(p.home_lambda) > 0);
-    const evalSystem = (id, name, track, ruleText, benchOdds, fltFn, winFn) => {
-      const grp = scoredSettled.filter(fltFn);
+    const scoredSettled = settled.filter(p => Number.isInteger(p.actual_home_goals) && p.actual_home_goals >= 0 &&
+      Number.isInteger(p.actual_away_goals) && p.actual_away_goals >= 0 &&
+      Number.isFinite(p.home_lambda) && p.home_lambda > 0 && Number.isFinite(p.away_lambda) && p.away_lambda > 0);
+    const strategyFixtures = new Map();
+    for (const row of scoredSettled) {
+      const times = [row.created_at, row.updated_at, row.xi_shift?.after?.confirmed_at].filter(Boolean).map(Date.parse);
+      const at = Math.max(...times);
+      const kickoff = Date.parse(row.kickoff_utc);
+      if (!row.match_id || row.source_type !== "AUTO" || !times.length || !(at < kickoff) ||
+          !(Date.parse(row.settled_at) >= kickoff && Date.parse(row.settled_at) <= Date.now())) continue;
+      const key = String(row.match_id);
+      if (!strategyFixtures.has(key) || at > strategyFixtures.get(key).at) strategyFixtures.set(key, { row, at });
+    }
+    const officialSamples = [...strategyFixtures.values()].map(entry => entry.row);
+    const evalSystem = (id, name, track, ruleText, fltFn, winFn, marketKey) => {
+      const grp = officialSamples.filter(fltFn);
       const wCnt = grp.filter(winFn).length;
       const lCnt = grp.length - wCnt;
-      const estPnl = +(wCnt * (benchOdds - 1) - lCnt).toFixed(2);
-      const estRoi = grp.length ? +((estPnl / grp.length) * 100).toFixed(1) : null;
+      const priced = grp.filter(p => p.market_key && p.market_key === marketKey(p) &&
+        Number.isFinite(p.bookmaker_odds) && p.bookmaker_odds > 1 &&
+        (winFn(p) ? p.status === "WON" : p.status === "LOST"));
+      const roi = priced.length ? 100 * priced.reduce((sum, p) =>
+        sum + (winFn(p) ? p.bookmaker_odds - 1 : -1), 0) / priced.length : null;
       return {
-        id, name, track, rule: ruleText, bench_odds: benchOdds,
+        id, name, track, rule: ruleText,
         bets: grp.length, wins: wCnt, losses: lCnt,
         hit_rate: grp.length ? +((wCnt / grp.length) * 100).toFixed(1) : null,
-        est_pnl: estPnl, est_roi: estRoi
+        break_even_odds: wCnt ? grp.length / wCnt : null,
+        priced: priced.length, priced_roi: roi
       };
     };
     const isWinRow = p => p.status === "WON" || p.status === "HALF_WON";
+    const favorite = p => p.home_lambda >= p.away_lambda ? "home" : "away";
     const strategy_systems = [
-      evalSystem("CONFIRMED_XI_SAFE", "🛡️ Confirmed-XI Safe Bank Builder", "SAFE", "Result & AH / Team Totals · XI Resmi", 1.31,
-        p => p.factors?.xi_confirmed === true && (p.market_family === "Result & AH" || p.market_family === "Team Totals") && p.status !== "PUSH",
-        isWinRow),
-      evalSystem("BLOWOUT_HANDICAP_M15", "🚀 Blowout Asian Handicap (-1.5)", "VALUE", "|Δλ| ≥ 1.25 · Conf ≥ 65 · XI Resmi", 2.15,
+      evalSystem("CONFIRMED_XI_SAFE", "Pick Standard · XI resmi", "SAFE", "Result & AH / Team Totals · XI Resmi",
+        p => p.factors?.xi_confirmed === true && (p.market_family === "Result & AH" || p.market_family === "Team Totals") && ["WON", "LOST"].includes(p.status),
+        isWinRow, p => p.market_key),
+      evalSystem("BLOWOUT_HANDICAP_M15", "Asian Handicap favorit −1.5", "VALUE", "|Δλ| ≥ 1.25 · Conf ≥ 65 · XI Resmi",
         p => p.factors?.xi_confirmed === true && Math.abs(p.home_lambda - p.away_lambda) >= 1.25 && Number(p.factors?.data_confidence || 0) >= 65,
-        p => p.home_lambda >= p.away_lambda ? (p.actual_home_goals - p.actual_away_goals) >= 2 : (p.actual_away_goals - p.actual_home_goals) >= 2),
-      evalSystem("TEAM_FIREPOWER_IT15", "🚀 Team Firepower (Fav IT Over 1.5)", "VALUE", "max(λ) ≥ 2.00 · Conf ≥ 65 · XI Resmi", 1.65,
+        p => p.home_lambda >= p.away_lambda ? (p.actual_home_goals - p.actual_away_goals) >= 2 : (p.actual_away_goals - p.actual_home_goals) >= 2, p => favorite(p) + "_ah_m15"),
+      evalSystem("TEAM_FIREPOWER_IT15", "Gol favorit Over 1.5", "VALUE", "max(λ) ≥ 2.00 · Conf ≥ 65 · XI Resmi",
         p => p.factors?.xi_confirmed === true && Math.max(p.home_lambda, p.away_lambda) >= 2.00 && Number(p.factors?.data_confidence || 0) >= 65,
-        p => p.home_lambda >= p.away_lambda ? p.actual_home_goals >= 2 : p.actual_away_goals >= 2),
-      evalSystem("GOALFEST_OVER_35", "🚀 Goal-Fest Value (Total Over 3.5)", "VALUE", "Total λ ≥ 3.45 · XI Resmi", 2.30,
+        p => p.home_lambda >= p.away_lambda ? p.actual_home_goals >= 2 : p.actual_away_goals >= 2, p => favorite(p) + "_over_1_5"),
+      evalSystem("GOALFEST_OVER_35", "Over 3.5", "VALUE", "Total λ ≥ 3.45 · XI Resmi",
         p => p.factors?.xi_confirmed === true && (p.home_lambda + p.away_lambda) >= 3.45,
-        p => (p.actual_home_goals + p.actual_away_goals) >= 4),
-      evalSystem("MEGA_GOALFEST_OVER_45", "🚀 Mega Goal-Fest (Total Over 4.5)", "VALUE", "Total λ ≥ 3.80 · XI Resmi", 3.85,
+        p => (p.actual_home_goals + p.actual_away_goals) >= 4, () => "over_3_5"),
+      evalSystem("MEGA_GOALFEST_OVER_45", "Over 4.5", "VALUE", "Total λ ≥ 3.80 · XI Resmi",
         p => p.factors?.xi_confirmed === true && (p.home_lambda + p.away_lambda) >= 3.80,
-        p => (p.actual_home_goals + p.actual_away_goals) >= 5),
-      evalSystem("GOALFEST_OVER_25", "🚀 High-Prob Total Over (2.5)", "VALUE", "Total λ ≥ 3.10 · XI Resmi", 1.72,
+        p => (p.actual_home_goals + p.actual_away_goals) >= 5, () => "over_4_5"),
+      evalSystem("GOALFEST_OVER_25", "Over 2.5", "VALUE", "Total λ ≥ 3.10 · XI Resmi",
         p => p.factors?.xi_confirmed === true && (p.home_lambda + p.away_lambda) >= 3.10,
-        p => (p.actual_home_goals + p.actual_away_goals) >= 3),
-      evalSystem("MERCURIUS_1H_STRIKE", "⚡ Mercurius 1st-Half Strike (1H O0.5)", "SAFE", "Total λ ≥ 3.40 · XI Resmi", 1.30,
-        p => p.factors?.xi_confirmed === true && p.actual_1h_goals !== null && (p.home_lambda + p.away_lambda) >= 3.40,
-        p => Number(p.actual_1h_goals) >= 1),
-      evalSystem("TEAM_BLITZ_IT25", "🚀 Team Blitz (Fav IT Over 2.5)", "VALUE", "max(λ) ≥ 2.20 · |Δλ| ≥ 1.20 · XI Resmi", 2.65,
+        p => (p.actual_home_goals + p.actual_away_goals) >= 3, () => "over_2_5"),
+      evalSystem("MERCURIUS_1H_STRIKE", "Babak pertama Over 0.5", "SAFE", "Total λ ≥ 3.40 · XI Resmi",
+        p => p.factors?.xi_confirmed === true && Number.isInteger(p.actual_1h_goals) && p.actual_1h_goals >= 0 && (p.home_lambda + p.away_lambda) >= 3.40,
+        p => Number(p.actual_1h_goals) >= 1, () => "1h_over_0_5"),
+      evalSystem("TEAM_BLITZ_IT25", "Gol favorit Over 2.5", "VALUE", "max(λ) ≥ 2.20 · |Δλ| ≥ 1.20 · XI Resmi",
         p => p.factors?.xi_confirmed === true && Math.max(p.home_lambda, p.away_lambda) >= 2.20 && Math.abs(p.home_lambda - p.away_lambda) >= 1.20,
-        p => p.home_lambda >= p.away_lambda ? p.actual_home_goals >= 3 : p.actual_away_goals >= 3)
+        p => p.home_lambda >= p.away_lambda ? p.actual_home_goals >= 3 : p.actual_away_goals >= 3, p => favorite(p) + "_over_2_5")
     ];
 
     // Probability Calibration Curve (Model Predicted % vs Actual Win %)
@@ -8323,13 +8335,12 @@ const ObsidianEngine = (() => {
       };
     });
 
-    // Missed-Value Upside Audit across ALL settled matches
+    // Descriptive final-score patterns from the saved Standard history.
     const fourPlus = scoredSettled.filter(p => (p.actual_home_goals + p.actual_away_goals) >= 4);
     const fivePlus = scoredSettled.filter(p => (p.actual_home_goals + p.actual_away_goals) >= 5);
     const blowouts2 = scoredSettled.filter(p => Math.abs(p.actual_home_goals - p.actual_away_goals) >= 2);
     const missedExamples = scoredSettled
       .filter(p => Number(p.fair_odds || 2) <= 1.45 && ((p.actual_home_goals + p.actual_away_goals) >= 4 || Math.abs(p.actual_home_goals - p.actual_away_goals) >= 3))
-      .slice(0, 8)
       .map(p => {
         const tot = p.actual_home_goals + p.actual_away_goals;
         const hFav = p.home_lambda >= p.away_lambda;
@@ -8347,10 +8358,10 @@ const ObsidianEngine = (() => {
           score: `${p.actual_home_goals}–${p.actual_away_goals}`,
           tot_lambda: +(Number(p.home_lambda) + Number(p.away_lambda)).toFixed(2),
           delta_lambda: +Math.abs(Number(p.home_lambda) - Number(p.away_lambda)).toFixed(2),
-          picked: p.market_label, picked_fair: p.fair_odds, status: p.status,
+          picked: p.market_label, status: p.status,
           upside_hit: hitUpside
         };
-      });
+      }).filter(row => row.upside_hit.length).slice(0, 8);
     const missed_value_summary = {
       total_scored: scoredSettled.length,
       four_plus_count: fourPlus.length,
@@ -10608,19 +10619,19 @@ function loadMemoryView() {
       sysWrap.innerHTML = `<div class="empty-inline" style="padding:14px">Belum ada data settled untuk backtest strategi.</div>`;
     } else {
       sysWrap.innerHTML = `
+        <p class="text-muted">Hit rate memakai proyeksi pra-kickoff. Odds impas berasal dari frekuensi historis. ROI simulasi memakai odds tercatat untuk market yang sama dan stake 1 unit. Harga manual dapat ikut tercatat. Sampel kecil bersifat deskriptif.</p>
         <table>
-          <thead><tr><th>Strategy System</th><th>Track</th><th>Signal Rule</th><th>Sample</th><th>Record</th><th>Hit Rate</th><th>Bench Odds</th><th>Est. PnL</th><th>Est. ROI</th></tr></thead>
+          <thead><tr><th>Strategi</th><th>Aturan</th><th>Sampel</th><th>Menang–kalah</th><th>Hit rate historis</th><th>Odds impas historis</th><th>Sampel dengan odds</th><th>ROI simulasi</th></tr></thead>
           <tbody>${sys.map(st => `
             <tr>
               <td><strong>${esc(st.name)}</strong></td>
-              <td><span class="tag ${st.track === "SAFE" ? "tag-emerald" : "tag-ice"}">${esc(st.track)}</span></td>
               <td class="text-muted" style="font-size:11.5px">${esc(st.rule)}</td>
               <td class="mono">${st.bets}</td>
               <td class="mono">${st.wins}W–${st.losses}L</td>
               <td class="mono ${st.hit_rate === null ? "text-muted" : st.hit_rate >= 60 ? "text-emerald" : st.hit_rate >= 45 ? "text-amber" : "text-coral"}">${st.hit_rate !== null ? st.hit_rate + "%" : "—"}</td>
-              <td class="mono">${st.bench_odds.toFixed(2)}x</td>
-              <td class="mono ${st.est_pnl > 0 ? "text-emerald" : st.est_pnl < 0 ? "text-coral" : ""}">${st.est_pnl > 0 ? "+" : ""}${st.est_pnl}u</td>
-              <td class="mono ${st.est_roi > 0 ? "text-emerald" : st.est_roi < 0 ? "text-coral" : ""}" style="font-weight:700">${st.est_roi !== null ? `${st.est_roi > 0 ? "+" : ""}${st.est_roi}%` : "—"}</td>
+              <td class="mono">${st.break_even_odds === null ? "—" : st.break_even_odds.toFixed(2)}</td>
+              <td class="mono">${st.priced}</td>
+              <td class="mono">${st.priced_roi === null ? "—" : `${st.priced_roi > 0 ? "+" : ""}${st.priced_roi.toFixed(1)}%`}</td>
             </tr>
           `).join("")}</tbody>
         </table>
@@ -10653,6 +10664,7 @@ function loadMemoryView() {
   if (mvWrap) {
     const mv = data.missed_value_summary || { total_scored: 0, four_plus_count: 0, four_plus_pct: 0, five_plus_count: 0, five_plus_pct: 0, blowout_2plus_count: 0, blowout_2plus_pct: 0, examples: [] };
     mvWrap.innerHTML = `
+      <p class="text-muted">Frekuensi berdasarkan skor akhir. Contoh di bawah menunjukkan market yang menang jika dinilai dari skor itu. Peluang model dan odds market alternatif dapat ditinjau di Evaluasi Radar jika keduanya terekam.</p>
       <div class="lambda-row" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:12px">
         <div class="lambda-tile"><div class="k">4+ Goals (O3.5)</div><div class="v text-ice">${mv.four_plus_pct}%</div><div class="mono text-muted" style="font-size:10px">${mv.four_plus_count}/${mv.total_scored} laga</div></div>
         <div class="lambda-tile"><div class="k">5+ Goals (O4.5)</div><div class="v text-gold">${mv.five_plus_pct}%</div><div class="mono text-muted" style="font-size:10px">${mv.five_plus_count}/${mv.total_scored} laga</div></div>
@@ -10667,7 +10679,7 @@ function loadMemoryView() {
             <strong>${hLogo}${esc(ex.home)} <span class="mono text-emerald">${esc(ex.score)}</span> ${aLogo}${esc(ex.away)}</strong>
             <span class="mono text-muted" style="font-size:10.5px">λ ${ex.tot_lambda} · Δ ${ex.delta_lambda}</span>
           </div>
-          <div style="font-size:11px;color:var(--ink-secondary);margin-top:2px;line-height:1.4;">Safe Pick: ${esc(ex.picked)} (${ex.picked_fair}x · ${ex.status}) → <span style="color:var(--ice)">Tembus: <strong>${esc(ex.upside_hit.join(", "))}</strong></span></div>
+          <div style="font-size:11px;color:var(--ink-secondary);margin-top:2px;line-height:1.4;">Pick tercatat: ${esc(ex.picked)} · ${esc(ex.status)}. Market yang menang menurut skor akhir: ${esc(ex.upside_hit.join(", "))}.</div>
         </div>
       `;
       }).join("")}</div>` : `<div class="empty-inline" style="padding:10px">Belum ada data missed-value terekam.</div>`}
@@ -12358,8 +12370,7 @@ function initAiCopilot() {
     if (/rekor|memory|menang|kalah|audit|strategi|roi/i.test(low)) {
       const an = ObsidianEngine.getAnalytics();
       const s = an.summary || {};
-      const top = (an.strategy_systems || []).slice(0, 3).map((x) => `- **${x.name}**: ${x.wins}W–${x.losses}L (**${x.hit_rate}%**, Est. ROI **${x.est_roi >= 0 ? "+" : ""}${x.est_roi}%**)`).join("\n");
-      return `**Ringkasan Rekor ENGINE BOLA (${s.settled || 0} laga settled)**\n- Akurasi: **${s.hit_rate || 0}%** (${s.wins || 0}W · ${s.pushes || 0}P · ${s.losses || 0}L) · PnL \`${s.pnl_units || 0}u\`\n${top}${ownerHint}`;
+      return `**Ringkasan Rekor Engine Bola**\n- ${s.settled || 0} pick selesai · Hit rate historis ${s.hit_rate || 0}% (${s.wins || 0}W · ${s.pushes || 0}P · ${s.losses || 0}L).\n- Ketik **Audit hasil Standard** untuk ROI simulasi dari odds tercatat.`;
     }
 
     if (/ah|handicap|dnb|kelly|modal|stake/i.test(low)) {
