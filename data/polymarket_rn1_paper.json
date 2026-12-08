@@ -95,9 +95,13 @@
       "cost": "1.30",
       "slippage_pp": 1.0,
       "observed_at": "2026-12-08T16:06:36.334344+00:00",
-      "status": "open",
+      "status": "settled",
       "paper": false,
-      "decision": "Pola belum lolos validasi"
+      "decision": "Pola belum lolos validasi",
+      "settled_at": "2026-12-08T22:11:48.088396+00:00",
+      "payout": "5.00",
+      "payout_per_share": "1",
+      "pnl": "3.70"
     },
     {
       "game_id": "90122526",
@@ -116,9 +120,13 @@
       "cost": "2.72",
       "slippage_pp": 0.0,
       "observed_at": "2026-12-08T19:11:55.157347+00:00",
-      "status": "open",
+      "status": "settled",
       "paper": false,
-      "decision": "Pola belum lolos validasi"
+      "decision": "Pola belum lolos validasi",
+      "settled_at": "2026-12-08T22:11:48.088396+00:00",
+      "payout": "5.00",
+      "payout_per_share": "1",
+      "pnl": "2.28"
     }
   ],
   "skips": [
@@ -156,11 +164,45 @@
       },
       "qualified": false,
       "settled": 3
+    },
+    {
+      "pattern": "1X2 NO · 50–69¢",
+      "train": {
+        "count": 0,
+        "wins": 0,
+        "roi_pct": null,
+        "win_lower": null
+      },
+      "test": {
+        "count": 1,
+        "wins": 1,
+        "roi_pct": 83.8235,
+        "win_lower": 0.269866
+      },
+      "qualified": false,
+      "settled": 1
+    },
+    {
+      "pattern": "Totals 2.5 · <50¢",
+      "train": {
+        "count": 0,
+        "wins": 0,
+        "roi_pct": null,
+        "win_lower": null
+      },
+      "test": {
+        "count": 1,
+        "wins": 1,
+        "roi_pct": 284.6154,
+        "win_lower": 0.269866
+      },
+      "qualified": false,
+      "settled": 1
     }
   ],
   "latest": {
-    "at": "2026-12-08T21:13:30.523847+00:00",
-    "source_fills": 88,
+    "at": "2026-12-08T22:11:48.088396+00:00",
+    "source_fills": 5,
     "eligible_fixtures": 0,
     "cash": "10",
     "equity": "10",
