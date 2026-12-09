@@ -1,6 +1,6 @@
 {
   "version": "OBSIDIAN_V18_7",
-  "exported_at": "2026-12-09T16:10:53.081Z",
+  "exported_at": "2026-12-09T17:58:15.220Z",
   "predictions": [
     {
       "id": 1796108804095,
@@ -30189,6 +30189,189 @@
       }
     },
     {
+      "match_id": "espn:401882437",
+      "match_date": "2026-12-09",
+      "kickoff_utc": "2026-12-09T19:00Z",
+      "home_team": "Sevilla",
+      "away_team": "Granada",
+      "league_id": "2026-27-spanish-liga-f",
+      "league_name": "2026 27 Spanish Liga F",
+      "banker_pick": null,
+      "goal_value_pick": null,
+      "pre_xi": {
+        "captured_at": "2026-12-09T17:58:15.208Z",
+        "evidence": {
+          "status": "pre_xi",
+          "forecast_at": "2026-12-09T17:58:15.208Z",
+          "score": "1–0",
+          "confidence": 53,
+          "primary": "Handicap 1 (0) · Sevilla DNB",
+          "reason": null,
+          "sources": [
+            "ESPN",
+            "ESPN (Venue+Form)",
+            "Open-Meteo (15.2°C)"
+          ],
+          "factors": [
+            {
+              "label": "Starting XI",
+              "available": false,
+              "detail": null
+            },
+            {
+              "label": "xG / xGA",
+              "available": false,
+              "detail": null
+            },
+            {
+              "label": "Odds pick utama",
+              "available": false,
+              "detail": null
+            },
+            {
+              "label": "Istirahat",
+              "available": false,
+              "detail": null
+            },
+            {
+              "label": "Cuaca",
+              "available": true,
+              "detail": "Dry / Good Pitch"
+            }
+          ],
+          "markets": [
+            {
+              "key": "over_2_5",
+              "forecast": 0.29,
+              "market": null,
+              "odds": null,
+              "odds_source": null
+            },
+            {
+              "key": "over_3_5",
+              "forecast": 0.162,
+              "market": null,
+              "odds": null,
+              "odds_source": null
+            },
+            {
+              "key": "over_4_5",
+              "forecast": 0.12,
+              "market": null,
+              "odds": null,
+              "odds_source": null
+            }
+          ]
+        },
+        "shadow_version": null,
+        "shadow_sample": 0,
+        "under_review": true,
+        "has_xg": false,
+        "has_market_quote": false,
+        "expected_goals": 1.73,
+        "lines": [
+          {
+            "key": "home_over_0_5",
+            "model": 0.711,
+            "forecast": 0.711,
+            "baseline": 0.711,
+            "market": null,
+            "odds": null,
+            "odds_source": null,
+            "odds_updated_at": null,
+            "shadow": null
+          },
+          {
+            "key": "under_2_5",
+            "model": 0.71,
+            "forecast": 0.71,
+            "baseline": 0.71,
+            "market": null,
+            "odds": null,
+            "odds_source": null,
+            "odds_updated_at": null,
+            "shadow": null
+          },
+          {
+            "key": "under_3_5",
+            "model": 0.838,
+            "forecast": 0.838,
+            "baseline": 0.838,
+            "market": null,
+            "odds": null,
+            "odds_source": null,
+            "odds_updated_at": null,
+            "shadow": null
+          },
+          {
+            "key": "over_1_5",
+            "model": 0.524,
+            "forecast": 0.524,
+            "baseline": 0.524,
+            "market": null,
+            "odds": null,
+            "odds_source": null,
+            "odds_updated_at": null,
+            "shadow": null
+          },
+          {
+            "key": "away_over_0_5",
+            "model": 0.46399999999999997,
+            "forecast": 0.46399999999999997,
+            "baseline": 0.46399999999999997,
+            "market": null,
+            "odds": null,
+            "odds_source": null,
+            "odds_updated_at": null,
+            "shadow": null
+          },
+          {
+            "key": "over_2_5",
+            "model": 0.29,
+            "forecast": 0.29,
+            "baseline": 0.29,
+            "market": null,
+            "odds": null,
+            "odds_source": null,
+            "odds_updated_at": null,
+            "shadow": null
+          },
+          {
+            "key": "over_3_5",
+            "model": 0.162,
+            "forecast": 0.162,
+            "baseline": 0.162,
+            "market": null,
+            "odds": null,
+            "odds_source": null,
+            "odds_updated_at": null,
+            "shadow": null
+          },
+          {
+            "key": "over_4_5",
+            "model": 0.12,
+            "forecast": 0.12,
+            "baseline": 0.12,
+            "market": null,
+            "odds": null,
+            "odds_source": null,
+            "odds_updated_at": null,
+            "shadow": null
+          },
+          {
+            "key": "under_4_5",
+            "forecast": 0.88,
+            "model": 0.88,
+            "market": null,
+            "odds": null,
+            "odds_source": null,
+            "odds_updated_at": null,
+            "shadow": null
+          }
+        ]
+      }
+    },
+    {
       "match_id": "espn:401899503",
       "match_date": "2026-12-09",
       "kickoff_utc": "2026-12-09T18:00Z",
@@ -31830,6 +32013,11 @@
             "shadow": null
           }
         ]
+      },
+      "result": {
+        "hg": 2,
+        "ag": 1,
+        "settled_at": "2026-12-09T17:58:08.916Z"
       }
     },
     {
@@ -32013,6 +32201,11 @@
             "shadow": null
           }
         ]
+      },
+      "result": {
+        "hg": 0,
+        "ag": 0,
+        "settled_at": "2026-12-09T17:58:08.916Z"
       }
     },
     {
@@ -32196,6 +32389,11 @@
             "shadow": null
           }
         ]
+      },
+      "result": {
+        "hg": 3,
+        "ag": 2,
+        "settled_at": "2026-12-09T17:58:08.916Z"
       }
     },
     {
@@ -32379,6 +32577,11 @@
             "shadow": null
           }
         ]
+      },
+      "result": {
+        "hg": 1,
+        "ag": 3,
+        "settled_at": "2026-12-09T17:58:08.917Z"
       }
     },
     {
@@ -48262,12 +48465,12 @@
     "max_daily_pct": 10,
     "max_drawdown_pct": 15
   },
-  "synced_by": "github_actions_auto_bot",
+  "synced_by": "github_actions_xi_sniper",
   "usage": {
     "date": "2026-12-09",
     "fotmob": 0,
-    "espn": 90,
-    "api_football": 24
+    "espn": 109,
+    "api_football": 29
   },
   "emoji_cache": {
     "teams": {
