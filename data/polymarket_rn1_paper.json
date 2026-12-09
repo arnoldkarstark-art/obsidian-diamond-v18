@@ -148,6 +148,27 @@
       "status": "open",
       "paper": false,
       "decision": "Pola belum lolos validasi"
+    },
+    {
+      "game_id": "90122540",
+      "slug": "ucl-psv-atm-2026-12-09",
+      "kickoff": "2026-12-09T20:00:00+00:00",
+      "title": "Will Club Atlético de Madrid win on 2026-12-09?",
+      "outcome": "No",
+      "family": "1X2 NO",
+      "pattern": "1X2 NO · <50¢",
+      "token_id": "19517925615964217386205303051467805199622693469769572681620815680267229853564",
+      "condition_id": "0x7a52ef1bd5ce0fe0654da824f7d835ac9e8eb7666619c4617c20cacf3d651db3",
+      "source_price": "0.4500000193",
+      "source_at": "2026-12-09T17:45:37+00:00",
+      "shares": 5,
+      "fill_price": "0.46",
+      "cost": "2.37",
+      "slippage_pp": 0.99999807,
+      "observed_at": "2026-12-09T17:52:25.593129+00:00",
+      "status": "open",
+      "paper": false,
+      "decision": "Pola belum lolos validasi"
     }
   ],
   "skips": [
@@ -222,13 +243,15 @@
     }
   ],
   "latest": {
-    "at": "2026-12-09T16:19:01.731898+00:00",
-    "source_fills": 2,
-    "eligible_fixtures": 0,
+    "at": "2026-12-09T17:52:25.035773+00:00",
+    "source_fills": 50,
+    "eligible_fixtures": 1,
     "cash": "10",
     "equity": "10",
     "exposure": "0",
-    "reasons": {},
+    "reasons": {
+      "Pola belum lolos validasi": 1
+    },
     "open": 0
   }
 }
