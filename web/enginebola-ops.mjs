@@ -249,6 +249,14 @@ export function operationsReply(action, snapshot, standard, banker, radar) {
       `- ${row.stage === "confirmed" ? "XI resmi" : "Pra-XI"} · ${row.key === "over_3_5" ? "Over 3.5" : "Over 4.5"} · ${row.count} laga · proyeksi ${printPercent(row.forecast_rate)} · aktual ${printPercent(row.rate)} · Brier ${row.brier.toFixed(3)}${row.paired ? ` · Brier Radar vs pasar ${row.forecast_brier_paired.toFixed(3)} vs ${row.market_brier.toFixed(3)} (n=${row.paired})` : ""}`),
     ...radar.lines.filter(row => row.shadow_count > 0).map(row =>
       `- Kandidat uji vs Radar · ${row.stage === "confirmed" ? "XI resmi" : "Pra-XI"} · ${row.key.replaceAll("_", " ")} · Brier ${row.shadow_brier.toFixed(3)} vs ${row.forecast_brier_shadow.toFixed(3)} (n=${row.shadow_count})`),
+    ...radar.lines.filter(row => row.goal_paper && row.count).map(row =>
+      `- Uji value ${row.key.replace("over_", "Over ").replace("_", ".")} · ${row.stage === "confirmed" ? "XI resmi" : "Pra-XI"} · ${row.goal_paper.priced}/${row.count} dengan odds · ${row.goal_paper.count ? `${row.goal_paper.wins}/${row.goal_paper.count} menang · EV ${printPercent(row.goal_paper.expected_roi)} · ROI simulasi ${printPercent(row.goal_paper.roi)}` : "0 lolos uji EV"}`),
+    radar.latest_goal_day ? `**Uji gol per tanggal kickoff · ${radar.latest_goal_day} UTC vs hari sebelumnya**` : null,
+    ...radar.lines.filter(row => row.goal_paper?.latest?.observed).map(row => {
+      const { earlier, latest } = row.goal_paper;
+      const period = data => `${data.wins}/${data.count} menang · ${data.priced}/${data.observed} ada odds · ROI simulasi ${printPercent(data.roi)}`;
+      return `- ${row.key.replace("over_", "Over ").replace("_", ".")} · ${row.stage === "confirmed" ? "XI resmi" : "Pra-XI"} · terbaru ${period(latest)} · sebelumnya ${period(earlier)}`;
+    }),
     radar.settled === 0 ? "- Perbandingan muncul setelah skor Radar terverifikasi." : null,
   ].filter(Boolean).join("\n");
 
