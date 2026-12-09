@@ -127,6 +127,27 @@
       "payout": "5.00",
       "payout_per_share": "1",
       "pnl": "2.28"
+    },
+    {
+      "game_id": "90122538",
+      "slug": "ucl-stu-lil-2026-12-09",
+      "kickoff": "2026-12-09T20:00:00+00:00",
+      "title": "Will VfB Stuttgart win on 2026-12-09?",
+      "outcome": "No",
+      "family": "1X2 NO",
+      "pattern": "1X2 NO · 50–69¢",
+      "token_id": "70149105888833268126585585160934773786782404749542816553704212843611948566908",
+      "condition_id": "0x6e747d3c19327d82b55261192b01d0fea8f7360735801291fc7167e9199fc4fc",
+      "source_price": "0.52",
+      "source_at": "2026-12-09T11:08:34+00:00",
+      "shares": 5,
+      "fill_price": "0.53",
+      "cost": "2.72",
+      "slippage_pp": 1.0,
+      "observed_at": "2026-12-09T11:13:20.241825+00:00",
+      "status": "open",
+      "paper": false,
+      "decision": "Pola belum lolos validasi"
     }
   ],
   "skips": [
@@ -201,13 +222,15 @@
     }
   ],
   "latest": {
-    "at": "2026-12-09T09:25:28.609752+00:00",
+    "at": "2026-12-09T11:13:19.496568+00:00",
     "source_fills": 9,
-    "eligible_fixtures": 0,
+    "eligible_fixtures": 1,
     "cash": "10",
     "equity": "10",
     "exposure": "0",
-    "reasons": {},
+    "reasons": {
+      "Pola belum lolos validasi": 1
+    },
     "open": 0
   }
 }
