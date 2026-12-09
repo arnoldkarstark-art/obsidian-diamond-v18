@@ -228,3 +228,23 @@ assert.equal(updatedPaper.goal_paper.count, 1);
 assert.ok(Math.abs(updatedPaper.goal_paper.expected_roi - .2) < 1e-9);
 assert.equal(updatedPaper.goal_paper.roi, 1);
 console.log("First complete pre-kickoff odds preserve the corresponding forecast and the original Radar snapshot.");
+
+const upcomingGoal = goalFixture("upcoming-goal", 2.25, .4, 3);
+upcomingGoal.kickoff_utc = at(now + day);
+delete upcomingGoal.result;
+const invalidQuote = goalFixture("invalid-price", null, null, 3);
+invalidQuote.pre_xi.paper_quotes = { over_3_5: {
+  ...frozenQuote, captured_at: invalidQuote.kickoff_utc,
+} };
+engine.importBackup(JSON.stringify({ predictions: [], radar_observations: [upcomingGoal, invalidQuote] }));
+const audited = engine.radarEvaluation();
+const coverage = audited.goal_odds_coverage.find(row => row.stage === "pre_xi" && row.key === "over_3_5");
+assert.equal(coverage.observed, 3);
+assert.equal(coverage.first, 1);
+assert.equal(coverage.later, 1);
+assert.equal(coverage.missing, 1);
+assert.ok(Math.abs(coverage.median_minutes_before_kickoff - (3600 - 1 / 120)) < 1e-8);
+assert.match(operationsReply("radar", {}, null, null, audited),
+  /Cakupan odds Over 3.5 · Pra-XI · 2\/3 proyeksi · 1 scan pertama · 1 susulan · 1 tanpa pasangan/);
+assert.ok(Math.abs(updatedPaper.goal_paper.hit_rate_lower95 - 1 / (1 + 1.645 ** 2)) < 1e-9);
+console.log("Odds coverage includes pending forecasts, rejects post-kickoff odds, and reports hit rate uncertainty.");
