@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { runInNewContext } from "node:vm";
 import { createFileBackedStorage, loadEngine } from "./engine_runtime.mjs";
-import { explainRadarEvidence } from "../web/enginebola-ops.mjs";
+import { explainRadarEvidence, operationsReply } from "../web/enginebola-ops.mjs";
 
-const engine = loadEngine(process.cwd(), createFileBackedStorage("data/memory.json"), () => {
+const storage = createFileBackedStorage("data/memory.json");
+const engine = loadEngine(process.cwd(), storage, () => {
   throw new Error("Unexpected network call");
 });
 const now = Date.now();
@@ -71,7 +74,7 @@ assert.equal(engine.recordRadarObservations([{
 }]), 0);
 updated.kickoff_utc = at(now - 2 * day);
 updated.result = { hg: 1, ag: 0, settled_at: at(now - day) };
-engine.importBackup(JSON.stringify({ predictions: [], radar_observations: ledger }));
+storage.setItem("obsidian_v18_radar_observations", JSON.stringify(ledger));
 const line = engine.radarEvaluation().lines.find(row => row.stage === "pre_xi" && row.key === "over_4_5");
 assert.equal(line.shadow_count, 1);
 assert.equal(line.forecast_brier_shadow, .25);
@@ -118,3 +121,110 @@ assert.equal(deduped.settled, 1);
 assert.equal(deduped.wins, 1);
 assert.ok(Math.abs(deduped.roi - .21) < 1e-9);
 console.log("Banker gates, watchlist distinction, and paper ROI passed.");
+
+const goalFixture = (id, odds, market, hg, stage = "pre_xi") => ({
+  match_id: id, kickoff_utc: at(now - 2 * day),
+  [stage]: { captured_at: at(now - 3 * day),
+    lines: [{ key: "over_3_5", forecast: .5, model: .5, market, odds }] },
+  result: { hg, ag: 1, settled_at: at(now - day) },
+});
+const earlierWin = goalFixture("won", 2.1, .4, 3);
+earlierWin.kickoff_utc = at(now - 4 * day);
+earlierWin.pre_xi.captured_at = at(now - 5 * day);
+// A newer verified fixture without a goals forecast cannot move the cutoff.
+const noGoals = goalFixture("no-goals", 2.4, .4, 3);
+noGoals.kickoff_utc = at(now - day);
+noGoals.pre_xi.lines[0].key = "under_2_5";
+const late = goalFixture("late-quote", 2.4, .4, 3);
+late.pre_xi.captured_at = late.kickoff_utc;
+const future = goalFixture("future-settlement", 2.4, .4, 3);
+future.result.settled_at = at(now + day);
+storage.setItem("obsidian_v18_radar_observations", JSON.stringify([
+  earlierWin,
+  goalFixture("lost", 2.4, .4, 2),
+  goalFixture("small-edge", 1.9, .4, 3),
+  goalFixture("no-paired-quote", 2.9, null, 3),
+  goalFixture("confirmed", 2.2, .4, 3, "confirmed"),
+  late, future, noGoals,
+]));
+const audit = engine.radarEvaluation();
+const goalRows = audit.lines.filter(row => row.key === "over_3_5");
+const [pre, confirmed] = goalRows;
+assert.equal(audit.latest_goal_day, at(now - 2 * day).slice(0, 10));
+assert.equal(pre.goal_paper.earlier.observed, 1);
+assert.ok(Math.abs(pre.goal_paper.earlier.roi - 1.1) < 1e-9);
+assert.equal(pre.goal_paper.latest.observed, 3);
+assert.equal(pre.goal_paper.latest.count, 1);
+assert.equal(pre.goal_paper.latest.roi, -1);
+assert.equal(confirmed.goal_paper.earlier.roi, null);
+assert.match(operationsReply("radar", {}, null, null, audit),
+  /terbaru 0\/1 menang · 2\/3 ada odds · ROI simulasi -100\.0% · sebelumnya 1\/1 menang · 1\/1 ada odds · ROI simulasi 110\.0%/);
+assert.equal(pre.count, 4);
+assert.equal(pre.goal_paper.priced, 3);
+assert.equal(pre.goal_paper.count, 2);
+assert.equal(pre.goal_paper.wins, 1);
+assert.ok(Math.abs(pre.goal_paper.expected_roi - .125) < 1e-9);
+assert.ok(Math.abs(pre.goal_paper.roi - .05) < 1e-9);
+assert.equal(confirmed.goal_paper.count, 1);
+assert.ok(Math.abs(confirmed.goal_paper.roi - 1.2) < 1e-9);
+assert.match(operationsReply("radar", {}, null, null, audit),
+  /Uji value Over 3.5 · Pra-XI · 3\/4 dengan odds · 1\/2 menang · EV 12\.5% · ROI simulasi 5\.0%/);
+console.log("Goal-line paper ROI, real odds coverage, EV threshold, date cohorts, and Copilot output passed.");
+
+// Exercise the inline parser without an API key or a network call.
+const source = readFileSync("index.html", "utf8");
+const start = source.indexOf("  function completeTotals(");
+const end = source.indexOf("  async function fetchApiFootballEnrichment(", start);
+assert.ok(start >= 0 && end > start);
+const { completeTotals, apiFootballTotalPairs } = runInNewContext(
+  source.slice(start, end) + "\n({ completeTotals, apiFootballTotalPairs });");
+const market = (name, entries) => ({ name, values: Object.entries(entries).map(([value, odd]) => ({ value, odd })) });
+const totals = entries => market("Goals Over/Under", entries);
+const pairs = apiFootballTotalPairs([
+  { name: "Priority Book", bets: [totals({ "Over 4.5": "3.2", "Over 3.5": "2.32", "Under 3.5": "1.62" }),
+    market("Goals Over/Under - Home", { "Over 0.5": "1.29", "Under 0.5": "3.45" })] },
+  { name: "Other Partial", bets: [totals({ "Under 4.5": "1.21" })] },
+  { name: "Complete Book", bets: [totals({ "Over 4.5": "3.4", "Under 4.5": "1.24",
+    "Over 3.5": "2.5", "Under 3.5": "1.52", "Over 2.5": "999x", "Under 2.5": "2.1" }),
+    market("Goals Over/Under First Half", { "Over 2.5": "7", "Under 2.5": "1.12" })] },
+]);
+assert.equal(pairs["match_4.5"].provider, "Complete Book (API-FB)");
+assert.equal(pairs["match_4.5"].over, 3.4);
+assert.equal(pairs["match_4.5"].under, 1.24);
+assert.equal(pairs["match_3.5"].provider, "Priority Book (API-FB)");
+assert.equal(pairs["home_0.5"].over, 1.29);
+assert.equal(pairs["match_2.5"], undefined);
+const merged = { ...pairs, ...completeTotals({ "match_4.5": { over: 3.9, under: null },
+  "match_3.5": { over: 2.27, under: 1.7, provider: "ESPN" } }) };
+assert.equal(merged["match_4.5"].provider, "Complete Book (API-FB)");
+assert.equal(merged["match_3.5"].provider, "ESPN");
+console.log("API-Football exact, same-book totals and ESPN fallback passed.");
+
+const noQuote = goalFixture("fills-later", null, null, 3);
+const quote = structuredClone(noQuote);
+quote.pre_xi.captured_at = at(now - 3 * day + 1000);
+Object.assign(quote.pre_xi.lines[0], { forecast: .6, model: .6, market: .5, odds: 2, odds_source: "Complete Book" });
+const replacement = structuredClone(quote);
+replacement.pre_xi.captured_at = at(now - 3 * day + 2000);
+replacement.pre_xi.lines[0].odds = 3;
+const afterKickoff = structuredClone(quote);
+afterKickoff.pre_xi.captured_at = afterKickoff.kickoff_utc;
+afterKickoff.pre_xi.lines[0].odds = 4;
+delete noQuote.result;
+storage.removeItem("obsidian_v18_radar_observations");
+for (const item of [noQuote, replacement, quote, afterKickoff]) {
+  engine.importBackup(JSON.stringify({ predictions: [], radar_observations: [item] }));
+}
+const frozenGoal = engine.radarObservations()[0].pre_xi;
+assert.equal(frozenGoal.lines[0].forecast, .5);
+assert.equal(frozenGoal.lines[0].odds, null);
+const frozenQuote = frozenGoal.paper_quotes["over_3_5"];
+assert.equal(frozenQuote.odds, 2);
+assert.equal(frozenQuote.odds_source, "Complete Book");
+assert.equal(frozenQuote.captured_at, quote.pre_xi.captured_at);
+const updatedPaper = engine.radarEvaluation().lines.find(row => row.key === "over_3_5" && row.stage === "pre_xi");
+assert.equal(updatedPaper.paired, 0);
+assert.equal(updatedPaper.goal_paper.count, 1);
+assert.ok(Math.abs(updatedPaper.goal_paper.expected_roi - .2) < 1e-9);
+assert.equal(updatedPaper.goal_paper.roi, 1);
+console.log("First complete pre-kickoff odds preserve the corresponding forecast and the original Radar snapshot.");
