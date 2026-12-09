@@ -7375,6 +7375,24 @@ const ObsidianEngine = (() => {
     return new Set(observations.map(row => row.match_id)).size;
   }
 
+  function savedGoalQuote(snapshot, line, kickoff, now) {
+    const initial = Date.parse(snapshot.captured_at);
+    if (!(initial < kickoff && initial <= now) || !validRadarProbability(line.forecast)) return null;
+    if (hasPairedRadarOdds(line)) return { ...line, at: initial, later: false };
+    const later = snapshot.paper_quotes?.[line.key];
+    const at = Date.parse(later?.captured_at);
+    return later?.key === line.key && at >= initial && at < kickoff && at <= now &&
+      hasPairedRadarOdds(later) && validRadarProbability(later.forecast)
+      ? { ...later, at, later: true } : null;
+  }
+
+  function hitRateLower95(wins, count) {
+    if (!count) return null;
+    const rate = wins / count, z = 1.645, z2 = z * z;
+    return Math.max(0, (rate + z2 / (2 * count) -
+      z * Math.sqrt((rate * (1 - rate) + z2 / (4 * count)) / count)) / (1 + z2 / count));
+  }
+
   function radarEvaluation() {
     const now = Date.now();
     const rows = loadLS(STORE_RADAR, []);
@@ -7388,6 +7406,27 @@ const ObsidianEngine = (() => {
         Number.isInteger(row.result.hg) && row.result.hg >= 0 &&
         Number.isInteger(row.result.ag) && row.result.ag >= 0;
     });
+    const goalOddsCoverage = stages.flatMap(stage => SHADOW_LINES.map(key => {
+      const times = [];
+      let observed = 0, first = 0, later = 0;
+      for (const row of rows) {
+        const snapshot = row[stage];
+        const line = snapshot?.lines?.find(entry => entry.key === key);
+        const kickoff = Date.parse(row.kickoff_utc);
+        const captured = Date.parse(snapshot?.captured_at);
+        if (!validRadarProbability(line?.forecast) || !(captured < kickoff && captured <= now)) continue;
+        observed++;
+        const quote = savedGoalQuote(snapshot, line, kickoff, now);
+        if (!quote) continue;
+        if (quote.later) later++;
+        else first++;
+        times.push((kickoff - quote.at) / 60000);
+      }
+      times.sort((a, b) => a - b);
+      const mid = Math.floor(times.length / 2);
+      return { stage, key, observed, first, later, missing: observed - first - later,
+        median_minutes_before_kickoff: times.length ? (times[mid] + times[Math.floor((times.length - 1) / 2)]) / 2 : null };
+    }));
     const newestKickoff = verified.reduce((latest, row) => {
       const kickoff = Date.parse(row.kickoff_utc);
       const hasGoalForecast = stages.some(stage => {
@@ -7399,13 +7438,13 @@ const ObsidianEngine = (() => {
     }, -Infinity);
     const latestDay = Number.isFinite(newestKickoff) ? new Date(newestKickoff).toISOString().slice(0, 10) : null;
     const latestDayStart = Date.parse(latestDay);
-    const paperSummary = (observed, priced, plays) => ({
-      observed, priced, count: plays.length, wins: plays.reduce((sum, row) => sum + row.won, 0),
-      expected_roi: mean(plays, row => row.ev),
-      roi: mean(plays, row => row.won ? row.odds - 1 : -1)
-    });
+    const paperSummary = (observed, priced, plays) => {
+      const wins = plays.reduce((sum, row) => sum + row.won, 0);
+      return { observed, priced, count: plays.length, wins, hit_rate_lower95: hitRateLower95(wins, plays.length),
+        expected_roi: mean(plays, row => row.ev), roi: mean(plays, row => row.won ? row.odds - 1 : -1) };
+    };
     return { tracked: rows.length, settled: completed.length, pending: rows.length - completed.length,
-      latest_goal_day: latestDay,
+      latest_goal_day: latestDay, goal_odds_coverage: goalOddsCoverage,
       over45_adjustment: {
         pre_xi: radarOver45Adjustment(false, false, Date.now()),
         confirmed: radarOver45Adjustment(true, false, Date.now())
@@ -7420,26 +7459,22 @@ const ObsidianEngine = (() => {
           goals_actual: mean(paired, row => row.result.hg + row.result.ag) };
       }),
       lines: stages.flatMap(stage => VALUE_LINES.map(key => {
+        const goalLine = SHADOW_LINES.includes(key);
         const observed = verified.flatMap(row => {
-          const line = row[stage]?.lines.find(entry => entry.key === key);
+          const line = row[stage]?.lines?.find(entry => entry.key === key);
           const { hg, ag } = row.result;
           const outcome = gradeMarket(key, hg, ag, null, null);
           const snapshot = row[stage];
           const kickoff = Date.parse(row.kickoff_utc);
           return validRadarProbability(line?.forecast) &&
             Date.parse(snapshot.captured_at) < kickoff && ["WON", "LOST"].includes(outcome)
-            ? [{ ...line, paperQuote: Date.parse(snapshot.paper_quotes?.[key]?.captured_at) < kickoff
-                ? snapshot.paper_quotes[key] : null,
+            ? [{ ...line, paperQuote: goalLine ? savedGoalQuote(snapshot, line, kickoff, now) : null,
               latest: kickoff >= latestDayStart, shadowVersion: snapshot.shadow_version,
               won: Number(outcome === "WON") }] : [];
         });
         const paired = observed.filter(hasPairedRadarOdds);
-        const goalLine = SHADOW_LINES.includes(key);
-        const priced = goalLine ? observed.flatMap(row => {
-          const quote = hasPairedRadarOdds(row) ? row : row.paperQuote;
-          return quote && hasPairedRadarOdds(quote) && validRadarProbability(quote.forecast)
-            ? [{ latest: row.latest, won: row.won, odds: quote.odds, ev: quote.forecast * quote.odds - 1 }] : [];
-        }) : [];
+        const priced = observed.flatMap(({ paperQuote: quote, latest, won }) => quote
+          ? [{ latest, won, odds: quote.odds, ev: quote.forecast * quote.odds - 1 }] : []);
         const paper = priced.filter(row => row.ev + Number.EPSILON >= GOAL_PAPER_MIN_EV);
         const brier = (items, field) => mean(items, row => (row[field] - row.won) ** 2);
         const shadow = observed.filter(row => row.shadowVersion === RADAR_SHADOW_VERSION && Number.isFinite(row.shadow));
@@ -7604,9 +7639,7 @@ const ObsidianEngine = (() => {
     const tally = rows => {
       const settled = rows.filter(row => typeof row.won === "boolean");
       const n = settled.length, wins = settled.filter(r => r.won).length;
-      const p = n ? wins / n : 0, z = 1.645, z2 = z * z;
-      const lower = n ? (p + z2 / (2 * n) - z * Math.sqrt((p * (1 - p) + z2 / (4 * n)) / n)) / (1 + z2 / n) : null;
-      return { settled: n, wins, hit_rate: n ? p : null, hit_rate_lower95: lower,
+      return { settled: n, wins, hit_rate: n ? wins / n : null, hit_rate_lower95: hitRateLower95(wins, n),
         roi: settled.length ? settled.reduce((s, r) => s + (r.won ? r.odds - 1 : -1), 0) / settled.length : null };
     };
     const legacyUpside = records.flatMap(r => {
@@ -10588,11 +10621,18 @@ function renderRadarEvaluation(standard) {
   const periodResult = period => period.observed
     ? `<strong>${period.count ? pct(period.roi) : "—"}</strong><br><small>${period.wins}/${period.count} menang · ${period.priced}/${period.observed} ada odds</small>`
     : "—";
+  const oddsCoverageRows = audit.goal_odds_coverage.filter(row => row.observed).map(row => {
+    const minutes = row.median_minutes_before_kickoff;
+    const lead = minutes === null ? "—" : minutes < 60 ? `${Math.round(minutes)} mnt` : `${(minutes / 60).toFixed(1)} jam`;
+    return `<tr><th scope="row">${labels[row.key]}</th><td>${row.stage === "confirmed" ? "XI resmi" : "Pra-XI"}</td>
+      <td class="mono">${row.first}</td><td class="mono">${row.later}</td><td class="mono">${row.missing}</td>
+      <td class="mono">${row.first + row.later}/${row.observed}</td><td class="mono">${lead}</td></tr>`;
+  });
   const goalValueRows = audit.lines.filter(row => row.goal_paper).map(row => {
     const paper = row.goal_paper;
     return `<tr><td>${labels[row.key]}</td><td>${row.stage === "confirmed" ? "XI resmi" : "Pra-XI"}</td>
       <td class="mono">${paper.priced}/${row.count}</td><td class="mono">${paper.count}</td>
-      <td class="mono">${paper.count ? `${paper.wins}/${paper.count}` : "—"}</td>
+      <td class="mono">${paper.count ? `${paper.wins}/${paper.count}<br><small>Batas 95% ${pct(paper.hit_rate_lower95)}</small>` : "—"}</td>
       <td class="mono">${pct(paper.expected_roi)}</td><td class="mono">${pct(paper.roi)}</td>
       <td>${periodResult(paper.earlier)}</td><td>${periodResult(paper.latest)}</td></tr>`;
   });
@@ -10604,8 +10644,14 @@ function renderRadarEvaluation(standard) {
       `${banker.wins}/${banker.settled} menang · ROI ${pct(banker.roi)} · batas bawah hit rate 95% ${pct(banker.hit_rate_lower95)}` :
       "Belum ada hasil pick yang memenuhi syarat."}</p>
     <div class="divider"></div>
+    <h3 id="radar-goal-coverage-title">Cakupan Odds Total Gol</h3>
+    <p>Menghitung proyeksi yang tersimpan, termasuk laga yang belum selesai. Odds susulan harus muncul sebelum kickoff di tahap XI yang sama.</p>
+    ${oddsCoverageRows.length ? `<div class="table-wrap" tabindex="0" role="region" aria-labelledby="radar-goal-coverage-title"><table>
+      <thead><tr><th>Market</th><th>Tahap</th><th>Scan pertama</th><th>Susulan</th><th>Tanpa pasangan</th><th>Cakupan</th><th>Median sebelum kickoff</th></tr></thead>
+      <tbody>${oddsCoverageRows.join("")}</tbody></table></div>` : "<p>Belum ada proyeksi total gol yang tersimpan.</p>"}
+    <div class="divider"></div>
     <h3 id="radar-goal-value-title">Uji Value Total Gol</h3>
-    <p>Simulasi 1 unit per market pada estimasi EV ≥ +5%. Setiap tahap memakai proyeksi saat pasangan odds pertama tersedia sebelum kickoff. Tanggal mengikuti kickoff UTC. Hari terbaru dibandingkan dengan seluruh hari sebelumnya memakai aturan yang sama. Baris dapat mencakup laga yang sama.</p>
+    <p>Simulasi 1 unit per market pada estimasi EV ≥ +5%. Setiap tahap memakai proyeksi saat pasangan odds pertama tersedia sebelum kickoff. Tanggal mengikuti kickoff UTC. Hari terbaru dibandingkan dengan seluruh hari sebelumnya memakai aturan yang sama. Batas 95% adalah batas bawah Wilson untuk hit rate. Baris dapat mencakup laga yang sama.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-labelledby="radar-goal-value-title"><table>
       <thead><tr><th>Market</th><th>Tahap</th><th>Odds tersedia</th><th>Lolos uji EV</th><th>Menang</th><th>Rata-rata estimasi EV</th><th>ROI semua</th><th>ROI hari sebelumnya</th><th>ROI hari terbaru${audit.latest_goal_day ? `<br><small>${audit.latest_goal_day} UTC</small>` : ""}</th></tr></thead>
       <tbody>${goalValueRows.join("")}</tbody></table></div>
