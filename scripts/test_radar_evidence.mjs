@@ -326,3 +326,46 @@ for (const key of ["under_2_5", "under_3_5"]) {
 }
 assert.match(operationsReply("radar", {}, null, null, underAudit), /Uji value Under 4\.5.*ROI simulasi 50\.0%/);
 console.log("Under 2.5/3.5/4.5 paper audit uses Under prices, retains frozen forecasts, and settles the correct score.");
+
+// Normal analysis entry point with a high Over 4.5 market anchor and no Over 3.5 quote.
+const fixtureId = 95001;
+const homeName = "North County", awayName = "South Town";
+const fixtures = { response: [{ fixture: { id: fixtureId },
+  teams: { home: { name: homeName }, away: { name: awayName } } }] };
+const oddsFeed = { response: [{ fixture: { id: fixtureId }, update: at(now - 1000),
+  bookmakers: [{ name: "Fixture book", bets: [{ name: "Goals Over/Under", values: [
+    { value: "Over 4.5", odd: "1.02" }, { value: "Under 4.5", odd: "51" },
+  ] }] }] }] };
+const model = loadEngine(process.cwd(), createFileBackedStorage(""), async url => ({
+  ok: true,
+  json: async () => url.includes("/odds?") ? oddsFeed : url.includes("/fixtures?") ? fixtures : {},
+}));
+model.resetWeights();
+model.setAfKey("offline-test-key");
+const modelStub = { league_id: "eng.1", home_name: homeName, away_name: awayName, kickoff_utc: kickoff };
+const analyzed = await model.analyzeMatchById(`espn:${fixtureId}`, { matchStub: modelStub, recordMemory: false });
+const unanchored = await model.analyzeMatchById(`espn:${fixtureId}`, { matchStub: modelStub,
+  recordMemory: false, marketAnchored: false });
+const marketFor = (analysis, key) => analysis.all_markets.find(market => market.key === key);
+const o45 = marketFor(analyzed, "over_4_5");
+const o35 = marketFor(analyzed, "over_3_5");
+const impliedO45 = 51 / (51 + 1.02);
+const unreconciledO45 = (1 - .3) * o45.pure_prob + .3 * impliedO45 * 100;
+assert.equal(o45.bookmaker_odds, 1.02);
+assert.equal(analyzed.lambda_market_anchored, false);
+assert.ok(unreconciledO45 > o35.pure_prob, "fixture must reproduce the crossing");
+assert.equal(o45.model_prob, o35.model_prob);
+assert.ok(Math.abs(o45.model_prob - (unreconciledO45 + o35.pure_prob) / 2) < .11);
+assert.equal(o45.fair_odds, +(100 / o45.model_prob).toFixed(2));
+for (const result of [analyzed, unanchored]) {
+  const goals = result.goal_model;
+  const thresholds = [1, 2, 3, 4].map(n => goals[`p_over_${n}_5`]);
+  assert.ok(thresholds.every((prob, i) => i === 0 || prob <= thresholds[i - 1]));
+  for (const n of [2, 3, 4]) {
+    assert.ok(Math.abs(goals[`p_over_${n}_5`] + goals[`p_under_${n}_5`] - 100) < 1e-9);
+    assert.equal(goals[`p_over_${n}_5`], marketFor(result, `over_${n}_5`).model_prob);
+    if (n < 4) assert.equal(goals[`p_under_${n}_5`], marketFor(result, `under_${n}_5`).model_prob);
+  }
+}
+assert.equal(marketFor(unanchored, "over_4_5").model_prob, marketFor(unanchored, "over_4_5").pure_prob);
+console.log("Crossed goal lines are pooled before pricing; exported totals and Under complements stay coherent.");

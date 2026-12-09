@@ -5815,6 +5815,24 @@ const ObsidianEngine = (() => {
   }
 
   // ---- Main Fixture Analyzer (V18.5 Sovereign Pro — 100% Browser CORS-Resilient) ----
+  const GOAL_TOTAL_OVER_KEYS = ["over_1_5", "over_2_5", "over_3_5", "over_4_5"];
+
+  // The closest non-increasing sequence in squared error pools adjacent crossings.
+  function reconcileGoalTotals(probabilities) {
+    const blocks = [];
+    for (const value of probabilities) {
+      blocks.push({ sum: value, size: 1 });
+      while (blocks.length > 1) {
+        const hi = blocks.at(-2), lo = blocks.at(-1);
+        if (hi.sum / hi.size >= lo.sum / lo.size) break;
+        blocks.pop();
+        hi.sum += lo.sum;
+        hi.size += lo.size;
+      }
+    }
+    return blocks.flatMap(({ sum, size }) => Array(size).fill(sum / size));
+  }
+
   async function analyzeMatchById(matchId, { matchStub = null, customOdds = null, fallbackAf = false, forceRefresh = false, marketAnchored = true, recordMemory = true } = {}) {
     const stub = matchStub || knownMatches.get(String(matchId)) || null;
     const isEspnId = String(matchId).startsWith("espn:");
@@ -6353,10 +6371,8 @@ const ObsidianEngine = (() => {
     const anchorW = marketAnchored ? (lambdaMarketAnchored ? 0.12 : (weights.market_anchor_weight ?? 0.30)) : 0.0;
 
     const over45Adjustment = radarOver45Adjustment(xiConfirmed, hasXgData, Date.now());
-    const scored = cands.map(c => {
+    const pricedCandidates = cands.map(c => {
       const cal = weights.market_calibration?.[c.family] || { prob_shift: 0, confidence_mult: 1, blocked: false };
-      // V18.8 XI-Aware Calibration: Confirmed XI bets bypass Pre-XI-induced Goals block
-      const effBlocked = Boolean(cal.blocked) && !(xiConfirmed && hasXgData && c.family === "Goals" && (lamH + lamA) >= 3.10);
       // Binary goal totals use the same symmetric bounds on both sides. The legacy
       // family-wide shift mixes Overs and Unders and cannot calibrate either direction.
       const binaryTotal = c.family === "Goals" && c.line % 1 === 0.5;
@@ -6371,7 +6387,32 @@ const ObsidianEngine = (() => {
       const [bk, mktImp] = oddsMap[c.key] || [null, null];
       const isLiveMkt = bk && mktImp && (!customOdds || !customOdds[c.key]);
       const baseline = (isLiveMkt && anchorW > 0) ? clamp((1 - anchorW) * pPure + anchorW * mktImp, probabilityFloor, 0.96) : pPure;
-      const p = c.key === "over_4_5" ? clamp(baseline + over45Adjustment, probabilityFloor, 0.96) : baseline;
+      return { c, cal, pPure, bk, baseline, anchored: !!(isLiveMkt && anchorW > 0) };
+    });
+    const totalsByKey = new Map(pricedCandidates.filter(({ c }) => c.family === "Goals" && c.line % 1 === 0.5)
+      .map(candidate => [candidate.c.key, candidate]));
+    const halfGoalBaselines = reconcileGoalTotals(GOAL_TOTAL_OVER_KEYS.map(key => {
+      const over = totalsByKey.get(key), under = totalsByKey.get(key.replace("over_", "under_"));
+      return !over.anchored && under?.anchored ? 1 - under.baseline : over.baseline;
+    }));
+    const halfGoalFinals = reconcileGoalTotals(halfGoalBaselines.map((p, i) =>
+      GOAL_TOTAL_OVER_KEYS[i] === "over_4_5" ? clamp(p + over45Adjustment, 0.04, 0.96) : p));
+    const halfGoalModel = new Map();
+    for (const [i, key] of GOAL_TOTAL_OVER_KEYS.entries()) {
+      const baseline = halfGoalBaselines[i], p = halfGoalFinals[i];
+      const over = totalsByKey.get(key), underKey = key.replace("over_", "under_");
+      const anchored = over.anchored || !!totalsByKey.get(underKey)?.anchored;
+      const modelPercent = Math.round(p * 1000) / 10;
+      halfGoalModel.set(key, { baseline, p, modelPercent, anchored });
+      halfGoalModel.set(underKey, { baseline: 1 - baseline, p: 1 - p,
+        modelPercent: +(100 - modelPercent).toFixed(1), anchored });
+    }
+    const scored = pricedCandidates.map(candidate => {
+      const { c, cal, pPure, bk } = candidate;
+      const { baseline, p, modelPercent, anchored } = halfGoalModel.get(c.key) ||
+        { baseline: candidate.baseline, p: candidate.baseline, anchored: candidate.anchored };
+      // Confirmed XI bets can bypass the pre-XI Goals block.
+      const effBlocked = Boolean(cal.blocked) && !(xiConfirmed && hasXgData && c.family === "Goals" && (lamH + lamA) >= 3.10);
       const fair = +(1 / p).toFixed(2);
       const minOdds = +(1 / Math.max(0.03, p - 0.035)).toFixed(2);
       const edge = bk ? +(((p * bk - 1) * (1 - (c.push || 0))) * 100).toFixed(2) : null;
@@ -6418,9 +6459,9 @@ const ObsidianEngine = (() => {
       if (liveCornerPressure && c.key.startsWith("corners_over_")) qs += 8;
       return {
         key: c.key, label: c.label, family: c.family, line: c.line,
-        raw_prob: +(c.raw * 100).toFixed(1), pure_prob: +(pPure * 100).toFixed(1), model_prob: +(p * 100).toFixed(1),
+        raw_prob: +(c.raw * 100).toFixed(1), pure_prob: +(pPure * 100).toFixed(1), model_prob: modelPercent ?? +(p * 100).toFixed(1),
         baseline_prob: +(baseline * 100).toFixed(1),
-        anchored: !!(lambdaMarketAnchored || (isLiveMkt && anchorW > 0)), push_prob: +(c.push * 100).toFixed(1),
+        anchored: lambdaMarketAnchored || anchored, push_prob: +(c.push * 100).toFixed(1),
         fair_odds: fair, min_acceptable_odds: minOdds, bookmaker_odds: bk,
         edge_pct: edge, value_status: valStatus, kelly_units: qKelly(p, bk),
         confidence: conf, quality_score: +qs.toFixed(2), veto_reasons: vr
@@ -6679,8 +6720,10 @@ const ObsidianEngine = (() => {
         mercurius_attack_index: mercuriusAttackIdx, first_half_ratio: +fhRatio.toFixed(3),
         dixon_coles_rho: rho, projected_score: projScore,
         top_scores: topScores.map(s => ({ score: `${s.h}–${s.a}`, prob: +(s.p * 100).toFixed(1) })),
-        p_over_1_5: +(pO15 * 100).toFixed(1), p_over_2_5: +(pO25 * 100).toFixed(1), p_under_2_5: +(pU25 * 100).toFixed(1),
-        p_over_3_5: scored.find(m => m.key === "over_3_5").model_prob, p_over_4_5: scored.find(m => m.key === "over_4_5").model_prob,
+        p_over_1_5: halfGoalModel.get("over_1_5").modelPercent,
+        p_over_2_5: halfGoalModel.get("over_2_5").modelPercent, p_under_2_5: halfGoalModel.get("under_2_5").modelPercent,
+        p_over_3_5: halfGoalModel.get("over_3_5").modelPercent, p_under_3_5: halfGoalModel.get("under_3_5").modelPercent,
+        p_over_4_5: halfGoalModel.get("over_4_5").modelPercent, p_under_4_5: halfGoalModel.get("under_4_5").modelPercent,
         p_btts_yes: +(pBY * 100).toFixed(1), p_btts_over_2_5: +(pBttsO25 * 100).toFixed(1),
         p_home_cs: +(pHCS * 100).toFixed(1), p_away_cs: +(pACS * 100).toFixed(1),
         p_1h_over_0_5: +(p1HO05 * 100).toFixed(1), p_1h_over_1_5: +(p1HO15 * 100).toFixed(1)
@@ -6699,7 +6742,7 @@ const ObsidianEngine = (() => {
       },
       personas: {
         neville: `Structural spacing pits ${hName}'s ${hLu.formation || "DATA GAP"} (xGA ${hm.xga_pm ?? "DATA GAP"}/90, CS ${hm.clean_sheet_rate ?? "DATA GAP"}%) against ${aName}'s ${aLu.formation || "DATA GAP"} (xGA ${am.xga_pm ?? "DATA GAP"}/90).`,
-        henry: `Verticality audit (Mercurius Index ${mercuriusAttackIdx}): ${hName} ${hm.xg_pm ?? "DATA GAP"} xG & ${hm.box_touches_pm ?? "DATA GAP"} box touches/90 vs ${aName} ${am.xg_pm ?? "DATA GAP"} xG & ${am.box_touches_pm ?? "DATA GAP"} box touches/90. Projects ${(lamH + lamA).toFixed(2)} goal λ (O3.5 ${(pO35 * 100).toFixed(0)}%, O4.5 ${(pO45 * 100).toFixed(0)}%) & ${(lamCH + lamCA).toFixed(1)} corners.`,
+        henry: `Verticality audit (Mercurius Index ${mercuriusAttackIdx}): ${hName} ${hm.xg_pm ?? "DATA GAP"} xG & ${hm.box_touches_pm ?? "DATA GAP"} box touches/90 vs ${aName} ${am.xg_pm ?? "DATA GAP"} xG & ${am.box_touches_pm ?? "DATA GAP"} box touches/90. Projects ${(lamH + lamA).toFixed(2)} goal λ (O3.5 ${halfGoalModel.get("over_3_5").modelPercent}%, O4.5 ${halfGoalModel.get("over_4_5").modelPercent}%) & ${(lamCH + lamCA).toFixed(1)} corners.`,
         keane: `Mentality & discipline (Ref: ${referee}): Final-3rd recoveries ${hm.final_third_pm ?? "DATA GAP"}/90 vs ${am.final_third_pm ?? "DATA GAP"}/90. ${fatigue.length ? `Fatigue alert: ${fatigue.join("; ")}.` : `Rest: ${hm.rest_days ?? "?"}d vs ${am.rest_days ?? "?"}d.`}`
       },
       filters, star_watchlist: sw, live_stats: liveStats, odds,
