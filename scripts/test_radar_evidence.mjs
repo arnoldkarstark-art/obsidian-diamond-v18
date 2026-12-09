@@ -134,7 +134,7 @@ earlierWin.pre_xi.captured_at = at(now - 5 * day);
 // A newer verified fixture without a goals forecast cannot move the cutoff.
 const noGoals = goalFixture("no-goals", 2.4, .4, 3);
 noGoals.kickoff_utc = at(now - day);
-noGoals.pre_xi.lines[0].key = "under_2_5";
+noGoals.pre_xi.lines[0].key = "home_over_0_5";
 const late = goalFixture("late-quote", 2.4, .4, 3);
 late.pre_xi.captured_at = late.kickoff_utc;
 const future = goalFixture("future-settlement", 2.4, .4, 3);
@@ -282,3 +282,47 @@ assert.ok(Math.abs(freshnessPaper.goal_paper.expected_roi - .15) < 1e-9);
 assert.match(operationsReply("radar", {}, null, null, freshnessAudit),
   /2 dengan waktu sumber · 3 ditolak di scan pertama/);
 console.log("Timestamped API odds keep their original update time, reject stale/future prices, and accept fresh rescans.");
+
+storage.removeItem("obsidian_v18_radar_observations");
+const underKickoff = at(now - 2 * day);
+const legacy45 = goalFixture("under45", 3, .36, 3);
+legacy45.pre_xi.lines[0].key = "over_4_5";
+legacy45.pre_xi.lines[0].forecast = .2;
+engine.importBackup(JSON.stringify({ predictions: [], radar_observations: [legacy45] }));
+let underAudit = engine.radarEvaluation();
+const under45 = audit => audit.lines.find(row => row.key === "under_4_5" && row.stage === "pre_xi");
+assert.equal(under45(underAudit).forecast_rate, .8);
+assert.equal(under45(underAudit).goal_paper.priced, 0);
+assert.equal(under45(underAudit).rate, 1);
+const rescan = {
+  ...a, match_id: legacy45.match_id, kickoff_utc: underKickoff,
+  odds: { banker_totals: { "match_4.5": { over: 3, under: 1.5, provider: "Fixture book",
+    odds_updated_at: at(now - 3 * day) } } },
+  all_markets: a.all_markets.map(row => row.key === "over_4_5" ? { ...row, model_prob: 25 } : row),
+  value_banker: { ...a.value_banker, captured_at: at(now - 3 * day + 1000) }
+};
+assert.equal(engine.recordRadarObservations([rescan, { ...rescan, match_id: "new-under" }]), 2);
+const storedUnder = engine.radarObservations().find(row => row.match_id === "new-under")
+  .pre_xi.lines.find(line => line.key === "under_4_5");
+assert.equal(storedUnder.forecast, .75);
+assert.equal(storedUnder.odds, 1.5);
+assert.equal(storedUnder.odds_source, "Fixture book");
+const fiveGoals = goalFixture("five-goals", null, null, 4);
+fiveGoals.pre_xi.lines = [
+  { key: "over_4_5", forecast: .2, model: .2 },
+  { key: "under_2_5", forecast: .6, model: .6, market: .5, odds: 2 },
+  { key: "under_3_5", forecast: .6, model: .6, market: .5, odds: 2 },
+];
+engine.importBackup(JSON.stringify({ predictions: [], radar_observations: [fiveGoals] }));
+underAudit = engine.radarEvaluation();
+assert.equal(under45(underAudit).rate, .5);
+assert.equal(under45(underAudit).goal_paper.count, 1);
+assert.equal(under45(underAudit).goal_paper.wins, 1);
+assert.equal(under45(underAudit).goal_paper.roi, .5);
+assert.ok(Math.abs(under45(underAudit).goal_paper.expected_roi - .125) < 1e-9);
+assert.equal(underAudit.goal_odds_coverage.find(row => row.key === "under_4_5" && row.stage === "pre_xi").later, 1);
+for (const key of ["under_2_5", "under_3_5"]) {
+  assert.equal(underAudit.lines.find(row => row.key === key && row.stage === "pre_xi").goal_paper.roi, -1);
+}
+assert.match(operationsReply("radar", {}, null, null, underAudit), /Uji value Under 4\.5.*ROI simulasi 50\.0%/);
+console.log("Under 2.5/3.5/4.5 paper audit uses Under prices, retains frozen forecasts, and settles the correct score.");

@@ -21,6 +21,8 @@ const FEEDS = {
 };
 
 const finiteNumber = v => (typeof v === "number" || typeof v === "string" && v !== "") && Number.isFinite(Number(v));
+const goalLineLabel = key => key.replace(/^(over|under)_(\d+)_(\d+)$/,
+  (_, side, goals, fraction) => `${side === "over" ? "Over" : "Under"} ${goals}.${fraction}`);
 export const printPercent = value => finiteNumber(value) ? `${(100 * value).toFixed(1)}%` : "—";
 export const printTime = at => Number.isFinite(at) ? `${dateTime.format(at)} AMT` : "—";
 const money = value => finiteNumber(value) ? `US$${Number(value).toFixed(2)}` : "—";
@@ -250,14 +252,14 @@ export function operationsReply(action, snapshot, standard, banker, radar) {
     ...radar.lines.filter(row => row.shadow_count > 0).map(row =>
       `- Kandidat uji vs Radar · ${row.stage === "confirmed" ? "XI resmi" : "Pra-XI"} · ${row.key.replaceAll("_", " ")} · Brier ${row.shadow_brier.toFixed(3)} vs ${row.forecast_brier_shadow.toFixed(3)} (n=${row.shadow_count})`),
     ...radar.lines.filter(row => row.goal_paper && row.count).map(row =>
-      `- Uji value ${row.key.replace("over_", "Over ").replace("_", ".")} · ${row.stage === "confirmed" ? "XI resmi" : "Pra-XI"} · ${row.goal_paper.priced}/${row.count} dengan odds · ${row.goal_paper.count ? `${row.goal_paper.wins}/${row.goal_paper.count} menang · EV ${printPercent(row.goal_paper.expected_roi)} · ROI simulasi ${printPercent(row.goal_paper.roi)} · batas bawah hit rate ${printPercent(row.goal_paper.hit_rate_lower95)}` : "0 lolos uji EV"}`),
+      `- Uji value ${goalLineLabel(row.key)} · ${row.stage === "confirmed" ? "XI resmi" : "Pra-XI"} · ${row.goal_paper.priced}/${row.count} dengan odds · ${row.goal_paper.count ? `${row.goal_paper.wins}/${row.goal_paper.count} menang · EV ${printPercent(row.goal_paper.expected_roi)} · ROI simulasi ${printPercent(row.goal_paper.roi)} · batas bawah hit rate ${printPercent(row.goal_paper.hit_rate_lower95)}` : "0 lolos uji EV"}`),
     ...(radar.goal_odds_coverage || []).filter(row => row.observed).map(row =>
-      `- Cakupan odds ${row.key.replace("over_", "Over ").replace("_", ".")} · ${row.stage === "confirmed" ? "XI resmi" : "Pra-XI"} · ${row.first + row.later}/${row.observed} proyeksi · ${row.first} scan pertama · ${row.later} susulan · ${row.missing} tanpa pasangan · ${row.source_timed} dengan waktu sumber · ${row.rejected_first} ditolak di scan pertama`),
+      `- Cakupan odds ${goalLineLabel(row.key)} · ${row.stage === "confirmed" ? "XI resmi" : "Pra-XI"} · ${row.first + row.later}/${row.observed} proyeksi · ${row.first} scan pertama · ${row.later} susulan · ${row.missing} tanpa pasangan · ${row.source_timed} dengan waktu sumber · ${row.rejected_first} ditolak di scan pertama`),
     radar.latest_goal_day ? `**Uji gol per tanggal kickoff · ${radar.latest_goal_day} UTC vs hari sebelumnya**` : null,
     ...radar.lines.filter(row => row.goal_paper?.latest?.observed).map(row => {
       const { earlier, latest } = row.goal_paper;
       const period = data => `${data.wins}/${data.count} menang · ${data.priced}/${data.observed} ada odds · ROI simulasi ${printPercent(data.roi)}`;
-      return `- ${row.key.replace("over_", "Over ").replace("_", ".")} · ${row.stage === "confirmed" ? "XI resmi" : "Pra-XI"} · terbaru ${period(latest)} · sebelumnya ${period(earlier)}`;
+      return `- ${goalLineLabel(row.key)} · ${row.stage === "confirmed" ? "XI resmi" : "Pra-XI"} · terbaru ${period(latest)} · sebelumnya ${period(earlier)}`;
     }),
     radar.settled === 0 ? "- Perbandingan muncul setelah skor Radar terverifikasi." : null,
   ].filter(Boolean).join("\n");
