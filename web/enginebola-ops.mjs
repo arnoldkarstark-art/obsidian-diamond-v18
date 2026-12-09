@@ -252,7 +252,7 @@ export function operationsReply(action, snapshot, standard, banker, radar) {
     ...radar.lines.filter(row => row.goal_paper && row.count).map(row =>
       `- Uji value ${row.key.replace("over_", "Over ").replace("_", ".")} · ${row.stage === "confirmed" ? "XI resmi" : "Pra-XI"} · ${row.goal_paper.priced}/${row.count} dengan odds · ${row.goal_paper.count ? `${row.goal_paper.wins}/${row.goal_paper.count} menang · EV ${printPercent(row.goal_paper.expected_roi)} · ROI simulasi ${printPercent(row.goal_paper.roi)} · batas bawah hit rate ${printPercent(row.goal_paper.hit_rate_lower95)}` : "0 lolos uji EV"}`),
     ...(radar.goal_odds_coverage || []).filter(row => row.observed).map(row =>
-      `- Cakupan odds ${row.key.replace("over_", "Over ").replace("_", ".")} · ${row.stage === "confirmed" ? "XI resmi" : "Pra-XI"} · ${row.first + row.later}/${row.observed} proyeksi · ${row.first} scan pertama · ${row.later} susulan · ${row.missing} tanpa pasangan`),
+      `- Cakupan odds ${row.key.replace("over_", "Over ").replace("_", ".")} · ${row.stage === "confirmed" ? "XI resmi" : "Pra-XI"} · ${row.first + row.later}/${row.observed} proyeksi · ${row.first} scan pertama · ${row.later} susulan · ${row.missing} tanpa pasangan · ${row.source_timed} dengan waktu sumber · ${row.rejected_first} ditolak di scan pertama`),
     radar.latest_goal_day ? `**Uji gol per tanggal kickoff · ${radar.latest_goal_day} UTC vs hari sebelumnya**` : null,
     ...radar.lines.filter(row => row.goal_paper?.latest?.observed).map(row => {
       const { earlier, latest } = row.goal_paper;

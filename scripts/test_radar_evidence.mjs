@@ -187,8 +187,9 @@ const pairs = apiFootballTotalPairs([
   { name: "Complete Book", bets: [totals({ "Over 4.5": "3.4", "Under 4.5": "1.24",
     "Over 3.5": "2.5", "Under 3.5": "1.52", "Over 2.5": "999x", "Under 2.5": "2.1" }),
     market("Goals Over/Under First Half", { "Over 2.5": "7", "Under 2.5": "1.12" })] },
-]);
+], at(now));
 assert.equal(pairs["match_4.5"].provider, "Complete Book (API-FB)");
+assert.equal(pairs["match_4.5"].odds_updated_at, at(now));
 assert.equal(pairs["match_4.5"].over, 3.4);
 assert.equal(pairs["match_4.5"].under, 1.24);
 assert.equal(pairs["match_3.5"].provider, "Priority Book (API-FB)");
@@ -248,3 +249,36 @@ assert.match(operationsReply("radar", {}, null, null, audited),
   /Cakupan odds Over 3.5 · Pra-XI · 2\/3 proyeksi · 1 scan pertama · 1 susulan · 1 tanpa pasangan/);
 assert.ok(Math.abs(updatedPaper.goal_paper.hit_rate_lower95 - 1 / (1 + 1.645 ** 2)) < 1e-9);
 console.log("Odds coverage includes pending forecasts, rejects post-kickoff odds, and reports hit rate uncertainty.");
+
+const freshnessFixture = (id, sourceOffset) => {
+  const item = goalFixture(id, 2.2, .4, 3);
+  item.pre_xi.lines[0].odds_updated_at = at(now - 3 * day + sourceOffset);
+  return item;
+};
+const stalePrice = freshnessFixture("stale-pair", -3 * 3600000 - 1);
+const expiredPrice = freshnessFixture("expired", -4 * 3600000);
+const futurePrice = freshnessFixture("future-pair", 1);
+const boundaryPrice = freshnessFixture("three-hours", -3 * 3600000);
+const refreshPrice = structuredClone(stalePrice);
+refreshPrice.pre_xi.captured_at = at(now - 3 * day + 60000);
+Object.assign(refreshPrice.pre_xi.lines[0], {
+  odds_updated_at: at(now - 3 * day + 30000), forecast: .6, odds: 2,
+});
+storage.removeItem("obsidian_v18_radar_observations");
+engine.importBackup(JSON.stringify({ predictions: [], radar_observations: [
+  stalePrice, expiredPrice, futurePrice, boundaryPrice, refreshPrice,
+] }));
+const freshnessAudit = engine.radarEvaluation();
+const marketFreshness = freshnessAudit.goal_odds_coverage.find(row => row.stage === "pre_xi" && row.key === "over_3_5");
+assert.equal(marketFreshness.rejected_first, 3);
+assert.equal(marketFreshness.first, 1);
+assert.equal(marketFreshness.later, 1);
+assert.equal(marketFreshness.source_timed, 2);
+assert.equal(marketFreshness.missing, 2);
+const freshnessPaper = freshnessAudit.lines.find(row => row.stage === "pre_xi" && row.key === "over_3_5");
+assert.equal(freshnessPaper.paired, 1);
+assert.equal(freshnessPaper.goal_paper.count, 2);
+assert.ok(Math.abs(freshnessPaper.goal_paper.expected_roi - .15) < 1e-9);
+assert.match(operationsReply("radar", {}, null, null, freshnessAudit),
+  /2 dengan waktu sumber · 3 ditolak di scan pertama/);
+console.log("Timestamped API odds keep their original update time, reject stale/future prices, and accept fresh rescans.");

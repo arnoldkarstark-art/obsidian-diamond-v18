@@ -5481,7 +5481,7 @@ const ObsidianEngine = (() => {
       Number.isFinite(pair?.over) && pair.over > 1 && Number.isFinite(pair?.under) && pair.under > 1));
   }
 
-  function apiFootballTotalPairs(bookmakers) {
+  function apiFootballTotalPairs(bookmakers, updatedAt = null) {
     const totals = {};
     for (const book of bookmakers) {
       const pairs = {};
@@ -5494,7 +5494,9 @@ const ObsidianEngine = (() => {
           const line = /^(Over|Under)\s+(0\.5|1\.5|2\.5|3\.5|4\.5)$/i.exec(String(value.value || "").trim());
           const odds = Number(value.odd);
           if (!line || (scope !== "match" && line[2] !== "0.5") || !Number.isFinite(odds) || odds <= 1) continue;
-          const pair = pairs[`${scope}_${line[2]}`] ||= { provider: `${book.name || "API-Football"} (API-FB)` };
+          const pair = pairs[`${scope}_${line[2]}`] ||= {
+            provider: `${book.name || "API-Football"} (API-FB)`, odds_updated_at: updatedAt
+          };
           pair[line[1].toLowerCase()] = odds;
         }
       }
@@ -5550,7 +5552,8 @@ const ObsidianEngine = (() => {
           od = await fetchAfEndpoint("odds", { fixture: String(fid) });
           if (od) afCacheSet(ckO, od, 21600);
         }
-        const bookmakers = od?.response?.[0]?.bookmakers || [];
+        const marketFeed = od?.response?.[0];
+        const bookmakers = marketFeed?.bookmakers || [];
         const priorityBookies = ["1xbet", "pinnacle", "bet365", "betano", "marathonbet", "william hill"];
         const priority = book => {
           const rank = priorityBookies.findIndex(name => String(book.name || "").toLowerCase().includes(name));
@@ -5560,7 +5563,7 @@ const ObsidianEngine = (() => {
         const chosenBk = orderedBooks[0];
         const bets = chosenBk?.bets || [];
         const parsed = { provider: `${chosenBk?.name || "API-Football"} (API-FB)`, source: "api_football" };
-        const bankerTotals = apiFootballTotalPairs(orderedBooks);
+        const bankerTotals = apiFootballTotalPairs(orderedBooks, marketFeed?.update ?? null);
         for (const b of bets) {
           const bn = (b.name || "").toLowerCase();
           for (const v of (b.values || [])) {
@@ -7283,6 +7286,19 @@ const ObsidianEngine = (() => {
       Number.isFinite(line.model) && Number.isFinite(line.odds) && line.odds > 1;
   }
 
+  // API-Football's pre-match feed updates on a three-hour cadence.
+  function radarOddsTime(line, captured) {
+    if (line?.odds_updated_at == null) return "unknown";
+    const updated = Date.parse(line.odds_updated_at);
+    if (!Number.isFinite(captured) || !Number.isFinite(updated) || updated > captured) return "invalid";
+    return captured - updated > 3 * 60 * 60 * 1000 ? "stale" : "current";
+  }
+
+  function usableRadarOdds(line, captured) {
+    const timing = radarOddsTime(line, captured);
+    return hasPairedRadarOdds(line) && timing !== "stale" && timing !== "invalid";
+  }
+
   function mergeRadarObservations(incoming) {
     const combined = new Map(loadLS(STORE_RADAR, []).map(row => [String(row.match_id), row]));
     for (const next of incoming) {
@@ -7309,14 +7325,14 @@ const ObsidianEngine = (() => {
             ...line, captured_at: candidate.captured_at
           })), ...Object.values(candidate.paper_quotes || {})]) {
             const quoteAt = Date.parse(line.captured_at);
-            if (!SHADOW_LINES.includes(line.key) || !hasPairedRadarOdds(line) ||
+            if (!SHADOW_LINES.includes(line.key) || !usableRadarOdds(line, quoteAt) ||
                 !validRadarProbability(line.forecast) ||
                 !(quoteAt < kickoff)) continue;
             if (!quotes[line.key] || quoteAt < Date.parse(quotes[line.key].captured_at)) quotes[line.key] = line;
           }
         }
         for (const line of firstLines) {
-          if (hasPairedRadarOdds(line) && validRadarProbability(line.forecast)) delete quotes[line.key];
+          if (usableRadarOdds(line, Date.parse(first.captured_at)) && validRadarProbability(line.forecast)) delete quotes[line.key];
         }
         const { paper_quotes: previousQuotes, ...frozen } = first;
         row[stage] = Object.keys(quotes).length ? { ...frozen, paper_quotes: quotes } : frozen;
@@ -7355,7 +7371,7 @@ const ObsidianEngine = (() => {
           ? 0.75 * forecast + 0.25 * prior.probability(index + 3) : null;
         return { key: line.key, model: line.model, forecast: market?.model_prob / 100,
           baseline: market?.baseline_prob / 100, market: line.market, odds: line.odds,
-          odds_source: line.odds_source ?? null, shadow };
+          odds_source: line.odds_source ?? null, odds_updated_at: line.odds_updated_at ?? null, shadow };
       });
       const freeze = key => {
         const line = snapshot.confirmed && snapshot.rows.find(row => row.key === key && !row.reason);
@@ -7378,11 +7394,11 @@ const ObsidianEngine = (() => {
   function savedGoalQuote(snapshot, line, kickoff, now) {
     const initial = Date.parse(snapshot.captured_at);
     if (!(initial < kickoff && initial <= now) || !validRadarProbability(line.forecast)) return null;
-    if (hasPairedRadarOdds(line)) return { ...line, at: initial, later: false };
+    if (usableRadarOdds(line, initial)) return { ...line, at: initial, later: false };
     const later = snapshot.paper_quotes?.[line.key];
     const at = Date.parse(later?.captured_at);
     return later?.key === line.key && at >= initial && at < kickoff && at <= now &&
-      hasPairedRadarOdds(later) && validRadarProbability(later.forecast)
+      usableRadarOdds(later, at) && validRadarProbability(later.forecast)
       ? { ...later, at, later: true } : null;
   }
 
@@ -7408,7 +7424,7 @@ const ObsidianEngine = (() => {
     });
     const goalOddsCoverage = stages.flatMap(stage => SHADOW_LINES.map(key => {
       const times = [];
-      let observed = 0, first = 0, later = 0;
+      let observed = 0, first = 0, later = 0, sourceTimed = 0, rejectedFirst = 0;
       for (const row of rows) {
         const snapshot = row[stage];
         const line = snapshot?.lines?.find(entry => entry.key === key);
@@ -7416,15 +7432,18 @@ const ObsidianEngine = (() => {
         const captured = Date.parse(snapshot?.captured_at);
         if (!validRadarProbability(line?.forecast) || !(captured < kickoff && captured <= now)) continue;
         observed++;
+        if (hasPairedRadarOdds(line) && !usableRadarOdds(line, captured)) rejectedFirst++;
         const quote = savedGoalQuote(snapshot, line, kickoff, now);
         if (!quote) continue;
         if (quote.later) later++;
         else first++;
+        if (radarOddsTime(quote, quote.at) === "current") sourceTimed++;
         times.push((kickoff - quote.at) / 60000);
       }
       times.sort((a, b) => a - b);
       const mid = Math.floor(times.length / 2);
       return { stage, key, observed, first, later, missing: observed - first - later,
+        source_timed: sourceTimed, rejected_first: rejectedFirst,
         median_minutes_before_kickoff: times.length ? (times[mid] + times[Math.floor((times.length - 1) / 2)]) / 2 : null };
     }));
     const newestKickoff = verified.reduce((latest, row) => {
@@ -7469,10 +7488,10 @@ const ObsidianEngine = (() => {
           return validRadarProbability(line?.forecast) &&
             Date.parse(snapshot.captured_at) < kickoff && ["WON", "LOST"].includes(outcome)
             ? [{ ...line, paperQuote: goalLine ? savedGoalQuote(snapshot, line, kickoff, now) : null,
-              latest: kickoff >= latestDayStart, shadowVersion: snapshot.shadow_version,
+              captured: Date.parse(snapshot.captured_at), latest: kickoff >= latestDayStart, shadowVersion: snapshot.shadow_version,
               won: Number(outcome === "WON") }] : [];
         });
-        const paired = observed.filter(hasPairedRadarOdds);
+        const paired = observed.filter(row => usableRadarOdds(row, row.captured));
         const priced = observed.flatMap(({ paperQuote: quote, latest, won }) => quote
           ? [{ latest, won, odds: quote.odds, ev: quote.forecast * quote.odds - 1 }] : []);
         const paper = priced.filter(row => row.ev + Number.EPSILON >= GOAL_PAPER_MIN_EV);
@@ -7516,6 +7535,7 @@ const ObsidianEngine = (() => {
       const isUnder = m.key.startsWith("under_");
       const market = isUnder ? under : over;
       const odds = market === null ? null : isUnder ? pair.under : pair.over;
+      const timing = radarOddsTime(pair, now);
       const model = (m.pure_prob ?? m.model_prob) / 100;
       const band = Math.floor(model * 20);
       const past = new Map();
@@ -7534,19 +7554,22 @@ const ObsidianEngine = (() => {
         if (outcome === "WON" || outcome === "LOST") past.set(String(r.match_id), outcome === "WON");
       }
       const calibrated = ([...past.values()].filter(Boolean).length + model * 20) / (past.size + 20);
-      const blended = market === null ? null : (calibrated + market) / 2;
+      const blended = market === null || timing === "stale" || timing === "invalid" ? null : (calibrated + market) / 2;
       const edge = blended === null ? null : (blended * odds - 1) * 100;
       const reason = !a.xi_confirmed ? "Menunggu XI resmi" :
         !risk.has_xg_data || ![a.home, a.away].every(t => Number.isFinite(t.metrics.xga_pm)) ? "Data xG/xGA kurang" :
         !(risk.data_confidence >= 68) ? "Kualitas data di bawah 68" :
         risk.fatigue_flagged || risk.star_shock || risk.drift_trap || a.verdict.tier_code === "TIER_4" || m.veto_reasons.length ? "Peringatan risiko" :
         market === null ? "Harga aktual kedua sisi belum tersedia" :
+        timing === "stale" ? "Pembaruan odds sumber lebih dari 3 jam" :
+        timing === "invalid" ? "Waktu pembaruan odds tidak valid" :
         Math.abs(calibrated - market) >= 0.10 ? "Selisih model dan pasar ≥10 pp" :
         past.size < (upside ? 30 : 50) ? `Menunggu ${upside ? 30 : 50} hasil per line dan rentang peluang` :
         upside ? odds < 1.50 ? "Odds di bawah 1,50" : edge < 5 ? "Value di bawah +5%" : null :
         blended < 0.90 ? "Peluang di bawah 90%" : edge < 3 ? "Value di bawah +3%" : null;
       return { key: m.key, label: m.label, upside, band, raw: m.raw_prob / 100, model, calibrated, market, blended, odds,
-        edge, reason, sample: past.size, odds_source: odds === null ? null : pair.provider };
+        edge, reason, sample: past.size, odds_source: odds === null ? null : pair.provider,
+        odds_updated_at: odds === null ? null : pair.odds_updated_at ?? null };
     });
     const ranked = rows.filter(row => !row.reason).sort((a, b) => b.edge - a.edge || a.key.localeCompare(b.key));
     return { captured_at: new Date(now).toISOString(), confirmed: a.xi_confirmed, rows,
@@ -10626,7 +10649,8 @@ function renderRadarEvaluation(standard) {
     const lead = minutes === null ? "—" : minutes < 60 ? `${Math.round(minutes)} mnt` : `${(minutes / 60).toFixed(1)} jam`;
     return `<tr><th scope="row">${labels[row.key]}</th><td>${row.stage === "confirmed" ? "XI resmi" : "Pra-XI"}</td>
       <td class="mono">${row.first}</td><td class="mono">${row.later}</td><td class="mono">${row.missing}</td>
-      <td class="mono">${row.first + row.later}/${row.observed}</td><td class="mono">${lead}</td></tr>`;
+      <td class="mono">${row.first + row.later}/${row.observed}</td><td class="mono">${lead}</td>
+      <td class="mono">${row.source_timed} tercatat<br><small>${row.rejected_first} ditolak di scan pertama</small></td></tr>`;
   });
   const goalValueRows = audit.lines.filter(row => row.goal_paper).map(row => {
     const paper = row.goal_paper;
@@ -10645,9 +10669,9 @@ function renderRadarEvaluation(standard) {
       "Belum ada hasil pick yang memenuhi syarat."}</p>
     <div class="divider"></div>
     <h3 id="radar-goal-coverage-title">Cakupan Odds Total Gol</h3>
-    <p>Menghitung proyeksi yang tersimpan, termasuk laga yang belum selesai. Odds susulan harus muncul sebelum kickoff di tahap XI yang sama.</p>
+    <p>Menghitung proyeksi yang tersimpan, termasuk laga yang belum selesai. Odds susulan harus muncul sebelum kickoff di tahap XI yang sama. Waktu sumber yang tersedia harus valid dan berusia maksimal 3 jam saat scan. Catatan tanpa waktu sumber tetap tercakup.</p>
     ${oddsCoverageRows.length ? `<div class="table-wrap" tabindex="0" role="region" aria-labelledby="radar-goal-coverage-title"><table>
-      <thead><tr><th>Market</th><th>Tahap</th><th>Scan pertama</th><th>Susulan</th><th>Tanpa pasangan</th><th>Cakupan</th><th>Median sebelum kickoff</th></tr></thead>
+      <thead><tr><th>Market</th><th>Tahap</th><th>Scan pertama</th><th>Susulan</th><th>Tanpa pasangan</th><th>Cakupan</th><th>Median sebelum kickoff</th><th>Waktu sumber</th></tr></thead>
       <tbody>${oddsCoverageRows.join("")}</tbody></table></div>` : "<p>Belum ada proyeksi total gol yang tersimpan.</p>"}
     <div class="divider"></div>
     <h3 id="radar-goal-value-title">Uji Value Total Gol</h3>
