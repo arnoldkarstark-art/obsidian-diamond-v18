@@ -15,32 +15,32 @@
         "home": "Leicester City",
         "away": "Sheffield Wednesday",
         "kickoff_utc": "2026-12-10T20:00:00.000Z",
-        "generated_at": "2026-12-10T10:52:05.316Z",
+        "generated_at": "2026-12-10T16:18:42.921Z",
         "xi_confirmed": false,
         "bookmaker_anchored": true,
         "vetoed": false,
         "probabilities": {
-          "home": 0.4416961130742049,
-          "draw": 0.29770318021201414,
-          "away": 0.26060070671378094
+          "home": 0.45141342756183744,
+          "draw": 0.2906360424028268,
+          "away": 0.2579505300353357
         },
         "raw_probabilities": {
-          "home": 0.46199999999999997,
-          "draw": 0.296,
-          "away": 0.24199999999999997
+          "home": 0.4725274725274725,
+          "draw": 0.2887112887112887,
+          "away": 0.23876123876123875
         },
         "bookmaker_1x2": {
-          "home": 0.5658191354642861,
-          "draw": 0.22457630924261068,
-          "away": 0.20960455529310332
+          "home": 0.5914246166135059,
+          "draw": 0.206484333539411,
+          "away": 0.2020910498470831
         },
         "totals": {
-          "over_2_5": 0.44,
-          "under_2_5": 0.56,
-          "over_3_5": 0.281,
-          "under_3_5": 0.719,
-          "btts_yes": 0.485,
-          "btts_no": 0.515
+          "over_2_5": 0.45899999999999996,
+          "under_2_5": 0.541,
+          "over_3_5": 0.303,
+          "under_3_5": 0.6970000000000001,
+          "btts_yes": 0.501,
+          "btts_no": 0.499
         },
         "home_team_id": "8197",
         "away_team_id": "10163",
@@ -48,8 +48,8 @@
         "has_xg_data": false,
         "data_confidence": 63,
         "chaos_index": 40,
-        "home_lambda": 1.42,
-        "away_lambda": 0.97,
+        "home_lambda": 1.49,
+        "away_lambda": 0.99,
         "projected_score": "1–1",
         "tier_code": "TIER_3",
         "primary_bet": "Asian Handicap 2 (+1) · Sheffield Wednesday",
@@ -83,9 +83,9 @@
         ],
         "paper_risk": {
           "probabilities": {
-            "home": 0.4416961130742049,
-            "draw": 0.29770318021201414,
-            "away": 0.26060070671378094
+            "home": 0.45141342756183744,
+            "draw": 0.2906360424028268,
+            "away": 0.2579505300353357
           },
           "xg": false,
           "confidence": 63,
@@ -99,29 +99,29 @@
           "blocked_yes": []
         }
       },
-      "saved_at": "2026-12-10T10:52:05.694Z",
+      "saved_at": "2026-12-10T16:18:43.006Z",
       "market_ids": {
         "home": "7565598",
         "draw": "7565599",
         "away": "7565600"
       },
       "asks": {
-        "home": 0.58,
-        "draw": 0.23,
-        "away": 0.2
-      },
-      "bids": {
-        "home": 0.57,
+        "home": 0.6,
         "draw": 0.22,
         "away": 0.19
+      },
+      "bids": {
+        "home": 0.59,
+        "draw": 0.2,
+        "away": 0.18
       },
       "quotes": {
         "home": {
           "id": "7565598",
-          "ask": 0.58,
-          "bid": 0.57,
-          "liquidity": 4935.4011,
-          "volume": 198.94913700000004,
+          "ask": 0.6,
+          "bid": 0.59,
+          "liquidity": 7168.0189,
+          "volume": 750.210765,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -136,10 +136,10 @@
         },
         "draw": {
           "id": "7565599",
-          "ask": 0.23,
-          "bid": 0.22,
-          "liquidity": 3847.2944,
-          "volume": 371.510389,
+          "ask": 0.22,
+          "bid": 0.2,
+          "liquidity": 6189.9435,
+          "volume": 508.510389,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -154,10 +154,10 @@
         },
         "away": {
           "id": "7565600",
-          "ask": 0.2,
-          "bid": 0.19,
-          "liquidity": 8112.5236,
-          "volume": 41.726614,
+          "ask": 0.19,
+          "bid": 0.18,
+          "liquidity": 5991.8165,
+          "volume": 173.51673300000002,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -175,8 +175,8 @@
         "totals_2_5": {
           "primary_key": "over_2_5",
           "secondary_key": "under_2_5",
-          "ask": 0.62,
-          "bid": 0.6,
+          "ask": 0.68,
+          "bid": 0.67,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -189,8 +189,8 @@
         "totals_3_5": {
           "primary_key": "over_3_5",
           "secondary_key": "under_3_5",
-          "ask": 0.38,
-          "bid": 0.37,
+          "ask": 0.45,
+          "bid": 0.44,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -203,8 +203,8 @@
         "btts": {
           "primary_key": "btts_yes",
           "secondary_key": "btts_no",
-          "ask": 0.6,
-          "bid": 0.59,
+          "ask": 0.64,
+          "bid": 0.63,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -219,21 +219,21 @@
         "outcome": "home",
         "side": "NO",
         "label": "X2",
-        "ask": 0.43000000000000005,
-        "bid": 0.42000000000000004,
-        "market_midpoint": 0.42500000000000004,
-        "taker_all_in": 0.44225500000000006,
-        "taker_gap_pp": 7.5190886677202196,
-        "maker_limit": 0.42,
-        "maker_gap_pp": 9.744588667720228,
-        "all_in": 0.44225500000000006,
-        "model_prob": 0.558303886925795,
-        "effective_prob": 0.5174458866772023,
-        "gap_pp": 7.5190886677202196,
-        "bookmaker_prob": 0.4341808645357139,
+        "ask": 0.41000000000000003,
+        "bid": 0.4,
+        "market_midpoint": 0.405,
+        "taker_all_in": 0.42209500000000005,
+        "taker_gap_pp": 8.161257040368348,
+        "maker_limit": 0.4,
+        "maker_gap_pp": 10.37075704036835,
+        "all_in": 0.42209500000000005,
+        "model_prob": 0.5485865724381626,
+        "effective_prob": 0.5037075704036835,
+        "gap_pp": 8.161257040368348,
+        "bookmaker_prob": 0.40857538338649413,
         "cross_market_confirmed": false,
         "model_market_divergence": false,
-        "net_ev_pct": 17.001704147426754,
+        "net_ev_pct": 19.335118966982186,
         "tier": "B",
         "units": 0.375,
         "blocked": false,
@@ -505,32 +505,32 @@
         "home": "Milan",
         "away": "Sunderland",
         "kickoff_utc": "2026-12-10T20:00:00.000Z",
-        "generated_at": "2026-12-10T10:52:05.691Z",
+        "generated_at": "2026-12-10T16:18:42.905Z",
         "xi_confirmed": false,
         "bookmaker_anchored": true,
         "vetoed": false,
         "probabilities": {
-          "home": 0.5110326566637247,
-          "draw": 0.28420123565754635,
-          "away": 0.20476610767872905
+          "home": 0.5163283318623124,
+          "draw": 0.28067078552515445,
+          "away": 0.2030008826125331
         },
         "raw_probabilities": {
-          "home": 0.579,
-          "draw": 0.268,
-          "away": 0.153
+          "home": 0.585,
+          "draw": 0.264,
+          "away": 0.151
         },
         "bookmaker_1x2": {
-          "home": 0.4991623469375507,
-          "draw": 0.26842279445177025,
-          "away": 0.23241485861067915
+          "home": 0.5116847915909165,
+          "draw": 0.26579182229861503,
+          "away": 0.22252338611046837
         },
         "totals": {
-          "over_2_5": 0.441,
-          "under_2_5": 0.5589999999999999,
-          "over_3_5": 0.263,
-          "under_3_5": 0.737,
-          "btts_yes": 0.433,
-          "btts_no": 0.567
+          "over_2_5": 0.45,
+          "under_2_5": 0.55,
+          "over_3_5": 0.26899999999999996,
+          "under_3_5": 0.7310000000000001,
+          "btts_yes": 0.439,
+          "btts_no": 0.5609999999999999
         },
         "home_team_id": "8564",
         "away_team_id": "8472",
@@ -538,7 +538,7 @@
         "has_xg_data": false,
         "data_confidence": 58,
         "chaos_index": 40,
-        "home_lambda": 1.64,
+        "home_lambda": 1.68,
         "away_lambda": 0.74,
         "projected_score": "1–0",
         "tier_code": "TIER_3",
@@ -574,9 +574,9 @@
         ],
         "paper_risk": {
           "probabilities": {
-            "home": 0.5110326566637247,
-            "draw": 0.28420123565754635,
-            "away": 0.20476610767872905
+            "home": 0.5163283318623124,
+            "draw": 0.28067078552515445,
+            "away": 0.2030008826125331
           },
           "xg": false,
           "confidence": 58,
@@ -590,29 +590,29 @@
           "blocked_yes": []
         }
       },
-      "saved_at": "2026-12-10T10:52:05.694Z",
+      "saved_at": "2026-12-10T16:18:43.006Z",
       "market_ids": {
         "home": "7487321",
         "draw": "7487323",
         "away": "7487325"
       },
       "asks": {
-        "home": 0.51,
-        "draw": 0.28,
-        "away": 0.23
-      },
-      "bids": {
-        "home": 0.5,
+        "home": 0.52,
         "draw": 0.27,
         "away": 0.22
+      },
+      "bids": {
+        "home": 0.51,
+        "draw": 0.26,
+        "away": 0.21
       },
       "quotes": {
         "home": {
           "id": "7487321",
-          "ask": 0.51,
-          "bid": 0.5,
-          "liquidity": 179352.2522,
-          "volume": 36871.62384,
+          "ask": 0.52,
+          "bid": 0.51,
+          "liquidity": 234714.9964,
+          "volume": 76463.429957,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -627,10 +627,10 @@
         },
         "draw": {
           "id": "7487323",
-          "ask": 0.28,
-          "bid": 0.27,
-          "liquidity": 166765.4356,
-          "volume": 571.403855,
+          "ask": 0.27,
+          "bid": 0.26,
+          "liquidity": 202025.425,
+          "volume": 1161.6967140000002,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -645,10 +645,10 @@
         },
         "away": {
           "id": "7487325",
-          "ask": 0.23,
-          "bid": 0.22,
-          "liquidity": 174884.366,
-          "volume": 7311.782049,
+          "ask": 0.22,
+          "bid": 0.21,
+          "liquidity": 295708.2638,
+          "volume": 9647.926406999999,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -666,8 +666,8 @@
         "totals_2_5": {
           "primary_key": "over_2_5",
           "secondary_key": "under_2_5",
-          "ask": 0.47,
-          "bid": 0.46,
+          "ask": 0.48,
+          "bid": 0.47,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -680,8 +680,8 @@
         "totals_3_5": {
           "primary_key": "over_3_5",
           "secondary_key": "under_3_5",
-          "ask": 0.25,
-          "bid": 0.24,
+          "ask": 0.27,
+          "bid": 0.26,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -695,7 +695,7 @@
           "primary_key": "btts_yes",
           "secondary_key": "btts_no",
           "ask": 0.52,
-          "bid": 0.5,
+          "bid": 0.51,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -718,40 +718,40 @@
       "forecast": {
         "match_id": "6112340",
         "league": "Europa League",
-        "country_code": "INT-2",
+        "country_code": "INT",
         "home": "Jagiellonia Białystok",
         "away": "Crystal Palace",
         "kickoff_utc": "2026-12-10T17:45:00.000Z",
-        "generated_at": "2026-12-10T10:52:04.855Z",
+        "generated_at": "2026-12-10T16:18:42.229Z",
         "xi_confirmed": false,
         "bookmaker_anchored": false,
         "vetoed": false,
         "probabilities": {
-          "home": 0.4048653344917463,
-          "draw": 0.311033883579496,
-          "away": 0.2841007819287576
+          "home": 0.370112945264987,
+          "draw": 0.30842745438748914,
+          "away": 0.3214596003475239
         },
         "raw_probabilities": {
-          "home": 0.43200000000000005,
-          "draw": 0.302,
-          "away": 0.266
+          "home": 0.38361638361638356,
+          "draw": 0.29970029970029965,
+          "away": 0.3166833166833167
         },
         "totals": {
-          "over_2_5": 0.433,
-          "under_2_5": 0.567,
-          "over_3_5": 0.259,
-          "under_3_5": 0.741,
-          "btts_yes": 0.485,
-          "btts_no": 0.515
+          "over_2_5": 0.456,
+          "under_2_5": 0.544,
+          "over_3_5": 0.278,
+          "under_3_5": 0.722,
+          "btts_yes": 0.515,
+          "btts_no": 0.485
         },
         "home_team_id": "1957",
         "away_team_id": "9826",
         "league_id": "73",
         "has_xg_data": false,
         "data_confidence": 42,
-        "chaos_index": 40,
-        "home_lambda": 1.35,
-        "away_lambda": 1.01,
+        "chaos_index": 52,
+        "home_lambda": 1.3,
+        "away_lambda": 1.16,
         "projected_score": "1–1",
         "tier_code": "TIER_3",
         "primary_bet": "Asian Handicap 2 (+1) · Crystal Palace",
@@ -760,71 +760,79 @@
         "home_injury_shock": false,
         "away_injury_shock": false,
         "drift_trap": false,
-        "balanced_1x2_veto": false,
-        "veto_1x2": false,
+        "balanced_1x2_veto": true,
+        "veto_1x2": true,
         "foundation_home_fortress": false,
         "outcome_vetoes": {
           "home": [
+            "1X2 vetoed by Trap/Balanced Filter",
             "Thin League Data (No xG/Corners Table)",
             "Learned Pre-XI Haircut (-4)",
             "xG-Gap Haircut (-5)"
           ],
           "draw": [
+            "1X2 vetoed by Trap/Balanced Filter",
             "Thin League Data (No xG/Corners Table)",
             "Learned Pre-XI Haircut (-4)",
             "xG-Gap Haircut (-5)"
           ],
           "away": [
+            "1X2 vetoed by Trap/Balanced Filter",
             "Thin League Data (No xG/Corners Table)",
             "Learned Pre-XI Haircut (-4)",
             "xG-Gap Haircut (-5)"
           ]
         },
         "filter_warnings": [
+          "4. Derby & Balanced Match Rule",
           "10. Motivation & UEFA Strength Index",
           "12. Official Starting XI Gate (T-60')"
         ],
         "paper_risk": {
           "probabilities": {
-            "home": 0.4048653344917463,
-            "draw": 0.311033883579496,
-            "away": 0.2841007819287576
+            "home": 0.370112945264987,
+            "draw": 0.30842745438748914,
+            "away": 0.3214596003475239
           },
           "xg": false,
           "confidence": 42,
           "fatigue": false,
           "drift": false,
-          "balanced": false,
+          "balanced": true,
           "fortress": false,
           "injury_shock": false,
           "home_injury_shock": false,
           "away_injury_shock": false,
-          "blocked_yes": []
+          "blocked_yes": [
+            "home",
+            "draw",
+            "away"
+          ]
         }
       },
-      "saved_at": "2026-12-10T10:52:05.694Z",
+      "saved_at": "2026-12-10T16:18:43.005Z",
       "market_ids": {
         "home": "7479315",
         "draw": "7479316",
         "away": "7479317"
       },
       "asks": {
-        "home": 0.21,
+        "home": 0.2,
         "draw": 0.24,
-        "away": 0.56
+        "away": 0.58
       },
       "bids": {
-        "home": 0.2,
+        "home": 0.19,
         "draw": 0.23,
-        "away": 0.55
+        "away": 0.57
       },
       "quotes": {
         "home": {
           "id": "7479315",
-          "ask": 0.21,
-          "bid": 0.2,
-          "liquidity": 93303.2477,
-          "volume": 7266.105527,
+          "ask": 0.2,
+          "bid": 0.19,
+          "liquidity": 229154.0959,
+          "volume": 8478.075262,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -841,8 +849,8 @@
           "id": "7479316",
           "ask": 0.24,
           "bid": 0.23,
-          "liquidity": 102893.2816,
-          "volume": 1086.1616760000002,
+          "liquidity": 166039.2922,
+          "volume": 1290.2866780000002,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -857,10 +865,10 @@
         },
         "away": {
           "id": "7479317",
-          "ask": 0.56,
-          "bid": 0.55,
-          "liquidity": 88904.0496,
-          "volume": 7057.495889,
+          "ask": 0.58,
+          "bid": 0.57,
+          "liquidity": 173777.8805,
+          "volume": 25367.123144999998,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -878,8 +886,8 @@
         "totals_2_5": {
           "primary_key": "over_2_5",
           "secondary_key": "under_2_5",
-          "ask": 0.6,
-          "bid": 0.59,
+          "ask": 0.59,
+          "bid": 0.58,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -907,7 +915,7 @@
           "primary_key": "btts_yes",
           "secondary_key": "btts_no",
           "ask": 0.59,
-          "bid": 0.58,
+          "bid": 0.57,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -922,21 +930,21 @@
         "outcome": "away",
         "side": "NO",
         "label": "1X",
-        "ask": 0.44999999999999996,
-        "bid": 0.43999999999999995,
-        "market_midpoint": 0.44499999999999995,
-        "taker_all_in": 0.462375,
-        "taker_gap_pp": 17.141776923278428,
-        "maker_limit": 0.44,
-        "maker_gap_pp": 19.379276923278425,
-        "all_in": 0.462375,
-        "model_prob": 0.7158992180712425,
-        "effective_prob": 0.6337927692327843,
-        "gap_pp": 17.141776923278428,
+        "ask": 0.43000000000000005,
+        "bid": 0.42000000000000004,
+        "market_midpoint": 0.42500000000000004,
+        "taker_all_in": 0.44225500000000006,
+        "taker_gap_pp": 16.108148871195706,
+        "maker_limit": 0.42,
+        "maker_gap_pp": 18.333648871195713,
+        "all_in": 0.44225500000000006,
+        "model_prob": 0.6785403996524761,
+        "effective_prob": 0.6033364887119571,
+        "gap_pp": 16.108148871195706,
         "bookmaker_prob": null,
         "cross_market_confirmed": false,
         "model_market_divergence": false,
-        "net_ev_pct": 37.07332127229723,
+        "net_ev_pct": 36.4227625944211,
         "tier": "B",
         "units": 0.375,
         "blocked": false,
@@ -1666,7 +1674,8 @@
         "home": 0.51,
         "draw": 0.24,
         "away": 0.23
-      }
+      },
+      "result": "draw"
     },
     {
       "slug": "col1-onc-inm-2026-12-02",

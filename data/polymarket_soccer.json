@@ -1,5 +1,1247 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-10T14:40:33.411Z",
-  "forecasts": []
+  "generated_at": "2026-12-10T16:18:43.141Z",
+  "forecasts": [
+    {
+      "match_id": "6112340",
+      "league": "Europa League",
+      "country_code": "INT",
+      "home": "Jagiellonia Białystok",
+      "away": "Crystal Palace",
+      "kickoff_utc": "2026-12-10T17:45:00.000Z",
+      "generated_at": "2026-12-10T16:18:42.229Z",
+      "xi_confirmed": false,
+      "bookmaker_anchored": false,
+      "vetoed": false,
+      "probabilities": {
+        "home": 0.370112945264987,
+        "draw": 0.30842745438748914,
+        "away": 0.3214596003475239
+      },
+      "raw_probabilities": {
+        "home": 0.38361638361638356,
+        "draw": 0.29970029970029965,
+        "away": 0.3166833166833167
+      },
+      "totals": {
+        "over_2_5": 0.456,
+        "under_2_5": 0.544,
+        "over_3_5": 0.278,
+        "under_3_5": 0.722,
+        "btts_yes": 0.515,
+        "btts_no": 0.485
+      },
+      "home_team_id": "1957",
+      "away_team_id": "9826",
+      "league_id": "73",
+      "has_xg_data": false,
+      "data_confidence": 42,
+      "chaos_index": 52,
+      "home_lambda": 1.3,
+      "away_lambda": 1.16,
+      "projected_score": "1–1",
+      "tier_code": "TIER_3",
+      "primary_bet": "Asian Handicap 2 (+1) · Crystal Palace",
+      "fatigue_flagged": false,
+      "star_shock": false,
+      "home_injury_shock": false,
+      "away_injury_shock": false,
+      "drift_trap": false,
+      "balanced_1x2_veto": true,
+      "veto_1x2": true,
+      "foundation_home_fortress": false,
+      "standard_filters": [
+        {
+          "name": "1. Bookmaker Trap Veto",
+          "status": "DATA GAP"
+        },
+        {
+          "name": "2. European Hangover & Wed–Sat Fatigue",
+          "status": "DATA GAP"
+        },
+        {
+          "name": "3. Stylistic Matchup Priority",
+          "status": "PASS"
+        },
+        {
+          "name": "4. Derby & Balanced Match Rule",
+          "status": "WARN"
+        },
+        {
+          "name": "5. Atmosphere Illusion Filter",
+          "status": "PASS"
+        },
+        {
+          "name": "6. Mirassol Rule (Defensive Walls)",
+          "status": "PASS"
+        },
+        {
+          "name": "7. France Rule (Sterile Possession)",
+          "status": "PASS"
+        },
+        {
+          "name": "8. Foundation Rule (Home Fortress)",
+          "status": "PASS"
+        },
+        {
+          "name": "9. Friendly & Volatile League Veto",
+          "status": "PASS"
+        },
+        {
+          "name": "10. Motivation & UEFA Strength Index",
+          "status": "WARN"
+        },
+        {
+          "name": "11. Star-Shock & Leaky Defense Audit",
+          "status": "PASS"
+        },
+        {
+          "name": "12. Official Starting XI Gate (T-60')",
+          "status": "WARN"
+        },
+        {
+          "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+          "status": "DATA GAP"
+        }
+      ],
+      "outcome_vetoes": {
+        "home": [
+          "1X2 vetoed by Trap/Balanced Filter",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "draw": [
+          "1X2 vetoed by Trap/Balanced Filter",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "away": [
+          "1X2 vetoed by Trap/Balanced Filter",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ]
+      },
+      "filter_warnings": [
+        "4. Derby & Balanced Match Rule",
+        "10. Motivation & UEFA Strength Index",
+        "12. Official Starting XI Gate (T-60')"
+      ],
+      "analysis_details": {
+        "goals": {
+          "projected_score": "1–1",
+          "home_lambda": 1.3,
+          "away_lambda": 1.16,
+          "total_lambda": 2.47,
+          "top_scores": [
+            {
+              "score": "1–1",
+              "prob": 14.3
+            },
+            {
+              "score": "0–0",
+              "prob": 9.9
+            },
+            {
+              "score": "1–0",
+              "prob": 9.6
+            },
+            {
+              "score": "0–1",
+              "prob": 8.5
+            }
+          ],
+          "over_2_5": 45.6,
+          "over_3_5": 27.8,
+          "btts": 51.5,
+          "corners_lambda": 9.2
+        },
+        "home": {
+          "formation": "DATA GAP",
+          "xg": null,
+          "xga": null,
+          "rest_days": null
+        },
+        "away": {
+          "formation": "DATA GAP",
+          "xg": null,
+          "xga": null,
+          "rest_days": null
+        },
+        "absences": [],
+        "weather": null,
+        "personas": {
+          "neville": "Structural spacing pits Jagiellonia Białystok's DATA GAP (xGA DATA GAP/90, CS DATA GAP%) against Crystal Palace's DATA GAP (xGA DATA GAP/90).",
+          "henry": "Verticality audit (Mercurius Index 0.88): Jagiellonia Białystok DATA GAP xG & DATA GAP box touches/90 vs Crystal Palace DATA GAP xG & DATA GAP box touches/90. Projects 2.47 goal λ (O3.5 27.8%, O4.5 16.8%) & 9.2 corners.",
+          "keane": "Mentality & discipline (Ref: DATA GAP): Final-3rd recoveries DATA GAP/90 vs DATA GAP/90. Rest: ?d vs ?d."
+        },
+        "filters": [
+          {
+            "name": "1. Bookmaker Trap Veto",
+            "status": "DATA GAP",
+            "detail": "No live 1X2 odds to validate trap."
+          },
+          {
+            "name": "2. European Hangover & Wed–Sat Fatigue",
+            "status": "DATA GAP",
+            "detail": "Rest calendar DATA GAP."
+          },
+          {
+            "name": "3. Stylistic Matchup Priority",
+            "status": "PASS",
+            "detail": "Shape clash: DATA GAP (GAP% poss) vs DATA GAP (GAP% poss) · Mercurius Attack Index 0.88."
+          },
+          {
+            "name": "4. Derby & Balanced Match Rule",
+            "status": "WARN",
+            "detail": "50/50 tactical balance — straight 1X2 downgraded; pivot to Quarter AH / DNB / Goals / Corners."
+          },
+          {
+            "name": "5. Atmosphere Illusion Filter",
+            "status": "PASS",
+            "detail": "Home projection supported by underlying telemetry."
+          },
+          {
+            "name": "6. Mirassol Rule (Defensive Walls)",
+            "status": "PASS",
+            "detail": "No dual elite low-xGA lock."
+          },
+          {
+            "name": "7. France Rule (Sterile Possession)",
+            "status": "PASS",
+            "detail": "No extreme sterile-possession breach."
+          },
+          {
+            "name": "8. Foundation Rule (Home Fortress)",
+            "status": "PASS",
+            "detail": "Host outside Top-3 fortress tier."
+          },
+          {
+            "name": "9. Friendly & Volatile League Veto",
+            "status": "PASS",
+            "detail": "Competitive tournament verified (Europa League)."
+          },
+          {
+            "name": "10. Motivation & UEFA Strength Index",
+            "status": "WARN",
+            "detail": "Cross-league strength normalized (0.68 vs 0.68) · UEFA λ calibration active."
+          },
+          {
+            "name": "11. Star-Shock & Leaky Defense Audit",
+            "status": "PASS",
+            "detail": "No acute Tier-S injury shock or leaky-defense flag."
+          },
+          {
+            "name": "12. Official Starting XI Gate (T-60')",
+            "status": "WARN",
+            "detail": "LINEUP DATA GAP — BELUM termasuk susunan pemain resmi; stake dikunci 50% sampai XI rilis di T-75'/T-60' (Histori: Confirmed XI 85.7% vs Pre-XI 60.7%)."
+          },
+          {
+            "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+            "status": "DATA GAP",
+            "detail": "Stadium city unavailable for kickoff weather forecast."
+          }
+        ],
+        "failure_condition": "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
+        "live_hedge_trigger": "If backed side trails at HT with <0.45 live xG, protect bankroll."
+      },
+      "paper_risk": {
+        "probabilities": {
+          "home": 0.370112945264987,
+          "draw": 0.30842745438748914,
+          "away": 0.3214596003475239
+        },
+        "xg": false,
+        "confidence": 42,
+        "fatigue": false,
+        "drift": false,
+        "balanced": true,
+        "fortress": false,
+        "injury_shock": false,
+        "home_injury_shock": false,
+        "away_injury_shock": false,
+        "blocked_yes": [
+          "home",
+          "draw",
+          "away"
+        ]
+      },
+      "polymarket": {
+        "slug": "uel-jag-cry-2026-12-10",
+        "kickoff": "2026-12-10T17:45:00.000Z",
+        "home": "Jagiellonia Białystok",
+        "away": "Crystal Palace FC",
+        "market_ids": {
+          "home": "7479315",
+          "draw": "7479316",
+          "away": "7479317"
+        },
+        "asks": {
+          "home": 0.2,
+          "draw": 0.24,
+          "away": 0.58
+        },
+        "bids": {
+          "home": 0.19,
+          "draw": 0.23,
+          "away": 0.57
+        },
+        "quotes": {
+          "home": {
+            "id": "7479315",
+            "ask": 0.2,
+            "bid": 0.19,
+            "liquidity": 229154.0959,
+            "volume": 8478.075262,
+            "feesEnabled": true,
+            "feeSchedule": {
+              "exponent": 1,
+              "rate": 0.05,
+              "takerOnly": true,
+              "rebateRate": 0.15
+            },
+            "tick_size": 0.01,
+            "condition_id": "0x053ee4682d31cc7f168dfd7fc89a02ea922989204b49b17cabd4825681299502",
+            "primary_token": "35907779753448154802682850455436788539006611456846265157347742826285812463782",
+            "secondary_token": "48213912842964150168727090807304440749076217539298025343955766647837109582470"
+          },
+          "draw": {
+            "id": "7479316",
+            "ask": 0.24,
+            "bid": 0.23,
+            "liquidity": 166039.2922,
+            "volume": 1290.2866780000002,
+            "feesEnabled": true,
+            "feeSchedule": {
+              "exponent": 1,
+              "rate": 0.05,
+              "takerOnly": true,
+              "rebateRate": 0.15
+            },
+            "tick_size": 0.01,
+            "condition_id": "0x072151a90df92beb22bda0cc56d2de96017fcde79add0c7903d72ad5e2c8c938",
+            "primary_token": "21016950625529979099518390608367720472719348001479079159895251903714129462281",
+            "secondary_token": "16627796686273843439987843395193999850547272217507098661779477056158062212609"
+          },
+          "away": {
+            "id": "7479317",
+            "ask": 0.58,
+            "bid": 0.57,
+            "liquidity": 173777.8805,
+            "volume": 25367.123144999998,
+            "feesEnabled": true,
+            "feeSchedule": {
+              "exponent": 1,
+              "rate": 0.05,
+              "takerOnly": true,
+              "rebateRate": 0.15
+            },
+            "tick_size": 0.01,
+            "condition_id": "0x5f0f3c91fa6f42a08837028399e2dd8a55aa524d7614b081467952481b95a033",
+            "primary_token": "80796356526723517081524341919854634679570008688819926588381183150610718771652",
+            "secondary_token": "11431981493445037423706256510861055109170889345131322248893698201136444748768"
+          }
+        },
+        "extra_markets": {
+          "totals_2_5": {
+            "id": "7480144",
+            "ask": 0.59,
+            "bid": 0.58,
+            "liquidity": 101638.7526,
+            "volume": 5579.489798,
+            "feesEnabled": true,
+            "feeSchedule": {
+              "exponent": 1,
+              "rate": 0.05,
+              "takerOnly": true,
+              "rebateRate": 0.15
+            },
+            "tick_size": 0.01,
+            "condition_id": "0xa8fb2dbe08ea48eca2e9ff4e7d12020c4d057e5e15581c1f69b79d6b9676e19f",
+            "primary_token": "97956712617159487347435397053975164864962660880500260003766591776451104636894",
+            "secondary_token": "56355752159697564958825868134709961818029516591077164938656298831036414403866",
+            "key": "totals_2_5",
+            "primary_key": "over_2_5",
+            "secondary_key": "under_2_5",
+            "event_slug": "uel-jag-cry-2026-12-10-more-markets"
+          },
+          "totals_3_5": {
+            "id": "7480145",
+            "ask": 0.37,
+            "bid": 0.36,
+            "liquidity": 70961.5068,
+            "volume": 869.222066,
+            "feesEnabled": true,
+            "feeSchedule": {
+              "exponent": 1,
+              "rate": 0.05,
+              "takerOnly": true,
+              "rebateRate": 0.15
+            },
+            "tick_size": 0.01,
+            "condition_id": "0x3cc0a4cc225a119c7795e6a0547eacda42a613642b4f8eced80d82c317ab7e06",
+            "primary_token": "73608557171035976958636552230272869867764921567014627419034104632055026258925",
+            "secondary_token": "40306584225156972401028773557440042033801045661978189768837198613239011169165",
+            "key": "totals_3_5",
+            "primary_key": "over_3_5",
+            "secondary_key": "under_3_5",
+            "event_slug": "uel-jag-cry-2026-12-10-more-markets"
+          },
+          "btts": {
+            "id": "7480151",
+            "ask": 0.59,
+            "bid": 0.57,
+            "liquidity": 51146.2095,
+            "volume": 1370.110506,
+            "feesEnabled": true,
+            "feeSchedule": {
+              "exponent": 1,
+              "rate": 0.05,
+              "takerOnly": true,
+              "rebateRate": 0.15
+            },
+            "tick_size": 0.01,
+            "condition_id": "0xfa851bf7189894be1ca5b26967f03510f4bf039dbb5edf1fd6d01e8d0b8ad3f6",
+            "primary_token": "65041861896047843518754015875879182699915200508254163865417555388893774205307",
+            "secondary_token": "111072027799480880768814594294118012862713098835984009857265631247820107267326",
+            "key": "btts",
+            "primary_key": "btts_yes",
+            "secondary_key": "btts_no",
+            "event_slug": "uel-jag-cry-2026-12-10-more-markets"
+          }
+        }
+      }
+    },
+    {
+      "match_id": "5837307",
+      "league": "League One",
+      "country_code": "ENG",
+      "home": "Leicester City",
+      "away": "Sheffield Wednesday",
+      "kickoff_utc": "2026-12-10T20:00:00.000Z",
+      "generated_at": "2026-12-10T16:18:42.921Z",
+      "xi_confirmed": false,
+      "bookmaker_anchored": true,
+      "vetoed": false,
+      "probabilities": {
+        "home": 0.45141342756183744,
+        "draw": 0.2906360424028268,
+        "away": 0.2579505300353357
+      },
+      "raw_probabilities": {
+        "home": 0.4725274725274725,
+        "draw": 0.2887112887112887,
+        "away": 0.23876123876123875
+      },
+      "bookmaker_1x2": {
+        "home": 0.5914246166135059,
+        "draw": 0.206484333539411,
+        "away": 0.2020910498470831
+      },
+      "totals": {
+        "over_2_5": 0.45899999999999996,
+        "under_2_5": 0.541,
+        "over_3_5": 0.303,
+        "under_3_5": 0.6970000000000001,
+        "btts_yes": 0.501,
+        "btts_no": 0.499
+      },
+      "home_team_id": "8197",
+      "away_team_id": "10163",
+      "league_id": "108",
+      "has_xg_data": false,
+      "data_confidence": 63,
+      "chaos_index": 40,
+      "home_lambda": 1.49,
+      "away_lambda": 0.99,
+      "projected_score": "1–1",
+      "tier_code": "TIER_3",
+      "primary_bet": "Asian Handicap 2 (+1) · Sheffield Wednesday",
+      "fatigue_flagged": false,
+      "star_shock": false,
+      "home_injury_shock": false,
+      "away_injury_shock": false,
+      "drift_trap": false,
+      "balanced_1x2_veto": false,
+      "veto_1x2": false,
+      "foundation_home_fortress": false,
+      "standard_filters": [
+        {
+          "name": "1. Bookmaker Trap Veto",
+          "status": "PASS"
+        },
+        {
+          "name": "2. European Hangover & Wed–Sat Fatigue",
+          "status": "PASS"
+        },
+        {
+          "name": "3. Stylistic Matchup Priority",
+          "status": "PASS"
+        },
+        {
+          "name": "4. Derby & Balanced Match Rule",
+          "status": "PASS"
+        },
+        {
+          "name": "5. Atmosphere Illusion Filter",
+          "status": "PASS"
+        },
+        {
+          "name": "6. Mirassol Rule (Defensive Walls)",
+          "status": "PASS"
+        },
+        {
+          "name": "7. France Rule (Sterile Possession)",
+          "status": "PASS"
+        },
+        {
+          "name": "8. Foundation Rule (Home Fortress)",
+          "status": "PASS"
+        },
+        {
+          "name": "9. Friendly & Volatile League Veto",
+          "status": "PASS"
+        },
+        {
+          "name": "10. Motivation & UEFA Strength Index",
+          "status": "PASS"
+        },
+        {
+          "name": "11. Star-Shock & Leaky Defense Audit",
+          "status": "PASS"
+        },
+        {
+          "name": "12. Official Starting XI Gate (T-60')",
+          "status": "WARN"
+        },
+        {
+          "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+          "status": "PASS"
+        }
+      ],
+      "outcome_vetoes": {
+        "home": [
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "draw": [
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "away": [
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ]
+      },
+      "filter_warnings": [
+        "12. Official Starting XI Gate (T-60')"
+      ],
+      "analysis_details": {
+        "goals": {
+          "projected_score": "1–1",
+          "home_lambda": 1.49,
+          "away_lambda": 0.99,
+          "total_lambda": 2.48,
+          "top_scores": [
+            {
+              "score": "1–1",
+              "prob": 13.7
+            },
+            {
+              "score": "1–0",
+              "prob": 11.1
+            },
+            {
+              "score": "0–0",
+              "prob": 9.7
+            },
+            {
+              "score": "2–0",
+              "prob": 9.3
+            }
+          ],
+          "over_2_5": 45.9,
+          "over_3_5": 30.3,
+          "btts": 50.1,
+          "corners_lambda": 9.3
+        },
+        "home": {
+          "formation": "DATA GAP",
+          "xg": null,
+          "xga": null,
+          "rest_days": 19.2
+        },
+        "away": {
+          "formation": "DATA GAP",
+          "xg": null,
+          "xga": null,
+          "rest_days": 26.2
+        },
+        "absences": [],
+        "weather": {
+          "city": "Leicester",
+          "condition": "Dry / Good Pitch",
+          "temp_c": 10.2,
+          "wind_kmh": 18.7,
+          "rain_prob": 22
+        },
+        "personas": {
+          "neville": "Structural spacing pits Leicester City's DATA GAP (xGA DATA GAP/90, CS DATA GAP%) against Sheffield Wednesday's DATA GAP (xGA DATA GAP/90).",
+          "henry": "Verticality audit (Mercurius Index 0.89): Leicester City DATA GAP xG & DATA GAP box touches/90 vs Sheffield Wednesday DATA GAP xG & DATA GAP box touches/90. Projects 2.48 goal λ (O3.5 30.3%, O4.5 16.9%) & 9.3 corners.",
+          "keane": "Mentality & discipline (Ref: DATA GAP): Final-3rd recoveries DATA GAP/90 vs DATA GAP/90. Rest: 19.2d vs 26.2d."
+        },
+        "filters": [
+          {
+            "name": "1. Bookmaker Trap Veto",
+            "status": "PASS",
+            "detail": "Live consensus (DraftKings): H 1.606 / D 4.6 / A 4.7 (λ anchored)."
+          },
+          {
+            "name": "2. European Hangover & Wed–Sat Fatigue",
+            "status": "PASS",
+            "detail": "Normal rest: Leicester City 19.2d vs Sheffield Wednesday 26.2d."
+          },
+          {
+            "name": "3. Stylistic Matchup Priority",
+            "status": "PASS",
+            "detail": "Shape clash: DATA GAP (GAP% poss) vs DATA GAP (GAP% poss) · Mercurius Attack Index 0.89."
+          },
+          {
+            "name": "4. Derby & Balanced Match Rule",
+            "status": "PASS",
+            "detail": "Clear separation (47% vs 24%)."
+          },
+          {
+            "name": "5. Atmosphere Illusion Filter",
+            "status": "PASS",
+            "detail": "Home projection supported by underlying telemetry."
+          },
+          {
+            "name": "6. Mirassol Rule (Defensive Walls)",
+            "status": "PASS",
+            "detail": "No dual elite low-xGA lock."
+          },
+          {
+            "name": "7. France Rule (Sterile Possession)",
+            "status": "PASS",
+            "detail": "No extreme sterile-possession breach."
+          },
+          {
+            "name": "8. Foundation Rule (Home Fortress)",
+            "status": "PASS",
+            "detail": "Host outside Top-3 fortress tier."
+          },
+          {
+            "name": "9. Friendly & Volatile League Veto",
+            "status": "PASS",
+            "detail": "Competitive tournament verified (League One)."
+          },
+          {
+            "name": "10. Motivation & UEFA Strength Index",
+            "status": "PASS",
+            "detail": "Dynamic League Baseline: 1.38 xG/team · 4.8 corners/team (prior)."
+          },
+          {
+            "name": "11. Star-Shock & Leaky Defense Audit",
+            "status": "PASS",
+            "detail": "No acute Tier-S injury shock or leaky-defense flag."
+          },
+          {
+            "name": "12. Official Starting XI Gate (T-60')",
+            "status": "WARN",
+            "detail": "LINEUP DATA GAP — BELUM termasuk susunan pemain resmi; stake dikunci 50% sampai XI rilis di T-75'/T-60' (Histori: Confirmed XI 85.7% vs Pre-XI 60.7%)."
+          },
+          {
+            "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+            "status": "PASS",
+            "detail": "☀️ Leicester: Dry / Good Pitch (10.2°C · Rain 0mm / 22% · Wind 18.7 km/h)."
+          }
+        ],
+        "failure_condition": "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
+        "live_hedge_trigger": "If backed side trails at HT with <0.45 live xG, protect bankroll."
+      },
+      "paper_risk": {
+        "probabilities": {
+          "home": 0.45141342756183744,
+          "draw": 0.2906360424028268,
+          "away": 0.2579505300353357
+        },
+        "xg": false,
+        "confidence": 63,
+        "fatigue": false,
+        "drift": false,
+        "balanced": false,
+        "fortress": false,
+        "injury_shock": false,
+        "home_injury_shock": false,
+        "away_injury_shock": false,
+        "blocked_yes": []
+      },
+      "polymarket": {
+        "slug": "el1-lei-swe-2026-12-10",
+        "kickoff": "2026-12-10T20:00:00.000Z",
+        "home": "Leicester City FC",
+        "away": "Sheffield Wednesday FC",
+        "market_ids": {
+          "home": "7565598",
+          "draw": "7565599",
+          "away": "7565600"
+        },
+        "asks": {
+          "home": 0.6,
+          "draw": 0.22,
+          "away": 0.19
+        },
+        "bids": {
+          "home": 0.59,
+          "draw": 0.2,
+          "away": 0.18
+        },
+        "quotes": {
+          "home": {
+            "id": "7565598",
+            "ask": 0.6,
+            "bid": 0.59,
+            "liquidity": 7168.0189,
+            "volume": 750.210765,
+            "feesEnabled": true,
+            "feeSchedule": {
+              "exponent": 1,
+              "rate": 0.05,
+              "takerOnly": true,
+              "rebateRate": 0.15
+            },
+            "tick_size": 0.01,
+            "condition_id": "0x02976cc92d1d0df9802fa23973576d5f93000300000000000000000000000000",
+            "primary_token": "1172170416253807778143040816769354675390743145705013452343203095797771010048",
+            "secondary_token": "1172170416253807778143040816769354675390743145705013452343203095797771010049"
+          },
+          "draw": {
+            "id": "7565599",
+            "ask": 0.22,
+            "bid": 0.2,
+            "liquidity": 6189.9435,
+            "volume": 508.510389,
+            "feesEnabled": true,
+            "feeSchedule": {
+              "exponent": 1,
+              "rate": 0.05,
+              "takerOnly": true,
+              "rebateRate": 0.15
+            },
+            "tick_size": 0.01,
+            "condition_id": "0x02976cc92d1d0df9802fa23973576d5f93000300000000000000000000000100",
+            "primary_token": "1172170416253807778143040816769354675390743145705013452343203095797771010304",
+            "secondary_token": "1172170416253807778143040816769354675390743145705013452343203095797771010305"
+          },
+          "away": {
+            "id": "7565600",
+            "ask": 0.19,
+            "bid": 0.18,
+            "liquidity": 5991.8165,
+            "volume": 173.51673300000002,
+            "feesEnabled": true,
+            "feeSchedule": {
+              "exponent": 1,
+              "rate": 0.05,
+              "takerOnly": true,
+              "rebateRate": 0.15
+            },
+            "tick_size": 0.01,
+            "condition_id": "0x02976cc92d1d0df9802fa23973576d5f93000300000000000000000000000200",
+            "primary_token": "1172170416253807778143040816769354675390743145705013452343203095797771010560",
+            "secondary_token": "1172170416253807778143040816769354675390743145705013452343203095797771010561"
+          }
+        },
+        "extra_markets": {
+          "totals_2_5": {
+            "id": "7572864",
+            "ask": 0.68,
+            "bid": 0.67,
+            "liquidity": 8486.4079,
+            "volume": 17709.859408,
+            "feesEnabled": true,
+            "feeSchedule": {
+              "exponent": 1,
+              "rate": 0.05,
+              "takerOnly": true,
+              "rebateRate": 0.15
+            },
+            "tick_size": 0.01,
+            "condition_id": "0x0157f4bbe4da3257400e092bb3e6b8a643000000000000000000000000000000",
+            "primary_token": "607717634938592873166574749111122865903523945928317815307363229717420310528",
+            "secondary_token": "607717634938592873166574749111122865903523945928317815307363229717420310529",
+            "key": "totals_2_5",
+            "primary_key": "over_2_5",
+            "secondary_key": "under_2_5",
+            "event_slug": "el1-lei-swe-2026-12-10-more-markets"
+          },
+          "totals_3_5": {
+            "id": "7572865",
+            "ask": 0.45,
+            "bid": 0.44,
+            "liquidity": 7333.3986,
+            "volume": 42442.737979,
+            "feesEnabled": true,
+            "feeSchedule": {
+              "exponent": 1,
+              "rate": 0.05,
+              "takerOnly": true,
+              "rebateRate": 0.15
+            },
+            "tick_size": 0.01,
+            "condition_id": "0x01bfbe3954da56f049d0afc463be0a9b0d000000000000000000000000000000",
+            "primary_token": "791093515414840233548790056415133481548996654714203312392492987320427872256",
+            "secondary_token": "791093515414840233548790056415133481548996654714203312392492987320427872257",
+            "key": "totals_3_5",
+            "primary_key": "over_3_5",
+            "secondary_key": "under_3_5",
+            "event_slug": "el1-lei-swe-2026-12-10-more-markets"
+          },
+          "btts": {
+            "id": "7572871",
+            "ask": 0.64,
+            "bid": 0.63,
+            "liquidity": 3783.4532,
+            "volume": 150.075176,
+            "feesEnabled": true,
+            "feeSchedule": {
+              "exponent": 1,
+              "rate": 0.05,
+              "takerOnly": true,
+              "rebateRate": 0.15
+            },
+            "tick_size": 0.01,
+            "condition_id": "0x016dc7e39d1b2bba690fa01ff5f2be2c0f000000000000000000000000000000",
+            "primary_token": "646278762620222261865147997504316875348384421607623637496713738492351348736",
+            "secondary_token": "646278762620222261865147997504316875348384421607623637496713738492351348737",
+            "key": "btts",
+            "primary_key": "btts_yes",
+            "secondary_key": "btts_no",
+            "event_slug": "el1-lei-swe-2026-12-10-more-markets"
+          }
+        }
+      }
+    },
+    {
+      "match_id": "6112256",
+      "league": "Europa League",
+      "country_code": "INT",
+      "home": "Milan",
+      "away": "Sunderland",
+      "kickoff_utc": "2026-12-10T20:00:00.000Z",
+      "generated_at": "2026-12-10T16:18:42.905Z",
+      "xi_confirmed": false,
+      "bookmaker_anchored": true,
+      "vetoed": false,
+      "probabilities": {
+        "home": 0.5163283318623124,
+        "draw": 0.28067078552515445,
+        "away": 0.2030008826125331
+      },
+      "raw_probabilities": {
+        "home": 0.585,
+        "draw": 0.264,
+        "away": 0.151
+      },
+      "bookmaker_1x2": {
+        "home": 0.5116847915909165,
+        "draw": 0.26579182229861503,
+        "away": 0.22252338611046837
+      },
+      "totals": {
+        "over_2_5": 0.45,
+        "under_2_5": 0.55,
+        "over_3_5": 0.26899999999999996,
+        "under_3_5": 0.7310000000000001,
+        "btts_yes": 0.439,
+        "btts_no": 0.5609999999999999
+      },
+      "home_team_id": "8564",
+      "away_team_id": "8472",
+      "league_id": "73",
+      "has_xg_data": false,
+      "data_confidence": 58,
+      "chaos_index": 40,
+      "home_lambda": 1.68,
+      "away_lambda": 0.74,
+      "projected_score": "1–0",
+      "tier_code": "TIER_3",
+      "primary_bet": "Handicap 1 (0) · Milan DNB",
+      "fatigue_flagged": false,
+      "star_shock": false,
+      "home_injury_shock": false,
+      "away_injury_shock": false,
+      "drift_trap": false,
+      "balanced_1x2_veto": false,
+      "veto_1x2": false,
+      "foundation_home_fortress": false,
+      "standard_filters": [
+        {
+          "name": "1. Bookmaker Trap Veto",
+          "status": "PASS"
+        },
+        {
+          "name": "2. European Hangover & Wed–Sat Fatigue",
+          "status": "DATA GAP"
+        },
+        {
+          "name": "3. Stylistic Matchup Priority",
+          "status": "PASS"
+        },
+        {
+          "name": "4. Derby & Balanced Match Rule",
+          "status": "PASS"
+        },
+        {
+          "name": "5. Atmosphere Illusion Filter",
+          "status": "PASS"
+        },
+        {
+          "name": "6. Mirassol Rule (Defensive Walls)",
+          "status": "PASS"
+        },
+        {
+          "name": "7. France Rule (Sterile Possession)",
+          "status": "PASS"
+        },
+        {
+          "name": "8. Foundation Rule (Home Fortress)",
+          "status": "PASS"
+        },
+        {
+          "name": "9. Friendly & Volatile League Veto",
+          "status": "PASS"
+        },
+        {
+          "name": "10. Motivation & UEFA Strength Index",
+          "status": "WARN"
+        },
+        {
+          "name": "11. Star-Shock & Leaky Defense Audit",
+          "status": "PASS"
+        },
+        {
+          "name": "12. Official Starting XI Gate (T-60')",
+          "status": "WARN"
+        },
+        {
+          "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+          "status": "PASS"
+        }
+      ],
+      "outcome_vetoes": {
+        "home": [
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "draw": [
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "away": [
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ]
+      },
+      "filter_warnings": [
+        "10. Motivation & UEFA Strength Index",
+        "12. Official Starting XI Gate (T-60')"
+      ],
+      "analysis_details": {
+        "goals": {
+          "projected_score": "1–0",
+          "home_lambda": 1.68,
+          "away_lambda": 0.74,
+          "total_lambda": 2.42,
+          "top_scores": [
+            {
+              "score": "1–0",
+              "prob": 13.7
+            },
+            {
+              "score": "2–0",
+              "prob": 12.5
+            },
+            {
+              "score": "1–1",
+              "prob": 12.3
+            },
+            {
+              "score": "0–0",
+              "prob": 10.1
+            }
+          ],
+          "over_2_5": 45,
+          "over_3_5": 26.9,
+          "btts": 43.9,
+          "corners_lambda": 9.2
+        },
+        "home": {
+          "formation": "DATA GAP",
+          "xg": null,
+          "xga": null,
+          "rest_days": null
+        },
+        "away": {
+          "formation": "DATA GAP",
+          "xg": null,
+          "xga": null,
+          "rest_days": 19.2
+        },
+        "absences": [],
+        "weather": {
+          "city": "Milano",
+          "condition": "Dry / Good Pitch",
+          "temp_c": 16.5,
+          "wind_kmh": 19.9,
+          "rain_prob": 0
+        },
+        "personas": {
+          "neville": "Structural spacing pits Milan's DATA GAP (xGA DATA GAP/90, CS DATA GAP%) against Sunderland's DATA GAP (xGA DATA GAP/90).",
+          "henry": "Verticality audit (Mercurius Index 0.88): Milan DATA GAP xG & DATA GAP box touches/90 vs Sunderland DATA GAP xG & DATA GAP box touches/90. Projects 2.42 goal λ (O3.5 26.9%, O4.5 16.3%) & 9.2 corners.",
+          "keane": "Mentality & discipline (Ref: DATA GAP): Final-3rd recoveries DATA GAP/90 vs DATA GAP/90. Rest: ?d vs 19.2d."
+        },
+        "filters": [
+          {
+            "name": "1. Bookmaker Trap Veto",
+            "status": "PASS",
+            "detail": "Live consensus (DraftKings): H 1.87 / D 3.6 / A 4.3 (λ anchored)."
+          },
+          {
+            "name": "2. European Hangover & Wed–Sat Fatigue",
+            "status": "DATA GAP",
+            "detail": "Rest calendar DATA GAP."
+          },
+          {
+            "name": "3. Stylistic Matchup Priority",
+            "status": "PASS",
+            "detail": "Shape clash: DATA GAP (GAP% poss) vs DATA GAP (GAP% poss) · Mercurius Attack Index 0.88."
+          },
+          {
+            "name": "4. Derby & Balanced Match Rule",
+            "status": "PASS",
+            "detail": "Clear separation (58% vs 15%)."
+          },
+          {
+            "name": "5. Atmosphere Illusion Filter",
+            "status": "PASS",
+            "detail": "Home projection supported by underlying telemetry."
+          },
+          {
+            "name": "6. Mirassol Rule (Defensive Walls)",
+            "status": "PASS",
+            "detail": "No dual elite low-xGA lock."
+          },
+          {
+            "name": "7. France Rule (Sterile Possession)",
+            "status": "PASS",
+            "detail": "No extreme sterile-possession breach."
+          },
+          {
+            "name": "8. Foundation Rule (Home Fortress)",
+            "status": "PASS",
+            "detail": "Host outside Top-3 fortress tier."
+          },
+          {
+            "name": "9. Friendly & Volatile League Veto",
+            "status": "PASS",
+            "detail": "Competitive tournament verified (Europa League)."
+          },
+          {
+            "name": "10. Motivation & UEFA Strength Index",
+            "status": "WARN",
+            "detail": "Cross-league strength normalized (0.68 vs 0.68) · UEFA λ calibration active."
+          },
+          {
+            "name": "11. Star-Shock & Leaky Defense Audit",
+            "status": "PASS",
+            "detail": "No acute Tier-S injury shock or leaky-defense flag."
+          },
+          {
+            "name": "12. Official Starting XI Gate (T-60')",
+            "status": "WARN",
+            "detail": "LINEUP DATA GAP — BELUM termasuk susunan pemain resmi; stake dikunci 50% sampai XI rilis di T-75'/T-60' (Histori: Confirmed XI 85.7% vs Pre-XI 60.7%)."
+          },
+          {
+            "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+            "status": "PASS",
+            "detail": "☀️ Milano: Dry / Good Pitch (16.5°C · Rain 0mm / 0% · Wind 19.9 km/h)."
+          }
+        ],
+        "failure_condition": "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
+        "live_hedge_trigger": "If backed side trails at HT with <0.45 live xG, protect bankroll."
+      },
+      "paper_risk": {
+        "probabilities": {
+          "home": 0.5163283318623124,
+          "draw": 0.28067078552515445,
+          "away": 0.2030008826125331
+        },
+        "xg": false,
+        "confidence": 58,
+        "fatigue": false,
+        "drift": false,
+        "balanced": false,
+        "fortress": false,
+        "injury_shock": false,
+        "home_injury_shock": false,
+        "away_injury_shock": false,
+        "blocked_yes": []
+      },
+      "polymarket": {
+        "slug": "uel-mil1-sun-2026-12-10",
+        "kickoff": "2026-12-10T20:00:00.000Z",
+        "home": "AC Milan",
+        "away": "Sunderland AFC",
+        "market_ids": {
+          "home": "7487321",
+          "draw": "7487323",
+          "away": "7487325"
+        },
+        "asks": {
+          "home": 0.52,
+          "draw": 0.27,
+          "away": 0.22
+        },
+        "bids": {
+          "home": 0.51,
+          "draw": 0.26,
+          "away": 0.21
+        },
+        "quotes": {
+          "home": {
+            "id": "7487321",
+            "ask": 0.52,
+            "bid": 0.51,
+            "liquidity": 234714.9964,
+            "volume": 76463.429957,
+            "feesEnabled": true,
+            "feeSchedule": {
+              "exponent": 1,
+              "rate": 0.05,
+              "takerOnly": true,
+              "rebateRate": 0.15
+            },
+            "tick_size": 0.01,
+            "condition_id": "0xa45a9cec5dfb2570fab4489c9dfd75ea4d7ed424357bbbfe808192cda7c84ce7",
+            "primary_token": "3602988180097798139956467192159016666053699063105213394515558470724290912366",
+            "secondary_token": "103057169569302329129292815916486648691831663405996128708055373281150617810020"
+          },
+          "draw": {
+            "id": "7487323",
+            "ask": 0.27,
+            "bid": 0.26,
+            "liquidity": 202025.425,
+            "volume": 1161.6967140000002,
+            "feesEnabled": true,
+            "feeSchedule": {
+              "exponent": 1,
+              "rate": 0.05,
+              "takerOnly": true,
+              "rebateRate": 0.15
+            },
+            "tick_size": 0.01,
+            "condition_id": "0xe48e8a8f9ec1254a594002aebe173d095aef7de683d349d4b18164478b22c9f6",
+            "primary_token": "37359354275352289330182060931065796049357482847917555265035485882615725687302",
+            "secondary_token": "54920839011365784282660932004548511196409983636825711917568099072612490998651"
+          },
+          "away": {
+            "id": "7487325",
+            "ask": 0.22,
+            "bid": 0.21,
+            "liquidity": 295708.2638,
+            "volume": 9647.926406999999,
+            "feesEnabled": true,
+            "feeSchedule": {
+              "exponent": 1,
+              "rate": 0.05,
+              "takerOnly": true,
+              "rebateRate": 0.15
+            },
+            "tick_size": 0.01,
+            "condition_id": "0xb42259ce3502932aabf908acb2b8955833e1b5d287b1301af99c5ac37e11aa10",
+            "primary_token": "62688287325223929509136456970079124468969796321571460048218253664436254796415",
+            "secondary_token": "64533494180132168583347025021458557121144238162507899421915087111184193169170"
+          }
+        },
+        "extra_markets": {
+          "totals_2_5": {
+            "id": "7487993",
+            "ask": 0.48,
+            "bid": 0.47,
+            "liquidity": 177446.6968,
+            "volume": 4480.697411000001,
+            "feesEnabled": true,
+            "feeSchedule": {
+              "exponent": 1,
+              "rate": 0.05,
+              "takerOnly": true,
+              "rebateRate": 0.15
+            },
+            "tick_size": 0.01,
+            "condition_id": "0xe2cdc8918c2f1c8b9d6343b52e86e010903c8b2697a4401f2b776252fa630239",
+            "primary_token": "102261442173840878173485799675642827672919692727673241047117254290208514826307",
+            "secondary_token": "54185484928653260309148193684153195101415889398103376509022468897890441040245",
+            "key": "totals_2_5",
+            "primary_key": "over_2_5",
+            "secondary_key": "under_2_5",
+            "event_slug": "uel-mil1-sun-2026-12-10-more-markets"
+          },
+          "totals_3_5": {
+            "id": "7487994",
+            "ask": 0.27,
+            "bid": 0.26,
+            "liquidity": 76457.6195,
+            "volume": 3205.7275400000003,
+            "feesEnabled": true,
+            "feeSchedule": {
+              "exponent": 1,
+              "rate": 0.05,
+              "takerOnly": true,
+              "rebateRate": 0.15
+            },
+            "tick_size": 0.01,
+            "condition_id": "0xd3b59f79cef6cc1b591c5bbbda4a7b80583e412c52ae94032e561ed501faf586",
+            "primary_token": "30247292365873755078475536469096880284010470177516276741781848496748409490370",
+            "secondary_token": "68864655236367865766226094577205073487200095953192387079314233844138102028261",
+            "key": "totals_3_5",
+            "primary_key": "over_3_5",
+            "secondary_key": "under_3_5",
+            "event_slug": "uel-mil1-sun-2026-12-10-more-markets"
+          },
+          "btts": {
+            "id": "7488000",
+            "ask": 0.52,
+            "bid": 0.51,
+            "liquidity": 45210.0788,
+            "volume": 298.00851300000005,
+            "feesEnabled": true,
+            "feeSchedule": {
+              "exponent": 1,
+              "rate": 0.05,
+              "takerOnly": true,
+              "rebateRate": 0.15
+            },
+            "tick_size": 0.01,
+            "condition_id": "0xe25bec26a7c312be7c56c5592a93eb0bad2973774993ece44df395075b60b98e",
+            "primary_token": "50788139109796796535088877350844591519412047298937653551341711465567173737079",
+            "secondary_token": "80088594618803640013346336087292987278435233816369708648694982664074332044727",
+            "key": "btts",
+            "primary_key": "btts_yes",
+            "secondary_key": "btts_no",
+            "event_slug": "uel-mil1-sun-2026-12-10-more-markets"
+          }
+        }
+      }
+    }
+  ]
 }
