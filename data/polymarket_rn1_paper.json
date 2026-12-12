@@ -177,6 +177,27 @@
       "payout": "5.00",
       "payout_per_share": "1",
       "pnl": "2.63"
+    },
+    {
+      "game_id": "90118415",
+      "slug": "bun-scp-elv-2026-12-12",
+      "kickoff": "2026-12-12T14:30:00+00:00",
+      "title": "Will SC Paderborn 07 win on 2026-12-12?",
+      "outcome": "No",
+      "family": "1X2 NO",
+      "pattern": "1X2 NO · 50–69¢",
+      "token_id": "1105903051817091858087044859619613244644328701867192161544538161238570434561",
+      "condition_id": "0x0271eb4004c58e72ce0c919318598a999d000300000000000000000000000000",
+      "source_price": "0.61",
+      "source_at": "2026-12-12T13:59:41+00:00",
+      "shares": 5,
+      "fill_price": "0.62",
+      "cost": "3.16",
+      "slippage_pp": 1.0,
+      "observed_at": "2026-12-12T14:02:06.788916+00:00",
+      "status": "open",
+      "paper": false,
+      "decision": "Pola belum lolos validasi"
     }
   ],
   "skips": [
@@ -268,13 +289,15 @@
     }
   ],
   "latest": {
-    "at": "2026-12-12T12:39:12.148039+00:00",
-    "source_fills": 18,
-    "eligible_fixtures": 0,
+    "at": "2026-12-12T14:02:06.372018+00:00",
+    "source_fills": 101,
+    "eligible_fixtures": 1,
     "cash": "10",
     "equity": "10",
     "exposure": "0",
-    "reasons": {},
+    "reasons": {
+      "Pola belum lolos validasi": 1
+    },
     "open": 0
   }
 }
