@@ -219,6 +219,48 @@
       "status": "open",
       "paper": false,
       "decision": "Pola belum lolos validasi"
+    },
+    {
+      "game_id": "90114215",
+      "slug": "epl-cov-ast-2026-12-13-more-markets",
+      "kickoff": "2026-12-13T16:30:00+00:00",
+      "title": "Coventry City FC vs. Aston Villa FC: O/U 3.5",
+      "outcome": "Over",
+      "family": "Totals 3.5",
+      "pattern": "Totals 3.5 · <50¢",
+      "token_id": "683578601268369280612469666143684614805067438426676385975911472749619445760",
+      "condition_id": "0x0182e44b85e5412a564b0d8e737a53f0ba000000000000000000000000000000",
+      "source_price": "0.350000195",
+      "source_at": "2026-12-13T16:11:17+00:00",
+      "shares": 5,
+      "fill_price": "0.36",
+      "cost": "1.86",
+      "slippage_pp": 0.9999805,
+      "observed_at": "2026-12-13T16:14:56.508444+00:00",
+      "status": "open",
+      "paper": false,
+      "decision": "Pola belum lolos validasi"
+    },
+    {
+      "game_id": "90118414",
+      "slug": "bun-hof-bay-2026-12-13",
+      "kickoff": "2026-12-13T16:30:00+00:00",
+      "title": "Will TSG 1899 Hoffenheim win on 2026-12-13?",
+      "outcome": "No",
+      "family": "1X2 NO",
+      "pattern": "1X2 NO · ≥70¢",
+      "token_id": "940716152753861529373753157488757699024096481000403798591661317202424889345",
+      "condition_id": "0x02146d2d66013b954afed9b4fccee3b4ef000300000000000000000000000000",
+      "source_price": "0.71",
+      "source_at": "2026-12-13T16:13:52+00:00",
+      "shares": 5,
+      "fill_price": "0.71",
+      "cost": "3.61",
+      "slippage_pp": 0.0,
+      "observed_at": "2026-12-13T16:14:56.629155+00:00",
+      "status": "open",
+      "paper": false,
+      "decision": "Pola belum lolos validasi"
     }
   ],
   "skips": [
@@ -310,13 +352,15 @@
     }
   ],
   "latest": {
-    "at": "2026-12-13T15:08:42.916152+00:00",
-    "source_fills": 99,
-    "eligible_fixtures": 0,
+    "at": "2026-12-13T16:14:55.908430+00:00",
+    "source_fills": 61,
+    "eligible_fixtures": 2,
     "cash": "10",
     "equity": "10",
     "exposure": "0",
-    "reasons": {},
+    "reasons": {
+      "Pola belum lolos validasi": 2
+    },
     "open": 0
   }
 }
