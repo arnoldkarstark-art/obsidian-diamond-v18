@@ -1,52 +1,52 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-13T14:52:26.700Z",
+  "generated_at": "2026-12-13T16:15:59.577Z",
   "forecasts": [
     {
-      "match_id": "5868163",
-      "league": "LaLiga",
-      "country_code": "ESP",
-      "home": "Deportivo A Coruña",
-      "away": "Athletic Club",
-      "kickoff_utc": "2026-12-13T15:15:00.000Z",
-      "generated_at": "2026-12-13T14:52:17.953Z",
+      "match_id": "5795557",
+      "league": "Premier League",
+      "country_code": "ENG",
+      "home": "Coventry City",
+      "away": "Aston Villa",
+      "kickoff_utc": "2026-12-13T16:30:00.000Z",
+      "generated_at": "2026-12-13T16:15:59.040Z",
       "xi_confirmed": true,
       "bookmaker_anchored": true,
       "vetoed": false,
       "probabilities": {
-        "home": 0.20596205962059622,
-        "draw": 0.24119241192411922,
-        "away": 0.5528455284552846
+        "home": 0.29113924050632917,
+        "draw": 0.2603978300180832,
+        "away": 0.44846292947558775
       },
       "raw_probabilities": {
-        "home": 0.15315315315315314,
-        "draw": 0.20420420420420418,
-        "away": 0.6426426426426426
+        "home": 0.285,
+        "draw": 0.235,
+        "away": 0.48
       },
       "bookmaker_1x2": {
-        "home": 0.2677667354209638,
-        "draw": 0.2795799737483593,
-        "away": 0.4526532908306769
+        "home": 0.24267204464458383,
+        "draw": 0.26626516009614065,
+        "away": 0.4910627952592757
       },
       "totals": {
-        "over_2_5": 0.618,
-        "under_2_5": 0.382,
-        "over_3_5": 0.452,
-        "under_3_5": 0.548,
-        "btts_yes": 0.605,
-        "btts_no": 0.395
+        "over_2_5": 0.647,
+        "under_2_5": 0.353,
+        "over_3_5": 0.47600000000000003,
+        "under_3_5": 0.524,
+        "btts_yes": 0.688,
+        "btts_no": 0.31200000000000006
       },
-      "home_team_id": "9783",
-      "away_team_id": "8315",
-      "league_id": "87",
+      "home_team_id": "8669",
+      "away_team_id": "10252",
+      "league_id": "47",
       "has_xg_data": false,
       "data_confidence": 58,
       "chaos_index": 54,
-      "home_lambda": 1.08,
-      "away_lambda": 2.33,
-      "projected_score": "1–2",
+      "home_lambda": 1.53,
+      "away_lambda": 2.01,
+      "projected_score": "1–1",
       "tier_code": "TIER_3",
-      "primary_bet": "Handicap 2 (0) · Athletic Club DNB",
+      "primary_bet": "Individual Total 1 Over (0.5) · Coventry City",
       "fatigue_flagged": false,
       "star_shock": false,
       "home_injury_shock": false,
@@ -98,11 +98,11 @@
         },
         {
           "name": "11. Star-Shock & Leaky Defense Audit",
-          "status": "PASS"
+          "status": "WARN"
         },
         {
           "name": "12. Official Starting XI Gate (T-60')",
-          "status": "PASS"
+          "status": "WARN"
         },
         {
           "name": "13. Matchday Weather & Pitch (Open-Meteo)",
@@ -112,6 +112,7 @@
       "outcome_vetoes": {
         "home": [
           "1X2 vetoed by Trap/Balanced Filter",
+          "Leaky Home Defense (xGA ≥ 1.65)",
           "Thin League Data (No xG/Corners Table)",
           "xG-Gap Haircut (-5)"
         ],
@@ -127,39 +128,41 @@
         ]
       },
       "filter_warnings": [
-        "1. Bookmaker Trap Veto"
+        "1. Bookmaker Trap Veto",
+        "11. Star-Shock & Leaky Defense Audit",
+        "12. Official Starting XI Gate (T-60')"
       ],
       "analysis_details": {
         "goals": {
-          "projected_score": "1–2",
-          "home_lambda": 1.08,
-          "away_lambda": 2.33,
-          "total_lambda": 3.41,
+          "projected_score": "1–1",
+          "home_lambda": 1.53,
+          "away_lambda": 2.01,
+          "total_lambda": 3.54,
           "top_scores": [
             {
-              "score": "1–2",
-              "prob": 9.7
-            },
-            {
               "score": "1–1",
-              "prob": 9.2
+              "prob": 9.9
             },
             {
-              "score": "0–2",
+              "score": "1–2",
               "prob": 9
             },
             {
-              "score": "1–3",
-              "prob": 7.5
+              "score": "2–2",
+              "prob": 6.9
+            },
+            {
+              "score": "2–1",
+              "prob": 6.8
             }
           ],
-          "over_2_5": 61.8,
-          "over_3_5": 45.2,
-          "btts": 60.5,
-          "corners_lambda": 10.2
+          "over_2_5": 64.7,
+          "over_3_5": 47.6,
+          "btts": 68.8,
+          "corners_lambda": 10.4
         },
         "home": {
-          "formation": "4-4-2",
+          "formation": "3-4-2-1",
           "xg": null,
           "xga": null,
           "rest_days": null
@@ -168,26 +171,26 @@
           "formation": "4-2-3-1",
           "xg": null,
           "xga": null,
-          "rest_days": 22.8
+          "rest_days": 18.9
         },
         "absences": [],
         "weather": {
-          "city": "La Coruña",
+          "city": "Coventry",
           "condition": "Dry / Good Pitch",
-          "temp_c": 11.1,
-          "wind_kmh": 1.5,
+          "temp_c": 8.5,
+          "wind_kmh": 9,
           "rain_prob": 0
         },
         "personas": {
-          "neville": "Structural spacing pits Deportivo A Coruña's 4-4-2 (xGA DATA GAP/90, CS DATA GAP%) against Athletic Club's 4-2-3-1 (xGA DATA GAP/90).",
-          "henry": "Verticality audit (Mercurius Index 0.99): Deportivo A Coruña DATA GAP xG & DATA GAP box touches/90 vs Athletic Club DATA GAP xG & DATA GAP box touches/90. Projects 3.41 goal λ (O3.5 45.2%, O4.5 29.6%) & 10.2 corners.",
-          "keane": "Mentality & discipline (Ref: DATA GAP): Final-3rd recoveries DATA GAP/90 vs DATA GAP/90. Rest: ?d vs 22.8d."
+          "neville": "Structural spacing pits Coventry City's 3-4-2-1 (xGA DATA GAP/90, CS DATA GAP%) against Aston Villa's 4-2-3-1 (xGA DATA GAP/90).",
+          "henry": "Verticality audit (Mercurius Index 1.01): Coventry City DATA GAP xG & DATA GAP box touches/90 vs Aston Villa DATA GAP xG & DATA GAP box touches/90. Projects 3.54 goal λ (O3.5 47.6%, O4.5 31.7%) & 10.4 corners.",
+          "keane": "Mentality & discipline (Ref: DATA GAP): Final-3rd recoveries DATA GAP/90 vs DATA GAP/90. Rest: ?d vs 18.9d."
         },
         "filters": [
           {
             "name": "1. Bookmaker Trap Veto",
             "status": "FAIL",
-            "detail": "Home line drifted sharply (3.25 -> 3.55) — straight 1X2 vetoed."
+            "detail": "Home line drifted sharply (3.65 -> 3.95) — straight 1X2 vetoed."
           },
           {
             "name": "2. European Hangover & Wed–Sat Fatigue",
@@ -197,12 +200,12 @@
           {
             "name": "3. Stylistic Matchup Priority",
             "status": "PASS",
-            "detail": "Shape clash: 4-4-2 (GAP% poss) vs 4-2-3-1 (GAP% poss) · Mercurius Attack Index 0.99."
+            "detail": "Shape clash: 3-4-2-1 (GAP% poss) vs 4-2-3-1 (GAP% poss) · Mercurius Attack Index 1.01."
           },
           {
             "name": "4. Derby & Balanced Match Rule",
             "status": "PASS",
-            "detail": "Clear separation (15% vs 64%)."
+            "detail": "Clear separation (29% vs 48%)."
           },
           {
             "name": "5. Atmosphere Illusion Filter",
@@ -227,7 +230,7 @@
           {
             "name": "9. Friendly & Volatile League Veto",
             "status": "PASS",
-            "detail": "Competitive tournament verified (LaLiga)."
+            "detail": "Competitive tournament verified (Premier League)."
           },
           {
             "name": "10. Motivation & UEFA Strength Index",
@@ -236,28 +239,28 @@
           },
           {
             "name": "11. Star-Shock & Leaky Defense Audit",
-            "status": "PASS",
-            "detail": "No acute Tier-S injury shock or leaky-defense flag."
+            "status": "WARN",
+            "detail": "Leaky defense flagged (Coventry City xGA null) — win/DNB guarded."
           },
           {
             "name": "12. Official Starting XI Gate (T-60')",
-            "status": "PASS",
-            "detail": "Official Starting XI confirmed; full execution authorized."
+            "status": "WARN",
+            "detail": "Official XI confirmed; elevated post-75' stamina risk."
           },
           {
             "name": "13. Matchday Weather & Pitch (Open-Meteo)",
             "status": "PASS",
-            "detail": "☀️ La Coruña: Dry / Good Pitch (11.1°C · Rain 0mm / 0% · Wind 1.5 km/h)."
+            "detail": "☀️ Coventry: Dry / Good Pitch (8.5°C · Rain 0mm / 0% · Wind 9 km/h)."
           }
         ],
         "failure_condition": "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
-        "live_hedge_trigger": "If backed side trails at HT with <0.45 live xG, protect bankroll."
+        "live_hedge_trigger": "If 0-0 at 55' with live xG < 0.75, hedge partially into Under 1.5."
       },
       "paper_risk": {
         "probabilities": {
-          "home": 0.20596205962059622,
-          "draw": 0.24119241192411922,
-          "away": 0.5528455284552846
+          "home": 0.29113924050632917,
+          "draw": 0.2603978300180832,
+          "away": 0.44846292947558775
         },
         "xg": false,
         "confidence": 58,
@@ -275,1308 +278,32 @@
         ]
       },
       "polymarket": {
-        "slug": "lal-dep-bil-2026-12-13",
-        "kickoff": "2026-12-13T15:15:00.000Z",
-        "home": "RC Deportivo A Coruña",
-        "away": "Athletic Club",
+        "slug": "epl-cov-ast-2026-12-13",
+        "kickoff": "2026-12-13T16:30:00.000Z",
+        "home": "Coventry City FC",
+        "away": "Aston Villa FC",
         "market_ids": {
-          "home": "7609087",
-          "draw": "7609088",
-          "away": "7609089"
+          "home": "7610387",
+          "draw": "7610388",
+          "away": "7610389"
         },
         "asks": {
-          "home": 0.27,
-          "draw": 0.29,
-          "away": 0.46
+          "home": 0.24,
+          "draw": 0.27,
+          "away": 0.51
         },
         "bids": {
-          "home": 0.26,
-          "draw": 0.28,
-          "away": 0.45
+          "home": 0.23,
+          "draw": 0.26,
+          "away": 0.5
         },
         "quotes": {
           "home": {
-            "id": "7609087",
-            "ask": 0.27,
-            "bid": 0.26,
-            "liquidity": 217586.1635,
-            "volume": 4507.5219449999995,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x0291bc00599911ef393324edfe37f1dc7d000300000000000000000000000000",
-            "primary_token": "1162116059308358457923991679401233965320920568244916507423789930691346563072",
-            "secondary_token": "1162116059308358457923991679401233965320920568244916507423789930691346563073"
-          },
-          "draw": {
-            "id": "7609088",
-            "ask": 0.29,
-            "bid": 0.28,
-            "liquidity": 176743.2491,
-            "volume": 1081.048012,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x0291bc00599911ef393324edfe37f1dc7d000300000000000000000000000100",
-            "primary_token": "1162116059308358457923991679401233965320920568244916507423789930691346563328",
-            "secondary_token": "1162116059308358457923991679401233965320920568244916507423789930691346563329"
-          },
-          "away": {
-            "id": "7609089",
-            "ask": 0.46,
-            "bid": 0.45,
-            "liquidity": 268885.8096,
-            "volume": 3936.115546,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x0291bc00599911ef393324edfe37f1dc7d000300000000000000000000000200",
-            "primary_token": "1162116059308358457923991679401233965320920568244916507423789930691346563584",
-            "secondary_token": "1162116059308358457923991679401233965320920568244916507423789930691346563585"
-          }
-        },
-        "extra_markets": {
-          "totals_2_5": {
-            "id": "7609374",
-            "ask": 0.48,
-            "bid": 0.47,
-            "liquidity": 198158.7267,
-            "volume": 38858.707088,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x014963bdc2bda7291ba8ea6dca33669910000000000000000000000000000000",
-            "primary_token": "581981073138944092445082704843762923931492375484138931605190558050796175360",
-            "secondary_token": "581981073138944092445082704843762923931492375484138931605190558050796175361",
-            "key": "totals_2_5",
-            "primary_key": "over_2_5",
-            "secondary_key": "under_2_5",
-            "event_slug": "lal-dep-bil-2026-12-13-more-markets"
-          },
-          "totals_3_5": {
-            "id": "7609375",
-            "ask": 0.28,
-            "bid": 0.27,
-            "liquidity": 159271.2788,
-            "volume": 3068.635997,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x0123322926504f289ebc18aa314ce0fd87000000000000000000000000000000",
-            "primary_token": "514498692560567098907670761036838850415800495973115228105661016182395764736",
-            "secondary_token": "514498692560567098907670761036838850415800495973115228105661016182395764737",
-            "key": "totals_3_5",
-            "primary_key": "over_3_5",
-            "secondary_key": "under_3_5",
-            "event_slug": "lal-dep-bil-2026-12-13-more-markets"
-          },
-          "btts": {
-            "id": "7609381",
-            "ask": 0.55,
-            "bid": 0.54,
-            "liquidity": 82345.2871,
-            "volume": 1958.319742,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x0160b346a0713024e0b2a34ea0b85d307b000000000000000000000000000000",
-            "primary_token": "623167483490863030700892147873885733585711216032982015939643727569678761984",
-            "secondary_token": "623167483490863030700892147873885733585711216032982015939643727569678761985",
-            "key": "btts",
-            "primary_key": "btts_yes",
-            "secondary_key": "btts_no",
-            "event_slug": "lal-dep-bil-2026-12-13-more-markets"
-          }
-        }
-      }
-    },
-    {
-      "match_id": "5887700",
-      "league": "Liga Portugal",
-      "country_code": "POR",
-      "home": "Casa Pia AC",
-      "away": "Nacional",
-      "kickoff_utc": "2026-12-13T15:30:00.000Z",
-      "generated_at": "2026-12-13T14:52:18.098Z",
-      "xi_confirmed": true,
-      "bookmaker_anchored": true,
-      "vetoed": false,
-      "probabilities": {
-        "home": 0.31227436823104693,
-        "draw": 0.35288808664259924,
-        "away": 0.3348375451263538
-      },
-      "raw_probabilities": {
-        "home": 0.284,
-        "draw": 0.369,
-        "away": 0.34700000000000003
-      },
-      "bookmaker_1x2": {
-        "home": 0.4407039020657996,
-        "draw": 0.2960979342004591,
-        "away": 0.26319816373374144
-      },
-      "totals": {
-        "over_2_5": 0.301,
-        "under_2_5": 0.6990000000000001,
-        "over_3_5": 0.158,
-        "under_3_5": 0.842,
-        "btts_yes": 0.34,
-        "btts_no": 0.6599999999999999
-      },
-      "home_team_id": "212821",
-      "away_team_id": "10214",
-      "league_id": "61",
-      "has_xg_data": false,
-      "data_confidence": 58,
-      "chaos_index": 52,
-      "home_lambda": 0.79,
-      "away_lambda": 0.9,
-      "projected_score": "0–0",
-      "tier_code": "TIER_3",
-      "primary_bet": "Asian Handicap 1 (+1) · Casa Pia AC",
-      "fatigue_flagged": false,
-      "star_shock": false,
-      "home_injury_shock": false,
-      "away_injury_shock": false,
-      "drift_trap": false,
-      "balanced_1x2_veto": true,
-      "veto_1x2": true,
-      "foundation_home_fortress": false,
-      "standard_filters": [
-        {
-          "name": "1. Bookmaker Trap Veto",
-          "status": "PASS"
-        },
-        {
-          "name": "2. European Hangover & Wed–Sat Fatigue",
-          "status": "DATA GAP"
-        },
-        {
-          "name": "3. Stylistic Matchup Priority",
-          "status": "PASS"
-        },
-        {
-          "name": "4. Derby & Balanced Match Rule",
-          "status": "WARN"
-        },
-        {
-          "name": "5. Atmosphere Illusion Filter",
-          "status": "PASS"
-        },
-        {
-          "name": "6. Mirassol Rule (Defensive Walls)",
-          "status": "PASS"
-        },
-        {
-          "name": "7. France Rule (Sterile Possession)",
-          "status": "PASS"
-        },
-        {
-          "name": "8. Foundation Rule (Home Fortress)",
-          "status": "PASS"
-        },
-        {
-          "name": "9. Friendly & Volatile League Veto",
-          "status": "PASS"
-        },
-        {
-          "name": "10. Motivation & UEFA Strength Index",
-          "status": "PASS"
-        },
-        {
-          "name": "11. Star-Shock & Leaky Defense Audit",
-          "status": "PASS"
-        },
-        {
-          "name": "12. Official Starting XI Gate (T-60')",
-          "status": "PASS"
-        },
-        {
-          "name": "13. Matchday Weather & Pitch (Open-Meteo)",
-          "status": "PASS"
-        }
-      ],
-      "outcome_vetoes": {
-        "home": [
-          "1X2 vetoed by Trap/Balanced Filter",
-          "Thin League Data (No xG/Corners Table)",
-          "xG-Gap Haircut (-5)"
-        ],
-        "draw": [
-          "1X2 vetoed by Trap/Balanced Filter",
-          "Thin League Data (No xG/Corners Table)",
-          "xG-Gap Haircut (-5)"
-        ],
-        "away": [
-          "1X2 vetoed by Trap/Balanced Filter",
-          "Thin League Data (No xG/Corners Table)",
-          "xG-Gap Haircut (-5)"
-        ]
-      },
-      "filter_warnings": [
-        "4. Derby & Balanced Match Rule"
-      ],
-      "analysis_details": {
-        "goals": {
-          "projected_score": "0–0",
-          "home_lambda": 0.79,
-          "away_lambda": 0.9,
-          "total_lambda": 1.7,
-          "top_scores": [
-            {
-              "score": "0–0",
-              "prob": 19.8
-            },
-            {
-              "score": "0–1",
-              "prob": 15.1
-            },
-            {
-              "score": "1–1",
-              "prob": 14.6
-            },
-            {
-              "score": "1–0",
-              "prob": 13.1
-            }
-          ],
-          "over_2_5": 30.1,
-          "over_3_5": 15.8,
-          "btts": 34,
-          "corners_lambda": 8.4
-        },
-        "home": {
-          "formation": "4-2-3-1",
-          "xg": null,
-          "xga": null,
-          "rest_days": null
-        },
-        "away": {
-          "formation": "4-2-3-1",
-          "xg": null,
-          "xga": null,
-          "rest_days": null
-        },
-        "absences": [],
-        "weather": {
-          "city": "Rio Maior",
-          "condition": "Dry / Good Pitch",
-          "temp_c": 14.9,
-          "wind_kmh": 5.4,
-          "rain_prob": 0
-        },
-        "personas": {
-          "neville": "Structural spacing pits Casa Pia AC's 4-2-3-1 (xGA DATA GAP/90, CS DATA GAP%) against Nacional's 4-2-3-1 (xGA DATA GAP/90).",
-          "henry": "Verticality audit (Mercurius Index 0.79): Casa Pia AC DATA GAP xG & DATA GAP box touches/90 vs Nacional DATA GAP xG & DATA GAP box touches/90. Projects 1.70 goal λ (O3.5 15.8%, O4.5 12%) & 8.4 corners.",
-          "keane": "Mentality & discipline (Ref: DATA GAP): Final-3rd recoveries DATA GAP/90 vs DATA GAP/90. Rest: ?d vs ?d."
-        },
-        "filters": [
-          {
-            "name": "1. Bookmaker Trap Veto",
-            "status": "PASS",
-            "detail": "Live consensus (DraftKings): H 2.15 / D 3.2 / A 3.6 (λ anchored)."
-          },
-          {
-            "name": "2. European Hangover & Wed–Sat Fatigue",
-            "status": "DATA GAP",
-            "detail": "Rest calendar DATA GAP."
-          },
-          {
-            "name": "3. Stylistic Matchup Priority",
-            "status": "PASS",
-            "detail": "Shape clash: 4-2-3-1 (GAP% poss) vs 4-2-3-1 (GAP% poss) · Mercurius Attack Index 0.79."
-          },
-          {
-            "name": "4. Derby & Balanced Match Rule",
-            "status": "WARN",
-            "detail": "50/50 tactical balance — straight 1X2 downgraded; pivot to Quarter AH / DNB / Goals / Corners."
-          },
-          {
-            "name": "5. Atmosphere Illusion Filter",
-            "status": "PASS",
-            "detail": "Home projection supported by underlying telemetry."
-          },
-          {
-            "name": "6. Mirassol Rule (Defensive Walls)",
-            "status": "PASS",
-            "detail": "No dual elite low-xGA lock."
-          },
-          {
-            "name": "7. France Rule (Sterile Possession)",
-            "status": "PASS",
-            "detail": "No extreme sterile-possession breach."
-          },
-          {
-            "name": "8. Foundation Rule (Home Fortress)",
-            "status": "PASS",
-            "detail": "Host outside Top-3 fortress tier."
-          },
-          {
-            "name": "9. Friendly & Volatile League Veto",
-            "status": "PASS",
-            "detail": "Competitive tournament verified (Liga Portugal)."
-          },
-          {
-            "name": "10. Motivation & UEFA Strength Index",
-            "status": "PASS",
-            "detail": "Dynamic League Baseline: 1.38 xG/team · 4.8 corners/team (prior)."
-          },
-          {
-            "name": "11. Star-Shock & Leaky Defense Audit",
-            "status": "PASS",
-            "detail": "No acute Tier-S injury shock or leaky-defense flag."
-          },
-          {
-            "name": "12. Official Starting XI Gate (T-60')",
-            "status": "PASS",
-            "detail": "Official Starting XI confirmed; full execution authorized."
-          },
-          {
-            "name": "13. Matchday Weather & Pitch (Open-Meteo)",
-            "status": "PASS",
-            "detail": "☀️ Rio Maior: Dry / Good Pitch (14.9°C · Rain 0mm / 0% · Wind 5.4 km/h)."
-          }
-        ],
-        "failure_condition": "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
-        "live_hedge_trigger": "If backed side trails at HT with <0.45 live xG, protect bankroll."
-      },
-      "paper_risk": {
-        "probabilities": {
-          "home": 0.31227436823104693,
-          "draw": 0.35288808664259924,
-          "away": 0.3348375451263538
-        },
-        "xg": false,
-        "confidence": 58,
-        "fatigue": false,
-        "drift": false,
-        "balanced": true,
-        "fortress": false,
-        "injury_shock": false,
-        "home_injury_shock": false,
-        "away_injury_shock": false,
-        "blocked_yes": [
-          "home",
-          "draw",
-          "away"
-        ]
-      },
-      "polymarket": {
-        "slug": "por-cas-nac-2026-12-13",
-        "kickoff": "2026-12-13T15:30:00.000Z",
-        "home": "Casa Pia AC",
-        "away": "CD Nacional",
-        "market_ids": {
-          "home": "7608496",
-          "draw": "7608497",
-          "away": "7608498"
-        },
-        "asks": {
-          "home": 0.45,
-          "draw": 0.3,
-          "away": 0.26
-        },
-        "bids": {
-          "home": 0.44,
-          "draw": 0.29,
-          "away": 0.25
-        },
-        "quotes": {
-          "home": {
-            "id": "7608496",
-            "ask": 0.45,
-            "bid": 0.44,
-            "liquidity": 42566.018,
-            "volume": 285.79463599999997,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x029a964aa79ef3b320bec28d180ec7d0d8000300000000000000000000000000",
-            "primary_token": "1177757419783017666230048432000997240725982798158767757535151950332898050048",
-            "secondary_token": "1177757419783017666230048432000997240725982798158767757535151950332898050049"
-          },
-          "draw": {
-            "id": "7608497",
-            "ask": 0.3,
-            "bid": 0.29,
-            "liquidity": 27417.9173,
-            "volume": 244.814566,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x029a964aa79ef3b320bec28d180ec7d0d8000300000000000000000000000100",
-            "primary_token": "1177757419783017666230048432000997240725982798158767757535151950332898050304",
-            "secondary_token": "1177757419783017666230048432000997240725982798158767757535151950332898050305"
-          },
-          "away": {
-            "id": "7608498",
-            "ask": 0.26,
-            "bid": 0.25,
-            "liquidity": 61414.2956,
-            "volume": 335.874442,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x029a964aa79ef3b320bec28d180ec7d0d8000300000000000000000000000200",
-            "primary_token": "1177757419783017666230048432000997240725982798158767757535151950332898050560",
-            "secondary_token": "1177757419783017666230048432000997240725982798158767757535151950332898050561"
-          }
-        },
-        "extra_markets": {
-          "totals_2_5": {
-            "id": "7629913",
-            "ask": 0.43,
-            "bid": 0.42,
-            "liquidity": 30016.6186,
-            "volume": 44.22929899999999,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x01b2d476281f77ebfc2abb8aead8e4efc6000000000000000000000000000000",
-            "primary_token": "768277981838482156328399494329586583323282122050092376840158669707377901568",
-            "secondary_token": "768277981838482156328399494329586583323282122050092376840158669707377901569",
-            "key": "totals_2_5",
-            "primary_key": "over_2_5",
-            "secondary_key": "under_2_5",
-            "event_slug": "por-cas-nac-2026-12-13-more-markets"
-          },
-          "totals_3_5": {
-            "id": "7629914",
-            "ask": 0.22,
-            "bid": 0.21,
-            "liquidity": 21555.3068,
-            "volume": 181.48682000000002,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x012ef538f0a87c242f0383d3eedc776f41000000000000000000000000000000",
-            "primary_token": "535280276519309795405045224053446340497969145132346758484777312161456193536",
-            "secondary_token": "535280276519309795405045224053446340497969145132346758484777312161456193537",
-            "key": "totals_3_5",
-            "primary_key": "over_3_5",
-            "secondary_key": "under_3_5",
-            "event_slug": "por-cas-nac-2026-12-13-more-markets"
-          },
-          "btts": {
-            "id": "7629920",
-            "ask": 0.51,
-            "bid": 0.5,
-            "liquidity": 14500.2625,
-            "volume": 9,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x010dcbbecec82d0f9f9bd0e6a6b9943f8d000000000000000000000000000000",
-            "primary_token": "476688059100330349599268582765578614516496728610543770308801452458133946368",
-            "secondary_token": "476688059100330349599268582765578614516496728610543770308801452458133946369",
-            "key": "btts",
-            "primary_key": "btts_yes",
-            "secondary_key": "btts_no",
-            "event_slug": "por-cas-nac-2026-12-13-more-markets"
-          }
-        }
-      }
-    },
-    {
-      "match_id": "5887704",
-      "league": "Liga Portugal",
-      "country_code": "POR",
-      "home": "Moreirense",
-      "away": "Famalicão",
-      "kickoff_utc": "2026-12-13T15:30:00.000Z",
-      "generated_at": "2026-12-13T14:52:17.307Z",
-      "xi_confirmed": false,
-      "bookmaker_anchored": false,
-      "vetoed": false,
-      "probabilities": {
-        "home": 0.3781659388646288,
-        "draw": 0.29519650655021834,
-        "away": 0.3266375545851528
-      },
-      "raw_probabilities": {
-        "home": 0.395,
-        "draw": 0.281,
-        "away": 0.324
-      },
-      "totals": {
-        "over_2_5": 0.516,
-        "under_2_5": 0.484,
-        "over_3_5": 0.32899999999999996,
-        "under_3_5": 0.671,
-        "btts_yes": 0.57,
-        "btts_no": 0.43000000000000005
-      },
-      "home_team_id": "8348",
-      "away_team_id": "1634",
-      "league_id": "61",
-      "has_xg_data": false,
-      "data_confidence": 42,
-      "chaos_index": 52,
-      "home_lambda": 1.45,
-      "away_lambda": 1.3,
-      "projected_score": "1–1",
-      "tier_code": "TIER_3",
-      "primary_bet": "Asian Handicap 2 (+1) · Famalicão",
-      "fatigue_flagged": false,
-      "star_shock": false,
-      "home_injury_shock": false,
-      "away_injury_shock": false,
-      "drift_trap": false,
-      "balanced_1x2_veto": true,
-      "veto_1x2": true,
-      "foundation_home_fortress": false,
-      "standard_filters": [
-        {
-          "name": "1. Bookmaker Trap Veto",
-          "status": "DATA GAP"
-        },
-        {
-          "name": "2. European Hangover & Wed–Sat Fatigue",
-          "status": "DATA GAP"
-        },
-        {
-          "name": "3. Stylistic Matchup Priority",
-          "status": "PASS"
-        },
-        {
-          "name": "4. Derby & Balanced Match Rule",
-          "status": "WARN"
-        },
-        {
-          "name": "5. Atmosphere Illusion Filter",
-          "status": "PASS"
-        },
-        {
-          "name": "6. Mirassol Rule (Defensive Walls)",
-          "status": "PASS"
-        },
-        {
-          "name": "7. France Rule (Sterile Possession)",
-          "status": "PASS"
-        },
-        {
-          "name": "8. Foundation Rule (Home Fortress)",
-          "status": "PASS"
-        },
-        {
-          "name": "9. Friendly & Volatile League Veto",
-          "status": "PASS"
-        },
-        {
-          "name": "10. Motivation & UEFA Strength Index",
-          "status": "PASS"
-        },
-        {
-          "name": "11. Star-Shock & Leaky Defense Audit",
-          "status": "PASS"
-        },
-        {
-          "name": "12. Official Starting XI Gate (T-60')",
-          "status": "WARN"
-        },
-        {
-          "name": "13. Matchday Weather & Pitch (Open-Meteo)",
-          "status": "DATA GAP"
-        }
-      ],
-      "outcome_vetoes": {
-        "home": [
-          "1X2 vetoed by Trap/Balanced Filter",
-          "Thin League Data (No xG/Corners Table)",
-          "Learned Pre-XI Haircut (-4)",
-          "xG-Gap Haircut (-5)"
-        ],
-        "draw": [
-          "1X2 vetoed by Trap/Balanced Filter",
-          "Thin League Data (No xG/Corners Table)",
-          "Learned Pre-XI Haircut (-4)",
-          "xG-Gap Haircut (-5)"
-        ],
-        "away": [
-          "1X2 vetoed by Trap/Balanced Filter",
-          "Thin League Data (No xG/Corners Table)",
-          "Learned Pre-XI Haircut (-4)",
-          "xG-Gap Haircut (-5)"
-        ]
-      },
-      "filter_warnings": [
-        "4. Derby & Balanced Match Rule",
-        "12. Official Starting XI Gate (T-60')"
-      ],
-      "analysis_details": {
-        "goals": {
-          "projected_score": "1–1",
-          "home_lambda": 1.45,
-          "away_lambda": 1.3,
-          "total_lambda": 2.75,
-          "top_scores": [
-            {
-              "score": "1–1",
-              "prob": 13.4
-            },
-            {
-              "score": "2–1",
-              "prob": 8.8
-            },
-            {
-              "score": "1–0",
-              "prob": 8
-            },
-            {
-              "score": "1–2",
-              "prob": 7.8
-            }
-          ],
-          "over_2_5": 51.6,
-          "over_3_5": 32.9,
-          "btts": 57,
-          "corners_lambda": 9.5
-        },
-        "home": {
-          "formation": "DATA GAP",
-          "xg": null,
-          "xga": null,
-          "rest_days": null
-        },
-        "away": {
-          "formation": "DATA GAP",
-          "xg": null,
-          "xga": null,
-          "rest_days": null
-        },
-        "absences": [],
-        "weather": null,
-        "personas": {
-          "neville": "Structural spacing pits Moreirense's DATA GAP (xGA DATA GAP/90, CS DATA GAP%) against Famalicão's DATA GAP (xGA DATA GAP/90).",
-          "henry": "Verticality audit (Mercurius Index 0.92): Moreirense DATA GAP xG & DATA GAP box touches/90 vs Famalicão DATA GAP xG & DATA GAP box touches/90. Projects 2.75 goal λ (O3.5 32.9%, O4.5 20.1%) & 9.5 corners.",
-          "keane": "Mentality & discipline (Ref: DATA GAP): Final-3rd recoveries DATA GAP/90 vs DATA GAP/90. Rest: ?d vs ?d."
-        },
-        "filters": [
-          {
-            "name": "1. Bookmaker Trap Veto",
-            "status": "DATA GAP",
-            "detail": "No live 1X2 odds to validate trap."
-          },
-          {
-            "name": "2. European Hangover & Wed–Sat Fatigue",
-            "status": "DATA GAP",
-            "detail": "Rest calendar DATA GAP."
-          },
-          {
-            "name": "3. Stylistic Matchup Priority",
-            "status": "PASS",
-            "detail": "Shape clash: DATA GAP (GAP% poss) vs DATA GAP (GAP% poss) · Mercurius Attack Index 0.92."
-          },
-          {
-            "name": "4. Derby & Balanced Match Rule",
-            "status": "WARN",
-            "detail": "50/50 tactical balance — straight 1X2 downgraded; pivot to Quarter AH / DNB / Goals / Corners."
-          },
-          {
-            "name": "5. Atmosphere Illusion Filter",
-            "status": "PASS",
-            "detail": "Home projection supported by underlying telemetry."
-          },
-          {
-            "name": "6. Mirassol Rule (Defensive Walls)",
-            "status": "PASS",
-            "detail": "No dual elite low-xGA lock."
-          },
-          {
-            "name": "7. France Rule (Sterile Possession)",
-            "status": "PASS",
-            "detail": "No extreme sterile-possession breach."
-          },
-          {
-            "name": "8. Foundation Rule (Home Fortress)",
-            "status": "PASS",
-            "detail": "Host outside Top-3 fortress tier."
-          },
-          {
-            "name": "9. Friendly & Volatile League Veto",
-            "status": "PASS",
-            "detail": "Competitive tournament verified (Liga Portugal)."
-          },
-          {
-            "name": "10. Motivation & UEFA Strength Index",
-            "status": "PASS",
-            "detail": "Dynamic League Baseline: 1.38 xG/team · 4.8 corners/team (prior)."
-          },
-          {
-            "name": "11. Star-Shock & Leaky Defense Audit",
-            "status": "PASS",
-            "detail": "No acute Tier-S injury shock or leaky-defense flag."
-          },
-          {
-            "name": "12. Official Starting XI Gate (T-60')",
-            "status": "WARN",
-            "detail": "LINEUP DATA GAP — BELUM termasuk susunan pemain resmi; stake dikunci 50% sampai XI rilis di T-75'/T-60' (Histori: Confirmed XI 85.7% vs Pre-XI 60.7%)."
-          },
-          {
-            "name": "13. Matchday Weather & Pitch (Open-Meteo)",
-            "status": "DATA GAP",
-            "detail": "Stadium city unavailable for kickoff weather forecast."
-          }
-        ],
-        "failure_condition": "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
-        "live_hedge_trigger": "If backed side trails at HT with <0.45 live xG, protect bankroll."
-      },
-      "paper_risk": {
-        "probabilities": {
-          "home": 0.3781659388646288,
-          "draw": 0.29519650655021834,
-          "away": 0.3266375545851528
-        },
-        "xg": false,
-        "confidence": 42,
-        "fatigue": false,
-        "drift": false,
-        "balanced": true,
-        "fortress": false,
-        "injury_shock": false,
-        "home_injury_shock": false,
-        "away_injury_shock": false,
-        "blocked_yes": [
-          "home",
-          "draw",
-          "away"
-        ]
-      },
-      "polymarket": {
-        "slug": "por-mor-fam-2026-12-13",
-        "kickoff": "2026-12-13T15:30:00.000Z",
-        "home": "Moreirense FC",
-        "away": "FC Famalicão",
-        "market_ids": {
-          "home": "7608499",
-          "draw": "7608500",
-          "away": "7608501"
-        },
-        "asks": {
-          "home": 0.33,
-          "draw": 0.32,
-          "away": 0.36
-        },
-        "bids": {
-          "home": 0.32,
-          "draw": 0.31,
-          "away": 0.35
-        },
-        "quotes": {
-          "home": {
-            "id": "7608499",
-            "ask": 0.33,
-            "bid": 0.32,
-            "liquidity": 89871.9588,
-            "volume": 10286.817598,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x029eba23008a4c60e873c49439db5bc007000300000000000000000000000000",
-            "primary_token": "1185072201877046538778088700603162320629741264635965927599794524122425327616",
-            "secondary_token": "1185072201877046538778088700603162320629741264635965927599794524122425327617"
-          },
-          "draw": {
-            "id": "7608500",
-            "ask": 0.32,
-            "bid": 0.31,
-            "liquidity": 69592.5879,
-            "volume": 9127.640991,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x029eba23008a4c60e873c49439db5bc007000300000000000000000000000100",
-            "primary_token": "1185072201877046538778088700603162320629741264635965927599794524122425327872",
-            "secondary_token": "1185072201877046538778088700603162320629741264635965927599794524122425327873"
-          },
-          "away": {
-            "id": "7608501",
-            "ask": 0.36,
-            "bid": 0.35,
-            "liquidity": 66298.1079,
-            "volume": 145.106504,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x029eba23008a4c60e873c49439db5bc007000300000000000000000000000200",
-            "primary_token": "1185072201877046538778088700603162320629741264635965927599794524122425328128",
-            "secondary_token": "1185072201877046538778088700603162320629741264635965927599794524122425328129"
-          }
-        },
-        "extra_markets": {
-          "totals_2_5": {
-            "id": "7629836",
-            "ask": 0.41,
-            "bid": 0.4,
-            "liquidity": 34649.1717,
-            "volume": 173.02789099999998,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x01e1ab90395503aadee2831588c99ab5e7000000000000000000000000000000",
-            "primary_token": "851037525053797608966730641105373349290770061568857657872383561425185931264",
-            "secondary_token": "851037525053797608966730641105373349290770061568857657872383561425185931265",
-            "key": "totals_2_5",
-            "primary_key": "over_2_5",
-            "secondary_key": "under_2_5",
-            "event_slug": "por-mor-fam-2026-12-13-more-markets"
-          },
-          "totals_3_5": {
-            "id": "7629837",
-            "ask": 0.2,
-            "bid": 0.19,
-            "liquidity": 26827.2432,
-            "volume": null,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x014396139e942bad77603e2081a6d49352000000000000000000000000000000",
-            "primary_token": "571727392814719338340189612617061650758026405663226115385866366157223624704",
-            "secondary_token": "571727392814719338340189612617061650758026405663226115385866366157223624705",
-            "key": "totals_3_5",
-            "primary_key": "over_3_5",
-            "secondary_key": "under_3_5",
-            "event_slug": "por-mor-fam-2026-12-13-more-markets"
-          },
-          "btts": {
-            "id": "7629843",
-            "ask": 0.5,
-            "bid": 0.49,
-            "liquidity": 21496.8568,
-            "volume": 48.739894,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x012e4733d39eaabc092df500ca29b4654a000000000000000000000000000000",
-            "primary_token": "534079234797139554113178722007216240424444191032600507080510801008958373888",
-            "secondary_token": "534079234797139554113178722007216240424444191032600507080510801008958373889",
-            "key": "btts",
-            "primary_key": "btts_yes",
-            "secondary_key": "btts_no",
-            "event_slug": "por-mor-fam-2026-12-13-more-markets"
-          }
-        }
-      }
-    },
-    {
-      "match_id": "5904836",
-      "league": "Süper Lig",
-      "country_code": "TUR",
-      "home": "Fenerbahçe",
-      "away": "Trabzonspor",
-      "kickoff_utc": "2026-12-13T16:00:00.000Z",
-      "generated_at": "2026-12-13T14:52:17.288Z",
-      "xi_confirmed": false,
-      "bookmaker_anchored": false,
-      "vetoed": false,
-      "probabilities": {
-        "home": 0.3781659388646288,
-        "draw": 0.29519650655021834,
-        "away": 0.3266375545851528
-      },
-      "raw_probabilities": {
-        "home": 0.395,
-        "draw": 0.281,
-        "away": 0.324
-      },
-      "totals": {
-        "over_2_5": 0.516,
-        "under_2_5": 0.484,
-        "over_3_5": 0.32899999999999996,
-        "under_3_5": 0.671,
-        "btts_yes": 0.57,
-        "btts_no": 0.43000000000000005
-      },
-      "home_team_id": "8695",
-      "away_team_id": "9752",
-      "league_id": "71",
-      "has_xg_data": false,
-      "data_confidence": 42,
-      "chaos_index": 52,
-      "home_lambda": 1.45,
-      "away_lambda": 1.3,
-      "projected_score": "1–1",
-      "tier_code": "TIER_3",
-      "primary_bet": "Asian Handicap 2 (+1) · Trabzonspor",
-      "fatigue_flagged": false,
-      "star_shock": false,
-      "home_injury_shock": false,
-      "away_injury_shock": false,
-      "drift_trap": false,
-      "balanced_1x2_veto": true,
-      "veto_1x2": true,
-      "foundation_home_fortress": false,
-      "standard_filters": [
-        {
-          "name": "1. Bookmaker Trap Veto",
-          "status": "DATA GAP"
-        },
-        {
-          "name": "2. European Hangover & Wed–Sat Fatigue",
-          "status": "DATA GAP"
-        },
-        {
-          "name": "3. Stylistic Matchup Priority",
-          "status": "PASS"
-        },
-        {
-          "name": "4. Derby & Balanced Match Rule",
-          "status": "WARN"
-        },
-        {
-          "name": "5. Atmosphere Illusion Filter",
-          "status": "PASS"
-        },
-        {
-          "name": "6. Mirassol Rule (Defensive Walls)",
-          "status": "PASS"
-        },
-        {
-          "name": "7. France Rule (Sterile Possession)",
-          "status": "PASS"
-        },
-        {
-          "name": "8. Foundation Rule (Home Fortress)",
-          "status": "PASS"
-        },
-        {
-          "name": "9. Friendly & Volatile League Veto",
-          "status": "PASS"
-        },
-        {
-          "name": "10. Motivation & UEFA Strength Index",
-          "status": "PASS"
-        },
-        {
-          "name": "11. Star-Shock & Leaky Defense Audit",
-          "status": "PASS"
-        },
-        {
-          "name": "12. Official Starting XI Gate (T-60')",
-          "status": "WARN"
-        },
-        {
-          "name": "13. Matchday Weather & Pitch (Open-Meteo)",
-          "status": "DATA GAP"
-        }
-      ],
-      "outcome_vetoes": {
-        "home": [
-          "1X2 vetoed by Trap/Balanced Filter",
-          "Thin League Data (No xG/Corners Table)",
-          "Learned Pre-XI Haircut (-4)",
-          "xG-Gap Haircut (-5)"
-        ],
-        "draw": [
-          "1X2 vetoed by Trap/Balanced Filter",
-          "Thin League Data (No xG/Corners Table)",
-          "Learned Pre-XI Haircut (-4)",
-          "xG-Gap Haircut (-5)"
-        ],
-        "away": [
-          "1X2 vetoed by Trap/Balanced Filter",
-          "Thin League Data (No xG/Corners Table)",
-          "Learned Pre-XI Haircut (-4)",
-          "xG-Gap Haircut (-5)"
-        ]
-      },
-      "filter_warnings": [
-        "4. Derby & Balanced Match Rule",
-        "12. Official Starting XI Gate (T-60')"
-      ],
-      "analysis_details": {
-        "goals": {
-          "projected_score": "1–1",
-          "home_lambda": 1.45,
-          "away_lambda": 1.3,
-          "total_lambda": 2.75,
-          "top_scores": [
-            {
-              "score": "1–1",
-              "prob": 13.4
-            },
-            {
-              "score": "2–1",
-              "prob": 8.8
-            },
-            {
-              "score": "1–0",
-              "prob": 8
-            },
-            {
-              "score": "1–2",
-              "prob": 7.8
-            }
-          ],
-          "over_2_5": 51.6,
-          "over_3_5": 32.9,
-          "btts": 57,
-          "corners_lambda": 9.5
-        },
-        "home": {
-          "formation": "DATA GAP",
-          "xg": null,
-          "xga": null,
-          "rest_days": null
-        },
-        "away": {
-          "formation": "DATA GAP",
-          "xg": null,
-          "xga": null,
-          "rest_days": null
-        },
-        "absences": [],
-        "weather": null,
-        "personas": {
-          "neville": "Structural spacing pits Fenerbahçe's DATA GAP (xGA DATA GAP/90, CS DATA GAP%) against Trabzonspor's DATA GAP (xGA DATA GAP/90).",
-          "henry": "Verticality audit (Mercurius Index 0.92): Fenerbahçe DATA GAP xG & DATA GAP box touches/90 vs Trabzonspor DATA GAP xG & DATA GAP box touches/90. Projects 2.75 goal λ (O3.5 32.9%, O4.5 20.1%) & 9.5 corners.",
-          "keane": "Mentality & discipline (Ref: DATA GAP): Final-3rd recoveries DATA GAP/90 vs DATA GAP/90. Rest: ?d vs ?d."
-        },
-        "filters": [
-          {
-            "name": "1. Bookmaker Trap Veto",
-            "status": "DATA GAP",
-            "detail": "No live 1X2 odds to validate trap."
-          },
-          {
-            "name": "2. European Hangover & Wed–Sat Fatigue",
-            "status": "DATA GAP",
-            "detail": "Rest calendar DATA GAP."
-          },
-          {
-            "name": "3. Stylistic Matchup Priority",
-            "status": "PASS",
-            "detail": "Shape clash: DATA GAP (GAP% poss) vs DATA GAP (GAP% poss) · Mercurius Attack Index 0.92."
-          },
-          {
-            "name": "4. Derby & Balanced Match Rule",
-            "status": "WARN",
-            "detail": "50/50 tactical balance — straight 1X2 downgraded; pivot to Quarter AH / DNB / Goals / Corners."
-          },
-          {
-            "name": "5. Atmosphere Illusion Filter",
-            "status": "PASS",
-            "detail": "Home projection supported by underlying telemetry."
-          },
-          {
-            "name": "6. Mirassol Rule (Defensive Walls)",
-            "status": "PASS",
-            "detail": "No dual elite low-xGA lock."
-          },
-          {
-            "name": "7. France Rule (Sterile Possession)",
-            "status": "PASS",
-            "detail": "No extreme sterile-possession breach."
-          },
-          {
-            "name": "8. Foundation Rule (Home Fortress)",
-            "status": "PASS",
-            "detail": "Host outside Top-3 fortress tier."
-          },
-          {
-            "name": "9. Friendly & Volatile League Veto",
-            "status": "PASS",
-            "detail": "Competitive tournament verified (Süper Lig)."
-          },
-          {
-            "name": "10. Motivation & UEFA Strength Index",
-            "status": "PASS",
-            "detail": "Dynamic League Baseline: 1.38 xG/team · 4.8 corners/team (prior)."
-          },
-          {
-            "name": "11. Star-Shock & Leaky Defense Audit",
-            "status": "PASS",
-            "detail": "No acute Tier-S injury shock or leaky-defense flag."
-          },
-          {
-            "name": "12. Official Starting XI Gate (T-60')",
-            "status": "WARN",
-            "detail": "LINEUP DATA GAP — BELUM termasuk susunan pemain resmi; stake dikunci 50% sampai XI rilis di T-75'/T-60' (Histori: Confirmed XI 85.7% vs Pre-XI 60.7%)."
-          },
-          {
-            "name": "13. Matchday Weather & Pitch (Open-Meteo)",
-            "status": "DATA GAP",
-            "detail": "Stadium city unavailable for kickoff weather forecast."
-          }
-        ],
-        "failure_condition": "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
-        "live_hedge_trigger": "If backed side trails at HT with <0.45 live xG, protect bankroll."
-      },
-      "paper_risk": {
-        "probabilities": {
-          "home": 0.3781659388646288,
-          "draw": 0.29519650655021834,
-          "away": 0.3266375545851528
-        },
-        "xg": false,
-        "confidence": 42,
-        "fatigue": false,
-        "drift": false,
-        "balanced": true,
-        "fortress": false,
-        "injury_shock": false,
-        "home_injury_shock": false,
-        "away_injury_shock": false,
-        "blocked_yes": [
-          "home",
-          "draw",
-          "away"
-        ]
-      },
-      "polymarket": {
-        "slug": "tur-fen-tra-2026-12-13",
-        "kickoff": "2026-12-13T16:00:00.000Z",
-        "home": "Fenerbahçe SK",
-        "away": "Trabzonspor",
-        "market_ids": {
-          "home": "7705035",
-          "draw": "7705036",
-          "away": "7705037"
-        },
-        "asks": {
-          "home": 0.54,
-          "draw": 0.23,
-          "away": 0.24
-        },
-        "bids": {
-          "home": 0.53,
-          "draw": 0.22,
-          "away": 0.23
-        },
-        "quotes": {
-          "home": {
-            "id": "7705035",
-            "ask": 0.54,
-            "bid": 0.53,
-            "liquidity": 53584.2894,
-            "volume": 32892.389642,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x022a639c890c24a99fee76d1a8675bc86b000300000000000000000000000000",
-            "primary_token": "979520766960016646689504606626418625621214484806661924146261556751713173504",
-            "secondary_token": "979520766960016646689504606626418625621214484806661924146261556751713173505"
-          },
-          "draw": {
-            "id": "7705036",
-            "ask": 0.23,
-            "bid": 0.22,
-            "liquidity": 42111.8028,
-            "volume": 1037.7814950000002,
-            "feesEnabled": true,
-            "feeSchedule": {
-              "exponent": 1,
-              "rate": 0.05,
-              "takerOnly": true,
-              "rebateRate": 0.15
-            },
-            "tick_size": 0.01,
-            "condition_id": "0x022a639c890c24a99fee76d1a8675bc86b000300000000000000000000000100",
-            "primary_token": "979520766960016646689504606626418625621214484806661924146261556751713173760",
-            "secondary_token": "979520766960016646689504606626418625621214484806661924146261556751713173761"
-          },
-          "away": {
-            "id": "7705037",
+            "id": "7610387",
             "ask": 0.24,
             "bid": 0.23,
-            "liquidity": 64251.7713,
-            "volume": 23691.209266,
+            "liquidity": 372927.4852,
+            "volume": 19493.242157000004,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -1585,18 +312,54 @@
               "rebateRate": 0.15
             },
             "tick_size": 0.01,
-            "condition_id": "0x022a639c890c24a99fee76d1a8675bc86b000300000000000000000000000200",
-            "primary_token": "979520766960016646689504606626418625621214484806661924146261556751713174016",
-            "secondary_token": "979520766960016646689504606626418625621214484806661924146261556751713174017"
+            "condition_id": "0x02269b2d92357f374bc7e5e430d6728dc4000300000000000000000000000000",
+            "primary_token": "972836884907065887660869423471718478689899047712975180169458301360614146048",
+            "secondary_token": "972836884907065887660869423471718478689899047712975180169458301360614146049"
+          },
+          "draw": {
+            "id": "7610388",
+            "ask": 0.27,
+            "bid": 0.26,
+            "liquidity": 336078.3816,
+            "volume": 4634.573342,
+            "feesEnabled": true,
+            "feeSchedule": {
+              "exponent": 1,
+              "rate": 0.05,
+              "takerOnly": true,
+              "rebateRate": 0.15
+            },
+            "tick_size": 0.01,
+            "condition_id": "0x02269b2d92357f374bc7e5e430d6728dc4000300000000000000000000000100",
+            "primary_token": "972836884907065887660869423471718478689899047712975180169458301360614146304",
+            "secondary_token": "972836884907065887660869423471718478689899047712975180169458301360614146305"
+          },
+          "away": {
+            "id": "7610389",
+            "ask": 0.51,
+            "bid": 0.5,
+            "liquidity": 575253.7588,
+            "volume": 67674.39549499999,
+            "feesEnabled": true,
+            "feeSchedule": {
+              "exponent": 1,
+              "rate": 0.05,
+              "takerOnly": true,
+              "rebateRate": 0.15
+            },
+            "tick_size": 0.01,
+            "condition_id": "0x02269b2d92357f374bc7e5e430d6728dc4000300000000000000000000000200",
+            "primary_token": "972836884907065887660869423471718478689899047712975180169458301360614146560",
+            "secondary_token": "972836884907065887660869423471718478689899047712975180169458301360614146561"
           }
         },
         "extra_markets": {
           "totals_2_5": {
-            "id": "7725495",
-            "ask": 0.64,
-            "bid": 0.63,
-            "liquidity": 30745.9437,
-            "volume": 3897.5917400000003,
+            "id": "7611625",
+            "ask": 0.59,
+            "bid": 0.58,
+            "liquidity": 299638.4648,
+            "volume": 267530.65357600007,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -1605,20 +368,20 @@
               "rebateRate": 0.15
             },
             "tick_size": 0.01,
-            "condition_id": "0x012cfbabe45e0169676ace73a48c4995bd000000000000000000000000000000",
-            "primary_token": "531791091967313939242636322779253729584977355790059143319991229395941457920",
-            "secondary_token": "531791091967313939242636322779253729584977355790059143319991229395941457921",
+            "condition_id": "0x01258cafc9f21b59e32d5a4f7e57804566000000000000000000000000000000",
+            "primary_token": "518657173726651641517655771561192226520347289369389650608965334422310092800",
+            "secondary_token": "518657173726651641517655771561192226520347289369389650608965334422310092801",
             "key": "totals_2_5",
             "primary_key": "over_2_5",
             "secondary_key": "under_2_5",
-            "event_slug": "tur-fen-tra-2026-12-13-more-markets"
+            "event_slug": "epl-cov-ast-2026-12-13-more-markets"
           },
           "totals_3_5": {
-            "id": "7725496",
-            "ask": 0.42,
-            "bid": 0.41,
-            "liquidity": 26428.8675,
-            "volume": 975.185239,
+            "id": "7611626",
+            "ask": 0.36,
+            "bid": 0.35,
+            "liquidity": 185628.5546,
+            "volume": 13628.921210999999,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -1627,20 +390,20 @@
               "rebateRate": 0.15
             },
             "tick_size": 0.01,
-            "condition_id": "0x01d6479d758159c28228c3285726cdbe2b000000000000000000000000000000",
-            "primary_token": "830912389522839393213475890375822594774030694225613193610691161386018406400",
-            "secondary_token": "830912389522839393213475890375822594774030694225613193610691161386018406401",
+            "condition_id": "0x0182e44b85e5412a564b0d8e737a53f0ba000000000000000000000000000000",
+            "primary_token": "683578601268369280612469666143684614805067438426676385975911472749619445760",
+            "secondary_token": "683578601268369280612469666143684614805067438426676385975911472749619445761",
             "key": "totals_3_5",
             "primary_key": "over_3_5",
             "secondary_key": "under_3_5",
-            "event_slug": "tur-fen-tra-2026-12-13-more-markets"
+            "event_slug": "epl-cov-ast-2026-12-13-more-markets"
           },
           "btts": {
-            "id": "7725502",
-            "ask": 0.64,
-            "bid": 0.63,
-            "liquidity": 18325.1761,
-            "volume": 815.0578219999999,
+            "id": "7611632",
+            "ask": 0.61,
+            "bid": 0.6,
+            "liquidity": 227531.7206,
+            "volume": 3023.5516460000003,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -1649,13 +412,13 @@
               "rebateRate": 0.15
             },
             "tick_size": 0.01,
-            "condition_id": "0x0174404c972dfc104341ee0e26f7225f35000000000000000000000000000000",
-            "primary_token": "657710884740773288827936730439128087469826848482603023891953731239466237952",
-            "secondary_token": "657710884740773288827936730439128087469826848482603023891953731239466237953",
+            "condition_id": "0x01f6eb4c26867819ab1d88a7e4c13c2bf4000000000000000000000000000000",
+            "primary_token": "888581189923375899153511445121516728625398938756499387155972988770289975296",
+            "secondary_token": "888581189923375899153511445121516728625398938756499387155972988770289975297",
             "key": "btts",
             "primary_key": "btts_yes",
             "secondary_key": "btts_no",
-            "event_slug": "tur-fen-tra-2026-12-13-more-markets"
+            "event_slug": "epl-cov-ast-2026-12-13-more-markets"
           }
         }
       }
@@ -1950,7 +713,7 @@
             "id": "7656410",
             "ask": 0.59,
             "bid": 0.58,
-            "liquidity": 7271.8091,
+            "liquidity": 8440.9177,
             "volume": 1074.1799999999998,
             "feesEnabled": true,
             "feeSchedule": {
@@ -1968,7 +731,7 @@
             "id": "7656411",
             "ask": 0.22,
             "bid": 0.21,
-            "liquidity": 4626.2095,
+            "liquidity": 5933.2452,
             "volume": 1585.479408,
             "feesEnabled": true,
             "feeSchedule": {
@@ -1986,7 +749,7 @@
             "id": "7656412",
             "ask": 0.21,
             "bid": 0.19,
-            "liquidity": 3895.177,
+            "liquidity": 4727.432,
             "volume": 748.612404,
             "feesEnabled": true,
             "feeSchedule": {
@@ -2006,8 +769,8 @@
             "id": "7657036",
             "ask": 0.66,
             "bid": 0.65,
-            "liquidity": 4657.1132,
-            "volume": 7.857143000000001,
+            "liquidity": 4825.661,
+            "volume": 310.887445,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -2028,8 +791,8 @@
             "id": "7657037",
             "ask": 0.44,
             "bid": 0.43,
-            "liquidity": 4233.6344,
-            "volume": 50,
+            "liquidity": 4221.4276,
+            "volume": 67,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -2050,7 +813,7 @@
             "id": "7657043",
             "ask": 0.62,
             "bid": 0.61,
-            "liquidity": 4218.6917,
+            "liquidity": 4365.7586,
             "volume": 24.032257,
             "feesEnabled": true,
             "feeSchedule": {
@@ -2437,8 +1200,8 @@
             "id": "7616958",
             "ask": 0.3,
             "bid": 0.29,
-            "liquidity": 207104.2697,
-            "volume": 21527.924391999997,
+            "liquidity": 252755.5787,
+            "volume": 25391.588565,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -2455,8 +1218,8 @@
             "id": "7616959",
             "ask": 0.26,
             "bid": 0.25,
-            "liquidity": 218206.8309,
-            "volume": 9910.334617,
+            "liquidity": 277511.3423,
+            "volume": 10157.950004,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -2473,8 +1236,8 @@
             "id": "7616960",
             "ask": 0.46,
             "bid": 0.45,
-            "liquidity": 263372.919,
-            "volume": 48972.957991999996,
+            "liquidity": 382613.2818,
+            "volume": 66275.01719400001,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -2493,8 +1256,8 @@
             "id": "7617580",
             "ask": 0.64,
             "bid": 0.63,
-            "liquidity": 114476.6567,
-            "volume": 2809.389491,
+            "liquidity": 128833.3147,
+            "volume": 2891.405116,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -2513,10 +1276,10 @@
           },
           "totals_3_5": {
             "id": "7617581",
-            "ask": 0.42,
-            "bid": 0.41,
-            "liquidity": 97988.3355,
-            "volume": 6330.809380000001,
+            "ask": 0.43,
+            "bid": 0.42,
+            "liquidity": 159274.2756,
+            "volume": 7603.446585000001,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -2535,10 +1298,10 @@
           },
           "btts": {
             "id": "7617588",
-            "ask": 0.66,
-            "bid": 0.65,
-            "liquidity": 38508.1011,
-            "volume": 415.873819,
+            "ask": 0.67,
+            "bid": 0.66,
+            "liquidity": 65781.1445,
+            "volume": 1653.981898,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -2910,8 +1673,8 @@
             "id": "7618231",
             "ask": 0.44,
             "bid": 0.43,
-            "liquidity": 166895.8574,
-            "volume": 86272.42212100003,
+            "liquidity": 222529.9924,
+            "volume": 90791.07171,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -2928,8 +1691,8 @@
             "id": "7618232",
             "ask": 0.28,
             "bid": 0.27,
-            "liquidity": 151594.5443,
-            "volume": 8812.979542,
+            "liquidity": 193764.4626,
+            "volume": 8887.8724,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -2946,8 +1709,8 @@
             "id": "7618233",
             "ask": 0.29,
             "bid": 0.28,
-            "liquidity": 156418.7244,
-            "volume": 27598.378318,
+            "liquidity": 200227.8225,
+            "volume": 32547.27049600001,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -2966,8 +1729,8 @@
             "id": "7618602",
             "ask": 0.55,
             "bid": 0.54,
-            "liquidity": 70842.0727,
-            "volume": 8988.351990999998,
+            "liquidity": 88746.2519,
+            "volume": 10981.276893999999,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -2988,7 +1751,7 @@
             "id": "7618603",
             "ask": 0.33,
             "bid": 0.32,
-            "liquidity": 54672.9164,
+            "liquidity": 66084.7294,
             "volume": 4766.771832,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3010,8 +1773,8 @@
             "id": "7618609",
             "ask": 0.59,
             "bid": 0.58,
-            "liquidity": 22284.6069,
-            "volume": 248.651559,
+            "liquidity": 33375.3894,
+            "volume": 829.333562,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -3349,8 +2112,8 @@
             "id": "7617630",
             "ask": 0.88,
             "bid": 0.87,
-            "liquidity": 159736.7393,
-            "volume": 105711.68647,
+            "liquidity": 211432.0163,
+            "volume": 119975.42776099998,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -3367,8 +2130,8 @@
             "id": "7617631",
             "ask": 0.09,
             "bid": 0.08,
-            "liquidity": 252248.5208,
-            "volume": 18101.098047,
+            "liquidity": 339635.1735,
+            "volume": 18674.920271000003,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -3385,8 +2148,8 @@
             "id": "7617632",
             "ask": 0.041,
             "bid": 0.04,
-            "liquidity": 251649.12748,
-            "volume": 52214.351989,
+            "liquidity": 273911.14121,
+            "volume": 58956.120156,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -3405,8 +2168,8 @@
             "id": "7617816",
             "ask": 0.76,
             "bid": 0.75,
-            "liquidity": 34035.5603,
-            "volume": 3497.670643,
+            "liquidity": 52586.0625,
+            "volume": 4384.5127410000005,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -3427,8 +2190,8 @@
             "id": "7617817",
             "ask": 0.55,
             "bid": 0.54,
-            "liquidity": 72389.4524,
-            "volume": 421.258129,
+            "liquidity": 78516.9004,
+            "volume": 429.985403,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -3449,8 +2212,8 @@
             "id": "7617826",
             "ask": 0.47,
             "bid": 0.46,
-            "liquidity": 71984.7636,
-            "volume": 819.9946379999999,
+            "liquidity": 62756.5817,
+            "volume": 1471.8070919999998,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -3751,20 +2514,20 @@
         "asks": {
           "home": 0.87,
           "draw": 0.1,
-          "away": 0.04
+          "away": 0.037
         },
         "bids": {
           "home": 0.86,
           "draw": 0.09,
-          "away": 0.039
+          "away": 0.036
         },
         "quotes": {
           "home": {
             "id": "7618419",
             "ask": 0.87,
             "bid": 0.86,
-            "liquidity": 47016.8102,
-            "volume": 15236.740934000003,
+            "liquidity": 58629.0372,
+            "volume": 15956.643322,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -3781,7 +2544,7 @@
             "id": "7618420",
             "ask": 0.1,
             "bid": 0.09,
-            "liquidity": 27538.9546,
+            "liquidity": 35741.5297,
             "volume": 131.33888,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3797,10 +2560,10 @@
           },
           "away": {
             "id": "7618421",
-            "ask": 0.04,
-            "bid": 0.039,
-            "liquidity": 55645.25033,
-            "volume": 4636.443146000001,
+            "ask": 0.037,
+            "bid": 0.036,
+            "liquidity": 74705.37309,
+            "volume": 8538.068543,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -3819,8 +2582,8 @@
             "id": "7629744",
             "ask": 0.64,
             "bid": 0.63,
-            "liquidity": 12814.7768,
-            "volume": 44.877095,
+            "liquidity": 12166.7,
+            "volume": 47.26772,
             "feesEnabled": true,
             "feeSchedule": {
               "exponent": 1,
@@ -3839,9 +2602,9 @@
           },
           "totals_3_5": {
             "id": "7629745",
-            "ask": 0.41,
-            "bid": 0.4,
-            "liquidity": 11311.7457,
+            "ask": 0.4,
+            "bid": 0.39,
+            "liquidity": 13047.9199,
             "volume": 85.146912,
             "feesEnabled": true,
             "feeSchedule": {
@@ -3861,9 +2624,9 @@
           },
           "btts": {
             "id": "7629751",
-            "ask": 0.39,
-            "bid": 0.38,
-            "liquidity": 4004.8633,
+            "ask": 0.38,
+            "bid": 0.37,
+            "liquidity": 4803.0214,
             "volume": 272.362585,
             "feesEnabled": true,
             "feeSchedule": {

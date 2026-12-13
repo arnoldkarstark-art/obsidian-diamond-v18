@@ -1205,93 +1205,98 @@
         "home": "Coventry City",
         "away": "Aston Villa",
         "kickoff_utc": "2026-12-13T16:30:00.000Z",
-        "generated_at": "2026-12-13T00:50:52.171Z",
-        "xi_confirmed": false,
+        "generated_at": "2026-12-13T16:15:59.040Z",
+        "xi_confirmed": true,
         "bookmaker_anchored": true,
         "vetoed": false,
         "probabilities": {
-          "home": 0.31294326241134746,
-          "draw": 0.26684397163120566,
-          "away": 0.4202127659574468
+          "home": 0.29113924050632917,
+          "draw": 0.2603978300180832,
+          "away": 0.44846292947558775
         },
         "raw_probabilities": {
-          "home": 0.316,
-          "draw": 0.243,
-          "away": 0.441
+          "home": 0.285,
+          "draw": 0.235,
+          "away": 0.48
         },
         "bookmaker_1x2": {
-          "home": 0.2474157113483368,
-          "draw": 0.2645973579697491,
-          "away": 0.48798693068191423
+          "home": 0.24267204464458383,
+          "draw": 0.26626516009614065,
+          "away": 0.4910627952592757
         },
         "totals": {
-          "over_2_5": 0.635,
-          "under_2_5": 0.365,
-          "over_3_5": 0.45899999999999996,
-          "under_3_5": 0.541,
-          "btts_yes": 0.68,
-          "btts_no": 0.31999999999999995
+          "over_2_5": 0.647,
+          "under_2_5": 0.353,
+          "over_3_5": 0.47600000000000003,
+          "under_3_5": 0.524,
+          "btts_yes": 0.688,
+          "btts_no": 0.31200000000000006
         },
         "home_team_id": "8669",
         "away_team_id": "10252",
         "league_id": "47",
         "has_xg_data": false,
         "data_confidence": 58,
-        "chaos_index": 40,
-        "home_lambda": 1.57,
-        "away_lambda": 1.87,
+        "chaos_index": 54,
+        "home_lambda": 1.53,
+        "away_lambda": 2.01,
         "projected_score": "1–1",
         "tier_code": "TIER_3",
-        "primary_bet": "Asian Handicap 1 (+1) · Coventry City",
+        "primary_bet": "Individual Total 1 Over (0.5) · Coventry City",
         "fatigue_flagged": false,
         "star_shock": false,
         "home_injury_shock": false,
         "away_injury_shock": false,
-        "drift_trap": false,
+        "drift_trap": true,
         "balanced_1x2_veto": false,
-        "veto_1x2": false,
+        "veto_1x2": true,
         "foundation_home_fortress": false,
         "outcome_vetoes": {
           "home": [
+            "1X2 vetoed by Trap/Balanced Filter",
             "Leaky Home Defense (xGA ≥ 1.65)",
             "Thin League Data (No xG/Corners Table)",
-            "Learned Pre-XI Haircut (-4)",
             "xG-Gap Haircut (-5)"
           ],
           "draw": [
+            "1X2 vetoed by Trap/Balanced Filter",
             "Thin League Data (No xG/Corners Table)",
-            "Learned Pre-XI Haircut (-4)",
             "xG-Gap Haircut (-5)"
           ],
           "away": [
+            "1X2 vetoed by Trap/Balanced Filter",
             "Thin League Data (No xG/Corners Table)",
-            "Learned Pre-XI Haircut (-4)",
             "xG-Gap Haircut (-5)"
           ]
         },
         "filter_warnings": [
+          "1. Bookmaker Trap Veto",
           "11. Star-Shock & Leaky Defense Audit",
           "12. Official Starting XI Gate (T-60')"
         ],
         "paper_risk": {
           "probabilities": {
-            "home": 0.31294326241134746,
-            "draw": 0.26684397163120566,
-            "away": 0.4202127659574468
+            "home": 0.29113924050632917,
+            "draw": 0.2603978300180832,
+            "away": 0.44846292947558775
           },
           "xg": false,
           "confidence": 58,
           "fatigue": false,
-          "drift": false,
+          "drift": true,
           "balanced": false,
           "fortress": false,
           "injury_shock": false,
           "home_injury_shock": false,
           "away_injury_shock": false,
-          "blocked_yes": []
+          "blocked_yes": [
+            "home",
+            "draw",
+            "away"
+          ]
         }
       },
-      "saved_at": "2026-12-13T00:50:52.782Z",
+      "saved_at": "2026-12-13T16:15:59.040Z",
       "market_ids": {
         "home": "7610387",
         "draw": "7610388",
@@ -1312,8 +1317,8 @@
           "id": "7610387",
           "ask": 0.24,
           "bid": 0.23,
-          "liquidity": 145617.0605,
-          "volume": 9135.094564000003,
+          "liquidity": 372927.4852,
+          "volume": 19493.242157000004,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -1330,8 +1335,8 @@
           "id": "7610388",
           "ask": 0.27,
           "bid": 0.26,
-          "liquidity": 158794.1432,
-          "volume": 1147.4362460000002,
+          "liquidity": 336078.3816,
+          "volume": 4634.573342,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -1348,8 +1353,8 @@
           "id": "7610389",
           "ask": 0.51,
           "bid": 0.5,
-          "liquidity": 104007.5041,
-          "volume": 16620.719930999996,
+          "liquidity": 575253.7588,
+          "volume": 67674.39549499999,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -1367,8 +1372,8 @@
         "totals_2_5": {
           "primary_key": "over_2_5",
           "secondary_key": "under_2_5",
-          "ask": 0.6,
-          "bid": 0.59,
+          "ask": 0.59,
+          "bid": 0.58,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -1381,8 +1386,8 @@
         "totals_3_5": {
           "primary_key": "over_3_5",
           "secondary_key": "under_3_5",
-          "ask": 0.38,
-          "bid": 0.37,
+          "ask": 0.36,
+          "bid": 0.35,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -1395,8 +1400,8 @@
         "btts": {
           "primary_key": "btts_yes",
           "secondary_key": "btts_no",
-          "ask": 0.63,
-          "bid": 0.62,
+          "ask": 0.61,
+          "bid": 0.6,
           "feesEnabled": true,
           "feeSchedule": {
             "exponent": 1,
@@ -1407,34 +1412,64 @@
           "tick_size": 0.01
         }
       },
-      "signal": {
-        "outcome": "away",
-        "side": "NO",
-        "label": "1X",
-        "ask": 0.5,
-        "bid": 0.49,
-        "market_midpoint": 0.495,
-        "taker_all_in": 0.5125,
-        "taker_gap_pp": 4.2604795173070915,
-        "maker_limit": 0.49,
-        "maker_gap_pp": 6.510479517307088,
-        "all_in": 0.5125,
-        "model_prob": 0.5797872340425532,
-        "effective_prob": 0.5551047951730709,
-        "gap_pp": 4.2604795173070915,
-        "bookmaker_prob": 0.5120130693180858,
-        "cross_market_confirmed": false,
-        "model_market_divergence": false,
-        "net_ev_pct": 8.313130765477252,
-        "tier": "B",
-        "units": 0.375,
-        "blocked": false,
-        "short_odds": false,
-        "reasons": [
-          "Missing xG or bookmaker anchor",
-          "Starting XI unconfirmed",
-          "Data confidence below 68"
-        ]
+      "signal": null,
+      "pre_xi_snapshot": {
+        "saved_at": "2026-12-13T00:50:52.782Z",
+        "probabilities": {
+          "home": 0.31294326241134746,
+          "draw": 0.26684397163120566,
+          "away": 0.4202127659574468
+        },
+        "asks": {
+          "home": 0.24,
+          "draw": 0.27,
+          "away": 0.51
+        },
+        "bids": {
+          "home": 0.23,
+          "draw": 0.26,
+          "away": 0.5
+        },
+        "signal": {
+          "outcome": "away",
+          "side": "NO",
+          "label": "1X",
+          "ask": 0.5,
+          "bid": 0.49,
+          "market_midpoint": 0.495,
+          "taker_all_in": 0.5125,
+          "taker_gap_pp": 4.2604795173070915,
+          "maker_limit": 0.49,
+          "maker_gap_pp": 6.510479517307088,
+          "all_in": 0.5125,
+          "model_prob": 0.5797872340425532,
+          "effective_prob": 0.5551047951730709,
+          "gap_pp": 4.2604795173070915,
+          "bookmaker_prob": 0.5120130693180858,
+          "cross_market_confirmed": false,
+          "model_market_divergence": false,
+          "net_ev_pct": 8.313130765477252,
+          "tier": "B",
+          "units": 0.375,
+          "blocked": false,
+          "short_odds": false,
+          "reasons": [
+            "Missing xG or bookmaker anchor",
+            "Starting XI unconfirmed",
+            "Data confidence below 68"
+          ]
+        }
+      },
+      "closing_at": "2026-12-13T16:15:59.577Z",
+      "closing_asks": {
+        "home": 0.24,
+        "draw": 0.27,
+        "away": 0.51
+      },
+      "closing_bids": {
+        "home": 0.23,
+        "draw": 0.26,
+        "away": 0.5
       }
     },
     {
@@ -4921,7 +4956,8 @@
           "tick_size": 0.01
         }
       },
-      "signal": null
+      "signal": null,
+      "result": "away"
     },
     {
       "slug": "sea-laz-rom-2026-12-13",
