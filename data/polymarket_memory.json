@@ -942,7 +942,18 @@
           "tick_size": 0.01
         }
       },
-      "signal": null
+      "signal": null,
+      "closing_at": "2026-12-13T18:35:59.600Z",
+      "closing_asks": {
+        "home": 0.32,
+        "draw": 0.26,
+        "away": 0.44
+      },
+      "closing_bids": {
+        "home": 0.31,
+        "draw": 0.25,
+        "away": 0.43
+      }
     },
     {
       "slug": "bl3-han-scv-2026-12-13",
@@ -3719,7 +3730,8 @@
         "home": 0.25,
         "draw": 0.26,
         "away": 0.47
-      }
+      },
+      "result": "draw"
     },
     {
       "slug": "itsb-ent-are-2026-12-13",
