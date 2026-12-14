@@ -1,5 +1,3636 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-14T15:44:43.064Z",
-  "forecasts": []
+  "generated_at": "2026-12-14T16:13:39.302Z",
+  "forecasts": [
+    {
+      "match_id": "6141493",
+      "league": "Premier League",
+      "country_code": "KUW",
+      "home": "Al Sahel SC",
+      "away": "Al-Jahra",
+      "kickoff_utc": "2026-12-14T16:35:00.000Z",
+      "generated_at": "2026-12-14T16:13:39.302Z",
+      "xi_confirmed": false,
+      "bookmaker_anchored": false,
+      "vetoed": false,
+      "probabilities": {
+        "home": 0.37882764654418194,
+        "draw": 0.29483814523184604,
+        "away": 0.32633420822397197
+      },
+      "raw_probabilities": {
+        "home": 0.395,
+        "draw": 0.281,
+        "away": 0.324
+      },
+      "totals": {
+        "over_2_5": 0.516,
+        "under_2_5": 0.484,
+        "over_3_5": 0.32899999999999996,
+        "under_3_5": 0.671,
+        "btts_yes": 0.57,
+        "btts_no": 0.43000000000000005
+      },
+      "home_team_id": "479157",
+      "away_team_id": "101712",
+      "league_id": "529",
+      "has_xg_data": false,
+      "data_confidence": 42,
+      "chaos_index": 52,
+      "home_lambda": 1.45,
+      "away_lambda": 1.3,
+      "projected_score": "1–1",
+      "tier_code": "TIER_3",
+      "primary_bet": "Asian Handicap 2 (+1) · Al-Jahra",
+      "fatigue_flagged": false,
+      "star_shock": false,
+      "home_injury_shock": false,
+      "away_injury_shock": false,
+      "drift_trap": false,
+      "balanced_1x2_veto": true,
+      "veto_1x2": true,
+      "foundation_home_fortress": false,
+      "standard_filters": [
+        {
+          "name": "1. Bookmaker Trap Veto",
+          "status": "DATA GAP"
+        },
+        {
+          "name": "2. European Hangover & Wed–Sat Fatigue",
+          "status": "DATA GAP"
+        },
+        {
+          "name": "3. Stylistic Matchup Priority",
+          "status": "PASS"
+        },
+        {
+          "name": "4. Derby & Balanced Match Rule",
+          "status": "WARN"
+        },
+        {
+          "name": "5. Atmosphere Illusion Filter",
+          "status": "PASS"
+        },
+        {
+          "name": "6. Mirassol Rule (Defensive Walls)",
+          "status": "PASS"
+        },
+        {
+          "name": "7. France Rule (Sterile Possession)",
+          "status": "PASS"
+        },
+        {
+          "name": "8. Foundation Rule (Home Fortress)",
+          "status": "PASS"
+        },
+        {
+          "name": "9. Friendly & Volatile League Veto",
+          "status": "PASS"
+        },
+        {
+          "name": "10. Motivation & UEFA Strength Index",
+          "status": "PASS"
+        },
+        {
+          "name": "11. Star-Shock & Leaky Defense Audit",
+          "status": "PASS"
+        },
+        {
+          "name": "12. Official Starting XI Gate (T-60')",
+          "status": "WARN"
+        },
+        {
+          "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+          "status": "DATA GAP"
+        }
+      ],
+      "outcome_vetoes": {
+        "home": [
+          "1X2 vetoed by Trap/Balanced Filter",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "draw": [
+          "1X2 vetoed by Trap/Balanced Filter",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "away": [
+          "1X2 vetoed by Trap/Balanced Filter",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ]
+      },
+      "filter_warnings": [
+        "4. Derby & Balanced Match Rule",
+        "12. Official Starting XI Gate (T-60')"
+      ],
+      "analysis_details": {
+        "goals": {
+          "projected_score": "1–1",
+          "home_lambda": 1.45,
+          "away_lambda": 1.3,
+          "total_lambda": 2.75,
+          "top_scores": [
+            {
+              "score": "1–1",
+              "prob": 13.4
+            },
+            {
+              "score": "2–1",
+              "prob": 8.8
+            },
+            {
+              "score": "1–0",
+              "prob": 8
+            },
+            {
+              "score": "1–2",
+              "prob": 7.8
+            }
+          ],
+          "over_2_5": 51.6,
+          "over_3_5": 32.9,
+          "btts": 57,
+          "corners_lambda": 9.5
+        },
+        "home": {
+          "formation": "DATA GAP",
+          "xg": null,
+          "xga": null,
+          "rest_days": null
+        },
+        "away": {
+          "formation": "DATA GAP",
+          "xg": null,
+          "xga": null,
+          "rest_days": null
+        },
+        "absences": [],
+        "weather": null,
+        "personas": {
+          "neville": "Structural spacing pits Al Sahel SC's DATA GAP (xGA DATA GAP/90, CS DATA GAP%) against Al-Jahra's DATA GAP (xGA DATA GAP/90).",
+          "henry": "Verticality audit (Mercurius Index 0.92): Al Sahel SC DATA GAP xG & DATA GAP box touches/90 vs Al-Jahra DATA GAP xG & DATA GAP box touches/90. Projects 2.75 goal λ (O3.5 32.9%, O4.5 15.4%) & 9.5 corners.",
+          "keane": "Mentality & discipline (Ref: DATA GAP): Final-3rd recoveries DATA GAP/90 vs DATA GAP/90. Rest: ?d vs ?d."
+        },
+        "filters": [
+          {
+            "name": "1. Bookmaker Trap Veto",
+            "status": "DATA GAP",
+            "detail": "No live 1X2 odds to validate trap."
+          },
+          {
+            "name": "2. European Hangover & Wed–Sat Fatigue",
+            "status": "DATA GAP",
+            "detail": "Rest calendar DATA GAP."
+          },
+          {
+            "name": "3. Stylistic Matchup Priority",
+            "status": "PASS",
+            "detail": "Shape clash: DATA GAP (GAP% poss) vs DATA GAP (GAP% poss) · Mercurius Attack Index 0.92."
+          },
+          {
+            "name": "4. Derby & Balanced Match Rule",
+            "status": "WARN",
+            "detail": "50/50 tactical balance — straight 1X2 downgraded; pivot to Quarter AH / DNB / Goals / Corners."
+          },
+          {
+            "name": "5. Atmosphere Illusion Filter",
+            "status": "PASS",
+            "detail": "Home projection supported by underlying telemetry."
+          },
+          {
+            "name": "6. Mirassol Rule (Defensive Walls)",
+            "status": "PASS",
+            "detail": "No dual elite low-xGA lock."
+          },
+          {
+            "name": "7. France Rule (Sterile Possession)",
+            "status": "PASS",
+            "detail": "No extreme sterile-possession breach."
+          },
+          {
+            "name": "8. Foundation Rule (Home Fortress)",
+            "status": "PASS",
+            "detail": "Host outside Top-3 fortress tier."
+          },
+          {
+            "name": "9. Friendly & Volatile League Veto",
+            "status": "PASS",
+            "detail": "Competitive tournament verified (Premier League)."
+          },
+          {
+            "name": "10. Motivation & UEFA Strength Index",
+            "status": "PASS",
+            "detail": "Dynamic League Baseline: 1.38 xG/team · 4.8 corners/team (prior)."
+          },
+          {
+            "name": "11. Star-Shock & Leaky Defense Audit",
+            "status": "PASS",
+            "detail": "No acute Tier-S injury shock or leaky-defense flag."
+          },
+          {
+            "name": "12. Official Starting XI Gate (T-60')",
+            "status": "WARN",
+            "detail": "LINEUP DATA GAP — BELUM termasuk susunan pemain resmi; stake dikunci 50% sampai XI rilis di T-75'/T-60' (Histori: Confirmed XI 85.7% vs Pre-XI 60.7%)."
+          },
+          {
+            "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+            "status": "DATA GAP",
+            "detail": "Stadium city unavailable for kickoff weather forecast."
+          }
+        ],
+        "failure_condition": "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
+        "live_hedge_trigger": "If backed side trails at HT with <0.45 live xG, protect bankroll."
+      }
+    },
+    {
+      "match_id": "5904830",
+      "league": "Süper Lig",
+      "country_code": "TUR",
+      "home": "Gaziantep FK",
+      "away": "Beşiktaş",
+      "kickoff_utc": "2026-12-14T17:00:00.000Z",
+      "generated_at": "2026-12-14T16:13:39.302Z",
+      "xi_confirmed": true,
+      "bookmaker_anchored": false,
+      "vetoed": false,
+      "probabilities": {
+        "home": 0.4180035650623886,
+        "draw": 0.2959001782531195,
+        "away": 0.286096256684492
+      },
+      "raw_probabilities": {
+        "home": 0.447,
+        "draw": 0.28300000000000003,
+        "away": 0.27
+      },
+      "totals": {
+        "over_2_5": 0.491,
+        "under_2_5": 0.509,
+        "over_3_5": 0.308,
+        "under_3_5": 0.692,
+        "btts_yes": 0.539,
+        "btts_no": 0.46099999999999997
+      },
+      "home_team_id": "4081",
+      "away_team_id": "10188",
+      "league_id": "71",
+      "has_xg_data": false,
+      "data_confidence": 42,
+      "chaos_index": 40,
+      "home_lambda": 1.51,
+      "away_lambda": 1.13,
+      "projected_score": "1–1",
+      "tier_code": "TIER_3",
+      "primary_bet": "Asian Handicap 2 (+1) · Beşiktaş",
+      "fatigue_flagged": false,
+      "star_shock": false,
+      "home_injury_shock": false,
+      "away_injury_shock": false,
+      "drift_trap": false,
+      "balanced_1x2_veto": false,
+      "veto_1x2": false,
+      "foundation_home_fortress": false,
+      "standard_filters": [
+        {
+          "name": "1. Bookmaker Trap Veto",
+          "status": "DATA GAP"
+        },
+        {
+          "name": "2. European Hangover & Wed–Sat Fatigue",
+          "status": "DATA GAP"
+        },
+        {
+          "name": "3. Stylistic Matchup Priority",
+          "status": "PASS"
+        },
+        {
+          "name": "4. Derby & Balanced Match Rule",
+          "status": "PASS"
+        },
+        {
+          "name": "5. Atmosphere Illusion Filter",
+          "status": "PASS"
+        },
+        {
+          "name": "6. Mirassol Rule (Defensive Walls)",
+          "status": "PASS"
+        },
+        {
+          "name": "7. France Rule (Sterile Possession)",
+          "status": "PASS"
+        },
+        {
+          "name": "8. Foundation Rule (Home Fortress)",
+          "status": "PASS"
+        },
+        {
+          "name": "9. Friendly & Volatile League Veto",
+          "status": "PASS"
+        },
+        {
+          "name": "10. Motivation & UEFA Strength Index",
+          "status": "PASS"
+        },
+        {
+          "name": "11. Star-Shock & Leaky Defense Audit",
+          "status": "PASS"
+        },
+        {
+          "name": "12. Official Starting XI Gate (T-60')",
+          "status": "PASS"
+        },
+        {
+          "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+          "status": "PASS"
+        }
+      ],
+      "outcome_vetoes": {
+        "home": [
+          "Thin League Data (No xG/Corners Table)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "draw": [
+          "Thin League Data (No xG/Corners Table)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "away": [
+          "Thin League Data (No xG/Corners Table)",
+          "xG-Gap Haircut (-5)"
+        ]
+      },
+      "filter_warnings": [],
+      "analysis_details": {
+        "goals": {
+          "projected_score": "1–1",
+          "home_lambda": 1.51,
+          "away_lambda": 1.13,
+          "total_lambda": 2.63,
+          "top_scores": [
+            {
+              "score": "1–1",
+              "prob": 13.5
+            },
+            {
+              "score": "1–0",
+              "prob": 9.5
+            },
+            {
+              "score": "2–1",
+              "prob": 9.2
+            },
+            {
+              "score": "0–0",
+              "prob": 8.5
+            }
+          ],
+          "over_2_5": 49.1,
+          "over_3_5": 30.8,
+          "btts": 53.9,
+          "corners_lambda": 9.4
+        },
+        "home": {
+          "formation": "4-1-4-1",
+          "xg": null,
+          "xga": null,
+          "rest_days": null
+        },
+        "away": {
+          "formation": "4-1-4-1",
+          "xg": null,
+          "xga": null,
+          "rest_days": null
+        },
+        "absences": [
+          {
+            "team": "Beşiktaş",
+            "player": "Leandro Trossard",
+            "tier": "Tier S",
+            "status": "OUT"
+          },
+          {
+            "team": "Beşiktaş",
+            "player": "Emmanuel Agbadou",
+            "tier": "Tier A",
+            "status": "OUT"
+          }
+        ],
+        "weather": {
+          "city": "Gaziantep",
+          "condition": "Dry / Good Pitch",
+          "temp_c": 5.3,
+          "wind_kmh": 2.7,
+          "rain_prob": 3
+        },
+        "personas": {
+          "neville": "Structural spacing pits Gaziantep FK's 4-1-4-1 (xGA DATA GAP/90, CS DATA GAP%) against Beşiktaş's 4-1-4-1 (xGA DATA GAP/90).",
+          "henry": "Verticality audit (Mercurius Index 0.9): Gaziantep FK DATA GAP xG & DATA GAP box touches/90 vs Beşiktaş DATA GAP xG & DATA GAP box touches/90. Projects 2.63 goal λ (O3.5 30.8%, O4.5 18.7%) & 9.4 corners.",
+          "keane": "Mentality & discipline (Ref: Mehmet Türkmen): Final-3rd recoveries DATA GAP/90 vs DATA GAP/90. Rest: ?d vs ?d."
+        },
+        "filters": [
+          {
+            "name": "1. Bookmaker Trap Veto",
+            "status": "DATA GAP",
+            "detail": "No live 1X2 odds to validate trap."
+          },
+          {
+            "name": "2. European Hangover & Wed–Sat Fatigue",
+            "status": "DATA GAP",
+            "detail": "Rest calendar DATA GAP."
+          },
+          {
+            "name": "3. Stylistic Matchup Priority",
+            "status": "PASS",
+            "detail": "Shape clash: 4-1-4-1 (GAP% poss) vs 4-1-4-1 (GAP% poss) · Mercurius Attack Index 0.9."
+          },
+          {
+            "name": "4. Derby & Balanced Match Rule",
+            "status": "PASS",
+            "detail": "Clear separation (45% vs 27%)."
+          },
+          {
+            "name": "5. Atmosphere Illusion Filter",
+            "status": "PASS",
+            "detail": "Home projection supported by underlying telemetry."
+          },
+          {
+            "name": "6. Mirassol Rule (Defensive Walls)",
+            "status": "PASS",
+            "detail": "No dual elite low-xGA lock."
+          },
+          {
+            "name": "7. France Rule (Sterile Possession)",
+            "status": "PASS",
+            "detail": "No extreme sterile-possession breach."
+          },
+          {
+            "name": "8. Foundation Rule (Home Fortress)",
+            "status": "PASS",
+            "detail": "Host outside Top-3 fortress tier."
+          },
+          {
+            "name": "9. Friendly & Volatile League Veto",
+            "status": "PASS",
+            "detail": "Competitive tournament verified (Süper Lig)."
+          },
+          {
+            "name": "10. Motivation & UEFA Strength Index",
+            "status": "PASS",
+            "detail": "Dynamic League Baseline: 1.38 xG/team · 4.8 corners/team (prior)."
+          },
+          {
+            "name": "11. Star-Shock & Leaky Defense Audit",
+            "status": "PASS",
+            "detail": "No acute Tier-S injury shock or leaky-defense flag."
+          },
+          {
+            "name": "12. Official Starting XI Gate (T-60')",
+            "status": "PASS",
+            "detail": "Official Starting XI confirmed; full execution authorized."
+          },
+          {
+            "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+            "status": "PASS",
+            "detail": "☀️ Gaziantep: Dry / Good Pitch (5.3°C · Rain 0mm / 3% · Wind 2.7 km/h)."
+          }
+        ],
+        "failure_condition": "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
+        "live_hedge_trigger": "If backed side trails at HT with <0.45 live xG, protect bankroll."
+      }
+    },
+    {
+      "match_id": "5975483",
+      "league": "Cyprus League",
+      "country_code": "CYP",
+      "home": "Pafos FC",
+      "away": "Karmiotissa",
+      "kickoff_utc": "2026-12-14T17:00:00.000Z",
+      "generated_at": "2026-12-14T16:13:39.302Z",
+      "xi_confirmed": false,
+      "bookmaker_anchored": false,
+      "vetoed": false,
+      "probabilities": {
+        "home": 0.37882764654418194,
+        "draw": 0.29483814523184604,
+        "away": 0.32633420822397197
+      },
+      "raw_probabilities": {
+        "home": 0.395,
+        "draw": 0.281,
+        "away": 0.324
+      },
+      "totals": {
+        "over_2_5": 0.516,
+        "under_2_5": 0.484,
+        "over_3_5": 0.32899999999999996,
+        "under_3_5": 0.671,
+        "btts_yes": 0.57,
+        "btts_no": 0.43000000000000005
+      },
+      "home_team_id": "2137",
+      "away_team_id": "468676",
+      "league_id": "136",
+      "has_xg_data": false,
+      "data_confidence": 42,
+      "chaos_index": 52,
+      "home_lambda": 1.45,
+      "away_lambda": 1.3,
+      "projected_score": "1–1",
+      "tier_code": "TIER_3",
+      "primary_bet": "Asian Handicap 2 (+1) · Karmiotissa",
+      "fatigue_flagged": false,
+      "star_shock": false,
+      "home_injury_shock": false,
+      "away_injury_shock": false,
+      "drift_trap": false,
+      "balanced_1x2_veto": true,
+      "veto_1x2": true,
+      "foundation_home_fortress": false,
+      "standard_filters": [
+        {
+          "name": "1. Bookmaker Trap Veto",
+          "status": "DATA GAP"
+        },
+        {
+          "name": "2. European Hangover & Wed–Sat Fatigue",
+          "status": "DATA GAP"
+        },
+        {
+          "name": "3. Stylistic Matchup Priority",
+          "status": "PASS"
+        },
+        {
+          "name": "4. Derby & Balanced Match Rule",
+          "status": "WARN"
+        },
+        {
+          "name": "5. Atmosphere Illusion Filter",
+          "status": "PASS"
+        },
+        {
+          "name": "6. Mirassol Rule (Defensive Walls)",
+          "status": "PASS"
+        },
+        {
+          "name": "7. France Rule (Sterile Possession)",
+          "status": "PASS"
+        },
+        {
+          "name": "8. Foundation Rule (Home Fortress)",
+          "status": "PASS"
+        },
+        {
+          "name": "9. Friendly & Volatile League Veto",
+          "status": "PASS"
+        },
+        {
+          "name": "10. Motivation & UEFA Strength Index",
+          "status": "PASS"
+        },
+        {
+          "name": "11. Star-Shock & Leaky Defense Audit",
+          "status": "PASS"
+        },
+        {
+          "name": "12. Official Starting XI Gate (T-60')",
+          "status": "WARN"
+        },
+        {
+          "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+          "status": "DATA GAP"
+        }
+      ],
+      "outcome_vetoes": {
+        "home": [
+          "1X2 vetoed by Trap/Balanced Filter",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "draw": [
+          "1X2 vetoed by Trap/Balanced Filter",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "away": [
+          "1X2 vetoed by Trap/Balanced Filter",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ]
+      },
+      "filter_warnings": [
+        "4. Derby & Balanced Match Rule",
+        "12. Official Starting XI Gate (T-60')"
+      ],
+      "analysis_details": {
+        "goals": {
+          "projected_score": "1–1",
+          "home_lambda": 1.45,
+          "away_lambda": 1.3,
+          "total_lambda": 2.75,
+          "top_scores": [
+            {
+              "score": "1–1",
+              "prob": 13.4
+            },
+            {
+              "score": "2–1",
+              "prob": 8.8
+            },
+            {
+              "score": "1–0",
+              "prob": 8
+            },
+            {
+              "score": "1–2",
+              "prob": 7.8
+            }
+          ],
+          "over_2_5": 51.6,
+          "over_3_5": 32.9,
+          "btts": 57,
+          "corners_lambda": 9.5
+        },
+        "home": {
+          "formation": "DATA GAP",
+          "xg": null,
+          "xga": null,
+          "rest_days": null
+        },
+        "away": {
+          "formation": "DATA GAP",
+          "xg": null,
+          "xga": null,
+          "rest_days": null
+        },
+        "absences": [],
+        "weather": null,
+        "personas": {
+          "neville": "Structural spacing pits Pafos FC's DATA GAP (xGA DATA GAP/90, CS DATA GAP%) against Karmiotissa's DATA GAP (xGA DATA GAP/90).",
+          "henry": "Verticality audit (Mercurius Index 0.92): Pafos FC DATA GAP xG & DATA GAP box touches/90 vs Karmiotissa DATA GAP xG & DATA GAP box touches/90. Projects 2.75 goal λ (O3.5 32.9%, O4.5 15.4%) & 9.5 corners.",
+          "keane": "Mentality & discipline (Ref: DATA GAP): Final-3rd recoveries DATA GAP/90 vs DATA GAP/90. Rest: ?d vs ?d."
+        },
+        "filters": [
+          {
+            "name": "1. Bookmaker Trap Veto",
+            "status": "DATA GAP",
+            "detail": "No live 1X2 odds to validate trap."
+          },
+          {
+            "name": "2. European Hangover & Wed–Sat Fatigue",
+            "status": "DATA GAP",
+            "detail": "Rest calendar DATA GAP."
+          },
+          {
+            "name": "3. Stylistic Matchup Priority",
+            "status": "PASS",
+            "detail": "Shape clash: DATA GAP (GAP% poss) vs DATA GAP (GAP% poss) · Mercurius Attack Index 0.92."
+          },
+          {
+            "name": "4. Derby & Balanced Match Rule",
+            "status": "WARN",
+            "detail": "50/50 tactical balance — straight 1X2 downgraded; pivot to Quarter AH / DNB / Goals / Corners."
+          },
+          {
+            "name": "5. Atmosphere Illusion Filter",
+            "status": "PASS",
+            "detail": "Home projection supported by underlying telemetry."
+          },
+          {
+            "name": "6. Mirassol Rule (Defensive Walls)",
+            "status": "PASS",
+            "detail": "No dual elite low-xGA lock."
+          },
+          {
+            "name": "7. France Rule (Sterile Possession)",
+            "status": "PASS",
+            "detail": "No extreme sterile-possession breach."
+          },
+          {
+            "name": "8. Foundation Rule (Home Fortress)",
+            "status": "PASS",
+            "detail": "Host outside Top-3 fortress tier."
+          },
+          {
+            "name": "9. Friendly & Volatile League Veto",
+            "status": "PASS",
+            "detail": "Competitive tournament verified (Cyprus League)."
+          },
+          {
+            "name": "10. Motivation & UEFA Strength Index",
+            "status": "PASS",
+            "detail": "Dynamic League Baseline: 1.38 xG/team · 4.8 corners/team (prior)."
+          },
+          {
+            "name": "11. Star-Shock & Leaky Defense Audit",
+            "status": "PASS",
+            "detail": "No acute Tier-S injury shock or leaky-defense flag."
+          },
+          {
+            "name": "12. Official Starting XI Gate (T-60')",
+            "status": "WARN",
+            "detail": "LINEUP DATA GAP — BELUM termasuk susunan pemain resmi; stake dikunci 50% sampai XI rilis di T-75'/T-60' (Histori: Confirmed XI 85.7% vs Pre-XI 60.7%)."
+          },
+          {
+            "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+            "status": "DATA GAP",
+            "detail": "Stadium city unavailable for kickoff weather forecast."
+          }
+        ],
+        "failure_condition": "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
+        "live_hedge_trigger": "If backed side trails at HT with <0.45 live xG, protect bankroll."
+      }
+    },
+    {
+      "match_id": "5934577",
+      "league": "Frauen-Bundesliga",
+      "country_code": "GER",
+      "home": "Bayer Leverkusen",
+      "away": "FC Köln",
+      "kickoff_utc": "2026-12-14T17:00:00.000Z",
+      "generated_at": "2026-12-14T16:13:39.302Z",
+      "xi_confirmed": false,
+      "bookmaker_anchored": false,
+      "vetoed": false,
+      "probabilities": {
+        "home": 0.37882764654418194,
+        "draw": 0.29483814523184604,
+        "away": 0.32633420822397197
+      },
+      "raw_probabilities": {
+        "home": 0.395,
+        "draw": 0.281,
+        "away": 0.324
+      },
+      "totals": {
+        "over_2_5": 0.516,
+        "under_2_5": 0.484,
+        "over_3_5": 0.32899999999999996,
+        "under_3_5": 0.671,
+        "btts_yes": 0.57,
+        "btts_no": 0.43000000000000005
+      },
+      "home_team_id": "679913",
+      "away_team_id": "672088",
+      "league_id": "9676",
+      "has_xg_data": false,
+      "data_confidence": 42,
+      "chaos_index": 52,
+      "home_lambda": 1.45,
+      "away_lambda": 1.3,
+      "projected_score": "1–1",
+      "tier_code": "TIER_3",
+      "primary_bet": "Asian Handicap 2 (+1) · FC Köln",
+      "fatigue_flagged": false,
+      "star_shock": false,
+      "home_injury_shock": false,
+      "away_injury_shock": false,
+      "drift_trap": false,
+      "balanced_1x2_veto": true,
+      "veto_1x2": true,
+      "foundation_home_fortress": false,
+      "standard_filters": [
+        {
+          "name": "1. Bookmaker Trap Veto",
+          "status": "DATA GAP"
+        },
+        {
+          "name": "2. European Hangover & Wed–Sat Fatigue",
+          "status": "DATA GAP"
+        },
+        {
+          "name": "3. Stylistic Matchup Priority",
+          "status": "PASS"
+        },
+        {
+          "name": "4. Derby & Balanced Match Rule",
+          "status": "WARN"
+        },
+        {
+          "name": "5. Atmosphere Illusion Filter",
+          "status": "PASS"
+        },
+        {
+          "name": "6. Mirassol Rule (Defensive Walls)",
+          "status": "PASS"
+        },
+        {
+          "name": "7. France Rule (Sterile Possession)",
+          "status": "PASS"
+        },
+        {
+          "name": "8. Foundation Rule (Home Fortress)",
+          "status": "PASS"
+        },
+        {
+          "name": "9. Friendly & Volatile League Veto",
+          "status": "PASS"
+        },
+        {
+          "name": "10. Motivation & UEFA Strength Index",
+          "status": "PASS"
+        },
+        {
+          "name": "11. Star-Shock & Leaky Defense Audit",
+          "status": "PASS"
+        },
+        {
+          "name": "12. Official Starting XI Gate (T-60')",
+          "status": "WARN"
+        },
+        {
+          "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+          "status": "PASS"
+        }
+      ],
+      "outcome_vetoes": {
+        "home": [
+          "1X2 vetoed by Trap/Balanced Filter",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "draw": [
+          "1X2 vetoed by Trap/Balanced Filter",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "away": [
+          "1X2 vetoed by Trap/Balanced Filter",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ]
+      },
+      "filter_warnings": [
+        "4. Derby & Balanced Match Rule",
+        "12. Official Starting XI Gate (T-60')"
+      ],
+      "analysis_details": {
+        "goals": {
+          "projected_score": "1–1",
+          "home_lambda": 1.45,
+          "away_lambda": 1.3,
+          "total_lambda": 2.75,
+          "top_scores": [
+            {
+              "score": "1–1",
+              "prob": 13.4
+            },
+            {
+              "score": "2–1",
+              "prob": 8.8
+            },
+            {
+              "score": "1–0",
+              "prob": 8
+            },
+            {
+              "score": "1–2",
+              "prob": 7.8
+            }
+          ],
+          "over_2_5": 51.6,
+          "over_3_5": 32.9,
+          "btts": 57,
+          "corners_lambda": 9.5
+        },
+        "home": {
+          "formation": "DATA GAP",
+          "xg": null,
+          "xga": null,
+          "rest_days": null
+        },
+        "away": {
+          "formation": "DATA GAP",
+          "xg": null,
+          "xga": null,
+          "rest_days": null
+        },
+        "absences": [],
+        "weather": {
+          "city": "Leverkusen",
+          "condition": "Light Rain / Slick Surface",
+          "temp_c": 8.7,
+          "wind_kmh": 11.2,
+          "rain_prob": 95
+        },
+        "personas": {
+          "neville": "Structural spacing pits Bayer Leverkusen's DATA GAP (xGA DATA GAP/90, CS DATA GAP%) against FC Köln's DATA GAP (xGA DATA GAP/90).",
+          "henry": "Verticality audit (Mercurius Index 0.92): Bayer Leverkusen DATA GAP xG & DATA GAP box touches/90 vs FC Köln DATA GAP xG & DATA GAP box touches/90. Projects 2.75 goal λ (O3.5 32.9%, O4.5 15.4%) & 9.5 corners.",
+          "keane": "Mentality & discipline (Ref: Fabienne Michel): Final-3rd recoveries DATA GAP/90 vs DATA GAP/90. Rest: ?d vs ?d."
+        },
+        "filters": [
+          {
+            "name": "1. Bookmaker Trap Veto",
+            "status": "DATA GAP",
+            "detail": "No live 1X2 odds to validate trap."
+          },
+          {
+            "name": "2. European Hangover & Wed–Sat Fatigue",
+            "status": "DATA GAP",
+            "detail": "Rest calendar DATA GAP."
+          },
+          {
+            "name": "3. Stylistic Matchup Priority",
+            "status": "PASS",
+            "detail": "Shape clash: DATA GAP (GAP% poss) vs DATA GAP (GAP% poss) · Mercurius Attack Index 0.92."
+          },
+          {
+            "name": "4. Derby & Balanced Match Rule",
+            "status": "WARN",
+            "detail": "50/50 tactical balance — straight 1X2 downgraded; pivot to Quarter AH / DNB / Goals / Corners."
+          },
+          {
+            "name": "5. Atmosphere Illusion Filter",
+            "status": "PASS",
+            "detail": "Home projection supported by underlying telemetry."
+          },
+          {
+            "name": "6. Mirassol Rule (Defensive Walls)",
+            "status": "PASS",
+            "detail": "No dual elite low-xGA lock."
+          },
+          {
+            "name": "7. France Rule (Sterile Possession)",
+            "status": "PASS",
+            "detail": "No extreme sterile-possession breach."
+          },
+          {
+            "name": "8. Foundation Rule (Home Fortress)",
+            "status": "PASS",
+            "detail": "Host outside Top-3 fortress tier."
+          },
+          {
+            "name": "9. Friendly & Volatile League Veto",
+            "status": "PASS",
+            "detail": "Competitive tournament verified (Frauen-Bundesliga)."
+          },
+          {
+            "name": "10. Motivation & UEFA Strength Index",
+            "status": "PASS",
+            "detail": "Dynamic League Baseline: 1.38 xG/team · 4.8 corners/team (prior)."
+          },
+          {
+            "name": "11. Star-Shock & Leaky Defense Audit",
+            "status": "PASS",
+            "detail": "No acute Tier-S injury shock or leaky-defense flag."
+          },
+          {
+            "name": "12. Official Starting XI Gate (T-60')",
+            "status": "WARN",
+            "detail": "LINEUP DATA GAP — BELUM termasuk susunan pemain resmi; stake dikunci 50% sampai XI rilis di T-75'/T-60' (Histori: Confirmed XI 85.7% vs Pre-XI 60.7%)."
+          },
+          {
+            "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+            "status": "PASS",
+            "detail": "🌦️ Leverkusen: Light Rain / Slick Surface (8.7°C · Rain 0.5mm / 95% · Wind 11.2 km/h)."
+          }
+        ],
+        "failure_condition": "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
+        "live_hedge_trigger": "If backed side trails at HT with <0.45 live xG, protect bankroll."
+      }
+    },
+    {
+      "match_id": "5862017",
+      "league": "I Liga",
+      "country_code": "POL",
+      "home": "Chrobry Głogów",
+      "away": "Stal Rzeszów",
+      "kickoff_utc": "2026-12-14T17:00:00.000Z",
+      "generated_at": "2026-12-14T16:13:39.302Z",
+      "xi_confirmed": false,
+      "bookmaker_anchored": false,
+      "vetoed": false,
+      "probabilities": {
+        "home": 0.37882764654418194,
+        "draw": 0.29483814523184604,
+        "away": 0.32633420822397197
+      },
+      "raw_probabilities": {
+        "home": 0.395,
+        "draw": 0.281,
+        "away": 0.324
+      },
+      "totals": {
+        "over_2_5": 0.516,
+        "under_2_5": 0.484,
+        "over_3_5": 0.32899999999999996,
+        "under_3_5": 0.671,
+        "btts_yes": 0.57,
+        "btts_no": 0.43000000000000005
+      },
+      "home_team_id": "273525",
+      "away_team_id": "177362",
+      "league_id": "197",
+      "has_xg_data": false,
+      "data_confidence": 42,
+      "chaos_index": 52,
+      "home_lambda": 1.45,
+      "away_lambda": 1.3,
+      "projected_score": "1–1",
+      "tier_code": "TIER_3",
+      "primary_bet": "Asian Handicap 2 (+1) · Stal Rzeszów",
+      "fatigue_flagged": false,
+      "star_shock": false,
+      "home_injury_shock": false,
+      "away_injury_shock": false,
+      "drift_trap": false,
+      "balanced_1x2_veto": true,
+      "veto_1x2": true,
+      "foundation_home_fortress": false,
+      "standard_filters": [
+        {
+          "name": "1. Bookmaker Trap Veto",
+          "status": "DATA GAP"
+        },
+        {
+          "name": "2. European Hangover & Wed–Sat Fatigue",
+          "status": "DATA GAP"
+        },
+        {
+          "name": "3. Stylistic Matchup Priority",
+          "status": "PASS"
+        },
+        {
+          "name": "4. Derby & Balanced Match Rule",
+          "status": "WARN"
+        },
+        {
+          "name": "5. Atmosphere Illusion Filter",
+          "status": "PASS"
+        },
+        {
+          "name": "6. Mirassol Rule (Defensive Walls)",
+          "status": "PASS"
+        },
+        {
+          "name": "7. France Rule (Sterile Possession)",
+          "status": "PASS"
+        },
+        {
+          "name": "8. Foundation Rule (Home Fortress)",
+          "status": "PASS"
+        },
+        {
+          "name": "9. Friendly & Volatile League Veto",
+          "status": "PASS"
+        },
+        {
+          "name": "10. Motivation & UEFA Strength Index",
+          "status": "PASS"
+        },
+        {
+          "name": "11. Star-Shock & Leaky Defense Audit",
+          "status": "PASS"
+        },
+        {
+          "name": "12. Official Starting XI Gate (T-60')",
+          "status": "WARN"
+        },
+        {
+          "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+          "status": "DATA GAP"
+        }
+      ],
+      "outcome_vetoes": {
+        "home": [
+          "1X2 vetoed by Trap/Balanced Filter",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "draw": [
+          "1X2 vetoed by Trap/Balanced Filter",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "away": [
+          "1X2 vetoed by Trap/Balanced Filter",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ]
+      },
+      "filter_warnings": [
+        "4. Derby & Balanced Match Rule",
+        "12. Official Starting XI Gate (T-60')"
+      ],
+      "analysis_details": {
+        "goals": {
+          "projected_score": "1–1",
+          "home_lambda": 1.45,
+          "away_lambda": 1.3,
+          "total_lambda": 2.75,
+          "top_scores": [
+            {
+              "score": "1–1",
+              "prob": 13.4
+            },
+            {
+              "score": "2–1",
+              "prob": 8.8
+            },
+            {
+              "score": "1–0",
+              "prob": 8
+            },
+            {
+              "score": "1–2",
+              "prob": 7.8
+            }
+          ],
+          "over_2_5": 51.6,
+          "over_3_5": 32.9,
+          "btts": 57,
+          "corners_lambda": 9.5
+        },
+        "home": {
+          "formation": "DATA GAP",
+          "xg": null,
+          "xga": null,
+          "rest_days": null
+        },
+        "away": {
+          "formation": "DATA GAP",
+          "xg": null,
+          "xga": null,
+          "rest_days": null
+        },
+        "absences": [],
+        "weather": null,
+        "personas": {
+          "neville": "Structural spacing pits Chrobry Głogów's DATA GAP (xGA DATA GAP/90, CS DATA GAP%) against Stal Rzeszów's DATA GAP (xGA DATA GAP/90).",
+          "henry": "Verticality audit (Mercurius Index 0.92): Chrobry Głogów DATA GAP xG & DATA GAP box touches/90 vs Stal Rzeszów DATA GAP xG & DATA GAP box touches/90. Projects 2.75 goal λ (O3.5 32.9%, O4.5 15.4%) & 9.5 corners.",
+          "keane": "Mentality & discipline (Ref: DATA GAP): Final-3rd recoveries DATA GAP/90 vs DATA GAP/90. Rest: ?d vs ?d."
+        },
+        "filters": [
+          {
+            "name": "1. Bookmaker Trap Veto",
+            "status": "DATA GAP",
+            "detail": "No live 1X2 odds to validate trap."
+          },
+          {
+            "name": "2. European Hangover & Wed–Sat Fatigue",
+            "status": "DATA GAP",
+            "detail": "Rest calendar DATA GAP."
+          },
+          {
+            "name": "3. Stylistic Matchup Priority",
+            "status": "PASS",
+            "detail": "Shape clash: DATA GAP (GAP% poss) vs DATA GAP (GAP% poss) · Mercurius Attack Index 0.92."
+          },
+          {
+            "name": "4. Derby & Balanced Match Rule",
+            "status": "WARN",
+            "detail": "50/50 tactical balance — straight 1X2 downgraded; pivot to Quarter AH / DNB / Goals / Corners."
+          },
+          {
+            "name": "5. Atmosphere Illusion Filter",
+            "status": "PASS",
+            "detail": "Home projection supported by underlying telemetry."
+          },
+          {
+            "name": "6. Mirassol Rule (Defensive Walls)",
+            "status": "PASS",
+            "detail": "No dual elite low-xGA lock."
+          },
+          {
+            "name": "7. France Rule (Sterile Possession)",
+            "status": "PASS",
+            "detail": "No extreme sterile-possession breach."
+          },
+          {
+            "name": "8. Foundation Rule (Home Fortress)",
+            "status": "PASS",
+            "detail": "Host outside Top-3 fortress tier."
+          },
+          {
+            "name": "9. Friendly & Volatile League Veto",
+            "status": "PASS",
+            "detail": "Competitive tournament verified (I Liga)."
+          },
+          {
+            "name": "10. Motivation & UEFA Strength Index",
+            "status": "PASS",
+            "detail": "Dynamic League Baseline: 1.38 xG/team · 4.8 corners/team (prior)."
+          },
+          {
+            "name": "11. Star-Shock & Leaky Defense Audit",
+            "status": "PASS",
+            "detail": "No acute Tier-S injury shock or leaky-defense flag."
+          },
+          {
+            "name": "12. Official Starting XI Gate (T-60')",
+            "status": "WARN",
+            "detail": "LINEUP DATA GAP — BELUM termasuk susunan pemain resmi; stake dikunci 50% sampai XI rilis di T-75'/T-60' (Histori: Confirmed XI 85.7% vs Pre-XI 60.7%)."
+          },
+          {
+            "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+            "status": "DATA GAP",
+            "detail": "Stadium city unavailable for kickoff weather forecast."
+          }
+        ],
+        "failure_condition": "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
+        "live_hedge_trigger": "If backed side trails at HT with <0.45 live xG, protect bankroll."
+      }
+    },
+    {
+      "match_id": "5943320",
+      "league": "Super League",
+      "country_code": "GRE",
+      "home": "Kifisia FC",
+      "away": "OFI Crete",
+      "kickoff_utc": "2026-12-14T17:00:00.000Z",
+      "generated_at": "2026-12-14T16:13:39.302Z",
+      "xi_confirmed": false,
+      "bookmaker_anchored": true,
+      "vetoed": false,
+      "probabilities": {
+        "home": 0.5399644760213144,
+        "draw": 0.238898756660746,
+        "away": 0.2211367673179396
+      },
+      "raw_probabilities": {
+        "home": 0.628,
+        "draw": 0.19699999999999998,
+        "away": 0.175
+      },
+      "bookmaker_1x2": {
+        "home": 0.4600696077509172,
+        "draw": 0.2815351331013075,
+        "away": 0.2583952591477754
+      },
+      "totals": {
+        "over_2_5": 0.6629999999999999,
+        "under_2_5": 0.3370000000000001,
+        "over_3_5": 0.517,
+        "under_3_5": 0.483,
+        "btts_yes": 0.672,
+        "btts_no": 0.32799999999999996
+      },
+      "home_team_id": "488099",
+      "away_team_id": "7753",
+      "league_id": "135",
+      "has_xg_data": false,
+      "data_confidence": 58,
+      "chaos_index": 40,
+      "home_lambda": 2.49,
+      "away_lambda": 1.29,
+      "projected_score": "2–1",
+      "tier_code": "TIER_3",
+      "primary_bet": "Individual Total 2 Over (0.5) · OFI Crete",
+      "fatigue_flagged": false,
+      "star_shock": false,
+      "home_injury_shock": false,
+      "away_injury_shock": false,
+      "drift_trap": false,
+      "balanced_1x2_veto": false,
+      "veto_1x2": false,
+      "foundation_home_fortress": false,
+      "standard_filters": [
+        {
+          "name": "1. Bookmaker Trap Veto",
+          "status": "PASS"
+        },
+        {
+          "name": "2. European Hangover & Wed–Sat Fatigue",
+          "status": "DATA GAP"
+        },
+        {
+          "name": "3. Stylistic Matchup Priority",
+          "status": "PASS"
+        },
+        {
+          "name": "4. Derby & Balanced Match Rule",
+          "status": "PASS"
+        },
+        {
+          "name": "5. Atmosphere Illusion Filter",
+          "status": "PASS"
+        },
+        {
+          "name": "6. Mirassol Rule (Defensive Walls)",
+          "status": "PASS"
+        },
+        {
+          "name": "7. France Rule (Sterile Possession)",
+          "status": "PASS"
+        },
+        {
+          "name": "8. Foundation Rule (Home Fortress)",
+          "status": "PASS"
+        },
+        {
+          "name": "9. Friendly & Volatile League Veto",
+          "status": "PASS"
+        },
+        {
+          "name": "10. Motivation & UEFA Strength Index",
+          "status": "PASS"
+        },
+        {
+          "name": "11. Star-Shock & Leaky Defense Audit",
+          "status": "WARN"
+        },
+        {
+          "name": "12. Official Starting XI Gate (T-60')",
+          "status": "WARN"
+        },
+        {
+          "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+          "status": "PASS"
+        }
+      ],
+      "outcome_vetoes": {
+        "home": [
+          "Leaky Home Defense (xGA ≥ 1.65)",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "draw": [
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "away": [
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ]
+      },
+      "filter_warnings": [
+        "11. Star-Shock & Leaky Defense Audit",
+        "12. Official Starting XI Gate (T-60')"
+      ],
+      "analysis_details": {
+        "goals": {
+          "projected_score": "2–1",
+          "home_lambda": 2.49,
+          "away_lambda": 1.29,
+          "total_lambda": 3.77,
+          "top_scores": [
+            {
+              "score": "2–1",
+              "prob": 9.1
+            },
+            {
+              "score": "1–1",
+              "prob": 8.2
+            },
+            {
+              "score": "3–1",
+              "prob": 7.6
+            },
+            {
+              "score": "2–0",
+              "prob": 7.1
+            }
+          ],
+          "over_2_5": 66.3,
+          "over_3_5": 51.7,
+          "btts": 67.2,
+          "corners_lambda": 10.7
+        },
+        "home": {
+          "formation": "DATA GAP",
+          "xg": null,
+          "xga": null,
+          "rest_days": null
+        },
+        "away": {
+          "formation": "DATA GAP",
+          "xg": null,
+          "xga": null,
+          "rest_days": 22.1
+        },
+        "absences": [],
+        "weather": {
+          "city": "Athens",
+          "condition": "Dry / Good Pitch",
+          "temp_c": 6.8,
+          "wind_kmh": 5.5,
+          "rain_prob": 0
+        },
+        "personas": {
+          "neville": "Structural spacing pits Kifisia FC's DATA GAP (xGA DATA GAP/90, CS DATA GAP%) against OFI Crete's DATA GAP (xGA DATA GAP/90).",
+          "henry": "Verticality audit (Mercurius Index 1.04): Kifisia FC DATA GAP xG & DATA GAP box touches/90 vs OFI Crete DATA GAP xG & DATA GAP box touches/90. Projects 3.77 goal λ (O3.5 51.7%, O4.5 30.7%) & 10.7 corners.",
+          "keane": "Mentality & discipline (Ref: DATA GAP): Final-3rd recoveries DATA GAP/90 vs DATA GAP/90. Rest: ?d vs 22.1d."
+        },
+        "filters": [
+          {
+            "name": "1. Bookmaker Trap Veto",
+            "status": "PASS",
+            "detail": "Live consensus (DraftKings): H 2.05 / D 3.35 / A 3.65 (λ anchored)."
+          },
+          {
+            "name": "2. European Hangover & Wed–Sat Fatigue",
+            "status": "DATA GAP",
+            "detail": "Rest calendar DATA GAP."
+          },
+          {
+            "name": "3. Stylistic Matchup Priority",
+            "status": "PASS",
+            "detail": "Shape clash: DATA GAP (GAP% poss) vs DATA GAP (GAP% poss) · Mercurius Attack Index 1.04."
+          },
+          {
+            "name": "4. Derby & Balanced Match Rule",
+            "status": "PASS",
+            "detail": "Clear separation (63% vs 17%)."
+          },
+          {
+            "name": "5. Atmosphere Illusion Filter",
+            "status": "PASS",
+            "detail": "Home projection supported by underlying telemetry."
+          },
+          {
+            "name": "6. Mirassol Rule (Defensive Walls)",
+            "status": "PASS",
+            "detail": "No dual elite low-xGA lock."
+          },
+          {
+            "name": "7. France Rule (Sterile Possession)",
+            "status": "PASS",
+            "detail": "No extreme sterile-possession breach."
+          },
+          {
+            "name": "8. Foundation Rule (Home Fortress)",
+            "status": "PASS",
+            "detail": "Host outside Top-3 fortress tier."
+          },
+          {
+            "name": "9. Friendly & Volatile League Veto",
+            "status": "PASS",
+            "detail": "Competitive tournament verified (Super League)."
+          },
+          {
+            "name": "10. Motivation & UEFA Strength Index",
+            "status": "PASS",
+            "detail": "Dynamic League Baseline: 1.38 xG/team · 4.8 corners/team (prior)."
+          },
+          {
+            "name": "11. Star-Shock & Leaky Defense Audit",
+            "status": "WARN",
+            "detail": "Leaky defense flagged (Kifisia FC xGA null) — win/DNB guarded."
+          },
+          {
+            "name": "12. Official Starting XI Gate (T-60')",
+            "status": "WARN",
+            "detail": "LINEUP DATA GAP — BELUM termasuk susunan pemain resmi; stake dikunci 50% sampai XI rilis di T-75'/T-60' (Histori: Confirmed XI 85.7% vs Pre-XI 60.7%)."
+          },
+          {
+            "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+            "status": "PASS",
+            "detail": "☀️ Athens: Dry / Good Pitch (6.8°C · Rain 0mm / 0% · Wind 5.5 km/h)."
+          }
+        ],
+        "failure_condition": "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
+        "live_hedge_trigger": "If 0-0 at 55' with live xG < 0.75, hedge partially into Under 1.5."
+      }
+    },
+    {
+      "match_id": "5908741",
+      "league": "1. Lig",
+      "country_code": "TUR",
+      "home": "Van Spor Kulübü",
+      "away": "Esenler Erokspor",
+      "kickoff_utc": "2026-12-14T17:00:00.000Z",
+      "generated_at": "2026-12-14T16:13:39.302Z",
+      "xi_confirmed": false,
+      "bookmaker_anchored": false,
+      "vetoed": false,
+      "probabilities": {
+        "home": 0.37882764654418194,
+        "draw": 0.29483814523184604,
+        "away": 0.32633420822397197
+      },
+      "raw_probabilities": {
+        "home": 0.395,
+        "draw": 0.281,
+        "away": 0.324
+      },
+      "totals": {
+        "over_2_5": 0.516,
+        "under_2_5": 0.484,
+        "over_3_5": 0.32899999999999996,
+        "under_3_5": 0.671,
+        "btts_yes": 0.57,
+        "btts_no": 0.43000000000000005
+      },
+      "home_team_id": "146408",
+      "away_team_id": "863838",
+      "league_id": "165",
+      "has_xg_data": false,
+      "data_confidence": 42,
+      "chaos_index": 52,
+      "home_lambda": 1.45,
+      "away_lambda": 1.3,
+      "projected_score": "1–1",
+      "tier_code": "TIER_3",
+      "primary_bet": "Asian Handicap 2 (+1) · Esenler Erokspor",
+      "fatigue_flagged": false,
+      "star_shock": false,
+      "home_injury_shock": false,
+      "away_injury_shock": false,
+      "drift_trap": false,
+      "balanced_1x2_veto": true,
+      "veto_1x2": true,
+      "foundation_home_fortress": false,
+      "standard_filters": [
+        {
+          "name": "1. Bookmaker Trap Veto",
+          "status": "DATA GAP"
+        },
+        {
+          "name": "2. European Hangover & Wed–Sat Fatigue",
+          "status": "DATA GAP"
+        },
+        {
+          "name": "3. Stylistic Matchup Priority",
+          "status": "PASS"
+        },
+        {
+          "name": "4. Derby & Balanced Match Rule",
+          "status": "WARN"
+        },
+        {
+          "name": "5. Atmosphere Illusion Filter",
+          "status": "PASS"
+        },
+        {
+          "name": "6. Mirassol Rule (Defensive Walls)",
+          "status": "PASS"
+        },
+        {
+          "name": "7. France Rule (Sterile Possession)",
+          "status": "PASS"
+        },
+        {
+          "name": "8. Foundation Rule (Home Fortress)",
+          "status": "PASS"
+        },
+        {
+          "name": "9. Friendly & Volatile League Veto",
+          "status": "PASS"
+        },
+        {
+          "name": "10. Motivation & UEFA Strength Index",
+          "status": "PASS"
+        },
+        {
+          "name": "11. Star-Shock & Leaky Defense Audit",
+          "status": "PASS"
+        },
+        {
+          "name": "12. Official Starting XI Gate (T-60')",
+          "status": "WARN"
+        },
+        {
+          "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+          "status": "PASS"
+        }
+      ],
+      "outcome_vetoes": {
+        "home": [
+          "1X2 vetoed by Trap/Balanced Filter",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "draw": [
+          "1X2 vetoed by Trap/Balanced Filter",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "away": [
+          "1X2 vetoed by Trap/Balanced Filter",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ]
+      },
+      "filter_warnings": [
+        "4. Derby & Balanced Match Rule",
+        "12. Official Starting XI Gate (T-60')"
+      ],
+      "analysis_details": {
+        "goals": {
+          "projected_score": "1–1",
+          "home_lambda": 1.45,
+          "away_lambda": 1.3,
+          "total_lambda": 2.75,
+          "top_scores": [
+            {
+              "score": "1–1",
+              "prob": 13.4
+            },
+            {
+              "score": "2–1",
+              "prob": 8.8
+            },
+            {
+              "score": "1–0",
+              "prob": 8
+            },
+            {
+              "score": "1–2",
+              "prob": 7.8
+            }
+          ],
+          "over_2_5": 51.6,
+          "over_3_5": 32.9,
+          "btts": 57,
+          "corners_lambda": 9.5
+        },
+        "home": {
+          "formation": "4-2-3-1",
+          "xg": null,
+          "xga": null,
+          "rest_days": null
+        },
+        "away": {
+          "formation": "4-2-3-1",
+          "xg": null,
+          "xga": null,
+          "rest_days": null
+        },
+        "absences": [],
+        "weather": {
+          "city": "Akhisar",
+          "condition": "Dry / Good Pitch",
+          "temp_c": 3.6,
+          "wind_kmh": 4.3,
+          "rain_prob": 0
+        },
+        "personas": {
+          "neville": "Structural spacing pits Van Spor Kulübü's 4-2-3-1 (xGA DATA GAP/90, CS DATA GAP%) against Esenler Erokspor's 4-2-3-1 (xGA DATA GAP/90).",
+          "henry": "Verticality audit (Mercurius Index 0.92): Van Spor Kulübü DATA GAP xG & DATA GAP box touches/90 vs Esenler Erokspor DATA GAP xG & DATA GAP box touches/90. Projects 2.75 goal λ (O3.5 32.9%, O4.5 15.4%) & 9.5 corners.",
+          "keane": "Mentality & discipline (Ref: Muhammet Ali Metoğlu): Final-3rd recoveries DATA GAP/90 vs DATA GAP/90. Rest: ?d vs ?d."
+        },
+        "filters": [
+          {
+            "name": "1. Bookmaker Trap Veto",
+            "status": "DATA GAP",
+            "detail": "No live 1X2 odds to validate trap."
+          },
+          {
+            "name": "2. European Hangover & Wed–Sat Fatigue",
+            "status": "DATA GAP",
+            "detail": "Rest calendar DATA GAP."
+          },
+          {
+            "name": "3. Stylistic Matchup Priority",
+            "status": "PASS",
+            "detail": "Shape clash: 4-2-3-1 (GAP% poss) vs 4-2-3-1 (GAP% poss) · Mercurius Attack Index 0.92."
+          },
+          {
+            "name": "4. Derby & Balanced Match Rule",
+            "status": "WARN",
+            "detail": "50/50 tactical balance — straight 1X2 downgraded; pivot to Quarter AH / DNB / Goals / Corners."
+          },
+          {
+            "name": "5. Atmosphere Illusion Filter",
+            "status": "PASS",
+            "detail": "Home projection supported by underlying telemetry."
+          },
+          {
+            "name": "6. Mirassol Rule (Defensive Walls)",
+            "status": "PASS",
+            "detail": "No dual elite low-xGA lock."
+          },
+          {
+            "name": "7. France Rule (Sterile Possession)",
+            "status": "PASS",
+            "detail": "No extreme sterile-possession breach."
+          },
+          {
+            "name": "8. Foundation Rule (Home Fortress)",
+            "status": "PASS",
+            "detail": "Host outside Top-3 fortress tier."
+          },
+          {
+            "name": "9. Friendly & Volatile League Veto",
+            "status": "PASS",
+            "detail": "Competitive tournament verified (1. Lig)."
+          },
+          {
+            "name": "10. Motivation & UEFA Strength Index",
+            "status": "PASS",
+            "detail": "Dynamic League Baseline: 1.38 xG/team · 4.8 corners/team (prior)."
+          },
+          {
+            "name": "11. Star-Shock & Leaky Defense Audit",
+            "status": "PASS",
+            "detail": "No acute Tier-S injury shock or leaky-defense flag."
+          },
+          {
+            "name": "12. Official Starting XI Gate (T-60')",
+            "status": "WARN",
+            "detail": "PROJECTED XI (WAIT T-60') — BELUM termasuk susunan pemain resmi; stake dikunci 50% sampai XI rilis di T-75'/T-60' (Histori: Confirmed XI 85.7% vs Pre-XI 60.7%)."
+          },
+          {
+            "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+            "status": "PASS",
+            "detail": "☀️ Akhisar: Dry / Good Pitch (3.6°C · Rain 0mm / 0% · Wind 4.3 km/h)."
+          }
+        ],
+        "failure_condition": "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
+        "live_hedge_trigger": "If backed side trails at HT with <0.45 live xG, protect bankroll."
+      }
+    },
+    {
+      "match_id": "5765976",
+      "league": "HNL",
+      "country_code": "CRO",
+      "home": "NK Lokomotiva",
+      "away": "Dinamo Zagreb",
+      "kickoff_utc": "2026-12-14T17:00:00.000Z",
+      "generated_at": "2026-12-14T16:13:39.302Z",
+      "xi_confirmed": false,
+      "bookmaker_anchored": false,
+      "vetoed": false,
+      "probabilities": {
+        "home": 0.37882764654418194,
+        "draw": 0.29483814523184604,
+        "away": 0.32633420822397197
+      },
+      "raw_probabilities": {
+        "home": 0.395,
+        "draw": 0.281,
+        "away": 0.324
+      },
+      "totals": {
+        "over_2_5": 0.516,
+        "under_2_5": 0.484,
+        "over_3_5": 0.32899999999999996,
+        "under_3_5": 0.671,
+        "btts_yes": 0.57,
+        "btts_no": 0.43000000000000005
+      },
+      "home_team_id": "175388",
+      "away_team_id": "10156",
+      "league_id": "252",
+      "has_xg_data": false,
+      "data_confidence": 42,
+      "chaos_index": 52,
+      "home_lambda": 1.45,
+      "away_lambda": 1.3,
+      "projected_score": "1–1",
+      "tier_code": "TIER_3",
+      "primary_bet": "Asian Handicap 2 (+1) · Dinamo Zagreb",
+      "fatigue_flagged": false,
+      "star_shock": false,
+      "home_injury_shock": false,
+      "away_injury_shock": false,
+      "drift_trap": false,
+      "balanced_1x2_veto": true,
+      "veto_1x2": true,
+      "foundation_home_fortress": false,
+      "standard_filters": [
+        {
+          "name": "1. Bookmaker Trap Veto",
+          "status": "DATA GAP"
+        },
+        {
+          "name": "2. European Hangover & Wed–Sat Fatigue",
+          "status": "DATA GAP"
+        },
+        {
+          "name": "3. Stylistic Matchup Priority",
+          "status": "PASS"
+        },
+        {
+          "name": "4. Derby & Balanced Match Rule",
+          "status": "WARN"
+        },
+        {
+          "name": "5. Atmosphere Illusion Filter",
+          "status": "PASS"
+        },
+        {
+          "name": "6. Mirassol Rule (Defensive Walls)",
+          "status": "PASS"
+        },
+        {
+          "name": "7. France Rule (Sterile Possession)",
+          "status": "PASS"
+        },
+        {
+          "name": "8. Foundation Rule (Home Fortress)",
+          "status": "PASS"
+        },
+        {
+          "name": "9. Friendly & Volatile League Veto",
+          "status": "PASS"
+        },
+        {
+          "name": "10. Motivation & UEFA Strength Index",
+          "status": "PASS"
+        },
+        {
+          "name": "11. Star-Shock & Leaky Defense Audit",
+          "status": "PASS"
+        },
+        {
+          "name": "12. Official Starting XI Gate (T-60')",
+          "status": "WARN"
+        },
+        {
+          "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+          "status": "DATA GAP"
+        }
+      ],
+      "outcome_vetoes": {
+        "home": [
+          "1X2 vetoed by Trap/Balanced Filter",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "draw": [
+          "1X2 vetoed by Trap/Balanced Filter",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "away": [
+          "1X2 vetoed by Trap/Balanced Filter",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ]
+      },
+      "filter_warnings": [
+        "4. Derby & Balanced Match Rule",
+        "12. Official Starting XI Gate (T-60')"
+      ],
+      "analysis_details": {
+        "goals": {
+          "projected_score": "1–1",
+          "home_lambda": 1.45,
+          "away_lambda": 1.3,
+          "total_lambda": 2.75,
+          "top_scores": [
+            {
+              "score": "1–1",
+              "prob": 13.4
+            },
+            {
+              "score": "2–1",
+              "prob": 8.8
+            },
+            {
+              "score": "1–0",
+              "prob": 8
+            },
+            {
+              "score": "1–2",
+              "prob": 7.8
+            }
+          ],
+          "over_2_5": 51.6,
+          "over_3_5": 32.9,
+          "btts": 57,
+          "corners_lambda": 9.5
+        },
+        "home": {
+          "formation": "DATA GAP",
+          "xg": null,
+          "xga": null,
+          "rest_days": null
+        },
+        "away": {
+          "formation": "DATA GAP",
+          "xg": null,
+          "xga": null,
+          "rest_days": null
+        },
+        "absences": [],
+        "weather": null,
+        "personas": {
+          "neville": "Structural spacing pits NK Lokomotiva's DATA GAP (xGA DATA GAP/90, CS DATA GAP%) against Dinamo Zagreb's DATA GAP (xGA DATA GAP/90).",
+          "henry": "Verticality audit (Mercurius Index 0.92): NK Lokomotiva DATA GAP xG & DATA GAP box touches/90 vs Dinamo Zagreb DATA GAP xG & DATA GAP box touches/90. Projects 2.75 goal λ (O3.5 32.9%, O4.5 15.4%) & 9.5 corners.",
+          "keane": "Mentality & discipline (Ref: DATA GAP): Final-3rd recoveries DATA GAP/90 vs DATA GAP/90. Rest: ?d vs ?d."
+        },
+        "filters": [
+          {
+            "name": "1. Bookmaker Trap Veto",
+            "status": "DATA GAP",
+            "detail": "No live 1X2 odds to validate trap."
+          },
+          {
+            "name": "2. European Hangover & Wed–Sat Fatigue",
+            "status": "DATA GAP",
+            "detail": "Rest calendar DATA GAP."
+          },
+          {
+            "name": "3. Stylistic Matchup Priority",
+            "status": "PASS",
+            "detail": "Shape clash: DATA GAP (GAP% poss) vs DATA GAP (GAP% poss) · Mercurius Attack Index 0.92."
+          },
+          {
+            "name": "4. Derby & Balanced Match Rule",
+            "status": "WARN",
+            "detail": "50/50 tactical balance — straight 1X2 downgraded; pivot to Quarter AH / DNB / Goals / Corners."
+          },
+          {
+            "name": "5. Atmosphere Illusion Filter",
+            "status": "PASS",
+            "detail": "Home projection supported by underlying telemetry."
+          },
+          {
+            "name": "6. Mirassol Rule (Defensive Walls)",
+            "status": "PASS",
+            "detail": "No dual elite low-xGA lock."
+          },
+          {
+            "name": "7. France Rule (Sterile Possession)",
+            "status": "PASS",
+            "detail": "No extreme sterile-possession breach."
+          },
+          {
+            "name": "8. Foundation Rule (Home Fortress)",
+            "status": "PASS",
+            "detail": "Host outside Top-3 fortress tier."
+          },
+          {
+            "name": "9. Friendly & Volatile League Veto",
+            "status": "PASS",
+            "detail": "Competitive tournament verified (HNL)."
+          },
+          {
+            "name": "10. Motivation & UEFA Strength Index",
+            "status": "PASS",
+            "detail": "Dynamic League Baseline: 1.38 xG/team · 4.8 corners/team (prior)."
+          },
+          {
+            "name": "11. Star-Shock & Leaky Defense Audit",
+            "status": "PASS",
+            "detail": "No acute Tier-S injury shock or leaky-defense flag."
+          },
+          {
+            "name": "12. Official Starting XI Gate (T-60')",
+            "status": "WARN",
+            "detail": "LINEUP DATA GAP — BELUM termasuk susunan pemain resmi; stake dikunci 50% sampai XI rilis di T-75'/T-60' (Histori: Confirmed XI 85.7% vs Pre-XI 60.7%)."
+          },
+          {
+            "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+            "status": "DATA GAP",
+            "detail": "Stadium city unavailable for kickoff weather forecast."
+          }
+        ],
+        "failure_condition": "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
+        "live_hedge_trigger": "If backed side trails at HT with <0.45 live xG, protect bankroll."
+      }
+    },
+    {
+      "match_id": "6880782",
+      "league": "Baller League",
+      "country_code": "ENG",
+      "home": "Deportrio",
+      "away": "Prime FC",
+      "kickoff_utc": "2026-12-14T17:15:00.000Z",
+      "generated_at": "2026-12-14T16:13:39.302Z",
+      "xi_confirmed": false,
+      "bookmaker_anchored": false,
+      "vetoed": false,
+      "probabilities": {
+        "home": 0.37882764654418194,
+        "draw": 0.29483814523184604,
+        "away": 0.32633420822397197
+      },
+      "raw_probabilities": {
+        "home": 0.395,
+        "draw": 0.281,
+        "away": 0.324
+      },
+      "totals": {
+        "over_2_5": 0.516,
+        "under_2_5": 0.484,
+        "over_3_5": 0.32899999999999996,
+        "under_3_5": 0.671,
+        "btts_yes": 0.57,
+        "btts_no": 0.43000000000000005
+      },
+      "home_team_id": "1730336",
+      "away_team_id": "1926481",
+      "league_id": "10844",
+      "has_xg_data": false,
+      "data_confidence": 42,
+      "chaos_index": 52,
+      "home_lambda": 1.45,
+      "away_lambda": 1.3,
+      "projected_score": "1–1",
+      "tier_code": "TIER_3",
+      "primary_bet": "Asian Handicap 2 (+1) · Prime FC",
+      "fatigue_flagged": false,
+      "star_shock": false,
+      "home_injury_shock": false,
+      "away_injury_shock": false,
+      "drift_trap": false,
+      "balanced_1x2_veto": true,
+      "veto_1x2": true,
+      "foundation_home_fortress": false,
+      "standard_filters": [
+        {
+          "name": "1. Bookmaker Trap Veto",
+          "status": "DATA GAP"
+        },
+        {
+          "name": "2. European Hangover & Wed–Sat Fatigue",
+          "status": "DATA GAP"
+        },
+        {
+          "name": "3. Stylistic Matchup Priority",
+          "status": "PASS"
+        },
+        {
+          "name": "4. Derby & Balanced Match Rule",
+          "status": "WARN"
+        },
+        {
+          "name": "5. Atmosphere Illusion Filter",
+          "status": "PASS"
+        },
+        {
+          "name": "6. Mirassol Rule (Defensive Walls)",
+          "status": "PASS"
+        },
+        {
+          "name": "7. France Rule (Sterile Possession)",
+          "status": "PASS"
+        },
+        {
+          "name": "8. Foundation Rule (Home Fortress)",
+          "status": "PASS"
+        },
+        {
+          "name": "9. Friendly & Volatile League Veto",
+          "status": "PASS"
+        },
+        {
+          "name": "10. Motivation & UEFA Strength Index",
+          "status": "PASS"
+        },
+        {
+          "name": "11. Star-Shock & Leaky Defense Audit",
+          "status": "PASS"
+        },
+        {
+          "name": "12. Official Starting XI Gate (T-60')",
+          "status": "WARN"
+        },
+        {
+          "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+          "status": "DATA GAP"
+        }
+      ],
+      "outcome_vetoes": {
+        "home": [
+          "1X2 vetoed by Trap/Balanced Filter",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "draw": [
+          "1X2 vetoed by Trap/Balanced Filter",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "away": [
+          "1X2 vetoed by Trap/Balanced Filter",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ]
+      },
+      "filter_warnings": [
+        "4. Derby & Balanced Match Rule",
+        "12. Official Starting XI Gate (T-60')"
+      ],
+      "analysis_details": {
+        "goals": {
+          "projected_score": "1–1",
+          "home_lambda": 1.45,
+          "away_lambda": 1.3,
+          "total_lambda": 2.75,
+          "top_scores": [
+            {
+              "score": "1–1",
+              "prob": 13.4
+            },
+            {
+              "score": "2–1",
+              "prob": 8.8
+            },
+            {
+              "score": "1–0",
+              "prob": 8
+            },
+            {
+              "score": "1–2",
+              "prob": 7.8
+            }
+          ],
+          "over_2_5": 51.6,
+          "over_3_5": 32.9,
+          "btts": 57,
+          "corners_lambda": 9.5
+        },
+        "home": {
+          "formation": "DATA GAP",
+          "xg": null,
+          "xga": null,
+          "rest_days": null
+        },
+        "away": {
+          "formation": "DATA GAP",
+          "xg": null,
+          "xga": null,
+          "rest_days": null
+        },
+        "absences": [],
+        "weather": null,
+        "personas": {
+          "neville": "Structural spacing pits Deportrio's DATA GAP (xGA DATA GAP/90, CS DATA GAP%) against Prime FC's DATA GAP (xGA DATA GAP/90).",
+          "henry": "Verticality audit (Mercurius Index 0.92): Deportrio DATA GAP xG & DATA GAP box touches/90 vs Prime FC DATA GAP xG & DATA GAP box touches/90. Projects 2.75 goal λ (O3.5 32.9%, O4.5 15.4%) & 9.5 corners.",
+          "keane": "Mentality & discipline (Ref: DATA GAP): Final-3rd recoveries DATA GAP/90 vs DATA GAP/90. Rest: ?d vs ?d."
+        },
+        "filters": [
+          {
+            "name": "1. Bookmaker Trap Veto",
+            "status": "DATA GAP",
+            "detail": "No live 1X2 odds to validate trap."
+          },
+          {
+            "name": "2. European Hangover & Wed–Sat Fatigue",
+            "status": "DATA GAP",
+            "detail": "Rest calendar DATA GAP."
+          },
+          {
+            "name": "3. Stylistic Matchup Priority",
+            "status": "PASS",
+            "detail": "Shape clash: DATA GAP (GAP% poss) vs DATA GAP (GAP% poss) · Mercurius Attack Index 0.92."
+          },
+          {
+            "name": "4. Derby & Balanced Match Rule",
+            "status": "WARN",
+            "detail": "50/50 tactical balance — straight 1X2 downgraded; pivot to Quarter AH / DNB / Goals / Corners."
+          },
+          {
+            "name": "5. Atmosphere Illusion Filter",
+            "status": "PASS",
+            "detail": "Home projection supported by underlying telemetry."
+          },
+          {
+            "name": "6. Mirassol Rule (Defensive Walls)",
+            "status": "PASS",
+            "detail": "No dual elite low-xGA lock."
+          },
+          {
+            "name": "7. France Rule (Sterile Possession)",
+            "status": "PASS",
+            "detail": "No extreme sterile-possession breach."
+          },
+          {
+            "name": "8. Foundation Rule (Home Fortress)",
+            "status": "PASS",
+            "detail": "Host outside Top-3 fortress tier."
+          },
+          {
+            "name": "9. Friendly & Volatile League Veto",
+            "status": "PASS",
+            "detail": "Competitive tournament verified (Baller League)."
+          },
+          {
+            "name": "10. Motivation & UEFA Strength Index",
+            "status": "PASS",
+            "detail": "Dynamic League Baseline: 1.38 xG/team · 4.8 corners/team (prior)."
+          },
+          {
+            "name": "11. Star-Shock & Leaky Defense Audit",
+            "status": "PASS",
+            "detail": "No acute Tier-S injury shock or leaky-defense flag."
+          },
+          {
+            "name": "12. Official Starting XI Gate (T-60')",
+            "status": "WARN",
+            "detail": "LINEUP DATA GAP — BELUM termasuk susunan pemain resmi; stake dikunci 50% sampai XI rilis di T-75'/T-60' (Histori: Confirmed XI 85.7% vs Pre-XI 60.7%)."
+          },
+          {
+            "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+            "status": "DATA GAP",
+            "detail": "Stadium city unavailable for kickoff weather forecast."
+          }
+        ],
+        "failure_condition": "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
+        "live_hedge_trigger": "If backed side trails at HT with <0.45 live xG, protect bankroll."
+      }
+    },
+    {
+      "match_id": "5749780",
+      "league": "Serie A",
+      "country_code": "ITA",
+      "home": "Atalanta",
+      "away": "Genoa",
+      "kickoff_utc": "2026-12-14T17:30:00.000Z",
+      "generated_at": "2026-12-14T16:13:39.302Z",
+      "xi_confirmed": false,
+      "bookmaker_anchored": true,
+      "vetoed": false,
+      "probabilities": {
+        "home": 0.5875555555555555,
+        "draw": 0.21155555555555555,
+        "away": 0.2008888888888889
+      },
+      "raw_probabilities": {
+        "home": 0.6906906906906907,
+        "draw": 0.16216216216216214,
+        "away": 0.14714714714714713
+      },
+      "bookmaker_1x2": {
+        "home": 0.5150554675118859,
+        "draw": 0.24722662440570525,
+        "away": 0.23771790808240892
+      },
+      "totals": {
+        "over_2_5": 0.747,
+        "under_2_5": 0.253,
+        "over_3_5": 0.626,
+        "under_3_5": 0.374,
+        "btts_yes": 0.73,
+        "btts_no": 0.27
+      },
+      "home_team_id": "8524",
+      "away_team_id": "10233",
+      "league_id": "55",
+      "has_xg_data": false,
+      "data_confidence": 58,
+      "chaos_index": 40,
+      "home_lambda": 3.03,
+      "away_lambda": 1.43,
+      "projected_score": "3–1",
+      "tier_code": "TIER_3",
+      "primary_bet": "Individual Total 2 Over (0.5) · Genoa",
+      "fatigue_flagged": false,
+      "star_shock": false,
+      "home_injury_shock": false,
+      "away_injury_shock": false,
+      "drift_trap": false,
+      "balanced_1x2_veto": false,
+      "veto_1x2": false,
+      "foundation_home_fortress": false,
+      "standard_filters": [
+        {
+          "name": "1. Bookmaker Trap Veto",
+          "status": "PASS"
+        },
+        {
+          "name": "2. European Hangover & Wed–Sat Fatigue",
+          "status": "PASS"
+        },
+        {
+          "name": "3. Stylistic Matchup Priority",
+          "status": "PASS"
+        },
+        {
+          "name": "4. Derby & Balanced Match Rule",
+          "status": "PASS"
+        },
+        {
+          "name": "5. Atmosphere Illusion Filter",
+          "status": "PASS"
+        },
+        {
+          "name": "6. Mirassol Rule (Defensive Walls)",
+          "status": "PASS"
+        },
+        {
+          "name": "7. France Rule (Sterile Possession)",
+          "status": "PASS"
+        },
+        {
+          "name": "8. Foundation Rule (Home Fortress)",
+          "status": "PASS"
+        },
+        {
+          "name": "9. Friendly & Volatile League Veto",
+          "status": "PASS"
+        },
+        {
+          "name": "10. Motivation & UEFA Strength Index",
+          "status": "PASS"
+        },
+        {
+          "name": "11. Star-Shock & Leaky Defense Audit",
+          "status": "WARN"
+        },
+        {
+          "name": "12. Official Starting XI Gate (T-60')",
+          "status": "WARN"
+        },
+        {
+          "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+          "status": "PASS"
+        }
+      ],
+      "outcome_vetoes": {
+        "home": [
+          "Leaky Home Defense (xGA ≥ 1.65)",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "draw": [
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "away": [
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ]
+      },
+      "filter_warnings": [
+        "11. Star-Shock & Leaky Defense Audit",
+        "12. Official Starting XI Gate (T-60')"
+      ],
+      "analysis_details": {
+        "goals": {
+          "projected_score": "3–1",
+          "home_lambda": 3.03,
+          "away_lambda": 1.43,
+          "total_lambda": 4.46,
+          "top_scores": [
+            {
+              "score": "3–1",
+              "prob": 7.7
+            },
+            {
+              "score": "2–1",
+              "prob": 7.6
+            },
+            {
+              "score": "4–1",
+              "prob": 5.8
+            },
+            {
+              "score": "1–1",
+              "prob": 5.6
+            }
+          ],
+          "over_2_5": 74.7,
+          "over_3_5": 62.6,
+          "btts": 73,
+          "corners_lambda": 11.4
+        },
+        "home": {
+          "formation": "4-2-3-1",
+          "xg": null,
+          "xga": null,
+          "rest_days": 21.9
+        },
+        "away": {
+          "formation": "3-4-2-1",
+          "xg": null,
+          "xga": null,
+          "rest_days": null
+        },
+        "absences": [
+          {
+            "team": "Atalanta",
+            "player": "Giacomo Raspadori",
+            "tier": "Tier A",
+            "status": "OUT"
+          },
+          {
+            "team": "Atalanta",
+            "player": "Marco Carnesecchi",
+            "tier": "Tier A",
+            "status": "OUT"
+          },
+          {
+            "team": "Atalanta",
+            "player": "Isak Hien",
+            "tier": "Tier A",
+            "status": "DOUBTFUL"
+          },
+          {
+            "team": "Genoa",
+            "player": "Leo Østigård",
+            "tier": "Tier A",
+            "status": "OUT"
+          }
+        ],
+        "weather": {
+          "city": "Bergamo",
+          "condition": "Dry / Good Pitch",
+          "temp_c": 5.8,
+          "wind_kmh": 4,
+          "rain_prob": 0
+        },
+        "personas": {
+          "neville": "Structural spacing pits Atalanta's 4-2-3-1 (xGA DATA GAP/90, CS DATA GAP%) against Genoa's 3-4-2-1 (xGA DATA GAP/90).",
+          "henry": "Verticality audit (Mercurius Index 1.12): Atalanta DATA GAP xG & DATA GAP box touches/90 vs Genoa DATA GAP xG & DATA GAP box touches/90. Projects 4.46 goal λ (O3.5 62.6%, O4.5 41.8%) & 11.4 corners.",
+          "keane": "Mentality & discipline (Ref: Luca Pairetto): Final-3rd recoveries DATA GAP/90 vs DATA GAP/90. Rest: 21.9d vs ?d."
+        },
+        "filters": [
+          {
+            "name": "1. Bookmaker Trap Veto",
+            "status": "PASS",
+            "detail": "Live consensus (DraftKings): H 1.8 / D 3.75 / A 3.9 (λ anchored)."
+          },
+          {
+            "name": "2. European Hangover & Wed–Sat Fatigue",
+            "status": "PASS",
+            "detail": "Normal rest: Atalanta 21.9d vs Genoa nulld."
+          },
+          {
+            "name": "3. Stylistic Matchup Priority",
+            "status": "PASS",
+            "detail": "Shape clash: 4-2-3-1 (GAP% poss) vs 3-4-2-1 (GAP% poss) · Mercurius Attack Index 1.12."
+          },
+          {
+            "name": "4. Derby & Balanced Match Rule",
+            "status": "PASS",
+            "detail": "Clear separation (69% vs 15%)."
+          },
+          {
+            "name": "5. Atmosphere Illusion Filter",
+            "status": "PASS",
+            "detail": "Home projection supported by underlying telemetry."
+          },
+          {
+            "name": "6. Mirassol Rule (Defensive Walls)",
+            "status": "PASS",
+            "detail": "No dual elite low-xGA lock."
+          },
+          {
+            "name": "7. France Rule (Sterile Possession)",
+            "status": "PASS",
+            "detail": "No extreme sterile-possession breach."
+          },
+          {
+            "name": "8. Foundation Rule (Home Fortress)",
+            "status": "PASS",
+            "detail": "Host outside Top-3 fortress tier."
+          },
+          {
+            "name": "9. Friendly & Volatile League Veto",
+            "status": "PASS",
+            "detail": "Competitive tournament verified (Serie A)."
+          },
+          {
+            "name": "10. Motivation & UEFA Strength Index",
+            "status": "PASS",
+            "detail": "Dynamic League Baseline: 1.38 xG/team · 4.8 corners/team (prior)."
+          },
+          {
+            "name": "11. Star-Shock & Leaky Defense Audit",
+            "status": "WARN",
+            "detail": "Leaky defense flagged (Atalanta xGA null) — win/DNB guarded."
+          },
+          {
+            "name": "12. Official Starting XI Gate (T-60')",
+            "status": "WARN",
+            "detail": "PROJECTED XI (WAIT T-60') — BELUM termasuk susunan pemain resmi; stake dikunci 50% sampai XI rilis di T-75'/T-60' (Histori: Confirmed XI 85.7% vs Pre-XI 60.7%)."
+          },
+          {
+            "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+            "status": "PASS",
+            "detail": "☀️ Bergamo: Dry / Good Pitch (5.8°C · Rain 0mm / 0% · Wind 4 km/h)."
+          }
+        ],
+        "failure_condition": "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
+        "live_hedge_trigger": "If 0-0 at 55' with live xG < 0.75, hedge partially into Under 1.5."
+      }
+    },
+    {
+      "match_id": "5749784",
+      "league": "Serie A",
+      "country_code": "ITA",
+      "home": "Juventus",
+      "away": "Monza",
+      "kickoff_utc": "2026-12-14T19:45:00.000Z",
+      "generated_at": "2026-12-14T16:13:39.302Z",
+      "xi_confirmed": false,
+      "bookmaker_anchored": true,
+      "vetoed": false,
+      "probabilities": {
+        "home": 0.5257548845470693,
+        "draw": 0.2548845470692717,
+        "away": 0.21936056838365894
+      },
+      "raw_probabilities": {
+        "home": 0.5710000000000001,
+        "draw": 0.23600000000000002,
+        "away": 0.193
+      },
+      "bookmaker_1x2": {
+        "home": 0.67545078998375,
+        "draw": 0.20116686571255166,
+        "away": 0.12338234430369834
+      },
+      "totals": {
+        "over_2_5": 0.5820000000000001,
+        "under_2_5": 0.4179999999999999,
+        "over_3_5": 0.396,
+        "under_3_5": 0.604,
+        "btts_yes": 0.589,
+        "btts_no": 0.41100000000000003
+      },
+      "home_team_id": "9885",
+      "away_team_id": "6504",
+      "league_id": "55",
+      "has_xg_data": false,
+      "data_confidence": 58,
+      "chaos_index": 62,
+      "home_lambda": 2,
+      "away_lambda": 1.1,
+      "projected_score": "1–1",
+      "tier_code": "TIER_3",
+      "primary_bet": "Double Chance 1X (Juventus)",
+      "fatigue_flagged": false,
+      "star_shock": true,
+      "home_injury_shock": true,
+      "away_injury_shock": false,
+      "drift_trap": false,
+      "balanced_1x2_veto": false,
+      "veto_1x2": false,
+      "foundation_home_fortress": false,
+      "standard_filters": [
+        {
+          "name": "1. Bookmaker Trap Veto",
+          "status": "PASS"
+        },
+        {
+          "name": "2. European Hangover & Wed–Sat Fatigue",
+          "status": "PASS"
+        },
+        {
+          "name": "3. Stylistic Matchup Priority",
+          "status": "PASS"
+        },
+        {
+          "name": "4. Derby & Balanced Match Rule",
+          "status": "PASS"
+        },
+        {
+          "name": "5. Atmosphere Illusion Filter",
+          "status": "PASS"
+        },
+        {
+          "name": "6. Mirassol Rule (Defensive Walls)",
+          "status": "PASS"
+        },
+        {
+          "name": "7. France Rule (Sterile Possession)",
+          "status": "PASS"
+        },
+        {
+          "name": "8. Foundation Rule (Home Fortress)",
+          "status": "PASS"
+        },
+        {
+          "name": "9. Friendly & Volatile League Veto",
+          "status": "PASS"
+        },
+        {
+          "name": "10. Motivation & UEFA Strength Index",
+          "status": "PASS"
+        },
+        {
+          "name": "11. Star-Shock & Leaky Defense Audit",
+          "status": "WARN"
+        },
+        {
+          "name": "12. Official Starting XI Gate (T-60')",
+          "status": "WARN"
+        },
+        {
+          "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+          "status": "PASS"
+        }
+      ],
+      "outcome_vetoes": {
+        "home": [
+          "Home Squad Crisis / Star-Shock",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "draw": [
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "away": [
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ]
+      },
+      "filter_warnings": [
+        "11. Star-Shock & Leaky Defense Audit",
+        "12. Official Starting XI Gate (T-60')"
+      ],
+      "analysis_details": {
+        "goals": {
+          "projected_score": "1–1",
+          "home_lambda": 2,
+          "away_lambda": 1.1,
+          "total_lambda": 3.1,
+          "top_scores": [
+            {
+              "score": "1–1",
+              "prob": 11
+            },
+            {
+              "score": "2–1",
+              "prob": 9.9
+            },
+            {
+              "score": "2–0",
+              "prob": 9
+            },
+            {
+              "score": "1–0",
+              "prob": 7.9
+            }
+          ],
+          "over_2_5": 58.2,
+          "over_3_5": 39.6,
+          "btts": 58.9,
+          "corners_lambda": 10
+        },
+        "home": {
+          "formation": "3-4-2-1",
+          "xg": null,
+          "xga": null,
+          "rest_days": 18
+        },
+        "away": {
+          "formation": "3-4-2-1",
+          "xg": null,
+          "xga": null,
+          "rest_days": null
+        },
+        "absences": [
+          {
+            "team": "Juventus",
+            "player": "Kenan Yıldız",
+            "tier": "Tier S",
+            "status": "DOUBTFUL"
+          },
+          {
+            "team": "Juventus",
+            "player": "Khéphren Thuram-Ulien",
+            "tier": "Tier S",
+            "status": "OUT"
+          },
+          {
+            "team": "Juventus",
+            "player": "Manuel Locatelli",
+            "tier": "Tier A",
+            "status": "OUT"
+          },
+          {
+            "team": "Juventus",
+            "player": "Randal Kolo Muani",
+            "tier": "Tier S",
+            "status": "OUT"
+          }
+        ],
+        "weather": {
+          "city": "Turin",
+          "condition": "Dry / Good Pitch",
+          "temp_c": 6.1,
+          "wind_kmh": 3.3,
+          "rain_prob": 0
+        },
+        "personas": {
+          "neville": "Structural spacing pits Juventus's 3-4-2-1 (xGA DATA GAP/90, CS DATA GAP%) against Monza's 3-4-2-1 (xGA DATA GAP/90).",
+          "henry": "Verticality audit (Mercurius Index 0.96): Juventus DATA GAP xG & DATA GAP box touches/90 vs Monza DATA GAP xG & DATA GAP box touches/90. Projects 3.10 goal λ (O3.5 39.6%, O4.5 20.3%) & 10.0 corners.",
+          "keane": "Mentality & discipline (Ref: Matteo Marchetti): Final-3rd recoveries DATA GAP/90 vs DATA GAP/90. Rest: 18d vs ?d."
+        },
+        "filters": [
+          {
+            "name": "1. Bookmaker Trap Veto",
+            "status": "PASS",
+            "detail": "Live consensus (DraftKings): H 1.37 / D 4.6 / A 7.5 (λ anchored)."
+          },
+          {
+            "name": "2. European Hangover & Wed–Sat Fatigue",
+            "status": "PASS",
+            "detail": "Normal rest: Juventus 18d vs Monza nulld."
+          },
+          {
+            "name": "3. Stylistic Matchup Priority",
+            "status": "PASS",
+            "detail": "Shape clash: 3-4-2-1 (GAP% poss) vs 3-4-2-1 (GAP% poss) · Mercurius Attack Index 0.96."
+          },
+          {
+            "name": "4. Derby & Balanced Match Rule",
+            "status": "PASS",
+            "detail": "Clear separation (57% vs 19%)."
+          },
+          {
+            "name": "5. Atmosphere Illusion Filter",
+            "status": "PASS",
+            "detail": "Home projection supported by underlying telemetry."
+          },
+          {
+            "name": "6. Mirassol Rule (Defensive Walls)",
+            "status": "PASS",
+            "detail": "No dual elite low-xGA lock."
+          },
+          {
+            "name": "7. France Rule (Sterile Possession)",
+            "status": "PASS",
+            "detail": "No extreme sterile-possession breach."
+          },
+          {
+            "name": "8. Foundation Rule (Home Fortress)",
+            "status": "PASS",
+            "detail": "Host outside Top-3 fortress tier."
+          },
+          {
+            "name": "9. Friendly & Volatile League Veto",
+            "status": "PASS",
+            "detail": "Competitive tournament verified (Serie A)."
+          },
+          {
+            "name": "10. Motivation & UEFA Strength Index",
+            "status": "PASS",
+            "detail": "Dynamic League Baseline: 1.38 xG/team · 4.8 corners/team (prior)."
+          },
+          {
+            "name": "11. Star-Shock & Leaky Defense Audit",
+            "status": "WARN",
+            "detail": "Multiple Tier-S absences detected (Khéphren Thuram-Ulien, Randal Kolo Muani) — attack λ reduced."
+          },
+          {
+            "name": "12. Official Starting XI Gate (T-60')",
+            "status": "WARN",
+            "detail": "PROJECTED XI (WAIT T-60') — BELUM termasuk susunan pemain resmi; stake dikunci 50% sampai XI rilis di T-75'/T-60' (Histori: Confirmed XI 85.7% vs Pre-XI 60.7%)."
+          },
+          {
+            "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+            "status": "PASS",
+            "detail": "☀️ Turin: Dry / Good Pitch (6.1°C · Rain 0mm / 0% · Wind 3.3 km/h)."
+          }
+        ],
+        "failure_condition": "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
+        "live_hedge_trigger": "If backed side trails at HT with <0.45 live xG, protect bankroll."
+      }
+    },
+    {
+      "match_id": "5795560",
+      "league": "Premier League",
+      "country_code": "ENG",
+      "home": "Hull City",
+      "away": "Tottenham Hotspur",
+      "kickoff_utc": "2026-12-14T20:00:00.000Z",
+      "generated_at": "2026-12-14T16:13:39.302Z",
+      "xi_confirmed": false,
+      "bookmaker_anchored": true,
+      "vetoed": true,
+      "probabilities": {
+        "home": 0.30168589174800353,
+        "draw": 0.3451641526175687,
+        "away": 0.35314995563442764
+      },
+      "raw_probabilities": {
+        "home": 0.304,
+        "draw": 0.36200000000000004,
+        "away": 0.33399999999999996
+      },
+      "bookmaker_1x2": {
+        "home": 0.2177521197907271,
+        "draw": 0.2698899512899153,
+        "away": 0.5123579289193578
+      },
+      "totals": {
+        "over_2_5": 0.322,
+        "under_2_5": 0.6779999999999999,
+        "over_3_5": 0.16699999999999998,
+        "under_3_5": 0.833,
+        "btts_yes": 0.359,
+        "btts_no": 0.641
+      },
+      "home_team_id": "8667",
+      "away_team_id": "8586",
+      "league_id": "47",
+      "has_xg_data": false,
+      "data_confidence": 58,
+      "chaos_index": 64,
+      "home_lambda": 0.86,
+      "away_lambda": 0.91,
+      "projected_score": "0–0",
+      "tier_code": "TIER_4",
+      "primary_bet": "Double Chance 2X (Tottenham Hotspur)",
+      "fatigue_flagged": false,
+      "star_shock": true,
+      "home_injury_shock": true,
+      "away_injury_shock": true,
+      "drift_trap": false,
+      "balanced_1x2_veto": true,
+      "veto_1x2": true,
+      "foundation_home_fortress": false,
+      "standard_filters": [
+        {
+          "name": "1. Bookmaker Trap Veto",
+          "status": "PASS"
+        },
+        {
+          "name": "2. European Hangover & Wed–Sat Fatigue",
+          "status": "DATA GAP"
+        },
+        {
+          "name": "3. Stylistic Matchup Priority",
+          "status": "PASS"
+        },
+        {
+          "name": "4. Derby & Balanced Match Rule",
+          "status": "WARN"
+        },
+        {
+          "name": "5. Atmosphere Illusion Filter",
+          "status": "PASS"
+        },
+        {
+          "name": "6. Mirassol Rule (Defensive Walls)",
+          "status": "PASS"
+        },
+        {
+          "name": "7. France Rule (Sterile Possession)",
+          "status": "PASS"
+        },
+        {
+          "name": "8. Foundation Rule (Home Fortress)",
+          "status": "PASS"
+        },
+        {
+          "name": "9. Friendly & Volatile League Veto",
+          "status": "PASS"
+        },
+        {
+          "name": "10. Motivation & UEFA Strength Index",
+          "status": "PASS"
+        },
+        {
+          "name": "11. Star-Shock & Leaky Defense Audit",
+          "status": "WARN"
+        },
+        {
+          "name": "12. Official Starting XI Gate (T-60')",
+          "status": "WARN"
+        },
+        {
+          "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+          "status": "PASS"
+        }
+      ],
+      "outcome_vetoes": {
+        "home": [
+          "1X2 vetoed by Trap/Balanced Filter",
+          "Home Squad Crisis / Star-Shock",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "draw": [
+          "1X2 vetoed by Trap/Balanced Filter",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "away": [
+          "1X2 vetoed by Trap/Balanced Filter",
+          "Away Squad Crisis / Star-Shock",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ]
+      },
+      "filter_warnings": [
+        "4. Derby & Balanced Match Rule",
+        "11. Star-Shock & Leaky Defense Audit",
+        "12. Official Starting XI Gate (T-60')"
+      ],
+      "analysis_details": {
+        "goals": {
+          "projected_score": "0–0",
+          "home_lambda": 0.86,
+          "away_lambda": 0.91,
+          "total_lambda": 1.77,
+          "top_scores": [
+            {
+              "score": "0–0",
+              "prob": 18.5
+            },
+            {
+              "score": "1–1",
+              "prob": 14.8
+            },
+            {
+              "score": "0–1",
+              "prob": 14.1
+            },
+            {
+              "score": "1–0",
+              "prob": 13.2
+            }
+          ],
+          "over_2_5": 32.2,
+          "over_3_5": 16.7,
+          "btts": 35.9,
+          "corners_lambda": 8.5
+        },
+        "home": {
+          "formation": "5-4-1",
+          "xg": null,
+          "xga": null,
+          "rest_days": null
+        },
+        "away": {
+          "formation": "4-2-3-1",
+          "xg": null,
+          "xga": null,
+          "rest_days": null
+        },
+        "absences": [
+          {
+            "team": "Hull City",
+            "player": "Joe Gelhardt",
+            "tier": "Tier A",
+            "status": "DOUBTFUL"
+          },
+          {
+            "team": "Hull City",
+            "player": "Tim Iroegbunam",
+            "tier": "Tier A",
+            "status": "OUT"
+          },
+          {
+            "team": "Tottenham Hotspur",
+            "player": "Mykhaylo Mudryk",
+            "tier": "Tier A",
+            "status": "OUT"
+          },
+          {
+            "team": "Tottenham Hotspur",
+            "player": "Xavi Simons",
+            "tier": "Tier S",
+            "status": "OUT"
+          },
+          {
+            "team": "Tottenham Hotspur",
+            "player": "Sávio",
+            "tier": "Tier S",
+            "status": "OUT"
+          },
+          {
+            "team": "Tottenham Hotspur",
+            "player": "Wilson Odobert",
+            "tier": "Tier A",
+            "status": "OUT"
+          }
+        ],
+        "weather": {
+          "city": "Hull",
+          "condition": "Dry / Good Pitch",
+          "temp_c": 11.3,
+          "wind_kmh": 18.4,
+          "rain_prob": 52
+        },
+        "personas": {
+          "neville": "Structural spacing pits Hull City's 5-4-1 (xGA DATA GAP/90, CS DATA GAP%) against Tottenham Hotspur's 4-2-3-1 (xGA DATA GAP/90).",
+          "henry": "Verticality audit (Mercurius Index 0.8): Hull City DATA GAP xG & DATA GAP box touches/90 vs Tottenham Hotspur DATA GAP xG & DATA GAP box touches/90. Projects 1.77 goal λ (O3.5 16.7%, O4.5 7.3%) & 8.5 corners.",
+          "keane": "Mentality & discipline (Ref: Tony Harrington): Final-3rd recoveries DATA GAP/90 vs DATA GAP/90. Rest: ?d vs ?d."
+        },
+        "filters": [
+          {
+            "name": "1. Bookmaker Trap Veto",
+            "status": "PASS",
+            "detail": "Live consensus (DraftKings): H 4.4 / D 3.55 / A 1.87 (λ anchored)."
+          },
+          {
+            "name": "2. European Hangover & Wed–Sat Fatigue",
+            "status": "DATA GAP",
+            "detail": "Rest calendar DATA GAP."
+          },
+          {
+            "name": "3. Stylistic Matchup Priority",
+            "status": "PASS",
+            "detail": "Shape clash: 5-4-1 (GAP% poss) vs 4-2-3-1 (GAP% poss) · Mercurius Attack Index 0.8."
+          },
+          {
+            "name": "4. Derby & Balanced Match Rule",
+            "status": "WARN",
+            "detail": "50/50 tactical balance — straight 1X2 downgraded; pivot to Quarter AH / DNB / Goals / Corners."
+          },
+          {
+            "name": "5. Atmosphere Illusion Filter",
+            "status": "PASS",
+            "detail": "Home projection supported by underlying telemetry."
+          },
+          {
+            "name": "6. Mirassol Rule (Defensive Walls)",
+            "status": "PASS",
+            "detail": "No dual elite low-xGA lock."
+          },
+          {
+            "name": "7. France Rule (Sterile Possession)",
+            "status": "PASS",
+            "detail": "No extreme sterile-possession breach."
+          },
+          {
+            "name": "8. Foundation Rule (Home Fortress)",
+            "status": "PASS",
+            "detail": "Host outside Top-3 fortress tier."
+          },
+          {
+            "name": "9. Friendly & Volatile League Veto",
+            "status": "PASS",
+            "detail": "Competitive tournament verified (Premier League)."
+          },
+          {
+            "name": "10. Motivation & UEFA Strength Index",
+            "status": "PASS",
+            "detail": "Dynamic League Baseline: 1.38 xG/team · 4.8 corners/team (prior)."
+          },
+          {
+            "name": "11. Star-Shock & Leaky Defense Audit",
+            "status": "WARN",
+            "detail": "Multiple Tier-S absences detected (Xavi Simons, Sávio) — attack λ reduced."
+          },
+          {
+            "name": "12. Official Starting XI Gate (T-60')",
+            "status": "WARN",
+            "detail": "PROJECTED XI (WAIT T-60') — BELUM termasuk susunan pemain resmi; stake dikunci 50% sampai XI rilis di T-75'/T-60' (Histori: Confirmed XI 85.7% vs Pre-XI 60.7%)."
+          },
+          {
+            "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+            "status": "PASS",
+            "detail": "☀️ Hull: Dry / Good Pitch (11.3°C · Rain 0mm / 52% · Wind 18.4 km/h)."
+          }
+        ],
+        "failure_condition": "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
+        "live_hedge_trigger": "If backed side trails at HT with <0.45 live xG, protect bankroll."
+      }
+    },
+    {
+      "match_id": "5868165",
+      "league": "LaLiga",
+      "country_code": "ESP",
+      "home": "Espanyol",
+      "away": "Celta Vigo",
+      "kickoff_utc": "2026-12-14T20:00:00.000Z",
+      "generated_at": "2026-12-14T16:13:39.302Z",
+      "xi_confirmed": false,
+      "bookmaker_anchored": true,
+      "vetoed": false,
+      "probabilities": {
+        "home": 0.43161634103019536,
+        "draw": 0.3392539964476021,
+        "away": 0.2291296625222025
+      },
+      "raw_probabilities": {
+        "home": 0.479,
+        "draw": 0.34700000000000003,
+        "away": 0.174
+      },
+      "bookmaker_1x2": {
+        "home": 0.3608682544467893,
+        "draw": 0.3035875791377751,
+        "away": 0.33554416641543566
+      },
+      "totals": {
+        "over_2_5": 0.305,
+        "under_2_5": 0.6950000000000001,
+        "over_3_5": 0.158,
+        "under_3_5": 0.842,
+        "btts_yes": 0.308,
+        "btts_no": 0.692
+      },
+      "home_team_id": "8558",
+      "away_team_id": "9910",
+      "league_id": "87",
+      "has_xg_data": false,
+      "data_confidence": 58,
+      "chaos_index": 52,
+      "home_lambda": 1.13,
+      "away_lambda": 0.57,
+      "projected_score": "0–0",
+      "tier_code": "TIER_3",
+      "primary_bet": "Asian Handicap 2 (+1) · Celta Vigo",
+      "fatigue_flagged": false,
+      "star_shock": true,
+      "home_injury_shock": true,
+      "away_injury_shock": false,
+      "drift_trap": false,
+      "balanced_1x2_veto": false,
+      "veto_1x2": false,
+      "foundation_home_fortress": false,
+      "standard_filters": [
+        {
+          "name": "1. Bookmaker Trap Veto",
+          "status": "PASS"
+        },
+        {
+          "name": "2. European Hangover & Wed–Sat Fatigue",
+          "status": "DATA GAP"
+        },
+        {
+          "name": "3. Stylistic Matchup Priority",
+          "status": "PASS"
+        },
+        {
+          "name": "4. Derby & Balanced Match Rule",
+          "status": "PASS"
+        },
+        {
+          "name": "5. Atmosphere Illusion Filter",
+          "status": "PASS"
+        },
+        {
+          "name": "6. Mirassol Rule (Defensive Walls)",
+          "status": "PASS"
+        },
+        {
+          "name": "7. France Rule (Sterile Possession)",
+          "status": "PASS"
+        },
+        {
+          "name": "8. Foundation Rule (Home Fortress)",
+          "status": "PASS"
+        },
+        {
+          "name": "9. Friendly & Volatile League Veto",
+          "status": "PASS"
+        },
+        {
+          "name": "10. Motivation & UEFA Strength Index",
+          "status": "PASS"
+        },
+        {
+          "name": "11. Star-Shock & Leaky Defense Audit",
+          "status": "WARN"
+        },
+        {
+          "name": "12. Official Starting XI Gate (T-60')",
+          "status": "WARN"
+        },
+        {
+          "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+          "status": "PASS"
+        }
+      ],
+      "outcome_vetoes": {
+        "home": [
+          "Home Squad Crisis / Star-Shock",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "draw": [
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "away": [
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ]
+      },
+      "filter_warnings": [
+        "11. Star-Shock & Leaky Defense Audit",
+        "12. Official Starting XI Gate (T-60')"
+      ],
+      "analysis_details": {
+        "goals": {
+          "projected_score": "0–0",
+          "home_lambda": 1.13,
+          "away_lambda": 0.57,
+          "total_lambda": 1.7,
+          "top_scores": [
+            {
+              "score": "0–0",
+              "prob": 19.6
+            },
+            {
+              "score": "1–0",
+              "prob": 19.3
+            },
+            {
+              "score": "1–1",
+              "prob": 13.1
+            },
+            {
+              "score": "2–0",
+              "prob": 11.6
+            }
+          ],
+          "over_2_5": 30.5,
+          "over_3_5": 15.8,
+          "btts": 30.8,
+          "corners_lambda": 8.5
+        },
+        "home": {
+          "formation": "3-5-2",
+          "xg": null,
+          "xga": null,
+          "rest_days": null
+        },
+        "away": {
+          "formation": "3-4-3",
+          "xg": null,
+          "xga": null,
+          "rest_days": 18.1
+        },
+        "absences": [
+          {
+            "team": "Espanyol",
+            "player": "Urko González",
+            "tier": "Tier A",
+            "status": "OUT"
+          },
+          {
+            "team": "Espanyol",
+            "player": "Omar El Hilali",
+            "tier": "Tier A",
+            "status": "OUT"
+          }
+        ],
+        "weather": {
+          "city": "Cornellà de Llobregat",
+          "condition": "Dry / Good Pitch",
+          "temp_c": 9.4,
+          "wind_kmh": 6.6,
+          "rain_prob": 0
+        },
+        "personas": {
+          "neville": "Structural spacing pits Espanyol's 3-5-2 (xGA DATA GAP/90, CS DATA GAP%) against Celta Vigo's 3-4-3 (xGA DATA GAP/90).",
+          "henry": "Verticality audit (Mercurius Index 0.79): Espanyol DATA GAP xG & DATA GAP box touches/90 vs Celta Vigo DATA GAP xG & DATA GAP box touches/90. Projects 1.70 goal λ (O3.5 15.8%, O4.5 7.3%) & 8.5 corners.",
+          "keane": "Mentality & discipline (Ref: César Soto Grado): Final-3rd recoveries DATA GAP/90 vs DATA GAP/90. Rest: ?d vs 18.1d."
+        },
+        "filters": [
+          {
+            "name": "1. Bookmaker Trap Veto",
+            "status": "PASS",
+            "detail": "Live consensus (DraftKings): H 2.65 / D 3.15 / A 2.85 (λ anchored)."
+          },
+          {
+            "name": "2. European Hangover & Wed–Sat Fatigue",
+            "status": "DATA GAP",
+            "detail": "Rest calendar DATA GAP."
+          },
+          {
+            "name": "3. Stylistic Matchup Priority",
+            "status": "PASS",
+            "detail": "Shape clash: 3-5-2 (GAP% poss) vs 3-4-3 (GAP% poss) · Mercurius Attack Index 0.79."
+          },
+          {
+            "name": "4. Derby & Balanced Match Rule",
+            "status": "PASS",
+            "detail": "Clear separation (48% vs 17%)."
+          },
+          {
+            "name": "5. Atmosphere Illusion Filter",
+            "status": "PASS",
+            "detail": "Home projection supported by underlying telemetry."
+          },
+          {
+            "name": "6. Mirassol Rule (Defensive Walls)",
+            "status": "PASS",
+            "detail": "No dual elite low-xGA lock."
+          },
+          {
+            "name": "7. France Rule (Sterile Possession)",
+            "status": "PASS",
+            "detail": "No extreme sterile-possession breach."
+          },
+          {
+            "name": "8. Foundation Rule (Home Fortress)",
+            "status": "PASS",
+            "detail": "Host outside Top-3 fortress tier."
+          },
+          {
+            "name": "9. Friendly & Volatile League Veto",
+            "status": "PASS",
+            "detail": "Competitive tournament verified (LaLiga)."
+          },
+          {
+            "name": "10. Motivation & UEFA Strength Index",
+            "status": "PASS",
+            "detail": "Dynamic League Baseline: 1.38 xG/team · 4.8 corners/team (prior)."
+          },
+          {
+            "name": "11. Star-Shock & Leaky Defense Audit",
+            "status": "WARN",
+            "detail": "Multiple Tier-S absences detected () — attack λ reduced."
+          },
+          {
+            "name": "12. Official Starting XI Gate (T-60')",
+            "status": "WARN",
+            "detail": "PROJECTED XI (WAIT T-60') — BELUM termasuk susunan pemain resmi; stake dikunci 50% sampai XI rilis di T-75'/T-60' (Histori: Confirmed XI 85.7% vs Pre-XI 60.7%)."
+          },
+          {
+            "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+            "status": "PASS",
+            "detail": "☀️ Cornellà de Llobregat: Dry / Good Pitch (9.4°C · Rain 0mm / 0% · Wind 6.6 km/h)."
+          }
+        ],
+        "failure_condition": "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
+        "live_hedge_trigger": "If backed side trails at HT with <0.45 live xG, protect bankroll."
+      }
+    },
+    {
+      "match_id": "5887706",
+      "league": "Liga Portugal",
+      "country_code": "POR",
+      "home": "Benfica",
+      "away": "Braga",
+      "kickoff_utc": "2026-12-14T20:15:00.000Z",
+      "generated_at": "2026-12-14T16:13:39.302Z",
+      "xi_confirmed": false,
+      "bookmaker_anchored": true,
+      "vetoed": false,
+      "probabilities": {
+        "home": 0.3691215616681456,
+        "draw": 0.259094942324756,
+        "away": 0.37178349600709854
+      },
+      "raw_probabilities": {
+        "home": 0.332,
+        "draw": 0.244,
+        "away": 0.424
+      },
+      "bookmaker_1x2": {
+        "home": 0.6769302181649389,
+        "draw": 0.18845737273711902,
+        "away": 0.13461240909794214
+      },
+      "totals": {
+        "over_2_5": 0.644,
+        "under_2_5": 0.356,
+        "over_3_5": 0.46,
+        "under_3_5": 0.54,
+        "btts_yes": 0.685,
+        "btts_no": 0.31499999999999995
+      },
+      "home_team_id": "9772",
+      "away_team_id": "10264",
+      "league_id": "61",
+      "has_xg_data": false,
+      "data_confidence": 63,
+      "chaos_index": 52,
+      "home_lambda": 1.62,
+      "away_lambda": 1.84,
+      "projected_score": "1–1",
+      "tier_code": "TIER_3",
+      "primary_bet": "Asian Handicap 1 (+1) · Benfica",
+      "fatigue_flagged": false,
+      "star_shock": true,
+      "home_injury_shock": true,
+      "away_injury_shock": false,
+      "drift_trap": false,
+      "balanced_1x2_veto": false,
+      "veto_1x2": false,
+      "foundation_home_fortress": false,
+      "standard_filters": [
+        {
+          "name": "1. Bookmaker Trap Veto",
+          "status": "PASS"
+        },
+        {
+          "name": "2. European Hangover & Wed–Sat Fatigue",
+          "status": "PASS"
+        },
+        {
+          "name": "3. Stylistic Matchup Priority",
+          "status": "PASS"
+        },
+        {
+          "name": "4. Derby & Balanced Match Rule",
+          "status": "PASS"
+        },
+        {
+          "name": "5. Atmosphere Illusion Filter",
+          "status": "PASS"
+        },
+        {
+          "name": "6. Mirassol Rule (Defensive Walls)",
+          "status": "PASS"
+        },
+        {
+          "name": "7. France Rule (Sterile Possession)",
+          "status": "PASS"
+        },
+        {
+          "name": "8. Foundation Rule (Home Fortress)",
+          "status": "PASS"
+        },
+        {
+          "name": "9. Friendly & Volatile League Veto",
+          "status": "PASS"
+        },
+        {
+          "name": "10. Motivation & UEFA Strength Index",
+          "status": "PASS"
+        },
+        {
+          "name": "11. Star-Shock & Leaky Defense Audit",
+          "status": "WARN"
+        },
+        {
+          "name": "12. Official Starting XI Gate (T-60')",
+          "status": "WARN"
+        },
+        {
+          "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+          "status": "PASS"
+        }
+      ],
+      "outcome_vetoes": {
+        "home": [
+          "Home Squad Crisis / Star-Shock",
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "draw": [
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ],
+        "away": [
+          "Thin League Data (No xG/Corners Table)",
+          "Learned Pre-XI Haircut (-4)",
+          "xG-Gap Haircut (-5)"
+        ]
+      },
+      "filter_warnings": [
+        "11. Star-Shock & Leaky Defense Audit",
+        "12. Official Starting XI Gate (T-60')"
+      ],
+      "analysis_details": {
+        "goals": {
+          "projected_score": "1–1",
+          "home_lambda": 1.62,
+          "away_lambda": 1.84,
+          "total_lambda": 3.46,
+          "top_scores": [
+            {
+              "score": "1–1",
+              "prob": 10.4
+            },
+            {
+              "score": "1–2",
+              "prob": 8.6
+            },
+            {
+              "score": "2–1",
+              "prob": 7.6
+            },
+            {
+              "score": "2–2",
+              "prob": 7
+            }
+          ],
+          "over_2_5": 64.4,
+          "over_3_5": 46,
+          "btts": 68.5,
+          "corners_lambda": 10.3
+        },
+        "home": {
+          "formation": "4-2-3-1",
+          "xg": null,
+          "xga": null,
+          "rest_days": 22
+        },
+        "away": {
+          "formation": "4-2-3-1",
+          "xg": null,
+          "xga": null,
+          "rest_days": 23
+        },
+        "absences": [
+          {
+            "team": "Benfica",
+            "player": "Tomás Araújo",
+            "tier": "Tier S",
+            "status": "OUT"
+          },
+          {
+            "team": "Benfica",
+            "player": "Leandro Barreiro",
+            "tier": "Tier A",
+            "status": "OUT"
+          },
+          {
+            "team": "Benfica",
+            "player": "Jhon Durán",
+            "tier": "Tier A",
+            "status": "OUT"
+          }
+        ],
+        "weather": {
+          "city": "Lisboa",
+          "condition": "Dry / Good Pitch",
+          "temp_c": 23.9,
+          "wind_kmh": 8.7,
+          "rain_prob": 59
+        },
+        "personas": {
+          "neville": "Structural spacing pits Benfica's 4-2-3-1 (xGA DATA GAP/90, CS DATA GAP%) against Braga's 4-2-3-1 (xGA DATA GAP/90).",
+          "henry": "Verticality audit (Mercurius Index 1): Benfica DATA GAP xG & DATA GAP box touches/90 vs Braga DATA GAP xG & DATA GAP box touches/90. Projects 3.46 goal λ (O3.5 46%, O4.5 25.7%) & 10.3 corners.",
+          "keane": "Mentality & discipline (Ref: David Silva): Final-3rd recoveries DATA GAP/90 vs DATA GAP/90. Rest: 22d vs 23d."
+        },
+        "filters": [
+          {
+            "name": "1. Bookmaker Trap Veto",
+            "status": "PASS",
+            "detail": "Live consensus (DraftKings): H 1.392 / D 5 / A 7 (λ anchored)."
+          },
+          {
+            "name": "2. European Hangover & Wed–Sat Fatigue",
+            "status": "PASS",
+            "detail": "Normal rest: Benfica 22d vs Braga 23d."
+          },
+          {
+            "name": "3. Stylistic Matchup Priority",
+            "status": "PASS",
+            "detail": "Shape clash: 4-2-3-1 (GAP% poss) vs 4-2-3-1 (GAP% poss) · Mercurius Attack Index 1."
+          },
+          {
+            "name": "4. Derby & Balanced Match Rule",
+            "status": "PASS",
+            "detail": "Clear separation (33% vs 42%)."
+          },
+          {
+            "name": "5. Atmosphere Illusion Filter",
+            "status": "PASS",
+            "detail": "Home projection supported by underlying telemetry."
+          },
+          {
+            "name": "6. Mirassol Rule (Defensive Walls)",
+            "status": "PASS",
+            "detail": "No dual elite low-xGA lock."
+          },
+          {
+            "name": "7. France Rule (Sterile Possession)",
+            "status": "PASS",
+            "detail": "No extreme sterile-possession breach."
+          },
+          {
+            "name": "8. Foundation Rule (Home Fortress)",
+            "status": "PASS",
+            "detail": "Host outside Top-3 fortress tier."
+          },
+          {
+            "name": "9. Friendly & Volatile League Veto",
+            "status": "PASS",
+            "detail": "Competitive tournament verified (Liga Portugal)."
+          },
+          {
+            "name": "10. Motivation & UEFA Strength Index",
+            "status": "PASS",
+            "detail": "Dynamic League Baseline: 1.38 xG/team · 4.8 corners/team (prior)."
+          },
+          {
+            "name": "11. Star-Shock & Leaky Defense Audit",
+            "status": "WARN",
+            "detail": "Multiple Tier-S absences detected (Tomás Araújo) — attack λ reduced."
+          },
+          {
+            "name": "12. Official Starting XI Gate (T-60')",
+            "status": "WARN",
+            "detail": "PROJECTED XI (WAIT T-60') — BELUM termasuk susunan pemain resmi; stake dikunci 50% sampai XI rilis di T-75'/T-60' (Histori: Confirmed XI 85.7% vs Pre-XI 60.7%)."
+          },
+          {
+            "name": "13. Matchday Weather & Pitch (Open-Meteo)",
+            "status": "PASS",
+            "detail": "☀️ Lisboa: Dry / Good Pitch (23.9°C · Rain 0.1mm / 59% · Wind 8.7 km/h)."
+          }
+        ],
+        "failure_condition": "Poor finishing variance vs xG or conservative 0-0 HT stalemate.",
+        "live_hedge_trigger": "If backed side trails at HT with <0.45 live xG, protect bankroll."
+      }
+    }
+  ]
 }
