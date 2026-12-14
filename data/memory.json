@@ -1,6 +1,6 @@
 {
   "version": "OBSIDIAN_V18_7",
-  "exported_at": "2026-12-14T17:59:56.775Z",
+  "exported_at": "2026-12-14T20:02:29.401Z",
   "predictions": [
     {
       "value_banker": {
@@ -2290,7 +2290,8 @@
               "reason": "Menunggu XI resmi",
               "sample": 0,
               "odds_source": null,
-              "odds_updated_at": null
+              "odds_updated_at": null,
+              "won": false
             },
             {
               "key": "over_2_5",
@@ -2307,7 +2308,8 @@
               "reason": "Menunggu XI resmi",
               "sample": 0,
               "odds_source": "DraftKings",
-              "odds_updated_at": null
+              "odds_updated_at": null,
+              "won": true
             },
             {
               "key": "over_3_5",
@@ -2324,7 +2326,8 @@
               "reason": "Menunggu XI resmi",
               "sample": 0,
               "odds_source": null,
-              "odds_updated_at": null
+              "odds_updated_at": null,
+              "won": false
             },
             {
               "key": "home_over_0_5",
@@ -2341,7 +2344,8 @@
               "reason": "Menunggu XI resmi",
               "sample": 0,
               "odds_source": null,
-              "odds_updated_at": null
+              "odds_updated_at": null,
+              "won": true
             },
             {
               "key": "over_1_5",
@@ -2358,7 +2362,8 @@
               "reason": "Menunggu XI resmi",
               "sample": 0,
               "odds_source": null,
-              "odds_updated_at": null
+              "odds_updated_at": null,
+              "won": true
             },
             {
               "key": "over_4_5",
@@ -2375,7 +2380,8 @@
               "reason": "Menunggu XI resmi",
               "sample": 0,
               "odds_source": null,
-              "odds_updated_at": null
+              "odds_updated_at": null,
+              "won": false
             },
             {
               "key": "under_3_5",
@@ -2392,7 +2398,8 @@
               "reason": "Menunggu XI resmi",
               "sample": 0,
               "odds_source": null,
-              "odds_updated_at": null
+              "odds_updated_at": null,
+              "won": true
             },
             {
               "key": "under_2_5",
@@ -2409,7 +2416,8 @@
               "reason": "Menunggu XI resmi",
               "sample": 0,
               "odds_source": "DraftKings",
-              "odds_updated_at": null
+              "odds_updated_at": null,
+              "won": false
             }
           ],
           "pick": null,
@@ -2487,18 +2495,34 @@
         "referee": "Luca Pairetto",
         "league_avg_goals": 1.38
       },
-      "status": "PENDING",
+      "status": "LOST",
       "closing_odds": null,
       "clv_pct": null,
-      "actual_home_goals": null,
-      "actual_away_goals": null,
+      "actual_home_goals": 3,
+      "actual_away_goals": 0,
       "actual_home_corners": null,
       "actual_away_corners": null,
       "actual_1h_goals": null,
-      "pnl_units": null,
-      "brier_score": null,
-      "post_mortem": null,
-      "created_at": "2026-12-14T16:13:37.418Z"
+      "pnl_units": -0.38,
+      "brier_score": 0.58217,
+      "post_mortem": {
+        "root_cause": "LINEUP_ROTATION_SHOCK",
+        "goal_residual": -1.46,
+        "corner_residual": null,
+        "missed_value_tags": [
+          "Atalanta AH -1.5",
+          "Atalanta IT O2.5"
+        ],
+        "missed_value_note": "Skor 3–0 (3 gol) melebihi safe line (Individual Total 2 Over (0.5) · Genoa, Fair 1.31) — market value lebih tinggi yang tembus: Atalanta AH -1.5, Atalanta IT O2.5 (sinyal pra-match: totλ 4.46, |Δλ| 1.60).",
+        "what": "Individual Total 2 Over (0.5) · Genoa (76.3%, Fair 1.31) -> LOST. Skor aktual 3–0 vs proyeksi 3–1.",
+        "who": "Deviasi terbesar di Genoa (0 gol vs 1.43 λ, -1.43) · Absen: Giacomo Raspadori (Atalanta, Tier A), Marco Carnesecchi (Atalanta, Tier A).",
+        "when": "2026-12-14 (21:30 AMT / 00:30 WIB) · Status XI: PROJECTED XI (WAIT T-60') · Rest: 21.9d vs ?d.",
+        "where": "Serie A (New Balance Arena · Ref: Luca Pairetto).",
+        "why": "Prediksi dibuat sebelum XI resmi (PROJECTED XI (WAIT T-60')) dengan absensi penting (Giacomo Raspadori (Atalanta, Tier A), Marco Carnesecchi (Atalanta, Tier A)) — perubahan komposisi starter memengaruhi output gol (3–0 vs proj 3–1).",
+        "how": "Naikkan penalti Pre-XI & tunggu CONFIRMED XI di T-60' sebelum mengeksekusi stake penuh. | Upside Lesson: Atalanta AH -1.5 / Atalanta IT O2.5 layak masuk track Value Booster pada profil λ serupa."
+      },
+      "created_at": "2026-12-14T16:13:37.418Z",
+      "settled_at": "2026-12-14T20:02:17.940Z"
     },
     {
       "value_banker": {
@@ -2752,7 +2776,8 @@
               "reason": "Data xG/xGA kurang",
               "sample": 0,
               "odds_source": null,
-              "odds_updated_at": null
+              "odds_updated_at": null,
+              "won": true
             },
             {
               "key": "away_over_0_5",
@@ -2769,7 +2794,8 @@
               "reason": "Data xG/xGA kurang",
               "sample": 0,
               "odds_source": null,
-              "odds_updated_at": null
+              "odds_updated_at": null,
+              "won": true
             },
             {
               "key": "over_1_5",
@@ -2786,7 +2812,8 @@
               "reason": "Data xG/xGA kurang",
               "sample": 0,
               "odds_source": null,
-              "odds_updated_at": null
+              "odds_updated_at": null,
+              "won": true
             },
             {
               "key": "under_3_5",
@@ -2803,7 +2830,8 @@
               "reason": "Data xG/xGA kurang",
               "sample": 0,
               "odds_source": null,
-              "odds_updated_at": null
+              "odds_updated_at": null,
+              "won": false
             },
             {
               "key": "under_2_5",
@@ -2820,7 +2848,8 @@
               "reason": "Data xG/xGA kurang",
               "sample": 0,
               "odds_source": null,
-              "odds_updated_at": null
+              "odds_updated_at": null,
+              "won": false
             },
             {
               "key": "over_2_5",
@@ -2837,7 +2866,8 @@
               "reason": "Data xG/xGA kurang",
               "sample": 0,
               "odds_source": null,
-              "odds_updated_at": null
+              "odds_updated_at": null,
+              "won": true
             },
             {
               "key": "over_3_5",
@@ -2854,7 +2884,8 @@
               "reason": "Data xG/xGA kurang",
               "sample": 0,
               "odds_source": null,
-              "odds_updated_at": null
+              "odds_updated_at": null,
+              "won": true
             },
             {
               "key": "over_4_5",
@@ -2871,7 +2902,8 @@
               "reason": "Data xG/xGA kurang",
               "sample": 0,
               "odds_source": null,
-              "odds_updated_at": null
+              "odds_updated_at": null,
+              "won": false
             }
           ],
           "pick": null,
@@ -2930,18 +2962,33 @@
         "referee": "Mehmet Türkmen",
         "league_avg_goals": 1.38
       },
-      "status": "PENDING",
+      "status": "WON",
       "closing_odds": null,
       "clv_pct": null,
-      "actual_home_goals": null,
-      "actual_away_goals": null,
+      "actual_home_goals": 1,
+      "actual_away_goals": 3,
       "actual_home_corners": null,
       "actual_away_corners": null,
       "actual_1h_goals": null,
-      "pnl_units": null,
-      "brier_score": null,
-      "post_mortem": null,
-      "created_at": "2026-12-14T16:13:37.232Z"
+      "pnl_units": 0.301,
+      "brier_score": 0.09797,
+      "post_mortem": {
+        "root_cause": "HIERARCHY_TRIUMPH",
+        "goal_residual": 1.36,
+        "corner_residual": null,
+        "missed_value_tags": [
+          "Over 3.5"
+        ],
+        "missed_value_note": "Skor 1–3 (4 gol) melebihi safe line (Asian Handicap 2 (+1) · Beşiktaş, Fair 1.46) — market value lebih tinggi yang tembus: Over 3.5 (sinyal pra-match: totλ 2.64, |Δλ| 0.38).",
+        "what": "Asian Handicap 2 (+1) · Beşiktaş (68.7%, Fair 1.46) -> WON. Skor aktual 1–3 vs proyeksi 1–1.",
+        "who": "Deviasi terbesar di Beşiktaş (3 gol vs 1.13 λ, +1.87) · Absen: Leandro Trossard (Beşiktaş, Tier S), Emmanuel Agbadou (Beşiktaş, Tier A).",
+        "when": "2026-12-14 (21:00 AMT / 00:00 WIB) · Status XI: CONFIRMED XI (11v11) · Rest: ?d vs ?d.",
+        "where": "Süper Lig (Gaziantep Stadyumu · Ref: Mehmet Türkmen).",
+        "why": "Prediksi tepat (WON). Proses xG/λ (1.51–1.13) sejalan dengan skor aktual 1–3.",
+        "how": "Memperkuat kalibrasi positif untuk keluarga market Result & AH & menjaga bobot λ stabil. | Upside Lesson: Over 3.5 layak masuk track Value Booster pada profil λ serupa."
+      },
+      "created_at": "2026-12-14T16:13:37.232Z",
+      "settled_at": "2026-12-14T20:02:18.244Z"
     },
     {
       "value_banker": {
@@ -36693,6 +36740,11 @@
             "shadow": null
           }
         ]
+      },
+      "result": {
+        "hg": 3,
+        "ag": 0,
+        "settled_at": "2026-12-14T20:02:23.749Z"
       }
     },
     {
@@ -36877,6 +36929,11 @@
             "shadow": null
           }
         ]
+      },
+      "result": {
+        "hg": 3,
+        "ag": 0,
+        "settled_at": "2026-12-14T20:02:23.749Z"
       }
     },
     {
@@ -37242,6 +37299,11 @@
             "shadow": null
           }
         ]
+      },
+      "result": {
+        "hg": 1,
+        "ag": 3,
+        "settled_at": "2026-12-14T20:02:23.749Z"
       }
     },
     {
@@ -37426,6 +37488,11 @@
             "shadow": null
           }
         ]
+      },
+      "result": {
+        "hg": 2,
+        "ag": 2,
+        "settled_at": "2026-12-14T20:02:23.749Z"
       }
     },
     {
@@ -37608,6 +37675,11 @@
             "shadow": null
           }
         ]
+      },
+      "result": {
+        "hg": 1,
+        "ag": 3,
+        "settled_at": "2026-12-14T20:02:23.749Z"
       }
     },
     {
@@ -87516,20 +87588,20 @@
         "roi": -100
       },
       "Team Totals": {
-        "prob_shift": 0.0525,
+        "prob_shift": 0.0431,
         "confidence_mult": 1.05,
         "blocked": false,
-        "samples": 17,
-        "brier": 0.1111,
-        "roi": 10.6
+        "samples": 18,
+        "brier": 0.1372,
+        "roi": 8
       },
       "Result & AH": {
-        "prob_shift": 0.0251,
+        "prob_shift": 0.0264,
         "confidence_mult": 1,
         "blocked": false,
-        "samples": 205,
-        "brier": 0.1812,
-        "roi": 0
+        "samples": 206,
+        "brier": 0.1808,
+        "roi": 0.1
       }
     },
     "factor_penalties": {
@@ -87537,11 +87609,16 @@
       "data_gap": 0,
       "fatigue": 4
     },
-    "total_settled": 314,
-    "last_trained_at": "2026-12-14T06:58:32.821Z",
+    "total_settled": 316,
+    "last_trained_at": "2026-12-14T20:02:23.744Z",
     "first_half_ratio": 0.47
   },
   "logs": [
+    {
+      "created_at": "2026-12-14T20:02:23.745Z",
+      "settled_count": 316,
+      "summary": "Calibrated on 316 bets (Brier 0.1889, ROI -2.8%, Goal×0.9947, Corner×0.9931, 1H=0.47). Goals trim (-6.2%); Corners trim (-5.6%); First Half Edge-Policy haircut; Team Totals boost; Pre-XI haircut -4; Fatigue haircut -4; Top Miss: LINEUP_ROTATION_SHOCK (52x)"
+    },
     {
       "created_at": "2026-12-14T06:58:32.822Z",
       "settled_count": 314,
@@ -87636,11 +87713,6 @@
       "created_at": "2026-11-28T15:17:59.992Z",
       "settled_count": 153,
       "summary": "Calibrated on 153 bets (Brier 0.194, ROI -3.9%, Goal×0.9932, Corner×0.9631, 1H=0.4233). Goals Edge-Policy haircut; First Half trim (-5.6%); Pre-XI haircut -9; Fatigue haircut -6; Top Miss: LINEUP_ROTATION_SHOCK (26x)"
-    },
-    {
-      "created_at": "2026-11-28T14:37:40.166Z",
-      "settled_count": 147,
-      "summary": "Calibrated on 147 bets (Brier 0.1958, ROI -4.3%, Goal×0.9933, Corner×0.9606, 1H=0.4184). Goals Edge-Policy haircut; First Half trim (-5.8%); Pre-XI haircut -9; Fatigue haircut -6; Top Miss: LINEUP_ROTATION_SHOCK (25x)"
     }
   ],
   "bankroll": {
@@ -87654,8 +87726,8 @@
   "usage": {
     "date": "2026-12-14",
     "fotmob": 12,
-    "espn": 118,
-    "api_football": 30
+    "espn": 137,
+    "api_football": 34
   },
   "emoji_cache": {
     "teams": {
