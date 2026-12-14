@@ -282,6 +282,27 @@
       "status": "open",
       "paper": false,
       "decision": "Pola belum lolos validasi"
+    },
+    {
+      "game_id": "90111250",
+      "slug": "sea-juv-mon-2026-12-14-more-markets",
+      "kickoff": "2026-12-14T19:45:00+00:00",
+      "title": "Juventus FC vs. AC Monza: Both Teams to Score",
+      "outcome": "No",
+      "family": "BTTS NO",
+      "pattern": "BTTS NO · <50¢",
+      "token_id": "480514595475186948870061375882069017225450222350532023641353569969616453633",
+      "condition_id": "0x010ff62cee2937762d69dbc849d0015b0c000000000000000000000000000000",
+      "source_price": "0.4900000025",
+      "source_at": "2026-12-14T19:09:18+00:00",
+      "shares": 5,
+      "fill_price": "0.5",
+      "cost": "2.57",
+      "slippage_pp": 0.99999975,
+      "observed_at": "2026-12-14T19:14:25.001504+00:00",
+      "status": "open",
+      "paper": false,
+      "decision": "Pola belum lolos validasi"
     }
   ],
   "skips": [
@@ -373,13 +394,15 @@
     }
   ],
   "latest": {
-    "at": "2026-12-14T17:55:47.400701+00:00",
-    "source_fills": 19,
-    "eligible_fixtures": 0,
+    "at": "2026-12-14T19:14:24.267668+00:00",
+    "source_fills": 49,
+    "eligible_fixtures": 1,
     "cash": "10",
     "equity": "10",
     "exposure": "0",
-    "reasons": {},
+    "reasons": {
+      "Pola belum lolos validasi": 1
+    },
     "open": 0
   }
 }
