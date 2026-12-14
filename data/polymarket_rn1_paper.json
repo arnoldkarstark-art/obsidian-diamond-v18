@@ -261,6 +261,27 @@
       "status": "open",
       "paper": false,
       "decision": "Pola belum lolos validasi"
+    },
+    {
+      "game_id": "90114218",
+      "slug": "epl-hul-tot-2026-12-14-more-markets",
+      "kickoff": "2026-12-14T20:00:00+00:00",
+      "title": "Hull City AFC vs. Tottenham Hotspur FC: Both Teams to Score",
+      "outcome": "No",
+      "family": "BTTS NO",
+      "pattern": "BTTS NO · <50¢",
+      "token_id": "517350228657369714855919495818337223302088102021399363750935044026169032705",
+      "condition_id": "0x0124cf52808018ade87574d99717b2c054000000000000000000000000000000",
+      "source_price": "0.4600000432",
+      "source_at": "2026-12-14T14:39:13+00:00",
+      "shares": 5,
+      "fill_price": "0.47",
+      "cost": "2.42",
+      "slippage_pp": 0.99999568,
+      "observed_at": "2026-12-14T14:42:01.998015+00:00",
+      "status": "open",
+      "paper": false,
+      "decision": "Pola belum lolos validasi"
     }
   ],
   "skips": [
@@ -352,13 +373,15 @@
     }
   ],
   "latest": {
-    "at": "2026-12-14T12:46:51.520019+00:00",
-    "source_fills": 5,
-    "eligible_fixtures": 0,
+    "at": "2026-12-14T14:42:01.192694+00:00",
+    "source_fills": 2,
+    "eligible_fixtures": 1,
     "cash": "10",
     "equity": "10",
     "exposure": "0",
-    "reasons": {},
+    "reasons": {
+      "Pola belum lolos validasi": 1
+    },
     "open": 0
   }
 }
