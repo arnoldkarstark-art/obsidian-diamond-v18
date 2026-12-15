@@ -1,6 +1,6 @@
 {
   "version": "OBSIDIAN_V18_7",
-  "exported_at": "2026-12-15T16:05:10.440Z",
+  "exported_at": "2026-12-15T17:57:08.161Z",
   "predictions": [
     {
       "value_banker": {
@@ -700,7 +700,8 @@
               "reason": "Menunggu XI resmi",
               "sample": 0,
               "odds_source": null,
-              "odds_updated_at": null
+              "odds_updated_at": null,
+              "won": true
             },
             {
               "key": "over_2_5",
@@ -717,7 +718,8 @@
               "reason": "Menunggu XI resmi",
               "sample": 0,
               "odds_source": null,
-              "odds_updated_at": null
+              "odds_updated_at": null,
+              "won": true
             },
             {
               "key": "over_3_5",
@@ -734,7 +736,8 @@
               "reason": "Menunggu XI resmi",
               "sample": 0,
               "odds_source": "DraftKings",
-              "odds_updated_at": null
+              "odds_updated_at": null,
+              "won": true
             },
             {
               "key": "away_over_0_5",
@@ -751,7 +754,8 @@
               "reason": "Menunggu XI resmi",
               "sample": 0,
               "odds_source": null,
-              "odds_updated_at": null
+              "odds_updated_at": null,
+              "won": true
             },
             {
               "key": "over_1_5",
@@ -768,7 +772,8 @@
               "reason": "Menunggu XI resmi",
               "sample": 0,
               "odds_source": null,
-              "odds_updated_at": null
+              "odds_updated_at": null,
+              "won": true
             },
             {
               "key": "over_4_5",
@@ -785,7 +790,8 @@
               "reason": "Menunggu XI resmi",
               "sample": 0,
               "odds_source": null,
-              "odds_updated_at": null
+              "odds_updated_at": null,
+              "won": true
             },
             {
               "key": "under_2_5",
@@ -802,7 +808,8 @@
               "reason": "Menunggu XI resmi",
               "sample": 0,
               "odds_source": null,
-              "odds_updated_at": null
+              "odds_updated_at": null,
+              "won": false
             },
             {
               "key": "under_3_5",
@@ -819,7 +826,8 @@
               "reason": "Menunggu XI resmi",
               "sample": 0,
               "odds_source": "DraftKings",
-              "odds_updated_at": null
+              "odds_updated_at": null,
+              "won": false
             }
           ],
           "pick": null,
@@ -895,18 +903,36 @@
         "referee": "DATA GAP",
         "league_avg_goals": 1.38
       },
-      "status": "PENDING",
+      "status": "WON",
       "closing_odds": null,
       "clv_pct": null,
-      "actual_home_goals": null,
-      "actual_away_goals": null,
+      "actual_home_goals": 1,
+      "actual_away_goals": 6,
       "actual_home_corners": null,
       "actual_away_corners": null,
       "actual_1h_goals": null,
-      "pnl_units": null,
-      "brier_score": null,
-      "post_mortem": null,
-      "created_at": "2026-12-15T06:30:13.839Z"
+      "pnl_units": 0.109,
+      "brier_score": 0.06554,
+      "post_mortem": {
+        "root_cause": "HIERARCHY_TRIUMPH",
+        "goal_residual": 2.66,
+        "corner_residual": null,
+        "missed_value_tags": [
+          "Over 4.5",
+          "Over 3.5",
+          "Al Qadsiah AH -1.5",
+          "Al Qadsiah IT O2.5"
+        ],
+        "missed_value_note": "Skor 1–6 (7 gol) melebihi safe line (Individual Total 1 Over (0.5) · Al Hazem, Fair 1.34) — market value lebih tinggi yang tembus: Over 4.5, Over 3.5, Al Qadsiah AH -1.5, Al Qadsiah IT O2.5 (sinyal pra-match: totλ 4.34, |Δλ| 1.58).",
+        "what": "Individual Total 1 Over (0.5) · Al Hazem (74.4%, Fair 1.34) -> WON. Skor aktual 1–6 vs proyeksi 1–2.",
+        "who": "Deviasi terbesar di Al Qadsiah (6 gol vs 2.96 λ, +3.04) · Absen: Christopher Bonsu Baah (Al Qadsiah, Tier A).",
+        "when": "2026-12-15 (18:50 AMT / 21:50 WIB) · Status XI: PROJECTED XI (WAIT T-60') · Rest: ?d vs 21d.",
+        "where": "Saudi Pro League (Ar-Rass Stadium (Al Hazm Club Stadium) · Ref: DATA GAP).",
+        "why": "Prediksi tepat (WON). Proses xG/λ (1.38–2.96) sejalan dengan skor aktual 1–6.",
+        "how": "Memperkuat kalibrasi positif untuk keluarga market Team Totals & menjaga bobot λ stabil. | Upside Lesson: Over 4.5 / Over 3.5 layak masuk track Value Booster pada profil λ serupa."
+      },
+      "created_at": "2026-12-15T06:30:13.839Z",
+      "settled_at": "2026-12-15T17:57:01.036Z"
     },
     {
       "value_banker": {
@@ -38870,6 +38896,179 @@
             "shadow": null
           }
         ]
+      },
+      "confirmed": {
+        "captured_at": "2026-12-15T17:57:08.141Z",
+        "evidence": {
+          "status": "pass",
+          "forecast_at": "2026-12-15T17:57:08.141Z",
+          "score": "1–1",
+          "confidence": 58,
+          "primary": "Asian Handicap 2 (+1) · Real Betis",
+          "reason": "xG / xGA kurang · Odds pick utama kurang · Skor kualitas data di bawah 68",
+          "sources": [
+            "ESPN",
+            "ESPN Odds",
+            "ESPN (Venue+Form+XI)",
+            "Open-Meteo (22.1°C)"
+          ],
+          "factors": [
+            {
+              "label": "Starting XI",
+              "available": true,
+              "detail": "CONFIRMED XI (OFFICIAL)"
+            },
+            {
+              "label": "xG / xGA",
+              "available": false,
+              "detail": null
+            },
+            {
+              "label": "Odds pick utama",
+              "available": false,
+              "detail": null
+            },
+            {
+              "label": "Istirahat",
+              "available": false,
+              "detail": null
+            },
+            {
+              "label": "Cuaca",
+              "available": true,
+              "detail": "Dry / Good Pitch"
+            }
+          ],
+          "markets": [
+            {
+              "key": "over_2_5",
+              "forecast": 0.461,
+              "market": 0.6066734074823054,
+              "odds": 1.556,
+              "odds_source": "DraftKings"
+            },
+            {
+              "key": "over_3_5",
+              "forecast": 0.266,
+              "market": null,
+              "odds": null,
+              "odds_source": null
+            },
+            {
+              "key": "over_4_5",
+              "forecast": 0.161,
+              "market": null,
+              "odds": null,
+              "odds_source": null
+            }
+          ]
+        },
+        "shadow_version": null,
+        "shadow_sample": 0,
+        "under_review": true,
+        "has_xg": false,
+        "has_market_quote": true,
+        "expected_goals": 2.4,
+        "lines": [
+          {
+            "key": "home_over_0_5",
+            "model": 0.72,
+            "forecast": 0.72,
+            "baseline": 0.72,
+            "market": null,
+            "odds": null,
+            "odds_source": null,
+            "odds_updated_at": null,
+            "shadow": null
+          },
+          {
+            "key": "away_over_0_5",
+            "model": 0.6609999999999999,
+            "forecast": 0.6609999999999999,
+            "baseline": 0.6609999999999999,
+            "market": null,
+            "odds": null,
+            "odds_source": null,
+            "odds_updated_at": null,
+            "shadow": null
+          },
+          {
+            "key": "under_3_5",
+            "model": 0.7340000000000001,
+            "forecast": 0.7340000000000001,
+            "baseline": 0.7340000000000001,
+            "market": null,
+            "odds": null,
+            "odds_source": null,
+            "odds_updated_at": null,
+            "shadow": null
+          },
+          {
+            "key": "over_1_5",
+            "model": 0.6729999999999999,
+            "forecast": 0.6729999999999999,
+            "baseline": 0.6729999999999999,
+            "market": null,
+            "odds": null,
+            "odds_source": null,
+            "odds_updated_at": null,
+            "shadow": null
+          },
+          {
+            "key": "under_2_5",
+            "model": 0.5579999999999999,
+            "forecast": 0.539,
+            "baseline": 0.539,
+            "market": 0.39332659251769464,
+            "odds": 2.4,
+            "odds_source": "DraftKings",
+            "odds_updated_at": null,
+            "shadow": null
+          },
+          {
+            "key": "over_3_5",
+            "model": 0.266,
+            "forecast": 0.266,
+            "baseline": 0.266,
+            "market": null,
+            "odds": null,
+            "odds_source": null,
+            "odds_updated_at": null,
+            "shadow": null
+          },
+          {
+            "key": "over_2_5",
+            "model": 0.442,
+            "forecast": 0.461,
+            "baseline": 0.461,
+            "market": 0.6066734074823054,
+            "odds": 1.556,
+            "odds_source": "DraftKings",
+            "odds_updated_at": null,
+            "shadow": null
+          },
+          {
+            "key": "over_4_5",
+            "model": 0.161,
+            "forecast": 0.161,
+            "baseline": 0.161,
+            "market": null,
+            "odds": null,
+            "odds_source": null,
+            "odds_updated_at": null,
+            "shadow": null
+          },
+          {
+            "key": "under_4_5",
+            "forecast": 0.839,
+            "model": 0.839,
+            "market": null,
+            "odds": null,
+            "odds_source": null,
+            "odds_updated_at": null,
+            "shadow": null
+          }
+        ]
       }
     },
     {
@@ -40520,6 +40719,11 @@
             "shadow": null
           }
         ]
+      },
+      "result": {
+        "hg": 1,
+        "ag": 6,
+        "settled_at": "2026-12-15T17:57:03.324Z"
       }
     },
     {
@@ -96145,7 +96349,7 @@
   ],
   "weights": {
     "home_advantage": 1.12,
-    "goal_lambda_scale": 0.9957,
+    "goal_lambda_scale": 0.9972,
     "corner_lambda_scale": 0.9931,
     "dixon_coles_rho": -0.11,
     "xg_blend_weight": 0.58,
@@ -96193,12 +96397,12 @@
         "roi": -100
       },
       "Team Totals": {
-        "prob_shift": 0.0431,
+        "prob_shift": 0.0457,
         "confidence_mult": 1.05,
         "blocked": false,
-        "samples": 18,
-        "brier": 0.1372,
-        "roi": 8
+        "samples": 19,
+        "brier": 0.1335,
+        "roi": 8.5
       },
       "Result & AH": {
         "prob_shift": 0.0258,
@@ -96214,11 +96418,16 @@
       "data_gap": 0,
       "fatigue": 4
     },
-    "total_settled": 319,
-    "last_trained_at": "2026-12-15T06:30:05.782Z",
+    "total_settled": 320,
+    "last_trained_at": "2026-12-15T17:57:03.319Z",
     "first_half_ratio": 0.47
   },
   "logs": [
+    {
+      "created_at": "2026-12-15T17:57:03.320Z",
+      "settled_count": 320,
+      "summary": "Calibrated on 320 bets (Brier 0.1893, ROI -2.7%, Goal×0.9972, Corner×0.9931, 1H=0.47). Goals trim (-6.2%); Corners trim (-5.6%); First Half Edge-Policy haircut; Team Totals boost; Pre-XI haircut -4; Fatigue haircut -4; Top Miss: LINEUP_ROTATION_SHOCK (53x)"
+    },
     {
       "created_at": "2026-12-15T06:30:05.783Z",
       "settled_count": 319,
@@ -96313,11 +96522,6 @@
       "created_at": "2026-11-28T19:38:52.789Z",
       "settled_count": 177,
       "summary": "Calibrated on 177 bets (Brier 0.1895, ROI -3.9%, Goal×1.0019, Corner×0.9915, 1H=0.4309). Goals Edge-Policy haircut; Corners trim (-5.6%); First Half Edge-Policy haircut; Pre-XI haircut -8; Fatigue haircut -5; Top Miss: LINEUP_ROTATION_SHOCK (27x)"
-    },
-    {
-      "created_at": "2026-11-28T17:21:06.859Z",
-      "settled_count": 167,
-      "summary": "Calibrated on 167 bets (Brier 0.1986, ROI -5.2%, Goal×0.998, Corner×0.9821, 1H=0.4229). Goals Edge-Policy haircut; Corners trim (-7.1%); First Half trim (-5.6%); Pre-XI haircut -9; Fatigue haircut -6; Top Miss: LINEUP_ROTATION_SHOCK (27x)"
     }
   ],
   "bankroll": {
@@ -96327,12 +96531,12 @@
     "max_daily_pct": 10,
     "max_drawdown_pct": 15
   },
-  "synced_by": "github_actions_auto_bot",
+  "synced_by": "github_actions_xi_sniper",
   "usage": {
     "date": "2026-12-15",
     "fotmob": 9,
-    "espn": 94,
-    "api_football": 23
+    "espn": 112,
+    "api_football": 28
   },
   "emoji_cache": {
     "teams": {
