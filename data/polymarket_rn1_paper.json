@@ -345,6 +345,27 @@
       "status": "open",
       "paper": false,
       "decision": "Pola belum lolos validasi"
+    },
+    {
+      "game_id": "90117281",
+      "slug": "lal-bar-rso-2026-12-19-more-markets",
+      "kickoff": "2026-12-19T20:00:00+00:00",
+      "title": "FC Barcelona vs. Real Sociedad de Fútbol: O/U 3.5",
+      "outcome": "Under",
+      "family": "Totals 3.5",
+      "pattern": "Totals 3.5 · <50¢",
+      "token_id": "869781353105890804135839052154234005092920394998584590167989400522580819969",
+      "condition_id": "0x01ec475f726a657cb9b54c5f5b84523a78000000000000000000000000000000",
+      "source_price": "0.3100000414",
+      "source_at": "2026-12-19T19:06:28+00:00",
+      "shares": 5,
+      "fill_price": "0.32",
+      "cost": "1.66",
+      "slippage_pp": 0.99999586,
+      "observed_at": "2026-12-19T19:12:32.133281+00:00",
+      "status": "open",
+      "paper": false,
+      "decision": "Pola belum lolos validasi"
     }
   ],
   "skips": [
@@ -436,13 +457,15 @@
     }
   ],
   "latest": {
-    "at": "2026-12-19T18:27:37.030455+00:00",
-    "source_fills": 50,
-    "eligible_fixtures": 0,
+    "at": "2026-12-19T19:12:31.547272+00:00",
+    "source_fills": 100,
+    "eligible_fixtures": 1,
     "cash": "10",
     "equity": "10",
     "exposure": "0",
-    "reasons": {},
+    "reasons": {
+      "Pola belum lolos validasi": 1
+    },
     "open": 0
   }
 }
