@@ -303,6 +303,27 @@
       "status": "open",
       "paper": false,
       "decision": "Pola belum lolos validasi"
+    },
+    {
+      "game_id": "90114226",
+      "slug": "epl-bre-new-2026-12-19",
+      "kickoff": "2026-12-19T12:30:00+00:00",
+      "title": "Will Brentford FC win on 2026-12-19?",
+      "outcome": "No",
+      "family": "1X2 NO",
+      "pattern": "1X2 NO · 50–69¢",
+      "token_id": "1261598035577076975012139428924923862639482987563564074588890050021973557249",
+      "condition_id": "0x02ca0a07eebd576bd7a47a366e275770eb000300000000000000000000000000",
+      "source_price": "0.5100000234",
+      "source_at": "2026-12-19T07:25:43+00:00",
+      "shares": 5,
+      "fill_price": "0.52",
+      "cost": "2.67",
+      "slippage_pp": 0.99999766,
+      "observed_at": "2026-12-19T07:28:18.926633+00:00",
+      "status": "open",
+      "paper": false,
+      "decision": "Pola belum lolos validasi"
     }
   ],
   "skips": [
@@ -394,13 +415,15 @@
     }
   ],
   "latest": {
-    "at": "2026-12-19T06:34:54.125771+00:00",
-    "source_fills": 7,
-    "eligible_fixtures": 0,
+    "at": "2026-12-19T07:28:18.317858+00:00",
+    "source_fills": 11,
+    "eligible_fixtures": 1,
     "cash": "10",
     "equity": "10",
     "exposure": "0",
-    "reasons": {},
+    "reasons": {
+      "Pola belum lolos validasi": 1
+    },
     "open": 0
   }
 }
