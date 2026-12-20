@@ -429,6 +429,48 @@
       "status": "open",
       "paper": false,
       "decision": "Pola belum lolos validasi"
+    },
+    {
+      "game_id": "90111263",
+      "slug": "sea-ata-nap-2026-12-20",
+      "kickoff": "2026-12-20T19:45:00+00:00",
+      "title": "Will Atalanta BC win on 2026-12-20?",
+      "outcome": "No",
+      "family": "1X2 NO",
+      "pattern": "1X2 NO · 50–69¢",
+      "token_id": "941032606854595164623617757007244949109049006569395695116056899358163992577",
+      "condition_id": "0x02149b07555b544e25d5a6ccff5370015f000300000000000000000000000000",
+      "source_price": "0.6100000035",
+      "source_at": "2026-12-20T19:32:39+00:00",
+      "shares": 5,
+      "fill_price": "0.62",
+      "cost": "3.16",
+      "slippage_pp": 0.99999965,
+      "observed_at": "2026-12-20T19:39:27.751541+00:00",
+      "status": "open",
+      "paper": false,
+      "decision": "Pola belum lolos validasi"
+    },
+    {
+      "game_id": "90117288",
+      "slug": "lal-dep-rea-2026-12-20",
+      "kickoff": "2026-12-20T20:00:00+00:00",
+      "title": "Will Real Madrid CF win on 2026-12-20?",
+      "outcome": "No",
+      "family": "1X2 NO",
+      "pattern": "1X2 NO · <50¢",
+      "token_id": "1323765434721175833581063971856418246151433082647167648513462412590905819649",
+      "condition_id": "0x02ed3984ece3dd4eb25effa95feaaad04b000300000000000000000000000200",
+      "source_price": "0.1700000002",
+      "source_at": "2026-12-20T19:35:12+00:00",
+      "shares": 5,
+      "fill_price": "0.18",
+      "cost": "0.94",
+      "slippage_pp": 0.99999998,
+      "observed_at": "2026-12-20T19:39:27.925405+00:00",
+      "status": "open",
+      "paper": false,
+      "decision": "Pola belum lolos validasi"
     }
   ],
   "skips": [
@@ -520,13 +562,15 @@
     }
   ],
   "latest": {
-    "at": "2026-12-20T19:02:17.308601+00:00",
-    "source_fills": 24,
-    "eligible_fixtures": 0,
+    "at": "2026-12-20T19:39:26.625013+00:00",
+    "source_fills": 51,
+    "eligible_fixtures": 2,
     "cash": "10",
     "equity": "10",
     "exposure": "0",
-    "reasons": {},
+    "reasons": {
+      "Pola belum lolos validasi": 2
+    },
     "open": 0
   }
 }
