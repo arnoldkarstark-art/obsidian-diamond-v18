@@ -387,6 +387,27 @@
       "status": "open",
       "paper": false,
       "decision": "Pola belum lolos validasi"
+    },
+    {
+      "game_id": "90117289",
+      "slug": "lal-cel-mad-2026-12-20-more-markets",
+      "kickoff": "2026-12-20T15:15:00+00:00",
+      "title": "RC Celta de Vigo vs. Club Atlético de Madrid: O/U 2.5",
+      "outcome": "Under",
+      "family": "Totals 2.5",
+      "pattern": "Totals 2.5 · 50–69¢",
+      "token_id": "743446705370920651721045637080334073930835982153562626454650203524665704449",
+      "condition_id": "0x01a4c6a2ec36250362b4589d9cf45768ef000000000000000000000000000000",
+      "source_price": "0.5600000014",
+      "source_at": "2026-12-20T15:03:54+00:00",
+      "shares": 5,
+      "fill_price": "0.57",
+      "cost": "2.92",
+      "slippage_pp": 0.99999986,
+      "observed_at": "2026-12-20T15:09:33.534004+00:00",
+      "status": "open",
+      "paper": false,
+      "decision": "Pola belum lolos validasi"
     }
   ],
   "skips": [
@@ -478,13 +499,15 @@
     }
   ],
   "latest": {
-    "at": "2026-12-20T14:25:50.005831+00:00",
-    "source_fills": 35,
-    "eligible_fixtures": 0,
+    "at": "2026-12-20T15:09:32.783326+00:00",
+    "source_fills": 50,
+    "eligible_fixtures": 1,
     "cash": "10",
     "equity": "10",
     "exposure": "0",
-    "reasons": {},
+    "reasons": {
+      "Pola belum lolos validasi": 1
+    },
     "open": 0
   }
 }
