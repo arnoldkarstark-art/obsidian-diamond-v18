@@ -1,6 +1,6 @@
 {
   "version": "OBSIDIAN_V18_7",
-  "exported_at": "2026-12-21T14:41:30.013Z",
+  "exported_at": "2026-12-21T15:17:52.084Z",
   "predictions": [
     {
       "value_banker": {
@@ -37975,7 +37975,33 @@
             "odds_updated_at": null,
             "shadow": null
           }
-        ]
+        ],
+        "paper_quotes": {
+          "over_3_5": {
+            "key": "over_3_5",
+            "model": 0.511,
+            "forecast": 0.49700000000000005,
+            "baseline": 0.49700000000000005,
+            "market": 0.39561823218332914,
+            "odds": 2.4,
+            "odds_source": "DraftKings",
+            "odds_updated_at": null,
+            "shadow": null,
+            "captured_at": "2026-12-21T15:17:51.767Z"
+          },
+          "under_3_5": {
+            "key": "under_3_5",
+            "model": 0.489,
+            "forecast": 0.503,
+            "baseline": 0.503,
+            "market": 0.604381767816671,
+            "odds": 1.571,
+            "odds_source": "DraftKings",
+            "odds_updated_at": null,
+            "shadow": null,
+            "captured_at": "2026-12-21T15:17:51.767Z"
+          }
+        }
       }
     },
     {
@@ -140901,12 +140927,12 @@
     "max_daily_pct": 10,
     "max_drawdown_pct": 15
   },
-  "synced_by": "github_actions_xi_sniper",
+  "synced_by": "github_actions_auto_bot",
   "usage": {
     "date": "2026-12-21",
     "fotmob": 0,
-    "espn": 76,
-    "api_football": 15
+    "espn": 107,
+    "api_football": 22
   },
   "emoji_cache": {
     "teams": {
@@ -141375,7 +141401,8 @@
       "espn:5325": "6145502123539834215",
       "espn:131858": "6143285443673727149",
       "espn:21380": "6145196717005349935",
-      "espn:2276": "6145462425157118929"
+      "espn:2276": "6145462425157118929",
+      "espn:997": "6145287770312027071"
     },
     "leagues": {
       "40": "6077772688305168503",
