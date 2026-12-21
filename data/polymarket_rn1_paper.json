@@ -471,6 +471,27 @@
       "status": "open",
       "paper": false,
       "decision": "Pola belum lolos validasi"
+    },
+    {
+      "game_id": "90114223",
+      "slug": "epl-che-ast-2026-12-21-more-markets",
+      "kickoff": "2026-12-21T20:00:00+00:00",
+      "title": "Chelsea FC vs. Aston Villa FC: O/U 2.5",
+      "outcome": "Under",
+      "family": "Totals 2.5",
+      "pattern": "Totals 2.5 · <50¢",
+      "token_id": "687233474737081715581853403567423919559874936402299510981163627261814898689",
+      "condition_id": "0x0184f5da508515d92452922fe07adfd805000000000000000000000000000000",
+      "source_price": "0.38",
+      "source_at": "2026-12-21T18:49:05+00:00",
+      "shares": 5,
+      "fill_price": "0.39",
+      "cost": "2.01",
+      "slippage_pp": 1.0,
+      "observed_at": "2026-12-21T18:50:35.797895+00:00",
+      "status": "open",
+      "paper": false,
+      "decision": "Pola belum lolos validasi"
     }
   ],
   "skips": [
@@ -562,13 +583,15 @@
     }
   ],
   "latest": {
-    "at": "2026-12-21T18:03:12.224667+00:00",
-    "source_fills": 29,
-    "eligible_fixtures": 0,
+    "at": "2026-12-21T18:50:34.910144+00:00",
+    "source_fills": 32,
+    "eligible_fixtures": 1,
     "cash": "10",
     "equity": "10",
     "exposure": "0",
-    "reasons": {},
+    "reasons": {
+      "Pola belum lolos validasi": 1
+    },
     "open": 0
   }
 }
